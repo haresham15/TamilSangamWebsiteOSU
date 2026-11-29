@@ -228,6 +228,7 @@ export const NextFlagshipGathering: React.FC<NextFlagshipGatheringProps> = ({
                 external={config.signUpAction.external}
                 onClick={() => playClick?.()}
                 onDark
+                liquid
                 icon={<Sparkles className="h-4 w-4" aria-hidden="true" />}
               >
                 {config.signUpAction.label}

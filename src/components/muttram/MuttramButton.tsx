@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 
 export type MuttramButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 export type MuttramButtonSize = "sm" | "md" | "lg";
@@ -22,6 +23,8 @@ export interface MuttramButtonProps {
   /** Opens href in a new tab (external links). */
   external?: boolean;
   ariaLabel?: string;
+  /** Enables Maavu-Etched emerald-cta liquid glass on primary optical CTAs. */
+  liquid?: boolean;
 }
 
 export const MuttramButton: React.FC<MuttramButtonProps> = ({
@@ -37,6 +40,7 @@ export const MuttramButton: React.FC<MuttramButtonProps> = ({
   onDark = false,
   external = false,
   ariaLabel,
+  liquid = false,
 }) => {
   const sizeStyles = {
     sm: "min-h-11 px-4 py-2 text-sm gap-1.5",
@@ -65,7 +69,11 @@ export const MuttramButton: React.FC<MuttramButtonProps> = ({
         ghost: "link-editorial-underline text-ink-earth font-medium hover:text-brand-teal",
       })[variant];
 
-  const baseStyles = `inline-flex items-center justify-center font-sans transition-colors duration-200 select-none cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari ${sizeStyles} ${variantStyles} ${
+  const baseStyles = `inline-flex items-center justify-center font-sans transition-colors duration-200 select-none cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari ${sizeStyles} ${
+    liquid && variant === "primary"
+      ? "text-ink-alabaster font-semibold overflow-hidden"
+      : variantStyles
+  } ${
     disabled ? "opacity-50 cursor-not-allowed pointer-events-none" : ""
   } ${className}`;
 
@@ -77,17 +85,62 @@ export const MuttramButton: React.FC<MuttramButtonProps> = ({
         transition={{ type: "spring", stiffness: 350, damping: 25 }}
         className="inline-block"
       >
-        <Link
-          href={href}
-          onClick={onClick}
-          className={baseStyles}
-          aria-label={ariaLabel}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        >
-          {icon && <span className="shrink-0">{icon}</span>}
-          <span>{children}</span>
-        </Link>
+        {liquid && variant === "primary" ? (
+          <LiquidGlass
+            variant="emerald-cta"
+            intensity="subtle"
+            frost="dusted"
+            pulliReveal
+            interactive
+            chamfered
+            className="inline-block overflow-hidden"
+          >
+            <Link
+              href={href}
+              onClick={onClick}
+              className={baseStyles}
+              aria-label={ariaLabel}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {icon && <span className="shrink-0">{icon}</span>}
+              <span>{children}</span>
+            </Link>
+          </LiquidGlass>
+        ) : (
+          <Link
+            href={href}
+            onClick={onClick}
+            className={baseStyles}
+            aria-label={ariaLabel}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {icon && <span className="shrink-0">{icon}</span>}
+            <span>{children}</span>
+          </Link>
+        )}
       </motion.div>
+    );
+  }
+
+  if (liquid && variant === "primary") {
+    return (
+      <LiquidGlass
+        as="button"
+        type={type}
+        disabled={disabled}
+        onClick={onClick}
+        aria-label={ariaLabel}
+        variant="emerald-cta"
+        intensity="subtle"
+        frost="dusted"
+        pulliReveal
+        interactive
+        chamfered
+        className={baseStyles}
+      >
+        {icon && <span className="shrink-0">{icon}</span>}
+        <span>{children}</span>
+      </LiquidGlass>
     );
   }
 

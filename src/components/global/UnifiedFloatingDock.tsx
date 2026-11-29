@@ -6,6 +6,7 @@ import { Volume2, VolumeX, Search } from "lucide-react";
 import { useAudio } from "@/context/AudioContext";
 import { useLocale } from "@/context/LocaleContext";
 import { NanbaAvatar } from "@/components/chat/NanbaAvatar";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 
 interface UnifiedFloatingDockProps {
   onOpenSearch: () => void;
@@ -94,7 +95,15 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
         shouldHideDock ? "translate-y-24 opacity-0 pointer-events-none" : "translate-y-0 opacity-100 pointer-events-auto"
       }`}
     >
-      <div className="sangam-bracket bg-[#0d0812]/72 text-ink-alabaster backdrop-blur-md h-11 px-2 sm:px-2.5 flex items-center gap-1 transition-[background-color] duration-200">
+      <LiquidGlass
+        variant="obsidian"
+        intensity="subtle"
+        frost="dusted"
+        pulliReveal
+        interactive
+        chamfered
+        className="sangam-bracket text-ink-alabaster h-11 px-2 sm:px-2.5 flex items-center gap-1 overflow-hidden"
+      >
         {/* 1. Ask Nanba Trigger */}
         <button
           type="button"
@@ -151,7 +160,7 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
             ⌘K
           </span>
         </button>
-      </div>
+      </LiquidGlass>
     </aside>
   );
 };

@@ -1474,4 +1474,186 @@ input, textarea {
   -webkit-backdrop-filter: blur(24px);
 }
 
+/* ========================================================================= */
+/* MAAVU-ETCHED FROSTED LIQUID GLASS SYSTEM (7-Layer Optical Material Stack) */
+/* ========================================================================= */
+
+.sangam-liquid-surface {
+  position: relative;
+  isolation: isolate;
+  --gx: -300px;
+  --gy: -300px;
+  --glass-blur: blur(22px) saturate(185%) brightness(1.05);
+  --glass-svg-filter: none;
+  --pulli-color: rgba(226, 190, 102, 0.42);
+  --maavu-opacity: 0.055;
+  --maavu-blend: soft-light;
+  --perimeter-tint: rgba(255, 247, 230, 0.08);
+  --caustic-color: rgba(226, 190, 102, 0.14);
+  background: linear-gradient(155deg, rgba(20, 12, 29, 0.46) 0%, rgba(11, 7, 17, 0.64) 100%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 245, 220, 0.28),
+    inset 0 -1px 0 0 rgba(212, 175, 55, 0.14),
+    inset 0 0 0 1px rgba(199, 147, 71, 0.22),
+    0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Intensity calibration */
+.sangam-liquid-surface[data-intensity="subtle"] {
+  --glass-blur: blur(20px) saturate(175%) brightness(1.04);
+}
+.sangam-liquid-surface[data-intensity="deep"] {
+  --glass-blur: blur(24px) saturate(190%) brightness(1.06);
+}
+
+/* Chromium desktop SVG displacement refraction (Safari/Firefox safely stay on high-index blur) */
+.sangam-liquid-surface[data-refraction="svg"][data-intensity="subtle"] {
+  backdrop-filter: url(#sangam-glass-subtle) blur(20px) saturate(175%);
+}
+.sangam-liquid-surface[data-refraction="svg"][data-intensity="deep"] {
+  backdrop-filter: url(#sangam-glass-deep) blur(22px) saturate(185%);
+}
+
+/* Polarity: Obsidian (Default Dark) */
+.sangam-liquid-surface[data-variant="obsidian"] {
+  background: linear-gradient(155deg, rgba(20, 12, 29, 0.46) 0%, rgba(11, 7, 17, 0.64) 100%);
+  --maavu-opacity: 0.055;
+  --maavu-blend: soft-light;
+  --perimeter-tint: rgba(255, 247, 230, 0.08);
+  --pulli-color: rgba(226, 190, 102, 0.42);
+  --caustic-color: rgba(226, 190, 102, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 245, 220, 0.28),
+    inset 0 -1px 0 0 rgba(212, 175, 55, 0.14),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.26),
+    0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Polarity: Parchment (Light / Games) */
+.sangam-liquid-surface[data-variant="parchment"] {
+  background: linear-gradient(155deg, rgba(250, 244, 232, 0.56) 0%, rgba(242, 232, 214, 0.72) 100%);
+  --glass-blur: blur(18px) saturate(145%);
+  --maavu-opacity: 0.045;
+  --maavu-blend: multiply;
+  --perimeter-tint: rgba(138, 104, 62, 0.08);
+  --pulli-color: rgba(74, 37, 116, 0.34);
+  --caustic-color: rgba(199, 147, 71, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 0 rgba(199, 147, 71, 0.18),
+    inset 0 0 0 1px rgba(74, 37, 116, 0.22),
+    0 12px 30px rgba(38, 26, 20, 0.14);
+}
+
+/* Polarity: Emerald CTA (Primary Action) */
+.sangam-liquid-surface[data-variant="emerald-cta"] {
+  background: linear-gradient(155deg, rgba(16, 130, 95, 0.38) 0%, rgba(9, 78, 58, 0.58) 100%);
+  --glass-blur: blur(14px) saturate(165%);
+  --maavu-opacity: 0.06;
+  --maavu-blend: overlay;
+  --perimeter-tint: rgba(220, 255, 240, 0.10);
+  --pulli-color: rgba(245, 224, 155, 0.50);
+  --caustic-color: rgba(195, 255, 232, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(195, 255, 232, 0.38),
+    inset 0 -1px 0 0 rgba(245, 224, 155, 0.20),
+    inset 0 0 0 1px rgba(43, 181, 168, 0.45),
+    0 12px 32px rgba(6, 36, 28, 0.36);
+}
+
+/* Frost density calibration */
+.sangam-liquid-surface[data-frost="light"] {
+  --maavu-opacity: 0.035;
+}
+.sangam-liquid-surface[data-frost="etched"] {
+  --maavu-opacity: 0.065;
+}
+
+/* L3: Kolam Maavu Mineral Frost Overlay (Tiled Procedural Rice-Flour Grain) */
+.sangam-maavu-frost {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: var(--maavu-opacity, 0.055);
+  mix-blend-mode: var(--maavu-blend, soft-light);
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 35%, rgba(0, 0, 0, 1) 100%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 35%, rgba(0, 0, 0, 1) 100%);
+}
+
+/* L4: Perimeter Dust Vignette */
+.sangam-perimeter-frost {
+  background: radial-gradient(ellipse at center, transparent 58%, var(--perimeter-tint, rgba(255, 248, 232, 0.07)) 100%);
+}
+
+/* L5: Latent Chettinad Idai Pulli (Offset Diamond Dot-Grid) — Invisible at Rest */
+.sangam-pulli-lattice {
+  background-image:
+    radial-gradient(circle, var(--pulli-color, rgba(226, 190, 102, 0.42)) 1px, transparent 1.25px),
+    radial-gradient(circle, var(--pulli-color, rgba(226, 190, 102, 0.42)) 1px, transparent 1.25px);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  mask-image: radial-gradient(
+    185px circle at var(--gx, -300px) var(--gy, -300px),
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    185px circle at var(--gx, -300px) var(--gy, -300px),
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 100%
+  );
+}
+
+/* L7: Pointer Caustic Sheen (240px Kuthuvilakku Specular Sweep) */
+.sangam-caustic-sheen {
+  background: radial-gradient(
+    240px circle at var(--gx, -300px) var(--gy, -300px),
+    var(--caustic-color, rgba(226, 190, 102, 0.14)) 0%,
+    transparent 72%
+  );
+}
+
+/* L6: Perimeter Gold-to-Emerald Chromatic Dispersion Ring */
+.sangam-dispersion-rim {
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.32) 0%, rgba(43, 181, 168, 0.16) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.sangam-liquid-surface[data-variant="parchment"] .sangam-dispersion-rim {
+  background: linear-gradient(135deg, rgba(91, 44, 134, 0.22) 0%, rgba(199, 147, 71, 0.26) 100%);
+}
+
+.sangam-liquid-surface[data-variant="emerald-cta"] .sangam-dispersion-rim {
+  background: linear-gradient(135deg, rgba(43, 181, 168, 0.45) 0%, rgba(245, 224, 155, 0.30) 100%);
+}
+
+/* Reduced Transparency & Reduced Motion Accessibility Guardrails */
+@media (prefers-reduced-transparency: reduce) {
+  .sangam-liquid-surface {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(15, 9, 22, 0.94) !important;
+  }
+  .sangam-liquid-surface[data-variant="parchment"] {
+    background: rgba(248, 240, 226, 0.96) !important;
+  }
+  .sangam-liquid-surface[data-variant="emerald-cta"] {
+    background: rgba(15, 118, 110, 0.96) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sangam-pulli-lattice,
+  .sangam-caustic-sheen {
+    display: none !important;
+  }
+}
+
 

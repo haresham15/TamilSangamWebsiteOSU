@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DialogShell } from "@/components/ui/DialogShell";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 
 export interface LightboxPhoto {
   id?: string;
@@ -69,7 +70,7 @@ export function CinemaLightbox({
     : String(currentIndex + 1).padStart(2, "0");
 
   const stepButton =
-    "sangam-bracket absolute z-20 w-12 h-12 bg-bg-sangam-deep/50 hover:text-accent-zari text-ink-alabaster flex items-center justify-center transition-colors cursor-pointer backdrop-blur-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari";
+    "sangam-bracket absolute z-20 w-12 h-12 hover:text-accent-zari text-ink-alabaster flex items-center justify-center transition-colors cursor-pointer overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari";
 
   return (
     <DialogShell
@@ -87,14 +88,21 @@ export function CinemaLightbox({
           {/* Center Stage Photograph */}
           <div className="relative w-full h-[60dvh] sm:h-[70dvh] flex items-center justify-center overflow-hidden px-2 py-4">
             {photos.length > 1 && (
-              <button
+              <LiquidGlass
+                as="button"
                 type="button"
+                variant="obsidian"
+                intensity="deep"
+                frost="dusted"
+                pulliReveal
+                interactive
+                chamfered
                 onClick={handlePrev}
                 aria-label="Previous photograph (Left Arrow)"
                 className={`${stepButton} left-2 sm:left-4`}
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-              </button>
+              </LiquidGlass>
             )}
 
             <div className="relative w-full h-full max-w-6xl" onClick={onClose}>
@@ -118,14 +126,21 @@ export function CinemaLightbox({
             </div>
 
             {photos.length > 1 && (
-              <button
+              <LiquidGlass
+                as="button"
                 type="button"
+                variant="obsidian"
+                intensity="deep"
+                frost="dusted"
+                pulliReveal
+                interactive
+                chamfered
                 onClick={handleNext}
                 aria-label="Next photograph (Right Arrow)"
                 className={`${stepButton} right-2 sm:right-4`}
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
-              </button>
+              </LiquidGlass>
             )}
           </div>
 

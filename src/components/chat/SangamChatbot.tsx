@@ -15,6 +15,7 @@ import {
   Database,
 } from "lucide-react";
 import { NanbaAvatar } from "./NanbaAvatar";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 
 interface ChatMessageUI {
   id: string;
@@ -256,17 +257,24 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
       {/* 1. Frameless Corner Rail Trigger (Hidden when docked) */}
       {!hideTrigger && (
         <div id="global-sangam-chatbot" className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
-          <button
+          <LiquidGlass
+            as="button"
             type="button"
             onClick={handleToggle}
+            variant="obsidian"
+            intensity="subtle"
+            frost="dusted"
+            pulliReveal
+            interactive
+            chamfered
             aria-label="Ask Nanba - OSU Tamil Sangam AI Assistant"
-            className="sangam-bracket relative group min-h-11 bg-[#0d0812]/80 text-ink-alabaster backdrop-blur-md px-3.5 py-2 hover:text-accent-zari flex items-center gap-2 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
+            className="sangam-bracket relative group min-h-11 text-ink-alabaster px-3.5 py-2 hover:text-accent-zari flex items-center gap-2 transition-colors duration-200 cursor-pointer overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
           >
             <NanbaAvatar size={16} className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
               Ask Nanba
             </span>
-          </button>
+          </LiquidGlass>
         </div>
       )}
 
@@ -282,9 +290,17 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] as const }}
-              className="sangam-curtain !bg-[#09050F]/97 z-[100] flex flex-col items-center justify-center px-3 sm:px-8 py-4 sm:py-8 text-left"
+              className="fixed inset-0 bg-[#09050F]/82 z-[100] flex flex-col items-center justify-center px-3 sm:px-8 py-4 sm:py-8 text-left"
             >
-              <div className="w-full max-w-2xl h-full max-h-[840px] flex flex-col overflow-hidden rounded-2xl bg-[#140C20]/98 border border-accent-zari/25 px-4 sm:px-7 py-5 shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
+              <LiquidGlass
+                variant="obsidian"
+                intensity="deep"
+                frost="etched"
+                pulliReveal
+                interactive
+                chamfered
+                className="w-full max-w-2xl h-full max-h-[840px] flex flex-col overflow-hidden px-4 sm:px-7 py-5"
+              >
                 {/* Header */}
                 <div className="pb-4 flex items-center justify-between text-ink-alabaster shrink-0">
                   <div className="flex items-center gap-3">
@@ -493,7 +509,6 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                     <NanbaAvatar size={18} className="w-4.5 h-4.5" animated />
                   </div>
                   <div className="py-1 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-brand-teal-dark animate-pulse" />
                     <span className="text-xs font-mono uppercase tracking-wider text-ink-sand">
                       Nanba is consulting the archives...
                     </span>
@@ -553,7 +568,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                 </button>
               </form>
             </div>
-              </div>
+              </LiquidGlass>
             </motion.div>
           )}
         </AnimatePresence>,

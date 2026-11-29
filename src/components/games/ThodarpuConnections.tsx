@@ -5,6 +5,7 @@ import React, { useState, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Copy, Check, Shuffle, RotateCcw, Lightbulb } from "lucide-react";
 import { soundEngine } from "@/lib/soundEngine";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 import { LeaderboardLedger } from "./LeaderboardLedger";
 import {
   THODARPU_MONTHLY_EDITIONS,
@@ -288,9 +289,16 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              className="bg-[#140C20] text-[#F4F0FA] px-4 py-1.5 rounded-full text-xs font-semibold shadow-lg border border-[#A6F0CF]/35"
             >
-              {toastMessage}
+              <LiquidGlass
+                variant="obsidian"
+                intensity="subtle"
+                frost="dusted"
+                chamfered
+                className="text-[#F4F0FA] px-4 py-1.5 text-xs font-semibold overflow-hidden"
+              >
+                {toastMessage}
+              </LiquidGlass>
             </motion.div>
           )}
         </AnimatePresence>

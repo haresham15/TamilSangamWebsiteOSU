@@ -10,6 +10,7 @@ import { useAudio } from "@/context/AudioContext";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { CulturalCard } from "@/components/ui/CulturalCard";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 
 export function EditorialPhotoCarousel() {
   const { locale } = useLocale();
@@ -85,12 +86,36 @@ export function EditorialPhotoCarousel() {
         </div>
 
         <div className="flex shrink-0 items-center gap-2 self-start md:self-end">
-          <button type="button" onClick={() => handleScroll("left")} aria-label="Scroll photos left" className={navButton}>
+          <LiquidGlass
+            as="button"
+            type="button"
+            variant="obsidian"
+            intensity="deep"
+            frost="dusted"
+            pulliReveal
+            interactive
+            chamfered
+            onClick={() => handleScroll("left")}
+            aria-label="Scroll photos left"
+            className="inline-flex h-12 w-12 cursor-pointer items-center justify-center text-ink-alabaster transition-colors hover:text-accent-zari focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari overflow-hidden"
+          >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <button type="button" onClick={() => handleScroll("right")} aria-label="Scroll photos right" className={navButton}>
+          </LiquidGlass>
+          <LiquidGlass
+            as="button"
+            type="button"
+            variant="obsidian"
+            intensity="deep"
+            frost="dusted"
+            pulliReveal
+            interactive
+            chamfered
+            onClick={() => handleScroll("right")}
+            aria-label="Scroll photos right"
+            className="inline-flex h-12 w-12 cursor-pointer items-center justify-center text-ink-alabaster transition-colors hover:text-accent-zari focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari overflow-hidden"
+          >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </LiquidGlass>
         </div>
       </div>
 
@@ -178,6 +203,15 @@ export function EditorialPhotoCarousel() {
                   decoding="async"
                   className="object-cover group-hover:scale-105 motion-reduce:group-hover:scale-100"
                 />
+                <LiquidGlass
+                  variant="obsidian"
+                  intensity="deep"
+                  frost="dusted"
+                  chamfered
+                  className="pointer-events-none absolute top-3 left-3 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-alabaster overflow-hidden"
+                >
+                  Plate {String(index + 1).padStart(2, "0")}
+                </LiquidGlass>
               </div>
               <div className="space-y-1 p-4">
                 <div className="flex items-center justify-between font-sans text-xs text-ink-sand">

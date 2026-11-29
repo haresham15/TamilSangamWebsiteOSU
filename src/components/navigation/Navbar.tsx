@@ -13,6 +13,7 @@ import { Magnet } from "@/components/ui/react-bits";
 import { NAV_ROUTES, PRIMARY_NAV_ROUTES, NavRoute } from "./navRoutes";
 import { SikkuKolamToggle } from "./SikkuKolamToggle";
 import { NavBilingualItem } from "./NavBilingualItem";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
@@ -205,7 +206,7 @@ export const Navbar: React.FC = () => {
               setIsOpen(false);
             }}
             aria-hidden="true"
-            className="fixed inset-0 z-[45] bg-[#0d0812]/80 backdrop-blur-xl pointer-events-auto cursor-pointer"
+            className="fixed inset-0 z-[45] bg-[#0d0812]/80 pointer-events-auto cursor-pointer"
           />
         )}
       </AnimatePresence>
@@ -216,16 +217,20 @@ export const Navbar: React.FC = () => {
           shouldHideNav ? "-translate-y-24 opacity-0 pointer-events-none" : "translate-y-0 opacity-100"
         }`}
       >
-        <div
-          ref={navRef}
-          className={`pointer-events-auto relative w-full transition-[background-color,backdrop-filter] duration-300 ${
-            isOpen
-              ? "bg-[#0d0812]/92 backdrop-blur-2xl text-[#FAF5ED]"
-              : isScrolled || isPastHero
-              ? "bg-[#0d0812]/78 backdrop-blur-xl text-[#FAF5ED]"
-              : "bg-transparent text-[#FAF5ED]"
-          }`}
-        >
+        <div ref={navRef} className="pointer-events-auto relative w-full">
+          <LiquidGlass
+            enabled={isOpen || isScrolled || isPastHero}
+            variant="obsidian"
+            intensity={isOpen ? "deep" : "subtle"}
+            frost={isOpen ? "etched" : "light"}
+            pulliReveal
+            interactive
+            className={`relative w-full overflow-hidden transition-colors duration-300 ${
+              isOpen || isScrolled || isPastHero
+                ? "text-[#FAF5ED]"
+                : "bg-transparent text-[#FAF5ED]"
+            }`}
+          >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
           {/* ======================================================================= */}
           {/* DESKTOP VIEW (>= 1024px): Full-bleed architectural top rail             */}
@@ -461,19 +466,14 @@ export const Navbar: React.FC = () => {
                             <span className="font-sans text-xs font-semibold inline-flex items-center gap-1.5">
                               {locale === "ta" ? route.ta : route.en}
                               {route.isNextEvent ? (
-                                <span className="inline-flex items-center gap-1 font-mono text-[7.5px] font-bold uppercase tracking-wider text-[#2BB5A8]">
-                                  <span className="w-1 h-1 rotate-45 bg-[#2BB5A8]" aria-hidden="true" />
+                                <span className="font-mono text-[7.5px] font-bold uppercase tracking-wider text-[#2BB5A8]">
                                   NEXT
                                 </span>
                               ) : route.isNew ? (
-                                <span className="inline-flex items-center gap-1 font-mono text-[7.5px] font-bold uppercase tracking-wider text-[#C79347]">
-                                  <span className="w-1 h-1 rotate-45 bg-[#C79347]" aria-hidden="true" />
+                                <span className="font-mono text-[7.5px] font-bold uppercase tracking-wider text-[#C79347]">
                                   NEW
                                 </span>
                               ) : null}
-                              {route.badge && !route.isNew && gamesUnsolved && (
-                                <span className="w-1 h-1 rotate-45 bg-[#C79347]" />
-                              )}
                             </span>
                             <span
                               lang="ta"
@@ -518,6 +518,7 @@ export const Navbar: React.FC = () => {
               />
             )}
           </AnimatePresence>
+          </LiquidGlass>
         </div>
       </header>
     </>

@@ -28,6 +28,7 @@ import { RootGraphJsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL, ROUTE_METADATA, DEFAULT_ROBOTS, constructAlternates, DEFAULT_KEYWORDS } from "@/lib/seo";
 import { ViewfinderCursor } from "@/components/ui/ViewfinderCursor";
 import { CinematicBootCurtain } from "@/components/ui/CinematicBootCurtain";
+import { LiquidGlassFilters } from "@/components/ui/LiquidGlassFilters";
 
 const muktaMalar = Mukta_Malar({
   variable: "--font-mukta-malar",
@@ -256,6 +257,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-body text-[var(--text-primary)] relative overflow-x-clip w-full max-w-[100vw]">
+        {/* Global Maavu-Etched SVG Optical Refraction Filters */}
+        <LiquidGlassFilters />
+
         {/* Full-Screen Initial Boot Veil: First thing seen on cold load; dissolves cinematically */}
         <CinematicBootCurtain />
 

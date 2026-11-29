@@ -7,6 +7,7 @@ import { SITE_CONFIG } from "@/data/siteConfig";
 import { useLiteMode } from "@/context/LiteModeContext";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 
 export interface VaultCtaProps {
   /** Google Photos album to open. Defaults to the shared archive album. */
@@ -97,21 +98,31 @@ export function VaultCta({
               The raw archive
             </Eyebrow>
             <motion.div style={still ? undefined : { x: smoothX, y: smoothY }} className="inline-block">
-              <h2 id={headingId} className="font-serif text-4xl font-normal leading-[1.08] tracking-tight sm:text-6xl md:text-7xl">
-                <a
-                  href={googlePhotosUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex flex-wrap items-baseline gap-x-4 rounded-md text-ink-alabaster transition-colors duration-300 hover:text-brand-teal-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark focus-visible:ring-offset-8 focus-visible:ring-offset-bg-peacock-deep"
-                >
-                  <span>Open the Google Photos Vault</span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="h-9 w-9 shrink-0 text-brand-teal-dark transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 sm:h-12 sm:w-12"
-                  />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              </h2>
+              <LiquidGlass
+                variant="emerald-cta"
+                intensity="subtle"
+                frost="dusted"
+                pulliReveal
+                interactive
+                chamfered
+                className="inline-block px-6 py-4 sm:px-8 sm:py-5 overflow-hidden"
+              >
+                <h2 id={headingId} className="font-serif text-3xl font-normal leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+                  <a
+                    href={googlePhotosUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex flex-wrap items-baseline gap-x-4 text-ink-alabaster transition-colors duration-300 hover:text-accent-zari focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark focus-visible:ring-offset-8 focus-visible:ring-offset-bg-peacock-deep"
+                  >
+                    <span>Open the Google Photos Vault</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-8 w-8 shrink-0 text-ink-alabaster transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 sm:h-11 sm:w-11"
+                    />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </h2>
+              </LiquidGlass>
             </motion.div>
           </div>
           <p className="md:col-span-4 font-sans text-base leading-relaxed text-ink-sand md:border-l md:border-border-zari-muted md:pl-6">

@@ -28,6 +28,7 @@ import { WatermarkGlyph } from "@/components/ui/WatermarkGlyph";
 import { CulturalCard } from "@/components/ui/CulturalCard";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 import { MuttramButton } from "@/components/muttram/MuttramButton";
+import { LiquidGlass } from "@/components/ui/LiquidGlass";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import { EVENTS } from "@/data/events";
 
@@ -334,8 +335,18 @@ export function LinksClient() {
 
         {/* Interactive Link Stack */}
         <div className="w-full space-y-6 text-left">
-          {/* FEATURED: Diwali 2026 Sign-Up Form (TS × MS × KS) — the page's only deep element */}
-          <CulturalCard variant="pathirikai" as="article" className="p-5 sm:p-6" aria-labelledby="links-diwali-heading">
+          {/* FEATURED: Diwali 2026 Sign-Up Form (TS × MS × KS) — the page's only deep glass plate */}
+          <LiquidGlass
+            as="article"
+            variant="obsidian"
+            intensity="subtle"
+            frost="dusted"
+            pulliReveal
+            interactive
+            chamfered
+            className="p-5 sm:p-6 text-ink-alabaster overflow-hidden"
+            aria-labelledby="links-diwali-heading"
+          >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
               <span className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rotate-45 bg-accent-zari" aria-hidden="true" />
@@ -378,7 +389,7 @@ export function LinksClient() {
                 Dossier →
               </MuttramButton>
             </div>
-          </CulturalCard>
+          </LiquidGlass>
 
           {/* Section: Core Gatherings & Community */}
           <ul className="space-y-3">
@@ -592,6 +603,32 @@ export function LinksClient() {
           </div>
         </div>
       </main>
+
+      {/* Ephemeral Liquid Glass Toast Notification */}
+      <AnimatePresence>
+        {copiedItem === "email" && (
+          <motion.div
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
+          >
+            <LiquidGlass
+              variant="obsidian"
+              intensity="subtle"
+              frost="dusted"
+              chamfered
+              className="px-4 py-2 text-xs font-mono uppercase tracking-[0.14em] text-ink-alabaster flex items-center gap-2 overflow-hidden"
+            >
+              <Check className="h-3.5 w-3.5 text-brand-teal-dark" aria-hidden="true" />
+              <span>Email copied to clipboard</span>
+            </LiquidGlass>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Footer Branding */}
       <footer className="relative z-10 mt-12 space-y-1 text-center font-sans text-xs text-ink-umber">
