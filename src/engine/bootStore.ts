@@ -11,6 +11,7 @@ interface BootState {
   updateProgress: (p: number) => void;
   setActiveSceneId: (id: string | null) => void;
   markReady: (sceneId: string, compileDurationMs?: number) => void;
+  markUnready: (sceneId: string) => void;
   isSceneReady: (sceneId: string) => boolean;
 }
 
@@ -45,6 +46,15 @@ export const useBootStore = create<BootState>((set, get) => ({
     });
   },
 
+  markUnready: (sceneId: string) => {
+    set((state) => {
+      if (!state.readyScenes.has(sceneId)) return state;
+      const nextSet = new Set(state.readyScenes);
+      nextSet.delete(sceneId);
+      return { readyScenes: nextSet };
+    });
+  },
+
   isSceneReady: (sceneId: string) => {
     return get().readyScenes.has(sceneId);
   },
@@ -61,14 +71,16 @@ export function waitForSceneReady(sceneId: string, timeoutMs = 1200): Promise<bo
 
   return new Promise((resolve) => {
     let resolved = false;
+    let unsubscribe = () => {};
     const timer = setTimeout(() => {
       if (!resolved) {
         resolved = true;
+        unsubscribe();
         resolve(false); // Cap reached, release anyway (§5.1)
       }
     }, timeoutMs);
 
-    const unsubscribe = useBootStore.subscribe((state) => {
+    unsubscribe = useBootStore.subscribe((state) => {
       if (state.readyScenes.has(sceneId) && !resolved) {
         resolved = true;
         clearTimeout(timer);

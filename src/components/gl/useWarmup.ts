@@ -104,6 +104,7 @@ export function useWarmup(sceneId: string) {
 
     return () => {
       live = false;
+      useBootStore.getState().markUnready(sceneId);
     };
   }, [gl, scene, camera, sceneId]);
 }

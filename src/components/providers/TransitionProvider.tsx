@@ -72,6 +72,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       setIsTransitioning(true);
 
       try {
+        if (typeof window !== "undefined") window.__lenis?.stop();
         // 1) Kolam veil closes with destination route context
         if (shutterRef.current) {
           await shutterRef.current.close(href);
@@ -82,10 +83,10 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
 
         // 3) Wait for target scene ready with a 600ms safety cap and minimal 80ms dwell
         // Pure breathing dwell (450ms) gives the user time to experience the sacred Kolam loop and allows WebGL/chunks to compile seamlessly
-        const minDwell = new Promise((r) => setTimeout(r, 450));
-        const sceneReady = sceneId ? waitForSceneReady(sceneId, 900) : Promise.resolve(true);
+        const minDwell = new Promise((r) => setTimeout(r, 320));
+        const sceneReady = sceneId ? waitForSceneReady(sceneId, 2300) : Promise.resolve(true);
         const fontsReady = typeof document !== "undefined" && document.fonts ? document.fonts.ready.catch(() => true) : Promise.resolve(true);
-        const transitionSafety = new Promise((r) => setTimeout(r, 1400));
+        const transitionSafety = new Promise((r) => setTimeout(r, 2500));
         await Promise.race([Promise.all([minDwell, sceneReady, fontsReady]), transitionSafety]);
 
         // 4) Kolam screen EXPANDS OPEN via circular iris to show the ready hero animation!
@@ -98,6 +99,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
           await shutterRef.current.open();
         }
       } finally {
+        if (typeof window !== "undefined") window.__lenis?.start();
         setIsTransitioning(false);
 
         // 5) Accessibility: Shift focus to <main> and announce (§5.3)

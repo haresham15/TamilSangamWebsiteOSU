@@ -940,7 +940,7 @@ body {
 .kolam-breathing-group {
   transform-origin: 60px 60px;
   animation: kolamBreathing 3.6s ease-in-out infinite;
-  will-change: transform, filter;
+  will-change: transform;
 }
 
 @keyframes hairlineShimmer {
@@ -1391,4 +1391,87 @@ input, textarea {
     transform: rotate(360deg);
   }
 }
+
+/* ========================================================================= */
+/* DRAVIDIAN ARCHITECTURAL PRIMITIVES (De-Pilling & Canvas Integration)      */
+/* ========================================================================= */
+
+.sangam-chamfer {
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+
+.sangam-chamfer-sm {
+  clip-path: polygon(
+    5px 0,
+    calc(100% - 5px) 0,
+    100% 5px,
+    100% calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    5px 100%,
+    0 calc(100% - 5px),
+    0 5px
+  );
+}
+
+.sangam-hairline {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.25), transparent);
+}
+
+.sangam-bracket {
+  position: relative;
+}
+
+.sangam-bracket::before,
+.sangam-bracket::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: rgba(199, 147, 71, 0.35);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sangam-bracket::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid rgba(199, 147, 71, 0.35);
+  border-left: 1px solid rgba(199, 147, 71, 0.35);
+}
+
+.sangam-bracket::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid rgba(199, 147, 71, 0.35);
+  border-right: 1px solid rgba(199, 147, 71, 0.35);
+}
+
+.sangam-bracket:hover::before,
+.sangam-bracket:hover::after,
+.sangam-bracket:focus-visible::before,
+.sangam-bracket:focus-visible::after {
+  width: 11px;
+  height: 11px;
+  border-color: rgba(199, 147, 71, 0.85);
+}
+
+.sangam-curtain {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(13, 8, 18, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
 

@@ -26,38 +26,15 @@ function DprGovernor({ tierCap }: { tierCap: number }) {
 }
 
 /**
- * Resolves after the first largest-contentful-paint entry (plus one idle slot), so
- * WebGL context creation and shader compiles never compete with LCP. Falls back after 2.5 s.
+ * Yields one animation frame after mount so React hydration finishes first,
+ * allowing WebGL context creation and shader compilation to run immediately
+ * behind the loading curtain rather than stalling until after the curtain lifts.
  */
-function useAfterLcp(): boolean {
+function useAfterHydration(): boolean {
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    let done = false;
-    let idleId: number | null = null;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-      if (ric) idleId = ric(() => setReady(true), { timeout: 300 });
-      else setReady(true);
-    };
-    const fallback = window.setTimeout(finish, 2500);
-    let observer: PerformanceObserver | null = null;
-    try {
-      observer = new PerformanceObserver((list) => {
-        if (list.getEntries().length > 0) finish();
-      });
-      observer.observe({ type: "largest-contentful-paint", buffered: true });
-    } catch {
-      finish();
-    }
-    return () => {
-      done = true;
-      window.clearTimeout(fallback);
-      observer?.disconnect();
-      const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
-      if (idleId !== null && cic) cic(idleId);
-    };
+    const id = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(id);
   }, []);
   return ready;
 }
@@ -92,7 +69,7 @@ export function GlobalCanvas() {
   const tier = useTier();
   const { isLiteMode } = useLiteMode();
   const [source, setSource] = useState<HTMLElement | null>(null);
-  const afterLcp = useAfterLcp();
+  const afterHydration = useAfterHydration();
   const tierCap = tier === "A" ? 1.75 : 1.5;
 
   useEffect(() => {
@@ -102,7 +79,7 @@ export function GlobalCanvas() {
     return () => cancelAnimationFrame(frameId);
   }, []);
 
-  if (!source || !afterLcp || tier === "C" || isLiteMode) {
+  if (!source || !afterHydration || tier === "C" || isLiteMode) {
     return null; // Lite: no canvas at all (§2, §3.1)
   }
 

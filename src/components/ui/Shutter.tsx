@@ -2,9 +2,7 @@
 "use client";
 
 import React, { forwardRef, useImperativeHandle, useRef, useState, useEffect } from "react";
-import gsap from "gsap";
 import { KolamLoader } from "./KolamLoader";
-import { playCinematicWhoosh } from "@/audio/sounds";
 import { useTier } from "@/components/providers/TierProvider";
 import { useLiteMode } from "@/context/LiteModeContext";
 
@@ -22,39 +20,38 @@ interface ShutterProps {
 
 /**
  * KolamTransition / Shutter
- * Replaces the static two-panel shutter with an authentic Tamil Kolam Iris Aperture.
- * 
- * Flow:
- * 1. Navigation starts: Kolam veil covers the screen with deep hearth espresso.
- * 2. Center displays unique 25-pulli Sikku Kolam drawing-on with cultural chapter title.
- * 3. Hero finishes loading: The screen EXPANDS OPEN via a circular roundel iris
- *    (radial aperture mask 0% -> 150%) revealing the active 3D hero animation underneath.
+ * Pure GPU-composited route transition curtain unified with CinematicBootCurtain.
+ * Covers route swaps & WebGL shader warm-up with zero main-thread mask rasterization.
  */
 export const Shutter = forwardRef<ShutterHandle, ShutterProps>(function Shutter(
   { onClosed, onOpened },
   ref
 ) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const portalRingRef = useRef<HTMLDivElement>(null);
-  const [isActive, setIsActive] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "entering" | "covered" | "opening">("idle");
   const [targetRoute, setTargetRoute] = useState<string | undefined>(undefined);
-  const [isExpanding, setIsExpanding] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
 
   const tier = useTier();
   const { isLiteMode } = useLiteMode();
-
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-        setPrefersReducedMotion(mq.matches);
-        const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-        mq.addEventListener("change", handler);
-        return () => mq.removeEventListener("change", handler);
-      } catch {}
-    }
+    if (typeof window === "undefined") return;
+    try {
+      const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      setPrefersReducedMotion(mq.matches);
+      const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+      mq.addEventListener("change", handler);
+      return () => mq.removeEventListener("change", handler);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
   const isReduced = prefersReducedMotion || isLiteMode || tier === "C";
@@ -62,159 +59,85 @@ export const Shutter = forwardRef<ShutterHandle, ShutterProps>(function Shutter(
   useImperativeHandle(ref, () => ({
     close: (nextRoute?: string) => {
       return new Promise<void>((resolve) => {
-        setTargetRoute(nextRoute);
-        setIsActive(true);
-        setIsExpanding(false);
+        if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
 
-        const el = containerRef.current;
-        if (!el) {
-          onClosed?.();
-          resolve();
-          return;
-        }
-        el.style.maskImage = "none";
-        el.style.webkitMaskImage = "none";
+        setTargetRoute(nextRoute);
 
         if (isReduced) {
-          el.style.opacity = "1";
+          setPhase("covered");
           onClosed?.();
           resolve();
           return;
         }
 
-        // Fast, smooth veil fade-in
-        gsap.killTweensOf(el);
-        gsap.fromTo(
-          el,
-          { opacity: 0 },
-          {
-            opacity: 1,
-            duration: 0.16,
-            ease: "power2.out",
-            onComplete: () => {
+        setPhase("entering");
+        // Double rAF ensures the initial opacity-0 frame paints before transitioning to opacity-100
+        rafRef.current = requestAnimationFrame(() => {
+          rafRef.current = requestAnimationFrame(() => {
+            setPhase("covered");
+            timerRef.current = window.setTimeout(() => {
               onClosed?.();
               resolve();
-            },
-          }
-        );
+            }, 180);
+          });
+        });
       });
     },
 
     open: () => {
       return new Promise<void>((resolve) => {
-        const el = containerRef.current;
-        if (!el) {
-          setIsActive(false);
+        if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+
+        if (isReduced) {
+          setPhase("idle");
           onOpened?.();
           resolve();
-        }
-        if (isReduced) {
-          gsap.to(el, {
-            opacity: 0,
-            duration: 0.15,
-            ease: "power2.out",
-            onComplete: () => {
-              setIsActive(false);
-              onOpened?.();
-              resolve();
-            },
-          });
           return;
         }
 
-        setIsExpanding(true);
-
-        // Sound cue: subtle cinematic whoosh as the portal expands
-        try {
-          playCinematicWhoosh(0.2);
-        } catch {}
-
-        const ring = portalRingRef.current;
-        const state = { radius: 0 };
-
-        // Fast circular iris aperture mask expansion (GPU-composited DOM writes, zero React setState)
-        const tl = gsap.timeline({
-          onUpdate: () => {
-            if (el) {
-              const mask =
-                state.radius > 0
-                  ? `radial-gradient(circle at center, transparent ${state.radius}%, black ${state.radius + 2}%)`
-                  : "none";
-              el.style.maskImage = mask;
-              el.style.webkitMaskImage = mask;
-            }
-            if (ring) {
-              const ringScale = (state.radius * 2.8) / 100;
-              ring.style.transform = `translate3d(-50%, -50%, 0) scale(${ringScale})`;
-              ring.style.opacity = state.radius < 125 ? String(Math.max(0, 1 - state.radius / 135)) : "0";
-            }
-          },
-          onComplete: () => {
-            setIsActive(false);
-            setIsExpanding(false);
-            if (el) {
-              el.style.opacity = "0";
-              el.style.maskImage = "none";
-              el.style.webkitMaskImage = "none";
-            }
-            onOpened?.();
-            resolve();
-          },
-        });
-
-        // Fast aperture expansion (0.32s crisp opening)
-        tl.to(state, {
-          radius: 145,
-          duration: 0.32,
-          ease: "power2.out",
-        });
+        setPhase("opening");
+        timerRef.current = window.setTimeout(() => {
+          setPhase("idle");
+          onOpened?.();
+          resolve();
+        }, 550);
       });
     },
   }));
 
-  if (!isActive) {
+  if (phase === "idle") {
     return null;
   }
 
+  const isVisible = phase === "covered";
+  const isOpening = phase === "opening";
+
   return (
     <div
-      ref={containerRef}
       role="status"
       aria-live="polite"
-      aria-label="Loading page hero animation"
-      className="fixed inset-0 z-[9990] pointer-events-none select-none overflow-hidden bg-[#140C20] flex items-center justify-center will-change-transform"
+      aria-label="Loading page"
+      className={`fixed inset-0 z-[9990] bg-[#140C20] flex flex-col items-center justify-center text-[#FAF5ED] select-none overflow-hidden touch-none overscroll-none will-change-[opacity,transform] transition-[opacity,transform] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+        isOpening
+          ? "duration-[520ms] opacity-0 scale-[1.015] pointer-events-none"
+          : isVisible
+            ? "duration-[180ms] opacity-100 scale-100 pointer-events-auto"
+            : "duration-[180ms] opacity-0 scale-100 pointer-events-auto"
+      }`}
     >
-      {/* Background Ambient Warm Vignette */}
+      {/* Subtle Ambient Warm Vignette */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at center, rgba(37,23,59,0.45) 0%, rgba(20,12,32,0.92) 75%, #140C20 100%)",
+            "radial-gradient(ellipse 760px 480px at 50% 50%, rgba(199, 147, 71, 0.06) 0%, transparent 72%)",
         }}
+        aria-hidden="true"
       />
 
-      {/* Expanding Iris Golden Edge Ring */}
-      <div
-        ref={portalRingRef}
-        className="absolute rounded-full pointer-events-none border border-[#C79347]/40 shadow-[0_0_35px_rgba(199,147,71,0.45),inset_0_0_20px_rgba(43,181,168,0.3)] will-change-transform"
-        style={{
-          left: "50%",
-          top: "50%",
-          transform: "translate3d(-50%, -50%, 0) scale(0)",
-          width: "100vmax",
-          height: "100vmax",
-          opacity: 0,
-        }}
-      />
-
-      {/* Center Kolam Loader Motif */}
-      <div className="relative z-10 flex flex-col items-center justify-center">
-        <KolamLoader
-          route={targetRoute}
-          size={160}
-          isExpanding={isExpanding}
-        />
-      </div>
+      <KolamLoader route={targetRoute} size={116} isExpanding={isOpening} />
     </div>
   );
 });

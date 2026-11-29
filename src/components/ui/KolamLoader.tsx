@@ -129,74 +129,19 @@ export const KolamLoader: React.FC<KolamLoaderProps> = ({
           className="overflow-visible w-full h-full"
           aria-hidden="true"
         >
-          {/* Subtle Outer Guideline Ring (slow gentle rotation) */}
-          <circle
-            cx="60"
-            cy="60"
-            r="53"
-            fill="none"
-            stroke="#C79347"
-            strokeWidth="0.75"
-            strokeDasharray="3 5"
-            opacity="0.3"
-            style={
-              reducedMotion
-                ? undefined
-                : {
-                    animation: "spin 24s linear infinite",
-                    transformOrigin: "60px 60px",
-                  }
-            }
-          />
-
-          {/* Inner Accent Ring with Soft Teal Glow */}
-          <circle
-            cx="60"
-            cy="60"
-            r="16"
-            fill="none"
-            stroke="#2BB5A8"
-            strokeWidth="1"
-            strokeDasharray="2 3"
-            opacity="0.5"
-            style={
-              reducedMotion
-                ? undefined
-                : {
-                    animation: "spin 12s linear infinite reverse",
-                    transformOrigin: "60px 60px",
-                  }
-            }
-          />
-
-          {/* 5-Pulli Dot Lattice: Center Bindu + 4 Directional Dots */}
+          {/* 5-Pulli Dot Lattice: Center Bindu + 4 Cardinal Dots */}
           {PULLIS.map((p) => (
-            <g key={p.id}>
-              {p.center ? (
-                <>
-                  <circle
-                    cx={p.x}
-                    cy={p.y}
-                    r={p.r + 2.5}
-                    fill="rgba(199, 147, 71, 0.25)"
-                  />
-                  <circle cx={p.x} cy={p.y} r={p.r} fill="#C79347" />
-                </>
-              ) : (
-                <>
-                  <circle
-                    cx={p.x}
-                    cy={p.y}
-                    r={p.r + 1.8}
-                    fill="rgba(43, 181, 168, 0.2)"
-                  />
-                  <circle cx={p.x} cy={p.y} r={p.r} fill="#2BB5A8" />
-                </>
-              )}
-            </g>
+            <circle
+              key={p.id}
+              cx={p.x}
+              cy={p.y}
+              r={p.center ? 2.4 : 1.7}
+              fill={p.center ? "#C79347" : "#CBBBA8"}
+              opacity={p.center ? 0.9 : 0.55}
+            />
           ))}
 
-          {/* Base Ghost Path: Outlines the sacred knotwork geometry */}
+          {/* Base Ghost Path: Quietly outlines the Brahmamudi knotwork */}
           <path
             d="
               M 60 16
@@ -211,14 +156,13 @@ export const KolamLoader: React.FC<KolamLoaderProps> = ({
             "
             fill="none"
             stroke="#C79347"
-            strokeWidth="1.5"
+            strokeWidth="1.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            opacity="0.22"
+            opacity="0.18"
           />
 
           {/* Continuous Sacred 4-Petal Sikku Knotwork (Brahmamudi Loop) */}
-          {/* Hardware-accelerated CSS stroke-dash flow: butter smooth at 60fps on GPU thread */}
           <path
             d="
               M 60 16
@@ -234,39 +178,25 @@ export const KolamLoader: React.FC<KolamLoaderProps> = ({
             pathLength={100}
             fill="none"
             stroke="#C79347"
-            strokeWidth="2.2"
+            strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="kolam-weave-flow"
-            style={{
-              filter: "drop-shadow(0 0 6px rgba(199, 147, 71, 0.45))",
-            }}
+            className={reducedMotion ? undefined : "kolam-weave-flow"}
           />
         </svg>
       </div>
 
-      {/* 2. Bilingual Editorial Header */}
-      <div className="mt-4 flex flex-col items-center justify-center">
-        <h2 className="h-6 flex items-center font-serif text-base sm:text-lg tracking-wider text-[#FAF5ED] font-medium leading-none">
+      {/* 2. Bilingual Editorial Title */}
+      <div className="mt-5 flex flex-col items-center justify-center">
+        <h2 className="h-7 flex items-center font-serif text-lg sm:text-xl tracking-[0.06em] text-[#FAF5ED]/95 font-normal leading-none">
           {english}
         </h2>
         <span
           lang="ta"
           style={{ letterSpacing: 0 }}
-          className="h-5 flex items-center font-tamil text-xs sm:text-sm text-[#C79347] font-medium mt-1 leading-none"
+          className="h-5 flex items-center font-tamil text-xs sm:text-sm text-[#C79347]/85 font-normal mt-1.5 leading-none"
         >
           {tamil}
-        </span>
-      </div>
-
-      {/* 3. Pure Ceremonial Status Marker */}
-      <div className="mt-4 h-5 flex items-center justify-center gap-2 font-mono text-[11px] tracking-widest text-[#CBBBA8]/75">
-        <span
-          className="inline-block w-1.5 h-1.5 rounded-full bg-[#2BB5A8] shadow-[0_0_6px_rgba(43,181,168,0.4)]"
-          aria-hidden="true"
-        />
-        <span className="uppercase text-[#2BB5A8] tracking-[0.18em] font-medium">
-          {meta.subtitleEn}
         </span>
       </div>
     </div>
