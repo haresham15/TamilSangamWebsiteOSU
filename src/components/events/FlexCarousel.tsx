@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from "ogl";
 import "./FlexCarousel.css";
 
@@ -16,6 +16,12 @@ export type FlexCarouselPreset = "liquid" | "ribbon" | "vortex" | "arch";
 export type FlexCarouselIntro = "rise" | "bloom" | "spin" | "deal" | "none";
 export type FlexCarouselFit = "natural" | "portrait" | "square" | "landscape";
 export type FlexCarouselCurl = "twist" | "rise" | "fall";
+
+export interface FlexCarouselHandle {
+  prev: () => void;
+  next: () => void;
+  goTo: (index: number) => void;
+}
 
 export interface FlexCarouselProps {
   items?: FlexCarouselItem[];
@@ -41,6 +47,7 @@ export interface FlexCarouselProps {
   interval?: number;
   captions?: boolean;
   captureWheel?: boolean;
+  loop?: boolean;
   onChange?: (index: number, item: FlexCarouselItem) => void;
   onSelect?: (index: number, item: FlexCarouselItem) => void;
   className?: string;
@@ -305,6 +312,7 @@ interface CarouselSettings {
   autoplay: boolean;
   interval: number;
   captureWheel: boolean;
+  loop: boolean;
 }
 
 interface SlotRecord {
@@ -336,39 +344,58 @@ interface CardInstance {
   y1: number;
 }
 
-export default function FlexCarousel({
-  items = [],
-  preset = "liquid",
-  intro = "rise",
-  cardHeight = 0.5,
-  gap = 12,
-  radius = 0,
-  fit = "natural",
-  lensWidth,
-  lensHeight,
-  tilt,
-  roundness,
-  bend,
-  reach,
-  curl,
-  dispersion,
-  liquid,
-  followCursor,
-  squeeze = 0.2,
-  focusOnClick = true,
-  autoplay = false,
-  interval = 4,
-  captions = true,
-  captureWheel = true,
-  onChange,
-  onSelect,
-  className = "",
-  style,
-}: FlexCarouselProps) {
+const FlexCarousel = React.forwardRef<FlexCarouselHandle, FlexCarouselProps>(function FlexCarousel(
+  {
+    items = [],
+    preset = "liquid",
+    intro = "rise",
+    cardHeight = 0.5,
+    gap = 12,
+    radius = 0,
+    fit = "natural",
+    lensWidth,
+    lensHeight,
+    tilt,
+    roundness,
+    bend,
+    reach,
+    curl,
+    dispersion,
+    liquid,
+    followCursor,
+    squeeze = 0.2,
+    focusOnClick = true,
+    autoplay = false,
+    interval = 4,
+    captions = true,
+    captureWheel = true,
+    loop = true,
+    onChange,
+    onSelect,
+    className = "",
+    style,
+  },
+  ref
+) {
   const containerRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<CarouselSettings | null>(null);
   const itemsRef = useRef<FlexCarouselItem[]>(items);
-  const engineRef = useRef<{ wake: () => void; setItems: (next: FlexCarouselItem[]) => void } | null>(null);
+  const engineRef = useRef<{
+    wake: () => void;
+    setItems: (next: FlexCarouselItem[]) => void;
+    stepBy: (delta: number) => void;
+    jumpTo: (index: number) => void;
+  } | null>(null);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      prev: () => engineRef.current?.stepBy(-1),
+      next: () => engineRef.current?.stepBy(1),
+      goTo: (index: number) => engineRef.current?.jumpTo(index),
+    }),
+    []
+  );
   const callbacksRef = useRef({ onChange, onSelect });
   const [active, setActive] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -405,6 +432,7 @@ export default function FlexCarousel({
       autoplay,
       interval,
       captureWheel,
+      loop,
     };
     engineRef.current?.wake();
   });
@@ -636,11 +664,14 @@ export default function FlexCarousel({
       return { cardH, widths, centers, gap: s.gap, loop: Math.max(cursor, 1) };
     };
 
+    const isLooping = () => settingsRef.current?.loop !== false;
+
     const nearest = (m: CarouselMetrics, at: number) => {
       let best = 0;
       let bestDist = Infinity;
+      const looping = isLooping();
       for (let i = 0; i < m.centers.length; i++) {
-        const dist = Math.abs(wrap(m.centers[i] - at, m.loop));
+        const dist = looping ? Math.abs(wrap(m.centers[i] - at, m.loop)) : Math.abs(m.centers[i] - at);
         if (dist < bestDist) {
           bestDist = dist;
           best = i;
@@ -651,11 +682,16 @@ export default function FlexCarousel({
 
     const snapPoint = (m: CarouselMetrics, at: number) => {
       const i = nearest(m, at);
+      if (!isLooping()) return m.centers[i] ?? at;
       return at + wrap(m.centers[i] - at, m.loop);
     };
 
     const remap = (from: CarouselMetrics, to: CarouselMetrics, at: number) => {
       const i = nearest(from, at);
+      if (!isLooping()) {
+        const offset = at - from.centers[i];
+        return to.centers[i] + offset * (to.widths[i] / from.widths[i]);
+      }
       const offset = wrap(at - from.centers[i], from.loop);
       const cycles = Math.round((at - offset - from.centers[i]) / from.loop);
       return cycles * to.loop + to.centers[i] + offset * (to.widths[i] / from.widths[i]);
@@ -665,6 +701,14 @@ export default function FlexCarousel({
       let at = snapPoint(m, goal);
       let index = nearest(m, at);
       const n = m.centers.length;
+      if (!isLooping()) {
+        const next = Math.max(0, Math.min(n - 1, index + delta));
+        goal = m.centers[next] ?? at;
+        mode = "spring";
+        dirty = true;
+        start();
+        return;
+      }
       for (let k = 0; k < Math.abs(delta); k++) {
         const next = (index + (delta > 0 ? 1 : n - 1)) % n;
         const distance =
@@ -681,7 +725,16 @@ export default function FlexCarousel({
     };
 
     const goTo = (m: CarouselMetrics, index: number) => {
-      const i = ((index % m.centers.length) + m.centers.length) % m.centers.length;
+      const n = m.centers.length;
+      if (!isLooping()) {
+        const i = Math.max(0, Math.min(n - 1, index));
+        goal = m.centers[i] ?? goal;
+        mode = "spring";
+        dirty = true;
+        start();
+        return;
+      }
+      const i = ((index % n) + n) % n;
       goal = goal + wrap(m.centers[i] - goal, m.loop);
       mode = "spring";
       dirty = true;
@@ -1001,8 +1054,10 @@ export default function FlexCarousel({
         }[] = [];
         for (let i = 0; i < n; i++) {
           const w = m.widths[i];
-          const baseRel = wrap(m.centers[i] - pos, m.loop);
-          for (let k = -3; k <= 3; k++) {
+          const baseRel = s.loop ? wrap(m.centers[i] - pos, m.loop) : m.centers[i] - pos;
+          const kMin = s.loop ? -3 : 0;
+          const kMax = s.loop ? 3 : 0;
+          for (let k = kMin; k <= kMax; k++) {
             const rel = baseRel + k * m.loop;
             if (Math.abs(rel) - w / 2 > width + 40) continue;
             const fx = effects.card ? effects.card(rel) : null;
@@ -1317,6 +1372,22 @@ export default function FlexCarousel({
         start();
       },
       setItems,
+      stepBy: (delta: number) => {
+        const s = settingsRef.current;
+        if (!s || !slots.length) return;
+        skipIntro();
+        closeFocus();
+        interactedAt = performance.now();
+        step(metrics(s), delta);
+      },
+      jumpTo: (index: number) => {
+        const s = settingsRef.current;
+        if (!s || !slots.length) return;
+        skipIntro();
+        closeFocus();
+        interactedAt = performance.now();
+        goTo(metrics(s), index);
+      },
     };
 
     resize();
@@ -1382,4 +1453,6 @@ export default function FlexCarousel({
       </div>
     </div>
   );
-}
+});
+
+export default FlexCarousel;

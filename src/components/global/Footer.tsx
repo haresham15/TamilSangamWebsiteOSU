@@ -231,7 +231,6 @@ export const Footer: React.FC<FooterProps> = () => {
                       onClick={playClick}
                       className="inline-flex items-center gap-2 pb-1 border-b border-brand-teal-dark text-xs font-sans text-ink-alabaster hover:text-brand-teal-dark transition-colors group"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-teal-dark" />
                       <span className="text-brand-teal-dark font-semibold uppercase tracking-[0.14em] font-sans">
                         {locale === "ta" ? "அடுத்த நிகழ்வு:" : "Next Event:"}
                       </span>
@@ -252,7 +251,6 @@ export const Footer: React.FC<FooterProps> = () => {
                       onClick={playClick}
                       className="inline-flex items-center gap-2 pb-1 border-b border-brand-teal-dark text-xs font-sans text-ink-alabaster hover:text-brand-teal-dark transition-colors group"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-teal-dark" />
                       <span className="text-brand-teal-dark font-semibold uppercase tracking-[0.14em] font-sans">
                         {locale === "ta" ? "அடுத்த நிகழ்வு:" : "Next Event:"}
                       </span>
@@ -272,7 +270,6 @@ export const Footer: React.FC<FooterProps> = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 pb-1 border-b border-brand-teal-dark text-xs font-sans text-ink-alabaster hover:text-brand-teal-dark transition-colors group"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-brand-teal-dark" />
                     <span className="text-brand-teal-dark font-semibold uppercase tracking-[0.14em] font-sans">
                       {locale === "ta" ? "அடுத்த நிகழ்வு:" : "Next Event:"}
                     </span>
@@ -290,7 +287,6 @@ export const Footer: React.FC<FooterProps> = () => {
           <div className="lg:col-span-5 text-left relative lg:border-l lg:border-white/10 lg:pl-10 space-y-4">
             <div className="border-b border-white/10 pb-3 flex items-center justify-between">
               <h4 className="text-sm font-semibold text-ink-alabaster font-sans uppercase tracking-[0.14em] flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-teal-dark" />
                 <span lang={locale === "ta" ? "ta" : undefined} className={locale === "ta" ? "normal-case tracking-normal" : undefined}>
                   {locale === "ta" ? "நிகழ்வு தகவல்கள் பெறுக" : "Stay in Sangam"}
                 </span>

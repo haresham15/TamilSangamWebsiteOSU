@@ -218,7 +218,6 @@ export const EventsDepthShowcase: React.FC<EventsDepthShowcaseProps> = ({ classN
           {/* Unboxed Status Marker */}
           <div className="absolute top-4 left-4">
             <span className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-accent-zari">
-              <span className="w-1.5 h-1.5 rotate-45 bg-accent-zari" aria-hidden="true" />
               {locale === "ta" ? activeEvent.statusBadgeTa : activeEvent.statusBadgeEn}
             </span>
           </div>

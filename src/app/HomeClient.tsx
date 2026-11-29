@@ -535,11 +535,9 @@ export function HomeClient() {
 
                 {/* Bilingual Eyebrow */}
                 <div className="relative z-10 flex items-center justify-center gap-2.5">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#C79347]" aria-hidden="true" />
                   <span className="font-space-mono text-xs sm:text-[13px] text-[#C79347] tracking-[0.24em] uppercase font-semibold">
                     COLUMBUS CHAPTER · EST. 2021
                   </span>
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#C79347]" aria-hidden="true" />
                 </div>
 
                 {/* Main Display Headline */}

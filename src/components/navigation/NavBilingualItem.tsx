@@ -86,30 +86,14 @@ export const NavBilingualItem: React.FC<NavBilingualItemProps> = ({
 
           {/* Unboxed Route Markers */}
           {route.isNextEvent ? (
-            <span className="inline-flex items-center gap-1 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-brand-teal-dark">
-              <span
-                className="w-1 h-1 rotate-45 bg-brand-teal-dark inline-block"
-                aria-hidden="true"
-              />
-              <span>{locale === "ta" ? "அடுத்தது" : "NEXT"}</span>
+            <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-brand-teal-dark">
+              {locale === "ta" ? "அடுத்தது" : "NEXT"}
             </span>
           ) : route.isNew ? (
-            <span className="inline-flex items-center gap-1 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-accent-zari">
-              <span
-                className="w-1 h-1 rotate-45 bg-accent-zari inline-block"
-                aria-hidden="true"
-              />
-              <span>{locale === "ta" ? "புதிது" : "NEW"}</span>
+            <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-accent-zari">
+              {locale === "ta" ? "புதிது" : "NEW"}
             </span>
-          ) : (
-            route.badge &&
-            gamesUnsolved && (
-              <span
-                className="w-1 h-1 rotate-45 bg-accent-zari inline-block"
-                aria-hidden="true"
-              />
-            )
-          )}
+          ) : null}
         </span>
 
         {/* Secondary Tamil Subtitle */}

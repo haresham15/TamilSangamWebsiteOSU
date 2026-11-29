@@ -80,7 +80,7 @@ export function useLeaderboard({
   scope = "game",
   enabled = true,
 }: UseLeaderboardOptions) {
-  const [player, setPlayer] = useState<PlayerPass>(() => readPlayerPass());
+  const [player, setPlayer] = useState<PlayerPass>({ playerId: "", displayName: "" });
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [currentPlayer, setCurrentPlayer] = useState<LeaderboardEntry | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -89,8 +89,11 @@ export function useLeaderboard({
   const [lastSubmitResult, setLastSubmitResult] = useState<SubmitScoreResult | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  // Sync across components when displayName changes
+  // Hydrate player pass after mount (SSR-safe) and sync across components when displayName changes
   useEffect(() => {
+    queueMicrotask(() => {
+      setPlayer(readPlayerPass());
+    });
     const handleSync = (event: Event) => {
       const custom = event as CustomEvent<PlayerPass>;
       if (custom.detail?.playerId) {

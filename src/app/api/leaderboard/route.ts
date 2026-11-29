@@ -1,6 +1,8 @@
 import { Redis } from "@upstash/redis";
 import { NextResponse } from "next/server";
 
+export const dynamic = "force-dynamic";
+
 const MAX_SCORE = 10000;
 const BAD_WORDS_RE = /\b(fuck|shit|bitch|asshole|cunt|nigger|nigga|faggot|retard|whore|slut)\b/i;
 
@@ -109,11 +111,14 @@ export async function GET(req: Request) {
 
     const redis = getRedisClient();
     if (!redis) {
-      return NextResponse.json({
-        entries: [] as LeaderboardEntry[],
-        currentPlayer: null as LeaderboardEntry | null,
-        configured: false,
-      });
+      return NextResponse.json(
+        {
+          entries: [] as LeaderboardEntry[],
+          currentPlayer: null as LeaderboardEntry | null,
+          configured: false,
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
     }
 
     const boardKey =
@@ -167,11 +172,14 @@ export async function GET(req: Request) {
       }
     }
 
-    return NextResponse.json({
-      entries,
-      currentPlayer,
-      configured: true,
-    });
+    return NextResponse.json(
+      {
+        entries,
+        currentPlayer,
+        configured: true,
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (err) {
     console.error("[api/leaderboard] GET error:", err);
     return NextResponse.json({

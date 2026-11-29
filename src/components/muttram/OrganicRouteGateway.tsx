@@ -79,7 +79,6 @@ export const OrganicRouteGateway: React.FC<OrganicRouteGatewayProps> = ({
           
           {/* Left: Chapter Index */}
           <div className="flex items-center gap-3 shrink-0">
-            <span aria-hidden="true" className="w-2 h-2 rotate-45 bg-accent-zari group-hover:bg-ink-alabaster transition-colors duration-300" />
             <Eyebrow tone="peacock" className="group-hover:text-ink-alabaster transition-colors duration-300">
               Next chapter · {routeMeta.chapter}
             </Eyebrow>

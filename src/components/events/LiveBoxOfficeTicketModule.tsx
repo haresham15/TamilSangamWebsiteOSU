@@ -58,8 +58,6 @@ export function LiveBoxOfficeTicketModule({ className = "" }: LiveBoxOfficeTicke
       {/* Status line */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-zari-muted pb-4">
         <div className="flex items-center gap-2.5">
-          {/* The page's one kumkum accent: the festival drop indicator */}
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent-kumkum-dark" />
           <Eyebrow tone="dark">Next ticket drop · Coming soon</Eyebrow>
         </div>
         <span className="inline-flex items-center gap-1.5 font-sans text-xs text-ink-sand">
@@ -90,8 +88,7 @@ export function LiveBoxOfficeTicketModule({ className = "" }: LiveBoxOfficeTicke
               </p>
               <p className="mt-0.5 font-sans text-xs leading-relaxed text-ink-sand">{tier.description}</p>
             </div>
-            <span className="mt-1 inline-flex items-center gap-1.5 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-zari">
-              <span className="w-1 h-1 rotate-45 bg-accent-zari" aria-hidden="true" />
+            <span className="mt-1 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-zari">
               TBA
             </span>
           </li>

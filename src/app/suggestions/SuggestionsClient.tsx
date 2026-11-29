@@ -342,7 +342,6 @@ export function SuggestionsClient() {
                       <div className="space-y-3 border-l-[3px] border-l-brand-purple bg-brand-purple-soft px-4 py-4">
                         <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-sm">
                           <div className="flex items-center gap-2">
-                            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-brand-teal" />
                             <span className="font-semibold text-ink-earth">
                               Continuing from Pillar {PILLARS_DATA[incomingPillar as PillarSlug].number}: {PILLARS_DATA[incomingPillar as PillarSlug].titleEn} (<span lang="ta">{PILLARS_DATA[incomingPillar as PillarSlug].titleTa}</span>)
                             </span>

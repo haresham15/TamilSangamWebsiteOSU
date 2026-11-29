@@ -205,7 +205,6 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
       <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="space-y-3.5">
           <div className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-widest text-[#D4A36A]">
-            <span className="flex h-1.5 w-1.5 rotate-45 bg-[#D4A36A]" aria-hidden="true" />
             <span>GOOGLE PHOTOS VAULTS</span>
             <span className="text-[#D4A36A]/40">❖</span>
             <span lang="ta" className="font-tamil font-normal tracking-normal text-[#D4A36A]">
@@ -238,13 +237,9 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
         {/* Tier 1 Header */}
         <div className="flex items-center justify-between border-b border-[#D4A36A]/20 pb-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#D4A36A]" aria-hidden="true" />
             <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-[#D4A36A]">
               TIER 1 · LATEST STUDIO DROPS
             </h4>
-            <span className="hidden rounded bg-[#D4A36A]/10 px-2 py-0.5 font-mono text-[10px] text-[#D4A36A]/85 sm:inline-block">
-              RECENT PRINTS
-            </span>
           </div>
           <span className="font-mono text-[11px] uppercase tracking-wider text-[#C4B7D7]/75">
             Top 3 Camera Rolls
@@ -371,9 +366,8 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                         {isLatest && (
-                          <span className="ml-3 inline-flex items-center gap-1 rounded-sm border border-[#D4A36A] bg-[#D4A36A]/20 px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest uppercase text-[#D4A36A] shadow-[0_0_12px_rgba(212,163,106,0.3)]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#D4A36A]" />
-                            <span>LATEST</span>
+                          <span className="ml-3 font-mono text-[10px] font-bold tracking-widest uppercase text-[#D4A36A]">
+                            LATEST
                           </span>
                         )}
                       </div>
@@ -578,7 +572,6 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
                 {/* Year Ledger Header Bar */}
                 <div className="flex items-center justify-between border-b border-[#D4A36A]/25 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-[#D4A36A]" aria-hidden="true" />
                     <h5 className="font-mono text-xs font-bold uppercase tracking-widest text-[#D4A36A]">
                       {year} ACADEMIC YEAR
                     </h5>

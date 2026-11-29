@@ -99,7 +99,6 @@ export function KondatamSeasonAlmanac() {
     <div className="w-full space-y-10">
       <div className="space-y-3 max-w-2xl">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#C79347]">
-          <span className="w-2 h-2 rounded-full bg-[#2BB5A8]" />
           <span>The Buckeye Almanac · பருவகாலத் திருவிழாக்கள்</span>
         </div>
         <h3 className="font-serif text-3xl sm:text-4xl text-[#FAF5ED] font-normal leading-tight">
@@ -190,8 +189,7 @@ export function KondatamSeasonAlmanac() {
             </div>
             <ul className="space-y-2.5">
               {activeSeason.culinaryTraditions.map((item, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm font-sans text-[#CBBBA8]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C79347] shrink-0 mt-2" />
+                <li key={i} className="text-xs sm:text-sm font-sans text-[#CBBBA8]">
                   <span>{item}</span>
                 </li>
               ))}
@@ -206,8 +204,7 @@ export function KondatamSeasonAlmanac() {
             </div>
             <ul className="space-y-2.5">
               {activeSeason.activities.map((item, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm font-sans text-[#CBBBA8]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C79347] shrink-0 mt-2" />
+                <li key={i} className="text-xs sm:text-sm font-sans text-[#CBBBA8]">
                   <span>{item}</span>
                 </li>
               ))}

@@ -100,7 +100,6 @@ END:VCALENDAR`;
               onClick={playClick}
               className="sangam-bracket inline-flex min-h-12 items-center gap-2 px-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-alabaster transition-colors hover:text-accent-zari focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
             >
-              <span aria-hidden="true" className="w-1.5 h-1.5 rotate-45 bg-accent-zari" />
               <span>Home flagship showcase ↗</span>
             </Link>
           )}

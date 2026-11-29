@@ -211,10 +211,6 @@ export function GamesHub() {
 
               {nextUnlock && (
                 <div className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] tabular-nums text-ink-umber">
-                  <span className="relative flex size-2 items-center justify-center" aria-hidden="true">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-zari/60" />
-                    <span className="relative size-1.5 rotate-45 bg-accent-zari" />
-                  </span>
                   {/* Clock-derived text differs between the static prerender and the client; that drift is expected. */}
                   <span suppressHydrationWarning>
                     NEXT DROP · {String(nextUnlock.days).padStart(2, "0")}D {String(nextUnlock.hours).padStart(2, "0")}H
@@ -280,12 +276,7 @@ export function GamesHub() {
                             {numeral}
                           </span>
 
-                          {isLive ? (
-                            <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
-                              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-zari/75" />
-                              <span className="relative inline-flex size-1.5 rounded-full bg-accent-zari" />
-                            </span>
-                          ) : solved ? (
+                          {!isLive && solved ? (
                             <Check
                               className={`size-3 shrink-0 ${isSelected ? "text-brand-purple" : "text-brand-teal"}`}
                               aria-label="Solved"

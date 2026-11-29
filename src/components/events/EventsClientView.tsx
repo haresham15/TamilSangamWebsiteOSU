@@ -1,19 +1,14 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import gsap from "gsap";
-import { EVENTS, SangamEvent } from "@/data/events";
+import { EVENTS } from "@/data/events";
 import { CalendarResponse } from "@/lib/calendar/types";
 import { CalendarView } from "@/components/calendar/CalendarView";
 import { useLocale } from "@/context/LocaleContext";
 import { useAudio } from "@/context/AudioContext";
-import { audioLayer } from "@/utils/audioLayer";
 import { CourtyardHeader } from "@/components/muttram/CourtyardHeader";
-import { Magnetic } from "@/components/ui/Magnetic";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { OrganicRouteGateway } from "@/components/muttram/OrganicRouteGateway";
 import dynamic from "next/dynamic";
 import { HeroScrollStage } from "@/components/canvas/HeroScrollStage";
@@ -22,13 +17,11 @@ import { registerSystem } from "@/engine/masterTick";
 import { useLiteMode } from "@/context/LiteModeContext";
 import { useTier } from "@/components/providers/TierProvider";
 import { useReducedMotion } from "framer-motion";
-import { Calendar as CalendarIcon, List as ListIcon, Download } from "lucide-react";
+import { Calendar as CalendarIcon, List as ListIcon, Download, ArrowLeft, ArrowRight } from "lucide-react";
 import { EditorialPhotoCarousel } from "./EditorialPhotoCarousel";
-import FlexCarousel, { type FlexCarouselItem } from "./FlexCarousel";
+import FlexCarousel, { type FlexCarouselHandle, type FlexCarouselItem } from "./FlexCarousel";
 import { LiveBoxOfficeTicketModule } from "./LiveBoxOfficeTicketModule";
-import { PhotoVaultArchive } from "@/components/gallery/PhotoVaultArchive";
 import { CulturalSection } from "@/components/ui/CulturalSection";
-import { CulturalCard } from "@/components/ui/CulturalCard";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 
 // =========================================================================
@@ -128,7 +121,6 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
   };
 
   const [filterYear, setFilterYear] = useState<string>("all");
-  const [hoveredEvent, setHoveredEvent] = useState<SangamEvent | null>(null);
 
   // Support keyboard and click filtering prior to client hydration completion
   useEffect(() => {
@@ -148,46 +140,8 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
     return () => window.removeEventListener("event-year-select", onYearEvent);
   }, []);
 
-  // GSAP Cursor Floating Image Coordinates
-  const riverRef = useRef<HTMLDivElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const xTo = useRef<((val: number) => void) | null>(null);
-  const yTo = useRef<((val: number) => void) | null>(null);
-
-  useEffect(() => {
-    if (!cursorRef.current || reducedMotion || !matchMedia("(pointer: fine)").matches) return;
-    const cursor = cursorRef.current;
-
-    gsap.set(cursorRef.current, { xPercent: -50, yPercent: -50, opacity: 0 });
-
-    xTo.current = gsap.quickTo(cursorRef.current, "x", { duration: 0.25, ease: "power3.out" });
-    yTo.current = gsap.quickTo(cursorRef.current, "y", { duration: 0.25, ease: "power3.out" });
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (xTo.current && yTo.current) {
-        xTo.current(e.clientX);
-        yTo.current(e.clientY);
-      }
-    };
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      gsap.killTweensOf(cursor);
-    };
-  }, [reducedMotion]);
-
-  useEffect(() => {
-    if (!cursorRef.current) return;
-    if (hoveredEvent) {
-      gsap.to(cursorRef.current, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" });
-    } else {
-      gsap.to(cursorRef.current, { opacity: 0, scale: 0.95, duration: 0.2, ease: "power2.in" });
-    }
-  }, [hoveredEvent, reducedMotion]);
-
   const [activeCarouselIndex, setActiveCarouselIndex] = useState(0);
+  const carouselRef = useRef<FlexCarouselHandle>(null);
 
   const filteredEvents = EVENTS.filter((evt) => {
     if (filterYear === "all") return true;
@@ -203,16 +157,6 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
   }));
 
   const centeredEvent = filteredEvents[activeCarouselIndex] ?? filteredEvents[0] ?? null;
-
-  useEffect(() => {
-    if (reducedMotion || !pathRef.current || currentView !== "list") return;
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => gsap.fromTo(pathRef.current,
-      { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none",
-        scrollTrigger: { trigger: riverRef.current, start: "top 80%", end: "bottom 60%", scrub: true, invalidateOnRefresh: true },
-      }));
-    return () => ctx.revert();
-  }, [reducedMotion, filterYear, currentView]);
 
   const years = ["all", "2026-2027", "2025-2026"];
 
@@ -249,32 +193,6 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
         sublabel="ALMANAC 2026–2027"
         overflowClass="overflow-x-clip"
       >
-        {/* Floating photo that follows the cursor (list view, fine pointers only) */}
-        {currentView === "list" && (
-          <div
-            ref={cursorRef}
-            aria-hidden="true"
-            className="fixed top-0 left-0 pointer-events-none z-50 w-72 sm:w-96 h-52 sm:h-64 overflow-hidden rounded-2xl border border-accent-zari/30 bg-bg-sangam-deep shadow-[0_18px_48px_rgba(28,18,43,0.35)]"
-            style={{ willChange: "transform, opacity" }}
-          >
-            {hoveredEvent && (
-              <div className="relative w-full h-full">
-                <Image
-                  src={hoveredEvent.posterImage || hoveredEvent.hoverImage}
-                  alt={`${hoveredEvent.titleEn} — OSU Tamil Sangam event at The Ohio State University`}
-                  fill
-                  className="object-cover"
-                  sizes="400px"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg-sangam-deep/85 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-sans text-xs">
-                  <span className="truncate font-serif font-medium text-ink-alabaster">{hoveredEvent.titleEn}</span>
-                  <span className="ml-2 shrink-0 font-medium text-accent-zari">{hoveredEvent.academicYear}</span>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
 
         <div className="mx-auto w-full max-w-7xl px-6 py-20 sm:px-10 sm:py-28">
           <div className="grid gap-10 md:grid-cols-12 md:items-start">
@@ -407,9 +325,10 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
               webcalUrl={initialCalendarData.webcalUrl}
             />
           ) : (
-            <div ref={riverRef} className="relative">
-              <div className="relative h-[500px] w-full sm:h-[560px]">
+            <div className="relative">
+              <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] h-[500px] w-screen sm:h-[560px]">
                 <FlexCarousel
+                  ref={carouselRef}
                   items={carouselItems}
                   preset="liquid"
                   intro="rise"
@@ -418,37 +337,65 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                   squeeze={0.2}
                   focusOnClick
                   captions
+                  loop
                   onChange={(index) => setActiveCarouselIndex(index)}
                 />
               </div>
 
-              {centeredEvent && (
-                <div className="mt-4 flex flex-col items-center text-center">
-                  <p
-                    lang={locale === "ta" ? "ta" : undefined}
-                    className={`max-w-xl text-sm text-ink-umber ${
-                      locale === "ta" ? "font-tamil leading-[1.7]" : "font-sans leading-relaxed"
-                    }`}
+              <div className="mt-4 flex flex-col items-center text-center">
+                <div className="mb-4 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    aria-label="Previous gathering"
+                    onClick={() => {
+                      playClick();
+                      carouselRef.current?.prev();
+                    }}
+                    className="inline-flex size-10 items-center justify-center border border-border-warm text-ink-earth transition-colors hover:border-brand-purple hover:text-brand-purple cursor-pointer"
                   >
-                    {locale === "ta" ? centeredEvent.descriptionTa : centeredEvent.descriptionEn}
-                  </p>
-                  <Link
-                    href={`/events/${centeredEvent.slug}`}
-                    onClick={playClick}
-                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4"
+                    <ArrowLeft className="size-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next gathering"
+                    onClick={() => {
+                      playClick();
+                      carouselRef.current?.next();
+                    }}
+                    className="inline-flex size-10 items-center justify-center border border-border-warm text-ink-earth transition-colors hover:border-brand-purple hover:text-brand-purple cursor-pointer"
                   >
-                    <span>Open event dossier</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </button>
                 </div>
-              )}
+
+                {centeredEvent && (
+                  <>
+                    <p
+                      lang={locale === "ta" ? "ta" : undefined}
+                      className={`max-w-xl text-sm text-ink-umber ${
+                        locale === "ta" ? "font-tamil leading-[1.7]" : "font-sans leading-relaxed"
+                      }`}
+                    >
+                      {locale === "ta" ? centeredEvent.descriptionTa : centeredEvent.descriptionEn}
+                    </p>
+                    <Link
+                      href={`/events/${centeredEvent.slug}`}
+                      onClick={playClick}
+                      className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4"
+                    >
+                      <span>Open event dossier</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
           )}
         </div>
       </CulturalSection>
 
       {/* =========================================================================
-          BAND 3 · SANGAM-DEEP JEWEL (recipe D): photo carousel + the five vaults.
+          BAND 3 · SANGAM-DEEP JEWEL (recipe D): photo carousel.
           ========================================================================= */}
       <CulturalSection
         variant="sangam-deep"
@@ -457,9 +404,8 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
         aria-labelledby="editorial-photo-carousel-heading"
         className="scroll-mt-24"
       >
-        <div className="mx-auto max-w-7xl space-y-16 px-6 py-20 sm:px-10 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28">
           <EditorialPhotoCarousel />
-          <PhotoVaultArchive />
         </div>
       </CulturalSection>
 
