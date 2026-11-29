@@ -3,12 +3,41 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { KolamLoader } from "@/components/ui/KolamLoader";
 import { getSceneIdForPath } from "@/components/providers/TransitionProvider";
 import { waitForSceneReady } from "@/engine/bootStore";
 
 // Global in-memory boot tracker to prevent re-curtaining on soft client route hops
 let hasClientBootCompleted = false;
+
+async function waitForAboveFoldImages(): Promise<void> {
+  if (typeof document === "undefined") return;
+  const imgs = Array.from(
+    document.querySelectorAll<HTMLImageElement>(
+      '[data-hero-container="true"] img, img[fetchpriority="high"]'
+    )
+  );
+  if (imgs.length === 0) return;
+  await Promise.all(
+    imgs.map((img) => {
+      if (img.complete && img.naturalWidth > 0) {
+        return typeof img.decode === "function" ? img.decode().catch(() => {}) : Promise.resolve();
+      }
+      return new Promise<void>((resolve) => {
+        const done = () => {
+          if (typeof img.decode === "function") {
+            img.decode().catch(() => {}).finally(resolve);
+          } else {
+            resolve();
+          }
+        };
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", () => resolve(), { once: true });
+      });
+    })
+  );
+}
 
 /**
  * CinematicBootCurtain
@@ -44,9 +73,13 @@ export function CinematicBootCurtain() {
     let hideTimer: number | null = null;
     const sceneId = getSceneIdForPath(pathname);
 
-    // Hold scroll without toggling overflow:hidden (eliminates scrollbar-width CLS)
+    // Hard scroll lock during initial load so users cannot scroll mid-compilation
     if (typeof window !== "undefined") {
+      window.scrollTo(0, 0);
       window.__lenis?.stop();
+    }
+    if (typeof document !== "undefined") {
+      document.documentElement.style.overflow = "hidden";
     }
     const blockEvent = (e: Event) => {
       if (e.cancelable) e.preventDefault();
@@ -67,8 +100,8 @@ export function CinematicBootCurtain() {
       }
     };
 
-    // 1. Minimum ceremonial breathing duration (700ms) for respectful, dignified bootup
-    const minDwell = new Promise((resolve) => setTimeout(resolve, 700));
+    // 1. Minimum ceremonial breathing duration (550ms)
+    const minDwell = new Promise((resolve) => setTimeout(resolve, 550));
 
     // 2. Document fonts readiness gate: eliminates FOUC and font snapping before reveal
     const fontsReady =
@@ -76,35 +109,47 @@ export function CinematicBootCurtain() {
         ? document.fonts.ready.catch(() => true)
         : Promise.resolve(true);
 
-    // 3. Scene readiness wait: waits up to 2.3s for above-the-fold 3D shaders/models to compile
-    const sceneReady = sceneId ? waitForSceneReady(sceneId, 2300) : Promise.resolve(true);
+    // 3. Above-the-fold hero images decoded
+    const heroImagesReady = waitForAboveFoldImages();
 
-    // 4. Combined readiness requirement
-    const pageReady = Promise.all([minDwell, fontsReady, sceneReady]);
+    // 4. Scene readiness wait: waits up to 3.5s for above-the-fold 3D shaders/models + 2 frames
+    const sceneReady = sceneId ? waitForSceneReady(sceneId, 3500) : Promise.resolve(true);
 
-    // 5. Hard safety timeout (2500ms after mount) so slow networks never get stuck on the veil
-    const safetyTimeout = new Promise((resolve) => setTimeout(resolve, 2500));
+    // 5. Combined readiness barrier
+    const pageReady = Promise.all([minDwell, fontsReady, heroImagesReady, sceneReady]);
+
+    // 6. Hard safety timeout (4500ms ceiling) so slow networks never trap a visitor
+    const safetyTimeout = new Promise((resolve) => setTimeout(resolve, 4500));
 
     Promise.race([pageReady, safetyTimeout]).then(() => {
       if (!isMounted || hasUnveiledRef.current) return;
       hasUnveiledRef.current = true;
 
-      // Cleanly unlock document & Lenis scroll immediately upon reveal
-      unlockScroll();
-
-      // 1. Begin smooth, GPU-composited veil dissolution
-      setCurtainState("unveiling");
-
-      // 2. Mark global boot complete & unmount AFTER the 800ms dissolve completes
-      hideTimer = window.setTimeout(() => {
-        hasClientBootCompleted = true;
-        if (typeof window !== "undefined") {
-          (window as unknown as { __ts_booted?: boolean }).__ts_booted = true;
+      // Recalculate Lenis & ScrollTrigger on settled DOM 1 frame BEFORE fading out
+      if (typeof window !== "undefined") {
+        window.__lenis?.resize();
+        try {
+          ScrollTrigger.refresh(true);
+        } catch {
+          // Ignore if ScrollTrigger is not yet initialized
         }
-        if (isMounted) {
-          setCurtainState("hidden");
-        }
-      }, 850);
+      }
+
+      requestAnimationFrame(() => {
+        if (!isMounted) return;
+        unlockScroll();
+        setCurtainState("unveiling");
+
+        hideTimer = window.setTimeout(() => {
+          hasClientBootCompleted = true;
+          if (typeof window !== "undefined") {
+            (window as unknown as { __ts_booted?: boolean }).__ts_booted = true;
+          }
+          if (isMounted) {
+            setCurtainState("hidden");
+          }
+        }, 700);
+      });
     });
 
     return () => {

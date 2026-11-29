@@ -37,37 +37,47 @@ export function useWarmup(sceneId: string) {
       if (!live) return;
 
       try {
-        // Asynchronous compilation walks visible scene objects (§6.3)
+        // Temporarily disable frustum culling so off-camera hero meshes also compile & upload
+        const culledStates: Array<{ obj: THREE.Object3D; prev: boolean }> = [];
+        scene.traverse((obj) => {
+          const mesh = obj as THREE.Mesh;
+          if (mesh.isMesh) {
+            culledStates.push({ obj: mesh, prev: mesh.frustumCulled });
+            mesh.frustumCulled = false;
+
+            if (mesh.material) {
+              const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+              for (const mat of materials) {
+                const stdMat = mat as THREE.MeshStandardMaterial;
+                const texKeys = [
+                  "map",
+                  "normalMap",
+                  "roughnessMap",
+                  "metalnessMap",
+                  "emissiveMap",
+                  "aoMap",
+                  "bumpMap",
+                  "alphaMap",
+                ] as const;
+                for (const key of texKeys) {
+                  const tex = stdMat[key];
+                  if (tex && typeof gl.initTexture === "function") {
+                    gl.initTexture(tex);
+                  }
+                }
+              }
+            }
+          }
+        });
+
+        // Asynchronous compilation walks all scene objects (§6.3)
         if (typeof gl.compileAsync === "function") {
           await gl.compileAsync(scene, camera);
         } else {
           gl.compile(scene, camera);
         }
 
-        // Initialize textures into GPU memory to prevent runtime hitches (§6.3)
-        scene.traverse((obj) => {
-          const mesh = obj as THREE.Mesh;
-          if (mesh.isMesh && mesh.material) {
-            const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-            for (const mat of materials) {
-              const stdMat = mat as THREE.MeshStandardMaterial;
-              if (stdMat.map && typeof gl.initTexture === "function") {
-                gl.initTexture(stdMat.map);
-              }
-              if (stdMat.normalMap && typeof gl.initTexture === "function") {
-                gl.initTexture(stdMat.normalMap);
-              }
-              if (stdMat.roughnessMap && typeof gl.initTexture === "function") {
-                gl.initTexture(stdMat.roughnessMap);
-              }
-              if (stdMat.metalnessMap && typeof gl.initTexture === "function") {
-                gl.initTexture(stdMat.metalnessMap);
-              }
-            }
-          }
-        });
-
-        // Flush at least one rendered WebGL frame and wait for composite before unveiling
+        // Flush at least 2 completed rAF renders of the compiled scene before unveiling
         await new Promise<void>((resolve) => {
           let settled = false;
           const finish = () => {
@@ -76,17 +86,24 @@ export function useWarmup(sceneId: string) {
               resolve();
             }
           };
-          const fallbackTid = window.setTimeout(finish, 150);
+          const fallbackTid = window.setTimeout(finish, 200);
           requestAnimationFrame(() => {
             const r3fClock = getRendererClock();
-            const simTime = Math.max(getMasterSimTime(), r3fClock?.elapsedTime ?? 0);
-            rendererAdvance(simTime, false);
+            const simTime1 = Math.max(getMasterSimTime(), r3fClock?.elapsedTime ?? 0);
+            rendererAdvance(simTime1, false);
             requestAnimationFrame(() => {
+              const simTime2 = Math.max(getMasterSimTime(), r3fClock?.elapsedTime ?? 0);
+              rendererAdvance(simTime2, false);
               window.clearTimeout(fallbackTid);
               finish();
             });
           });
         });
+
+        // Restore original frustum culling states after warmup frames complete
+        for (const entry of culledStates) {
+          entry.obj.frustumCulled = entry.prev;
+        }
 
         const durationMs = Math.round(performance.now() - startTime);
 
