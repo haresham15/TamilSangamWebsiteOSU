@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { soundEngine } from "@/lib/soundEngine";
+import { LeaderboardLedger } from "./LeaderboardLedger";
 import { speakTamil, isSpeechSupported, stopTamilSpeech } from "@/lib/tamilSpeech";
 import {
   SOLLU_BIWEEKLY_EDITIONS,
@@ -783,6 +784,19 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
               >
                 OSU TS GroupMe ↗
               </a>
+            </div>
+
+            <div className="mt-6 pt-5 border-t border-[rgba(125,96,166,0.25)]">
+              <LeaderboardLedger
+                editionId={editionKey}
+                gameId="sollu"
+                pendingScore={
+                  gameStatus === "won"
+                    ? Math.max(100, 700 - (guesses.length - 1) * 100)
+                    : null
+                }
+                variant="dark"
+              />
             </div>
           </motion.div>
         )}

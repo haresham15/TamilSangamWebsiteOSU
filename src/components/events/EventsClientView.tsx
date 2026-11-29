@@ -24,6 +24,7 @@ import { useTier } from "@/components/providers/TierProvider";
 import { useReducedMotion } from "framer-motion";
 import { Calendar as CalendarIcon, List as ListIcon, Download } from "lucide-react";
 import { EditorialPhotoCarousel } from "./EditorialPhotoCarousel";
+import FlexCarousel, { type FlexCarouselItem } from "./FlexCarousel";
 import { LiveBoxOfficeTicketModule } from "./LiveBoxOfficeTicketModule";
 import { PhotoVaultArchive } from "@/components/gallery/PhotoVaultArchive";
 import { CulturalSection } from "@/components/ui/CulturalSection";
@@ -186,10 +187,22 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
     }
   }, [hoveredEvent, reducedMotion]);
 
+  const [activeCarouselIndex, setActiveCarouselIndex] = useState(0);
+
   const filteredEvents = EVENTS.filter((evt) => {
     if (filterYear === "all") return true;
     return evt.academicYear.includes(filterYear);
   });
+
+  const carouselItems: FlexCarouselItem[] = filteredEvents.map((evt) => ({
+    src: evt.posterImage,
+    alt: locale === "ta" ? evt.titleTa : evt.titleEn,
+    title: locale === "ta" ? evt.titleTa : evt.titleEn,
+    subtitle: `${evt.date} · ${evt.location}`,
+    slug: evt.slug,
+  }));
+
+  const centeredEvent = filteredEvents[activeCarouselIndex] ?? filteredEvents[0] ?? null;
 
   useEffect(() => {
     if (reducedMotion || !pathRef.current || currentView !== "list") return;
@@ -395,62 +408,40 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
             />
           ) : (
             <div ref={riverRef} className="relative">
-              <svg aria-hidden="true" viewBox="0 0 100 1000" preserveAspectRatio="none" className="pointer-events-none absolute left-1/2 top-0 hidden h-full w-24 -translate-x-1/2 text-accent-bronze/60 lg:block" fill="none">
-                <path ref={pathRef} d="M50 0 C-15 120 115 210 50 330 S-15 540 50 660 S115 880 50 1000" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" pathLength="1" strokeDasharray="1" />
-              </svg>
-              <ol className="relative flex flex-col gap-8 border-l border-accent-bronze/50 pl-5 sm:pl-8 lg:gap-12 lg:border-l-0 lg:pl-0">
-                {filteredEvents.map((evt, index) => (
-                  <CulturalCard
-                    key={evt.slug}
-                    as="li"
-                    variant="light"
-                    className={`group lg:w-5/12 ${index % 2 ? "lg:ml-auto" : ""}`}
+              <div className="relative h-[500px] w-full sm:h-[560px]">
+                <FlexCarousel
+                  items={carouselItems}
+                  preset="liquid"
+                  intro="rise"
+                  cardHeight={0.5}
+                  gap={12}
+                  squeeze={0.2}
+                  focusOnClick
+                  captions
+                  onChange={(index) => setActiveCarouselIndex(index)}
+                />
+              </div>
+
+              {centeredEvent && (
+                <div className="mt-4 flex flex-col items-center text-center">
+                  <p
+                    lang={locale === "ta" ? "ta" : undefined}
+                    className={`max-w-xl text-sm text-ink-umber ${
+                      locale === "ta" ? "font-tamil leading-[1.7]" : "font-sans leading-relaxed"
+                    }`}
                   >
-                    <Link
-                      data-cursor="view"
-                      href={`/events/${evt.slug}`}
-                      onClick={playClick}
-                      onMouseEnter={() => {
-                        audioLayer.playTapeClack();
-                        if (!reducedMotion && matchMedia("(pointer: fine)").matches) setHoveredEvent(evt);
-                      }}
-                      onMouseLeave={() => setHoveredEvent(null)}
-                      className="block rounded-2xl p-7 sm:p-9 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
-                    >
-                      <div className="mb-4 flex flex-wrap items-center gap-2 font-sans text-xs sm:text-sm">
-                        <span className="font-semibold uppercase tracking-[0.14em] text-brand-purple">{evt.date}</span>
-                        <span aria-hidden="true" className="text-accent-bronze">·</span>
-                        <span className="text-ink-umber">{evt.time}</span>
-                      </div>
-
-                      <h3
-                        lang={locale === "ta" ? "ta" : undefined}
-                        className={`font-normal text-ink-earth transition-colors group-hover:text-brand-purple ${
-                          locale === "ta" ? "font-tamil text-2xl leading-[1.6] sm:text-3xl" : "font-serif text-2xl leading-[1.15] tracking-tight sm:text-4xl"
-                        }`}
-                      >
-                        {locale === "ta" ? evt.titleTa : evt.titleEn}
-                      </h3>
-
-                      <p lang="ta" className="mt-2 font-tamil text-sm leading-[1.6] text-brand-purple sm:text-base">
-                        {evt.tamilDate}
-                      </p>
-
-                      <p
-                        lang={locale === "ta" ? "ta" : undefined}
-                        className={`mt-4 line-clamp-3 text-base text-ink-umber ${locale === "ta" ? "font-tamil leading-[1.7]" : "font-sans leading-relaxed"}`}
-                      >
-                        {locale === "ta" ? evt.descriptionTa : evt.descriptionEn}
-                      </p>
-
-                      <span className="mt-6 inline-flex items-center gap-1 font-sans text-sm font-semibold text-brand-teal group-hover:underline">
-                        Open event dossier
-                        <Magnetic className="inline-flex"><span aria-hidden="true" className="magnetic-inner inline-block p-3">→</span></Magnetic>
-                      </span>
-                    </Link>
-                  </CulturalCard>
-                ))}
-              </ol>
+                    {locale === "ta" ? centeredEvent.descriptionTa : centeredEvent.descriptionEn}
+                  </p>
+                  <Link
+                    href={`/events/${centeredEvent.slug}`}
+                    onClick={playClick}
+                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4"
+                  >
+                    <span>Open event dossier</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              )}
             </div>
           )}
         </div>

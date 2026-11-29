@@ -8,10 +8,14 @@ import { Share2, Check, ArrowRight, RotateCcw, Sparkles, Trophy } from "lucide-r
 import { copyToClipboard } from "@/lib/games/share";
 import { arcadeAudio } from "@/lib/games/audio";
 import { ARCADE_GAMES_CATALOG, type ArcadeGameSlug } from "@/lib/games/storage";
+import { LeaderboardLedger } from "@/components/games/LeaderboardLedger";
 
 interface GameDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  gameSlug?: ArcadeGameSlug;
+  dateStr?: string;
+  elapsedSeconds?: number;
   status: "won" | "lost";
   titleEn: string;
   titleTa: string;
@@ -27,6 +31,9 @@ interface GameDrawerProps {
 export function GameDrawer({
   isOpen,
   onClose,
+  gameSlug,
+  dateStr,
+  elapsedSeconds = 0,
   status,
   titleEn,
   titleTa,
@@ -41,6 +48,11 @@ export function GameDrawer({
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
+
+  const computedScore =
+    status === "won"
+      ? Math.max(300, 600 - Math.min(300, Math.floor(elapsedSeconds / 2)))
+      : null;
 
   const handleCopy = async () => {
     arcadeAudio.playClick(600);
@@ -114,6 +126,18 @@ export function GameDrawer({
               <p className="text-xs text-[#E2D9EE] leading-relaxed">
                 {culturalTrivia}
               </p>
+            </div>
+          )}
+
+          {/* Editorial Leaderboard Ledger */}
+          {gameSlug && dateStr && (
+            <div className="mb-5">
+              <LeaderboardLedger
+                editionId={dateStr}
+                gameId={gameSlug}
+                pendingScore={computedScore}
+                variant="dark"
+              />
             </div>
           )}
 

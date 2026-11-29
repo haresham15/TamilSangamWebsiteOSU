@@ -1,4 +1,4 @@
-const pacing = [[0, 0], [0.12, 0.22], [0.38, 0.52], [0.54, 0.64], [0.86, 0.85], [1, 1]] as const;
+const pacing = [[0, 0], [0.2, 0.25], [0.5, 0.55], [0.8, 0.85], [1, 1]] as const;
 const speeds = pacing.slice(1).map(([scroll, scene], index) =>
   (scene - pacing[index][1]) / (scroll - pacing[index][0]));
 const tangents = pacing.map((_, index) => index === 0 ? speeds[0] : index === pacing.length - 1

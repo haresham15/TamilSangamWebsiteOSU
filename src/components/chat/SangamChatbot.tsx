@@ -26,13 +26,22 @@ interface ChatMessageUI {
 }
 
 const QUICK_PROMPTS = [
-  "How do I join the club?",
-  "What campus events do you host?",
-  "Do I have to speak Tamil?",
-  "Are there membership fees or dues?",
-  "How do voting rights work?",
-  "Where are events held on campus?",
+  "Where do I get Indian groceries in Columbus?",
+  "How do I join OSU Tamil Sangam?",
+  "What is the next upcoming event?",
+  "Do I have to speak Tamil to join?",
+  "Where are Kollywood FDFS movies?",
+  "Who is on the Executive Board?",
 ];
+
+const SITE_SHORTCUTS = [
+  { label: "Events", href: "/events" },
+  { label: "Columbus Guide", href: "/guide" },
+  { label: "Join Club", href: "/join" },
+  { label: "Arcade", href: "/games" },
+  { label: "Board", href: "/board" },
+  { label: "Ideas", href: "/ideas" },
+] as const;
 
 export interface SangamChatbotProps {
   isOpen?: boolean;
@@ -273,9 +282,9 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] as const }}
-              className="sangam-curtain z-[100] flex flex-col items-center justify-center px-4 sm:px-8 py-6 sm:py-10 text-left"
+              className="sangam-curtain !bg-[#09050F]/97 z-[100] flex flex-col items-center justify-center px-3 sm:px-8 py-4 sm:py-8 text-left"
             >
-              <div className="w-full max-w-2xl h-full max-h-[820px] flex flex-col overflow-hidden">
+              <div className="w-full max-w-2xl h-full max-h-[840px] flex flex-col overflow-hidden rounded-2xl bg-[#140C20]/98 border border-accent-zari/25 px-4 sm:px-7 py-5 shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
                 {/* Header */}
                 <div className="pb-4 flex items-center justify-between text-ink-alabaster shrink-0">
                   <div className="flex items-center gap-3">
@@ -322,6 +331,27 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                   </div>
                 </div>
                 <div className="sangam-hairline shrink-0" aria-hidden="true" />
+
+                {/* Cohesive Site Navigation Strip */}
+                <nav
+                  aria-label="Quick site navigation"
+                  className="py-2.5 flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-accent-zari/15 shrink-0"
+                >
+                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-sand/70 shrink-0 mr-1">
+                    Jump to:
+                  </span>
+                  {SITE_SHORTCUTS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={handleClose}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#1E1330] border border-accent-zari/20 hover:border-accent-zari/60 text-[10px] font-mono uppercase tracking-wider text-ink-alabaster hover:text-accent-zari transition-colors shrink-0"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="w-2.5 h-2.5 opacity-75" />
+                    </Link>
+                  ))}
+                </nav>
 
             {/* Quick Knowledge Base Editor Inline Drawer */}
             <AnimatePresence>

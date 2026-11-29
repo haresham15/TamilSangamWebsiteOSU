@@ -40,9 +40,9 @@ const linear = (c: RGB) => new THREE.Color().setRGB(c[0], c[1], c[2]);
 // ---------------------------------------------------------------------------------------------
 
 export const SUN_DIRECTION = new THREE.Vector3(...SUN_POSITION).normalize();
-/** three.js DirectionalLight intensity matching Blender sun strength 2.5 (see beachLayout). */
-export const SUN_INTENSITY = SUN_STRENGTH * Math.PI;
-export const SUN_COLOR = "#fff3e6";
+/** three.js DirectionalLight intensity boosted with warm golden-yellow sunlight. */
+export const SUN_INTENSITY = SUN_STRENGTH * 1.28 * Math.PI;
+export const SUN_COLOR = "#ffe9b8";
 
 /** Direction of the sky's glow (the Nishita sun, up and to the left of the view). */
 export function skyGlowDirection(target = new THREE.Vector3()) {

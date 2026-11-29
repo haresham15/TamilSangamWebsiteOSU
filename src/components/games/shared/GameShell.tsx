@@ -237,6 +237,9 @@ export function GameShell({
       <GameDrawer
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
+        gameSlug={gameSlug}
+        dateStr={dateStr}
+        elapsedSeconds={elapsedSeconds}
         status={gameStatus === "lost" ? "lost" : "won"}
         titleEn={titleEn}
         titleTa={titleTa}

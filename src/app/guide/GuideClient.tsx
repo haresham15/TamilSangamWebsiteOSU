@@ -57,7 +57,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
 
   const filterCategories: { id: GuideFilterCategory; label: string; icon: LucideIcon }[] = [
-    { id: "All Directory", label: "All Survival Spots", icon: Compass },
+    { id: "All Directory", label: "All Essentials", icon: Compass },
     { id: "Theaters & Kollywood", label: "Kollywood Theaters", icon: Film },
     { id: "Food & Groceries", label: "Food & Groceries", icon: Utensils },
     { id: "Campus Shortcuts", label: "Campus Shortcuts", icon: GraduationCap },
@@ -143,14 +143,57 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
           ========================================================================= */}
       <EditorialSheetHandoff
         id="guide-directory"
-        badge="COLUMBUS TAMIL SURVIVAL DIRECTORY"
+        badge="COLUMBUS & OSU FIELD GUIDE"
         sublabel="STUDENT DIRECTORY & FAQ"
         surface="sandstone"
         overlapHero={true}
         overflowClass="overflow-x-clip"
       >
-        {/* 1. S — Header + category filters + search */}
-        <div className="mx-auto max-w-7xl px-6 sm:px-10 py-20 sm:py-28">
+        {/* 1. S — Quick Orientation + Header + category filters + search */}
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 py-16 sm:py-24">
+          <div className="mb-10 border-b border-border-warm pb-8">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-purple mb-2">
+              Quick Orientation · Out-of-State &amp; First-Year Handbook
+            </p>
+            <p className="max-w-3xl font-sans text-base sm:text-lg leading-relaxed text-ink-earth">
+              New to Columbus or coming from outside Ohio? This guide cuts straight to what you actually need: where to buy South Indian groceries and filter coffee, which theaters screen Tamil FDFS movies, the best dosa and biryani spots near OSU, and how to navigate campus life with Tamil Sangam.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  playClick();
+                  setSelectedCategory("Food & Groceries");
+                }}
+                className="text-brand-teal hover:underline underline-offset-4 cursor-pointer"
+              >
+                → Groceries &amp; South Indian Food
+              </button>
+              <span className="text-ink-umber/40" aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => {
+                  playClick();
+                  setSelectedCategory("Theaters & Kollywood");
+                }}
+                className="text-brand-teal hover:underline underline-offset-4 cursor-pointer"
+              >
+                → Tamil Movie Theaters
+              </button>
+              <span className="text-ink-umber/40" aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => {
+                  playClick();
+                  setSelectedCategory("Campus Shortcuts");
+                }}
+                className="text-brand-teal hover:underline underline-offset-4 cursor-pointer"
+              >
+                → Campus &amp; Transit Shortcuts
+              </button>
+            </div>
+          </div>
+
           <Link
             href="/about"
             onClick={playClick}
@@ -162,18 +205,18 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
 
           <CourtyardHeader
             align="left"
-            eyebrow="The Columbus Survival Directory"
+            eyebrow="Columbus & Campus Essentials"
             title={
               locale === "ta"
                 ? "கொலம்பஸ் தமிழ் மாணவர் வழிகாட்டி"
-                : "The Columbus Tamil Survival Directory"
+                : "Columbus & Tamil Essentials"
             }
             tamilTitle={
               locale !== "ta"
                 ? "திரையரங்குகள் · உணவகங்கள் · வளாக உதவிக்குறிப்புகள்"
                 : undefined
             }
-            description="A curated field guide for incoming freshmen, transfer students, and out-of-state Buckeyes. Find FDFS Tamil movie theaters, authentic South Indian filter coffee & dosas, campus study sanctuaries, and 24/7 student resources."
+            description="Straight-to-the-point local spots for incoming freshmen, transfer students, and out-of-state Buckeyes—Indian groceries, temples, FDFS theaters, South Indian dining, and OSU campus resources."
           />
 
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
@@ -260,7 +303,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                   id="guide-directory-title"
                   className="mt-3 font-serif text-3xl sm:text-4xl leading-[1.15] tracking-tight text-ink-earth"
                 >
-                  {filterCategories.find((c) => c.id === selectedCategory)?.label ?? "All Survival Spots"}
+                  {filterCategories.find((c) => c.id === selectedCategory)?.label ?? "All Essentials"}
                 </h2>
                 <p className="mt-3 font-sans text-sm text-ink-umber">
                   <span className="font-serif text-lg tabular-nums text-brand-purple">{filteredSpots.length}</span>{" "}
@@ -360,7 +403,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                   </ul>
                 ) : (
                   <div className="py-8">
-                    <p className="font-serif text-2xl text-ink-earth">No survival directory spots match your search.</p>
+                    <p className="font-serif text-2xl text-ink-earth">No Columbus guide spots match your search.</p>
                     <button
                       type="button"
                       onClick={resetFilters}

@@ -5,6 +5,7 @@ import React, { useState, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Copy, Check, Shuffle, RotateCcw, Lightbulb } from "lucide-react";
 import { soundEngine } from "@/lib/soundEngine";
+import { LeaderboardLedger } from "./LeaderboardLedger";
 import {
   THODARPU_MONTHLY_EDITIONS,
   type ThodarpuEdition,
@@ -494,6 +495,19 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
               <RotateCcw className="size-3.5" />
               <span>Play Again</span>
             </button>
+          </div>
+
+          <div className="w-full mt-6 pt-5 border-t border-[rgba(125,96,166,0.25)]">
+            <LeaderboardLedger
+              editionId={editionKey}
+              gameId="thodarpu"
+              pendingScore={
+                solvedCategories.length === 4 && mistakesRemaining > 0
+                  ? 400 + mistakesRemaining * 100
+                  : null
+              }
+              variant="dark"
+            />
           </div>
         </motion.div>
       )}

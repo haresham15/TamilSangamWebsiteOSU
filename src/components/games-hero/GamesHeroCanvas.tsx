@@ -6,7 +6,7 @@ import { SceneView } from "@/components/canvas/SceneView";
 import { useRenderMode } from "@/components/providers/useRenderMode";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
 import { useLenis } from "@/components/providers/MotionProvider";
-import { registerSystem } from "@/engine/masterTick";
+import { registerSystem, scroll as masterScroll } from "@/engine/masterTick";
 import { GamesFocusScene, gamesBeachQuality } from "./GamesFocusScene";
 import { gamesDiagnosticsEnabled, type GamesRenderDiagnostics } from "./compositor/GamesRenderDiagnostics";
 import { getDebugScrollProgress } from "./gamesRail";
@@ -157,20 +157,40 @@ export function GamesHeroCanvas() {
     return () => observer.disconnect();
   }, []);
 
-  // Critically damped follow of the scroll target; runs on the shared master tick.
+  // Critically damped follow of the scroll target; caches runway geometry so per-frame ticks never force layout reflow.
   useEffect(() => {
     if (staticMode || debug !== null) return;
-    return registerSystem({ order: 45, step: (dt) => {
-      const element = runway.current;
-      if (!element || skipping.current) return;
-      const distance = element.offsetHeight - window.innerHeight;
-      if (distance <= 0) return;
-      const target = mapGamesScrollProgress(-element.getBoundingClientRect().top / distance);
+    const element = runway.current;
+    if (!element) return;
+
+    let runwayTop = 0;
+    let runwayDistance = 1;
+    const measure = () => {
+      const rect = element.getBoundingClientRect();
+      runwayTop = rect.top + window.scrollY;
+      runwayDistance = Math.max(1, element.offsetHeight - window.innerHeight);
+    };
+    measure();
+
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(element);
+    window.addEventListener("resize", measure, { passive: true });
+
+    const unregister = registerSystem({ order: 45, step: (dt) => {
+      if (skipping.current) return;
+      const raw = (masterScroll.y - runwayTop) / runwayDistance;
+      const target = mapGamesScrollProgress(raw);
       pastHeroRef.current = target >= 1;
-      const next = progressRef.current + (target - progressRef.current) * (1 - Math.exp(-12 * Math.min(dt, 0.05)));
+      const next = progressRef.current + (target - progressRef.current) * (1 - Math.exp(-24 * Math.min(dt, 0.05)));
       const settled = Math.abs(next - target) < 0.0001 ? target : next;
       if (settled !== progressRef.current) applyProgress(settled);
     } });
+
+    return () => {
+      unregister();
+      ro?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [staticMode, debug, applyProgress]);
 
   useEffect(() => {

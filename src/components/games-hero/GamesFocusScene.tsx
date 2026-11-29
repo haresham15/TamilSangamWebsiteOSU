@@ -17,27 +17,22 @@ import {
   disposeLayeredFocusTargets,
 } from "./compositor/LayeredFocusCompositor";
 
-/** View transform: Blender AgX at -0.7 EV ("Medium High Contrast" approximated by a log-space power). */
-const LOOK_EXPOSURE = 2 ** -0.7;
-const LOOK_POWER = 1.15;
+/** View transform: Bright golden-hour AgX look matched to the warm yellow palette of other heroes. */
+const LOOK_EXPOSURE = 2 ** -0.25;
+const LOOK_POWER = 1.1;
 /** Display-referred grain peak shared by both layers. */
 const LOOK_GRAIN = 2 / 255;
-/** The offline sun (scripts/render-games-hybrid.py): position (12, 24, 14), strength 2.5. Blender's strength
- *  renders a facing white diffuse surface at 1.0 per unit; three's Lambert divides by π, hence the factor.
- *  BeachWorld's sun uses the same direction and intensity. */
+/** The offline sun (scripts/render-games-hybrid.py): position (12, 24, 14), boosted for bright warm daylight. */
 const SUN_DIRECTION = new THREE.Vector3(12, 24, 14).normalize();
-const SUN_INTENSITY = 2.5 * Math.PI;
+const SUN_INTENSITY = 3.2 * Math.PI;
 /** Offline blast lights: colour (1, .22, .025); the hand receives their full (unscaled) energy. */
 const BLAST_COLOR = new THREE.Color().setRGB(1, 0.22, 0.025);
 /** Desktop cover-crop: the poster's CSS object-position (75%) and both cameras share this crop anchor. */
 const COVER_ANCHOR = 0.75;
 /**
- * Per quality (0 best): background resolution scale and MSAA. Every level keeps 2× MSAA: 4× on the HalfFloat
- * target pushed an integrated GPU (Iris Xe) past the 20 ms p95 budget, and the composite's FXAA fallback
- * re-evaluates the whole composite nine times per pixel, which cost far more than 2× MSAA on phones (tiled
- * GPUs resolve MSAA on chip) and stalled software renderers for seconds per frame.
+ * Per quality (0 best): high-resolution background scale and 2× MSAA.
  */
-const BACKGROUND_SCALE = [0.85, 0.75, 0.55] as const;
+const BACKGROUND_SCALE = [1.0, 0.9, 0.75] as const;
 const BACKGROUND_SAMPLES = [2, 2, 2] as const;
 /** Background re-renders forced after mount so BeachWorld's held sun shadow is drawn (it warms up 3 frames). */
 const SHADOW_WARMUP_FRAMES = 4;
@@ -51,11 +46,11 @@ function createDaylightProbe() {
   const width = 128;
   const height = 64;
   const data = new Float32Array(width * height * 4);
-  // Scene-linear radiance in the offline sun's units (pre -0.7 EV), matched to the beach's sky/horizon/sand.
-  const zenith = new THREE.Color("#b4c4da").multiplyScalar(1.9);
-  const horizon = new THREE.Color("#ece5da").multiplyScalar(2.2);
-  const shore = new THREE.Color("#c8baa6").multiplyScalar(0.9);
-  const sand = new THREE.Color("#b3a490").multiplyScalar(0.75);
+  // Scene-linear radiance warmed to bright golden-yellow sunlight.
+  const zenith = new THREE.Color("#d8e2f0").multiplyScalar(2.1);
+  const horizon = new THREE.Color("#fff1d6").multiplyScalar(2.5);
+  const shore = new THREE.Color("#ebd6b3").multiplyScalar(1.15);
+  const sand = new THREE.Color("#d8be94").multiplyScalar(0.95);
   const color = new THREE.Color();
   for (let row = 0; row < height; row++) {
     // Row 0 is the bottom of the sphere (flipY false): elevation runs -90° .. +90°.

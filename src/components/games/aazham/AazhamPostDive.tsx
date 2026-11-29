@@ -20,6 +20,7 @@ import {
   getAazhamRank,
 } from "@/data/aazhamData";
 import type { AazhamRoundResult } from "@/lib/aazhamStorage";
+import { LeaderboardLedger } from "../LeaderboardLedger";
 
 interface AazhamPostDiveProps {
   edition: AazhamDiveEdition;
@@ -172,6 +173,16 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
           </div>
         </div>
       </motion.div>
+
+      {/* Editorial Leaderboard Ledger */}
+      <div className="px-1">
+        <LeaderboardLedger
+          editionId={edition.id}
+          gameId="aazham"
+          pendingScore={totalPoints}
+          variant="dark"
+        />
+      </div>
 
       {/* 2. THE SUNKEN ARCHIVES DOSSIER (EDUCATIONAL BREAKDOWN) */}
       <div className="flex flex-col gap-4">

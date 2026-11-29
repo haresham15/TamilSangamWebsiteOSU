@@ -1,57 +1,57 @@
-# Graph Report - TamilSangamWebsiteOSU  (2026-11-21)
+# Graph Report - TamilSangamWebsiteOSU  (2026-11-24)
 
 ## Corpus Check
-- 832 files · ~16,272,365 words
+- 839 files · ~16,276,847 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 37 file(s) not represented in the graph (top: (none) 6, .mdc 5, .css 5)
 
 ## Summary
-- 5778 nodes · 14169 edges · 300 communities (274 shown, 26 thin omitted)
+- 5809 nodes · 14281 edges · 280 communities (253 shown, 27 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 574 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `29f5afcb`
+- Built from commit: `b5b2d721`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- useAudio
+- HomeClient.tsx
 - ha
 - JoinHeroCanvas.tsx
-- createHeroKineticsTracker
+- EventsHeroView.tsx
 - mergeParts
 - Eyebrow
 - EventsArenaCanvas.tsx
-- ma
+- ki
 - f
 - PART A: PRODUCT REQUIREMENTS
-- react
-- useLocale
+- @react-three/fiber
+- lucide-react
 - ref_node_path
 - e
 - draco_decoder.js
 - fretMath.ts
 - Rose.tsx
-- events-gen2/CameraRig.tsx
+- EventsSceneCanvas.tsx
 - make-identity-lut.mjs
 - generate-performer-glb.mjs
-- LinksClient.tsx
-- @react-three/fiber
+- createSurfaceMaterial
+- SceneRoot.tsx
 - Global Architecture — "One Canvas, One Clock"
 - Events Scene Animation: Architecture, Historical Evolution & Critical Audit
 - v
 - PRD — Suggestions Hero: "The Kaththi War Room & Ohio Stadium Blueprint"
-- Gizmos.tsx
+- next
 - GopuramArtScene.tsx
 - CrowdField.tsx
 - basis_transcoder.js
-- CommandPalette.tsx
+- BoardHeroCanvas.tsx
 - latheProfile
 - registry.ts
-- BlueprintScene3D.tsx
+- pillars/[slug]/page.tsx
 - AazhamGame.tsx
-- QuordleGame.tsx
+- GameShell
 - BlueprintSceneGL.tsx
 - beachWorldBuild.ts
 - missilePath.ts
@@ -59,12 +59,12 @@
 - SplitFlapBoard.tsx
 - package.json
 - test-audio-controller.mjs
-- homeHero.constants.ts
+- test-wreath-math.mjs
 - sounds.ts
-- GamesFocusScene.tsx
+- gamesRail.ts
 - PRD — Gallery Hero: "Vaaranam Aayiram" Cinematic Journey (v2 Rebuild)
 - StationSet.tsx
-- flowMath.ts
+- Scene.tsx
 - render-games-hybrid.py
 - dependencies
 - Guide Hero v3: "The Station Sequence" — Technical Architecture & Reference Guide
@@ -84,35 +84,35 @@
 - ArcadeGameCard.tsx
 - test-phase5-hardening.mjs
 - useGradeLut.ts
-- BoardView.tsx
+- masterTick.ts
 - abort
 - A
 - ref_fs
 - CorridorTreadmill.tsx
 - blastFxSystem.ts
-- validate-jsonld.mjs
+- ref_node_assert
 - review-fixes.spec.ts
 - StationScene.tsx
-- Scene.tsx
+- state.ts
 - webhooks.ts
-- lucide-react
+- react
 - devDependencies
 - ExceptionInfo
 - generate-join-textures.mjs
 - app/layout.tsx
 - props.test.mjs
-- LayeredFocusCompositor.ts
+- GamesFocusScene.tsx
 - seed.ts
-- suggestion.ts
+- HeroScrollStage.tsx
 - Join Hero — "The Morning Campus"
-- Workflow 3: Adding a Past Event & Archiving
+- Workflow 2: Updating the Linktree (`/links` Bio Hub)
 - SceneView.tsx
 - BlastLab.tsx
 - storage.ts
 - DESIGN_SYSTEM.md — The "Muttram" (Courtyard / முற்றம்) Design System
-- guideRail.ts
-- chamferedBox
-- masterTick.ts
+- BlastFxSystem
+- Guide Hero v3 — Phase 1 checkpoint
+- perfProbe.ts
 - Project Aintinai (ஐந்திணை) — Official Design System & Token Ground Truth
 - test-color-pipeline.mjs
 - LeoFactoryEnvironment.tsx
@@ -124,12 +124,12 @@
 - KolamIcons.tsx
 - 1. Join Hero — "The Morning Campus" (`/join`)
 - PART C — TERRA EXECUTION PLAN FOR THIS REPOSITORY
-- AudioController.ts
-- wireframe.ts
+- soundEngine.ts
+- wa
 - check-frame-deltas.cjs
 - Providers.tsx
-- next
-- GuideClient.tsx
+- seo/JsonLd.tsx
+- useFaqSearch.ts
 - three
 - Guide Hero v3 — Phase 2 checkpoint
 - OSU Tamil Sangam — Master SEO Architecture & Ranking Playbook
@@ -138,14 +138,14 @@
 - generateShareCard
 - debugStore
 - callRuntimeCallbacks
-- TransitionProvider.tsx
+- spike/page.tsx
 - kolamGeometry.ts
 - alphabet.ts
 - kolamMath.ts
 - Authoritative Decisions (Phase 0)
 - PART A — PRODUCT REQUIREMENTS
-- SideKolam.tsx
-- getPuzzleNumber
+- timeline.test.mjs
+- HeardleGame.tsx
 - GamesHeroCanvas.tsx
 - scripts
 - Flagship Event Theming Engine & Seasonal Swap Protocol
@@ -170,42 +170,42 @@
 - GamesHub.tsx
 - **PRD — Games Page v1.1 · The Sangam Arcade & Beach Blast Sequence**
 - ArasigalGame.tsx
-- designSearch.ts
+- 7. Dynamic "Most Asked" board system
 - service.ts
-- blueprintProps.ts
+- CampusGate.tsx
 - ArcadeAudioSynth
 - home/lab/page.tsx
 - Authentic Side Kolams Architectural Review & Verification
+- PRD — Board Hero: "Chola Darbar Corridor" (Imperial Assembly)
+- 3. Creative direction
+- 2. Global Design Foundations & Token Architecture
 - heroes/README.md
-- ref_node_fs
-- chatEngine.ts
-- PRD — Join Hero: "The Morning Campus Courtyard Gates & Leaf Drift"
 - 3. Detailed Page Intent & Narrative Architecture
 - 2. Exhaustive Route Specifications & Cinematic Easter Eggs
-- Tamil Sangam OSU — shared agent guidance
-- rateLimit.ts
+- Renovated Post-Hero Content Specifications
+- games/opengraph-image.tsx
 - ScrollExpand.tsx
 - constitution.ts
 - transliteration.ts
-- GameShell
-- KolamKnotCurve
+- CrowdInstancedSimulation.tsx
+- PRD — About Hero: "The 5-Tala Gopuram Z-Scroll Fly-Through"
 - PRD — Event Dossier: "The Sunlit Randomized Dossier & ReactBits Kinematics"
 - guideStore.ts
 - cells.tsx
 - PRD — Events Hero: "The Leo Concert Arena Gen 3"
-- blueprintLines.ts
-- timeline.ts
-- stringMath.ts
-- useRenderMode.ts
+- Page 7: Initiatives & Campus Hubs (`/initiatives`)
+- props/types.ts
+- strings/Strings.tsx
+- EventsGen3Canvas.tsx
 - Basis Universal GPU Texture Compression
 - emscripten_realloc_buffer
 - intArrayFromString
 - ⚡ Getting Started
-- Vc
+- la
 - JumpingCrowdSilhouettes.tsx
-- GopuramZScroll.tsx
+- HeroToContentBridge.tsx
 - AGENTS.md
-- EventsSceneCanvas.tsx
+- WebGLCanvasErrorBoundary
 - kolamPaths.ts
 - shadcn
 - 15. Philosophical Intent, Literary Genesis & Media Artifacts
@@ -215,7 +215,7 @@
 - capture-all-heroes.mjs
 - FramedGame.tsx
 - updateDailyGameRecord
-- ThodarbuGame.tsx
+- getPuzzleNumber
 - thirukkural.ts
 - bolt.md
 - sentinel.md
@@ -223,21 +223,16 @@
 - portraits/README.md
 - models/README.md
 - Games hybrid cinematic implementation evidence
-- games-hero.spec.ts
 - EnPuthirGame.tsx
 - convert-to-avif.mjs
-- buildOhioStadiumLines
 - @playwright/test
 - postRun
 - RIGHTS.md
 - Tamil Sangam OSU — Official Logo-Derived Color System
-- geometry.ts
-- make-heritage-lut.mjs
-- scrambleTerminal.ts
+- gsap
 - Guide Hero v3: "The Station Sequence" Verification Report
-- BakedEnvironment
-- DirectorHUD.tsx
-- 3.2. Inner Workings & Mathematical Implementation
+- Board.tsx
+- useTier
 - OSU Tamil Sangam — Off-Site SEO & Search Engine Authority Checklist
 - peelConveyorShader.ts
 - Review Focus
@@ -245,23 +240,19 @@
 - 1. Executive Vision, Cultural Architecture & Cinema Connections
 - BeachLabCanvas.tsx
 - Creative Brief: "Emblem Engine"
-- ref_node_assert
-- events.ts
-- Navbar.tsx
+- ref_node_test
+- PhotoVaultArchive.tsx
+- useLiteMode
 - director.test.ts
-- soundEngine.ts
 - Current Roadmap & Completed Epics
 - guide-hero-board.spec.ts
 - **Hero 1: reference calibration and camera model**
 - **Hero 1: reference calibration and camera model**
 - build-official-brand-assets.mjs
-- 2.2. Inner Workings & Mathematical Implementation
 - useDisposeOnUnmount
 - instantiateArrayBuffer
 - Games page: hybrid hero optimization PRD
-- debugState.ts
-- Guide Hero v3 - Phase 3 checkpoint
-- The Cinematic Universe of OSU Tamil Sangam
+- DebugHUD.tsx
 - **Games hub: layout, shared systems, storage, share, audio, analytics**
 - **Executive summary, launch plan and success gates**
 - **Executive summary, launch plan and success gates**
@@ -272,7 +263,6 @@
 - HalfCurve
 - HalfCurve
 - HalfCurve
-- faqStore.ts
 - **Sollu spec**
 - **Hero 5: missiles, contrails, fireballs, shockwave**
 - **Appendices: rail schema, seed data, tokens and contrast audit**
@@ -284,37 +274,27 @@
 - **Hero 2: world layout**
 - **Hero 7: master timeline and lens registration contract**
 - vercel.json
-- LineBatchBuilder
 - fsm.ts
 - 8. Design Tokens & DTCG Three-Tier Architecture
 - generate-assets.mjs
-- Codex workflow for Tamil Sangam OSU
+- codex.md
 - Renovated Post-Hero Content Specifications
-- Vaaranam Aayiram Gallery Hero (v2 Architecture & Tuning Guide)
-- Workflow 2: Updating the Linktree (`/links` Bio Hub)
-- ParallaxScatter
 - Sangam Motion Engineering Skill
 - Tamil Typography & Text Engineering Skill
-- 4. Deep Mathematical, Physics & Shader Engineering
 - 5. Optimization requirements
 - find-all-residual-browns.mjs
-- HeroGradientTransition.tsx
 - strumStateMachine.ts
 - Page 8: Campus Blueprints & Suggestions (`/suggestions`)
 - Renovated Post-Hero Content Specifications
 - 9. Hardware-Accelerated Capture Pipeline & Visual Inspection Board
-- splitTamilAksharas
 - craftInvokerFunction
 - RegisteredPointer_fromWireType
 - [trackId]/route.ts
-- gsap
-- 6. Sensory Layer: Cinematic Color Grading & Diegetic Audio
-- Component-Scoped AGENTS.md — Design System Primitives & Cultural Components
+- DepthCarousel.tsx
 - IvyField.tsx
-- RenderMode
 
 ## God Nodes (most connected - your core abstractions)
-1. `react` - 366 edges
+1. `react` - 370 edges
 2. `three` - 234 edges
 3. `ha()` - 234 edges
 4. `ja()` - 143 edges
@@ -326,6 +306,8 @@
 10. `useLocale()` - 74 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `7.6 The wreath lane (the ring)` --references--> `k()`  [INFERRED]
+  docs/heroes/home-hero-peel-and-flow-prd.md → public/decoders/draco/draco_wasm_wrapper.js
 - `4. Master timeline` --references--> `q()`  [INFERRED]
   src/components/hero/HERO_V3_PRD.md → public/decoders/draco/draco_wasm_wrapper.js
 - `11. Fallbacks` --references--> `e()`  [INFERRED]
@@ -334,209 +316,207 @@
   docs/heroes/home-hero-peel-and-flow-prd.md → public/decoders/draco/draco_wasm_wrapper.js
 - `8.4 Dots, emblem, grade` --references--> `C()`  [INFERRED]
   docs/heroes/home-hero-peel-and-flow-prd.md → public/decoders/draco/draco_wasm_wrapper.js
-- `1. Executive Summary & SEO Scorecard` --references--> `AboutPage()`  [INFERRED]
-  SEO.md → src/app/about/page.tsx
 
 ## Import Cycles
 - 3-file cycle: `src/components/gallery-hero/props/types.ts -> src/components/gallery-hero/strings/Strings.tsx -> src/components/gallery-hero/state.ts -> src/components/gallery-hero/props/types.ts`
 
-## Communities (300 total, 26 thin omitted)
+## Communities (280 total, 27 thin omitted)
 
-### Community 0 - "useAudio"
-Cohesion: 0.07
-Nodes (45): 8. Figma Agent Deliverables Checklist, BoardClient(), BoardHeroCanvas, initialsOf(), InstagramIcon(), OfficerPortraitMedia(), DigitalKolamHero, HomeClient() (+37 more)
+### Community 0 - "HomeClient.tsx"
+Cohesion: 0.12
+Nodes (24): DigitalKolamHero, HomeClient(), LIVING_PILLARS, LivingPillar, chapterCopyState(), emptySubscribe(), GopuramCanvas, GopuramScene() (+16 more)
 
 ### Community 1 - "ha"
 Cohesion: 0.04
-Nodes (77): ha(), Ae(), ah(), $b(), Be(), bg(), bh(), bi() (+69 more)
+Nodes (81): ha(), Ae(), ah(), $b(), bg(), bh(), bi(), Ce() (+73 more)
 
 ### Community 2 - "JoinHeroCanvas.tsx"
 Cohesion: 0.05
-Nodes (58): @react-three/drei, CampusGate(), CampusGateProps, MorningEnvironment(), MorningEnvironmentProps, MorningKeyLight(), MorningKeyLightProps, MorningLightShafts() (+50 more)
+Nodes (55): @react-three/drei, MorningAir(), shaftThrough(), V3, MorningEnvironment(), MorningEnvironmentProps, MorningKeyLight(), MorningKeyLightProps (+47 more)
 
-### Community 3 - "createHeroKineticsTracker"
-Cohesion: 0.08
-Nodes (33): GopuramCanvas(), LegacyCamera(), LegacyGopuramScene(), LegacyRing(), useLegacyAssets(), createTapestryTexture(), TapestryPortraitProps, TapestryTrimMaterials (+25 more)
+### Community 3 - "EventsHeroView.tsx"
+Cohesion: 0.07
+Nodes (39): CAM_POINTS, CameraChoreography(), easeInOutCubic(), LOOK_POINTS, CameraStop, EVENT_CAMERA_STOPS, FORGE_CAMERA_STOPS, updateEventCamera() (+31 more)
 
 ### Community 4 - "mergeParts"
 Cohesion: 0.07
-Nodes (59): ArtGate(), createIronMaterial(), easeDoor(), buildRailings(), buildWalls(), CampusBackdrop(), buildArchLetters(), CastLettering() (+51 more)
+Nodes (67): ArtGate(), createIronMaterial(), easeDoor(), buildRailings(), buildWalls(), CampusBackdrop(), buildArchLetters(), CastLettering() (+59 more)
 
 ### Community 5 - "Eyebrow"
-Cohesion: 0.06
-Nodes (77): 5.1 `CourtyardHeader` (Master Component), 5.2 `MuttramButton` (Tactile Button Component), 5.3 `OrganicRouteGateway` (Footer Cross-Navigation), 5. Shared UI Component Primitives (Figma Component Library), AboutClient(), GopuramZScroll, GamesClient(), GamesHeroCanvas (+69 more)
+Cohesion: 0.05
+Nodes (102): 5.1 `CourtyardHeader` (Master Component), 5.2 `MuttramButton` (Tactile Button Component), 5.3 `OrganicRouteGateway` (Footer Cross-Navigation), 5. Shared UI Component Primitives (Figma Component Library), 8. Figma Agent Deliverables Checklist, AboutClient(), GopuramZScroll, BoardClient() (+94 more)
 
 ### Community 6 - "EventsArenaCanvas.tsx"
-Cohesion: 0.10
-Nodes (26): ArenaLightingEnvironment(), ArenaLightingEnvironmentProps, embersCache, generateEmbersData(), getEmbersData(), CinematicSilhouette, CinematicSilhouetteHandle, CinematicSilhouetteProps (+18 more)
+Cohesion: 0.14
+Nodes (20): ArenaLightingEnvironment(), ArenaLightingEnvironmentProps, embersCache, generateEmbersData(), getEmbersData(), CinematicSilhouette, CinematicSilhouetteHandle, CinematicSilhouetteProps (+12 more)
 
-### Community 7 - "ma"
-Cohesion: 0.11
-Nodes (48): Ab(), ac(), ag(), Bb(), bc(), $c(), Cb(), cc() (+40 more)
+### Community 7 - "ki"
+Cohesion: 0.17
+Nodes (30): Ab(), ac(), Bb(), bc(), $c(), Cb(), cc(), ei() (+22 more)
 
 ### Community 8 - "f"
-Cohesion: 0.06
-Nodes (54): 7.1 Concept: a rope on a conveyor, 7.2 Definitions, 7.3 Feed schedule (per strand `k`), 7.4 Why the split is top-only, and what it looks like, 7.5 The stream path Γ ("flow like water"), 7.6 The wreath lane (the ring), 7.7 Putting it together (per rope point), 7.8 Reversibility and numerics (+46 more)
+Cohesion: 0.08
+Nodes (42): Lg(), Yh(), B(), C(), D(), E(), f(), G() (+34 more)
 
 ### Community 9 - "PART A: PRODUCT REQUIREMENTS"
 Cohesion: 0.06
 Nodes (34): 0. How this PRD changes the directive (read first), 10. Performance, tiers, fallbacks, 11. Accessibility, i18n, content integrity, 13. Delivery plan and gates, 14. Risks and mitigations, 15. Open questions, 1. Experience narrative (storyboard), 2. Goals, non-goals, success criteria (+26 more)
 
-### Community 10 - "react"
-Cohesion: 0.03
-Nodes (52): react, @react-three/postprocessing, PostFXProps, AcousticCameraRig(), AcousticCameraRigProps, AcousticStrings(), AcousticStringsProps, STRING_CONFIGS (+44 more)
+### Community 10 - "@react-three/fiber"
+Cohesion: 0.05
+Nodes (44): postprocessing, @react-three/fiber, @react-three/postprocessing, ShatterTransitionPassProps, PostFXProps, AcousticCameraRig(), AcousticCameraRigProps, AcousticStrings() (+36 more)
 
-### Community 11 - "useLocale"
-Cohesion: 0.12
-Nodes (31): date-fns, AgendaList(), AgendaListProps, CalendarEventJsonLdProps, CalendarView(), CalendarViewProps, EventModal(), EventModalProps (+23 more)
+### Community 11 - "lucide-react"
+Cohesion: 0.05
+Nodes (76): 2023-10-11 - [ARIA Labels on Icon-Only Buttons], date-fns, lucide-react, SuggestionActionState, InitiativesClient(), NotFound(), HeroEventPedestalCardProps, HolographicCard() (+68 more)
 
 ### Community 12 - "ref_node_path"
-Cohesion: 0.09
-Nodes (17): { chromium }, require, [root, route, away, query = ""], { chromium }, require, { chromium }, require, [root, outDir] (+9 more)
+Cohesion: 0.05
+Nodes (33): OUT_DIR_DESKTOP, OUT_DIR_MOBILE, ROUTES, OUT_DIR_DESKTOP, OUT_DIR_MOBILE, ROUTES, BROWN_HEXES, fileGroups (+25 more)
 
 ### Community 13 - "e"
-Cohesion: 0.09
-Nodes (37): c(), Ce(), Cg(), Df(), Gh(), Hc(), Hd(), Hh() (+29 more)
+Cohesion: 0.11
+Nodes (30): 7.3 Feed schedule (per strand `k`), c(), ag(), Bf(), Cg(), Df(), Dg(), Ed() (+22 more)
 
 ### Community 14 - "draco_decoder.js"
 Cohesion: 0.08
 Nodes (24): AttributeOctahedronTransform(), AttributeQuantizationTransform(), AttributeTransformData(), castObject(), Decoder(), DecoderBuffer(), destroy(), DracoFloat32Array() (+16 more)
 
 ### Community 15 - "fretMath.ts"
-Cohesion: 0.20
-Nodes (12): Fretboard(), computeAllFrets(), FretData, getCameraSpeed(), getNeckWidth(), InlayData, MAX_JOURNEY_S, SCALE_LENGTH (+4 more)
+Cohesion: 0.14
+Nodes (22): LandmarkGizmos(), StringGizmo(), anchorAt(), getStringWorldPosition(), Fretboard(), computeAllFrets(), computeAllInlays(), FretData (+14 more)
 
 ### Community 16 - "Rose.tsx"
-Cohesion: 0.12
-Nodes (32): getDefaultContactOrigin(), GoldDustBurst(), GoldDustBurstProps, seededRandom(), CameraBody(), createCameraMaterials(), getLcdScreenTexture(), getLeatheretteTexture() (+24 more)
+Cohesion: 0.17
+Nodes (23): CameraBody(), createCameraMaterials(), getLcdScreenTexture(), getLeatheretteTexture(), Compass(), createCompassMaterials(), DissolveUniforms, patchDissolveMaterial() (+15 more)
 
-### Community 17 - "events-gen2/CameraRig.tsx"
-Cohesion: 0.23
-Nodes (9): CameraRig(), easeInOutCubic(), interpolateKeyframes(), Keyframe, KEYFRAMES, VolumetricSunburst(), VolumetricSunburstProps, scrollProgressStore (+1 more)
+### Community 17 - "EventsSceneCanvas.tsx"
+Cohesion: 0.15
+Nodes (20): CameraRig(), easeInOutCubic(), interpolateKeyframes(), Keyframe, KEYFRAMES, EventsSceneCanvas(), getIsMobileSnapshot(), SceneContent() (+12 more)
 
 ### Community 18 - "make-identity-lut.mjs"
-Cohesion: 0.12
-Nodes (16): content, dataLines, lines, png, raw, size, sizeMatch, chunk() (+8 more)
+Cohesion: 0.09
+Nodes (26): content, dataLines, lines, png, raw, size, sizeMatch, applyHeritageGrade() (+18 more)
 
 ### Community 19 - "generate-performer-glb.mjs"
 Cohesion: 0.06
 Nodes (32): bones, chest, clip, exporter, geometry, head, hips, hipsYValues (+24 more)
 
-### Community 20 - "LinksClient.tsx"
-Cohesion: 0.14
-Nodes (16): CATEGORY, InstagramIcon(), LinkCard(), LinkCardProps, LinkCategory, LinksClient(), PREVIOUS_EVENT_ALBUMS, PreviousEventAlbum (+8 more)
+### Community 20 - "createSurfaceMaterial"
+Cohesion: 0.09
+Nodes (34): createEmblemFace(), EMBLEM_RADIUS, HangingEmblem(), chain(), createCoachMaterial(), createTactileMaterial(), createWetPlatformMaterial(), withBrick() (+26 more)
 
-### Community 21 - "@react-three/fiber"
-Cohesion: 0.05
-Nodes (46): postprocessing, @react-three/fiber, ShatterTransitionPassProps, FinaleFlareProps, LightingProps, AcousticStringsProps, STRING_CONFIGS, CameraRig() (+38 more)
+### Community 21 - "SceneRoot.tsx"
+Cohesion: 0.06
+Nodes (43): 1. Architectural Overview, 2. Core Tuning Constants (`heroTimeline.ts`), 3. String Physical Modeling (`GuitarString.tsx` & `pluckBus.ts`), 4. Master Scroll Choreography (`getHeroTimelineValues`), Vaaranam Aayiram Gallery Hero (v2 Architecture & Tuning Guide), CameraRig(), DustMotes(), seededRandom() (+35 more)
 
 ### Community 22 - "Global Architecture — "One Canvas, One Clock""
 Cohesion: 0.06
-Nodes (31): 0. What changed from your directive, and why, 10. Performance budgets and measurement, 11. Accessibility, 13. File layout, 14. Phases and agent prompts, 15. Definition of done, 16. Open decisions for you, 1. How this relates to the hero PRDs (+23 more)
+Nodes (32): 0. What changed from your directive, and why, 10. Performance budgets and measurement, 11. Accessibility, 12. Debug and test tooling, 13. File layout, 14. Phases and agent prompts, 15. Definition of done, 16. Open decisions for you (+24 more)
 
 ### Community 23 - "Events Scene Animation: Architecture, Historical Evolution & Critical Audit"
-Cohesion: 0.15
-Nodes (12): 1.1. The Creative Mandate, 1.2. The Reality: Two Generations of Visual Failures, 1. Executive Summary & The Arc of the Leo Initiative, 4. Side-by-Side Comparative Matrix: Generation 1 vs. Generation 2, 5. Deep Root-Cause Synthesis: Why Both Failed, 6. Strategic Roadmap: Concrete Solutions to Fix the Events Scene, 7. Diagnostic Harness & Verification Guide, Events Scene Animation: Architecture, Historical Evolution & Critical Audit (+4 more)
+Cohesion: 0.06
+Nodes (31): 1.1. The Creative Mandate, 1.2. The Reality: Two Generations of Visual Failures, 1. Executive Summary & The Arc of the Leo Initiative, 2.1. Overview & Architectural Intent, 2.2. Inner Workings & Mathematical Implementation, 2.3. Detailed Results & Why Generation 1 Failed, 2. Generation 1: The Industrial Cauldron & 8,000 Dancers, 3.1. Overview & Architectural Intent (+23 more)
 
 ### Community 24 - "v"
-Cohesion: 0.14
-Nodes (41): $a(), Aa(), Ad(), ai(), Bd(), Cf(), $d(), Da() (+33 more)
+Cohesion: 0.15
+Nodes (45): $a(), Ad(), Bd(), Cd(), Cf(), Da(), Dd(), de() (+37 more)
 
 ### Community 25 - "PRD — Suggestions Hero: "The Kaththi War Room & Ohio Stadium Blueprint""
 Cohesion: 0.15
 Nodes (12): 1.1 Beyond Passive Suggestion Boxes, 1.2 The Solution: The Tactical War Room, 1. Creative Intent & Thematic Architecture, 2.1 The *Kaththi* Planning Headquarters Aesthetic, 2. Cinematic Homage & Memorabilia Easter Eggs, 3.1 Ohio Stadium Procedural Geometry (`OhioStadiumWireframe.ts`), 3.2 Holographic Line Construction Shader (`BlueprintScene3D.tsx`), 3. Mathematical & Geometric Wireframe Engineering (+4 more)
 
-### Community 26 - "Gizmos.tsx"
-Cohesion: 0.29
-Nodes (10): LandmarkGizmos(), StringGizmo(), anchorAt(), getStringWorldPosition(), computeAllInlays(), getCameraS(), getFretS(), getStringHeight() (+2 more)
+### Community 26 - "next"
+Cohesion: 0.06
+Nodes (16): nextConfig, next, ErrorProps, GamesClient(), GamesHeroCanvas, metadata, metadata, GamesPage() (+8 more)
 
 ### Community 27 - "GopuramArtScene.tsx"
-Cohesion: 0.07
-Nodes (68): AddPart, bakeCache, bakeChunk(), buildCrown(), buildKnot(), buildRingFrame(), buildStoneworks(), buildTalaModule() (+60 more)
+Cohesion: 0.06
+Nodes (78): Dravidian Temple Tower Architecture, Brahma Mudi Sikku Kolam & Classical Sangam Ethos, AddPart, bakeCache, bakeChunk(), buildCrown(), buildKnot(), buildRingFrame(), buildStoneworks() (+70 more)
 
 ### Community 28 - "CrowdField.tsx"
-Cohesion: 0.33
-Nodes (7): CrowdField(), CrowdLayerConfig, pseudoRand(), SilhouetteBillboard(), SilhouetteBillboardProps, getMagentaCheckerTexture(), loadTextureWithFallback()
+Cohesion: 0.21
+Nodes (11): CrowdField(), CrowdLayerConfig, pseudoRand(), DebugState, globalRef, Listener, TextureStatus, SilhouetteBillboard() (+3 more)
 
 ### Community 29 - "basis_transcoder.js"
 Cohesion: 0.08
 Nodes (3): onComplete(), registerType(), sharedRegisterType()
 
-### Community 30 - "CommandPalette.tsx"
-Cohesion: 0.07
-Nodes (41): 2023-10-11 - [ARIA Labels on Icon-Only Buttons], Navbar and command palette, react-dom, RootLayout(), HolographicCard(), HolographicCardProps, NanbaAvatar(), NanbaAvatarProps (+33 more)
+### Community 30 - "BoardHeroCanvas.tsx"
+Cohesion: 0.10
+Nodes (26): zustand, BoardDiagnostics(), BoardHeroCanvas(), BoardHeroCanvasProps, BoardSceneWarmup(), CholaCrown3D(), CholaCrown3DProps, CholaCrownFiligreeGlints() (+18 more)
 
 ### Community 31 - "latheProfile"
-Cohesion: 0.09
-Nodes (42): ReflectionSource, assembly(), BODY_PROFILE, CholaCrownArt(), createCrownBody(), createDais(), createPedestal(), DUMMY (+34 more)
+Cohesion: 0.10
+Nodes (32): Commands (Git Bash; the project root must be passed as a Windows path), Hero art pass: working guide, Infrastructure you must use, Look kit: `src/gl/art/` (read the files; they are short and documented), Rules, The goal, What to return, Workflow (+24 more)
 
 ### Community 32 - "registry.ts"
-Cohesion: 0.17
-Nodes (23): DomPlane(), DomPlaneProps, emptySubscribe(), ImageGridView(), ImageGridViewProps, PlanesScene(), useIsClient(), activePlanesSnapshot (+15 more)
+Cohesion: 0.13
+Nodes (29): GlobalDebugHUD(), DomPlane(), DomPlaneProps, emptySubscribe(), ImageGridView(), ImageGridViewProps, PlanesScene(), useIsClient() (+21 more)
 
-### Community 33 - "BlueprintScene3D.tsx"
-Cohesion: 0.29
-Nodes (10): BlueprintScene3D(), BlueprintScene3DProps, BlueprintSceneGL, BlueprintSceneLegacy, EphemeralPin, BlueprintSceneLegacyProps, BLUEPRINT_PINS, BlueprintPin (+2 more)
+### Community 33 - "pillars/[slug]/page.tsx"
+Cohesion: 0.16
+Nodes (14): generateMetadata(), generateMetadata(), PillarPage(), PillarPageProps, PillarSiblingSwitcherProps, ALL_PILLARS, COMMUNITY_BROTHERHOOD_PILLAR, CULTURE_ARTS_PILLAR (+6 more)
 
 ### Community 34 - "AazhamGame.tsx"
 Cohesion: 0.08
 Nodes (50): AazhamGame(), AazhamGameProps, GamePhase, AazhamPostDive(), AazhamPostDiveProps, getContrastRatio(), getLuminance(), hexToRgb() (+42 more)
 
-### Community 35 - "QuordleGame.tsx"
-Cohesion: 0.13
-Nodes (20): KurukkezhuthuPage(), metadata, metadata, NaankuSorkalPage(), MiniCrosswordGame(), BoardState, LetterEval, QuordleGame() (+12 more)
+### Community 35 - "GameShell"
+Cohesion: 0.12
+Nodes (25): KurukkezhuthuPage(), metadata, metadata, NaankuSorkalPage(), MiniCrosswordGame(), BoardState, LetterEval, QuordleGame() (+17 more)
 
 ### Community 36 - "BlueprintSceneGL.tsx"
-Cohesion: 0.12
-Nodes (23): bindViewportResolution(), createLineUniforms(), createPaperMaterial(), createPaperUniforms(), PaperKind, PaperOptions, PaperUniforms, propContactSpots() (+15 more)
+Cohesion: 0.04
+Nodes (66): SangamStudioEnvironment(), bindViewportResolution(), createLineGeometries(), createLineMaterial(), createLineUniforms(), Item, LINE_KIND, LineBatch (+58 more)
 
 ### Community 37 - "beachWorldBuild.ts"
 Cohesion: 0.06
-Nodes (67): python, BREACH_MASONRY, BREACH_RUBBLE, BREACH_XS, FENCE, FENCE_DUST, fenceDustOnset(), fencePicketXs() (+59 more)
+Nodes (64): python, BREACH_MASONRY, BREACH_RUBBLE, BREACH_XS, FENCE, FENCE_DUST, fenceDustOnset(), fencePicketXs() (+56 more)
 
 ### Community 38 - "missilePath.ts"
 Cohesion: 0.06
-Nodes (57): BlastFxSystem, BLAST_AGE_SPAN, BLAST_COUNT, BLAST_SEEDS, blastAge(), blastGrow(), blastHit(), buildBlastSeeds() (+49 more)
+Nodes (54): BLAST_AGE_SPAN, BLAST_COUNT, BLAST_SEEDS, blastAge(), blastGrow(), blastHit(), buildBlastSeeds(), clamp01() (+46 more)
 
 ### Community 39 - "ramp.test.ts"
 Cohesion: 0.14
 Nodes (20): defaultRamp, ERA2_DELTA_P, ERA2_P0, ERA2_P1, makeRamp(), meanSpeed(), RAMP, RampInstance (+12 more)
 
 ### Community 40 - "SplitFlapBoard.tsx"
-Cohesion: 0.14
-Nodes (20): AMBIENT_IDLE_LINES, BOARD_COLS, BOARD_ROWS, BOOT_TITLE_ROW_1, BOOT_TITLE_ROW_2, DEFAULT_BOARD_LINES, padGraphemes(), SplitFlapBoard() (+12 more)
+Cohesion: 0.11
+Nodes (25): AMBIENT_IDLE_LINES, BOARD_COLS, BOARD_ROWS, BOOT_TITLE_ROW_1, BOOT_TITLE_ROW_2, DEFAULT_BOARD_LINES, padGraphemes(), SplitFlapBoard() (+17 more)
 
 ### Community 41 - "package.json"
 Cohesion: 0.09
-Nodes (19): eslintConfig, name, private, version, canvas-confetti, clsx, eslint, eslint-config-next (+11 more)
+Nodes (20): eslintConfig, name, private, version, canvas-confetti, clsx, eslint, eslint-config-next (+12 more)
 
 ### Community 42 - "test-audio-controller.mjs"
 Cohesion: 0.11
 Nodes (8): controller, metricsAfterOptIn, metricsAfterUnlock, metricsCap, MockAudioContext, MockAudioNode, mockBusAudio, MockGainNode
 
-### Community 43 - "homeHero.constants.ts"
-Cohesion: 0.11
-Nodes (24): cornerValues, p0, p1, seamError, testF, wBottomRight, wTarget, WREATH_BAND_WIDTH (+16 more)
+### Community 43 - "test-wreath-math.mjs"
+Cohesion: 0.16
+Nodes (18): cornerValues, p0, p1, seamError, testF, wBottomRight, wTarget, WREATH_PARAMS_LANDSCAPE (+10 more)
 
 ### Community 44 - "sounds.ts"
-Cohesion: 0.13
-Nodes (11): elementCooldowns, playCtaThud(), playPillarHover(), playSilkSwish(), Magnetic(), MagneticProps, activeInstances, MagneticInstance (+3 more)
+Cohesion: 0.12
+Nodes (12): elementCooldowns, playCtaThud(), playPillarHover(), playSilkSwish(), useTierContext(), Magnetic(), MagneticProps, activeInstances (+4 more)
 
-### Community 45 - "GamesFocusScene.tsx"
-Cohesion: 0.08
-Nodes (45): failures, viewports, failures, VIEWPORTS, heroProjection(), PORTRAIT_STANDOFF_SCALE, createLayeredFocusTargets(), disposeLayeredFocusTargets() (+37 more)
+### Community 45 - "gamesRail.ts"
+Cohesion: 0.10
+Nodes (28): failures, viewports, failures, VIEWPORTS, PORTRAIT_STANDOFF_SCALE, createCinematicFrame(), createHardware(), EyeglassHandRig() (+20 more)
 
 ### Community 46 - "PRD — Gallery Hero: "Vaaranam Aayiram" Cinematic Journey (v2 Rebuild)"
 Cohesion: 0.08
 Nodes (23): 1.1 What v1 looks like, 1.2 Root causes, 1.3 Core creative diagnosis, 1. Problem statement, 2. Goals, non-goals, success criteria, 3.1 One-line pitch, 3.2 Mood, 3.3 Palette (tie into DESIGN.md tokens) (+15 more)
 
 ### Community 47 - "StationSet.tsx"
-Cohesion: 0.07
-Nodes (66): ARCH_COLORS, archPoint(), buildCanopy(), buildCanopyColumn(), buildGableWall(), buildHallColumn(), buildHallRoof(), buildHallTruss() (+58 more)
+Cohesion: 0.08
+Nodes (58): ARCH_COLORS, archPoint(), buildCanopy(), buildGableWall(), buildHallColumn(), buildHallRoof(), buildHallTruss(), buildLampBulbs() (+50 more)
 
-### Community 48 - "flowMath.ts"
-Cohesion: 0.31
-Nodes (13): calcCameraAlignedFrame(), calcPeelLift(), calcStrandFeed(), calcWreathLaneLength(), easeSettle(), evalCamera(), evalLaneRadius(), evalWreathPoint() (+5 more)
+### Community 48 - "Scene.tsx"
+Cohesion: 0.23
+Nodes (12): AcousticSoundboard(), ArchivalPlanes(), LightingRig(), HeroCanvas(), Scene(), SceneRegistrar(), SceneWarmup(), ScrollProgressSync() (+4 more)
 
 ### Community 49 - "render-games-hybrid.py"
 Cohesion: 0.11
@@ -551,8 +531,8 @@ Cohesion: 0.11
 Nodes (18): 1. Executive Summary & Architectural Overview, 2. Cinematic Camera Rail System (`guideRail.ts`), 3. Lighting Rig & Physical Photometric Units (three.js r186+), 4. Atmospheric Fog Decisions & Math, 5. Split-Flap Board Integration & Wrapper Contract, 6. Bilingual Content Authoring Rules & Typography, 7. Analytics & Privacy-First Engagement Engine, 8. Performance Tiers & Accessibility (a11y) (+10 more)
 
 ### Community 52 - "tileGrammar.ts"
-Cohesion: 0.17
-Nodes (21): buildKolamMesh(), buildParallelTransportTube(), CurvePoint3D, gridToLocal(), KolamGeometryBundle, mergeBufferGeometries(), sampleSegment(), smoothClosedCurve() (+13 more)
+Cohesion: 0.11
+Nodes (43): buildKolamMesh(), buildParallelTransportTube(), CurvePoint3D, gridToLocal(), KolamGeometryBundle, mergeBufferGeometries(), sampleSegment(), smoothClosedCurve() (+35 more)
 
 ### Community 53 - "Games hero: hybrid cinematic production PRD"
 Cohesion: 0.06
@@ -560,7 +540,7 @@ Nodes (34): 10. Performance and accessibility gates, 11. Implementation work pac
 
 ### Community 54 - "PRD — Games Page v1.1 · The Sangam Arcade & Beach Blast Sequence"
 Cohesion: 0.04
-Nodes (48): Arcade sheet handoff, Aspect policy, Budgets, Defect log: v1 versus v1.1, Document control and what changed, Executive summary, launch plan and success gates, Fallbacks, Fire, haze and the dissolve (+40 more)
+Nodes (49): Arcade sheet handoff, Aspect policy, Budgets, Defect log: v1 versus v1.1, Document control and what changed, Executive summary, launch plan and success gates, Fallbacks, Fire, haze and the dissolve (+41 more)
 
 ### Community 55 - "compilerOptions"
 Cohesion: 0.10
@@ -571,28 +551,28 @@ Cohesion: 0.11
 Nodes (17): aliases, components, hooks, lib, ui, utils, registries, @react-bits (+9 more)
 
 ### Community 57 - "isHeroCinematicEnabled"
-Cohesion: 0.05
-Nodes (62): zustand, AlignmentBox(), GlowingDiamond(), InteractiveKnot(), SpikePage(), BoardDiagnostics(), BoardHeroCanvas(), BoardHeroCanvasProps (+54 more)
+Cohesion: 0.12
+Nodes (32): BlueprintScene3D(), BlueprintScene3DProps, BlueprintSceneGL, BlueprintSceneLegacy, EphemeralPin, ArchitectPrecisionUtilityBlade(), ArchitectScaleRuler(), ArchitecturalHeritageCoin() (+24 more)
 
 ### Community 58 - "SmoothScroll.tsx"
 Cohesion: 0.26
 Nodes (9): lenis, getLenisSnapshot(), lenisListeners, SmoothScroll(), SmoothScrollContext, SmoothScrollContextValue, subscribeLenis(), useSmoothScroll() (+1 more)
 
 ### Community 59 - "DitherVeil.tsx"
-Cohesion: 0.15
-Nodes (17): ogl, diffuse(), DitherVeil(), DitherVeilProps, Fit, fitScale(), getBlueNoise(), hexToRgb() (+9 more)
+Cohesion: 0.16
+Nodes (16): diffuse(), DitherVeil(), DitherVeilProps, Fit, fitScale(), getBlueNoise(), hexToRgb(), InternalSettings (+8 more)
 
 ### Community 60 - "DigitalKolamHero.tsx"
-Cohesion: 0.13
-Nodes (25): playCinematicWhoosh(), CastEmblem(), DigitalKolamHero(), DustMotes(), GoldenTamilEmblem(), GroundedPulliPoints(), heroCamDist(), heroPushT() (+17 more)
+Cohesion: 0.12
+Nodes (29): playCinematicWhoosh(), CastEmblem(), DigitalKolamHero(), DustMotes(), GoldenTamilEmblem(), GroundedPulliPoints(), heroCamDist(), heroPushT() (+21 more)
 
 ### Community 61 - "getEvents.ts"
-Cohesion: 0.10
-Nodes (31): dynamic, GET(), dynamic, GET(), dynamic, GET(), CALENDAR_API_KEY, CALENDAR_ID (+23 more)
+Cohesion: 0.11
+Nodes (26): dynamic, GET(), dynamic, GET(), dynamic, GET(), CALENDAR_API_KEY, CALENDAR_ID (+18 more)
 
 ### Community 63 - "gamesData.ts"
-Cohesion: 0.11
-Nodes (25): legacyKeys, tanglishLengthsSeen, ThodarpuConnectionsProps, TIER_COLORS, BIWEEKLY_EDITION_IDS, BiweeklyEditionId, ConnectionsCategory, ConnectionsEdition (+17 more)
+Cohesion: 0.10
+Nodes (28): legacyKeys, tanglishLengthsSeen, ThodarpuConnectionsProps, TIER_COLORS, BIWEEKLY_EDITION_IDS, BiweeklyEditionId, ConnectionsCategory, ConnectionsEdition (+20 more)
 
 ### Community 65 - "ArcadeGameCard.tsx"
 Cohesion: 0.30
@@ -606,9 +586,9 @@ Nodes (15): audioControllerSrc, cameraRigSrc, cubeLines, forbiddenNewDeps, grade
 Cohesion: 0.33
 Nodes (8): cache, createIdentityLut(), finishLut(), loadGradeLut(), loadStrip(), resolved, stripToVolume(), useGradeLut()
 
-### Community 68 - "BoardView.tsx"
-Cohesion: 0.15
-Nodes (20): BoardProps, BoardView(), BoardViewProps, StationViewScene(), StationViewSceneProps, BoardView, GuideHero(), noopSubscribe() (+12 more)
+### Community 68 - "masterTick.ts"
+Cohesion: 0.10
+Nodes (31): GuideLabPage(), BoardView(), BoardViewProps, StationViewScene(), StationViewSceneProps, BoardView, GuideHero(), noopSubscribe() (+23 more)
 
 ### Community 69 - "abort"
 Cohesion: 0.17
@@ -619,36 +599,36 @@ Cohesion: 0.17
 Nodes (6): opentype.js, fs, path, sharp, target, outputDir
 
 ### Community 72 - "CorridorTreadmill.tsx"
-Cohesion: 0.07
-Nodes (67): createFlameGeometry(), createFlameMaterial(), createFloorPoolGeometry(), createFloorPoolMaterial(), createFloorReflection(), createLampLightUniforms(), createSconceGeometry(), createStandingLampGeometry() (+59 more)
+Cohesion: 0.06
+Nodes (78): createFlameGeometry(), createFlameMaterial(), createFloorPoolGeometry(), createFloorPoolMaterial(), createFloorReflection(), createLampLightUniforms(), createSconceGeometry(), createStandingLampGeometry() (+70 more)
 
 ### Community 73 - "blastFxSystem.ts"
-Cohesion: 0.14
-Nodes (18): BLAST_FX_COUNTS, BLAST_FX_LIGHT_SCALE, dynamicInstanced(), FX_SKY_AMBIENT, FX_SUN_DIRECTION, FX_SUN_RADIANCE, instancedQuad(), premultiplied (+10 more)
+Cohesion: 0.13
+Nodes (19): SUN_COLOR, BLAST_FX_COUNTS, BLAST_FX_LIGHT_SCALE, dynamicInstanced(), FX_SKY_AMBIENT, FX_SUN_DIRECTION, FX_SUN_RADIANCE, instancedQuad() (+11 more)
 
-### Community 74 - "validate-jsonld.mjs"
-Cohesion: 0.22
-Nodes (8): breadcrumbSchema, facts, factsRaw, faqSchema, gallerySchema, orgJson, orgSchema, websiteSchema
+### Community 74 - "ref_node_assert"
+Cohesion: 0.10
+Nodes (12): gov, Governor, s, Spring, breadcrumbSchema, facts, factsRaw, faqSchema (+4 more)
 
 ### Community 75 - "review-fixes.spec.ts"
-Cohesion: 0.17
-Nodes (12): DELETE(), dynamic, GET(), POST(), isKnowledgeAdmin(), deleteKnowledgeItem(), getKnowledgeBase(), loadCustomKnowledge() (+4 more)
+Cohesion: 0.12
+Nodes (21): dynamic, ipHits, isRateLimited(), POST(), DELETE(), dynamic, GET(), POST() (+13 more)
 
 ### Community 76 - "StationScene.tsx"
-Cohesion: 0.10
-Nodes (33): GuideLabPage(), GuideLab(), GuideLabViewport(), LabScene(), WindowSpill(), GUIDE_STATION_FOG_DENSITY, guideStationPalette, RainStreaks() (+25 more)
-
-### Community 77 - "Scene.tsx"
 Cohesion: 0.07
-Nodes (49): CraneCameraRig(), CraneCameraRigProps, easeInOutCubic(), portraitFov(), smootherstep(), AcousticSoundboard(), ArchivalPlanes(), CameraRig() (+41 more)
+Nodes (47): STATION_ART_FOG, WindowSpill(), clampProgress(), findSegment(), focusSpline, GUIDE_BOARD_WORLD_POSITION, GUIDE_HERO_SCROLL_VH, GUIDE_RAIL_KEYFRAMES (+39 more)
+
+### Community 77 - "state.ts"
+Cohesion: 0.16
+Nodes (16): DebugHUD(), GalleryHero(), GuitarScene, STATIC_PHOTOS, StaticGalleryHero(), triggerDustBurst(), easterEggListeners, MotionTier (+8 more)
 
 ### Community 78 - "webhooks.ts"
-Cohesion: 0.14
-Nodes (21): guestbookDiscord, guestbookEmail, guestbookSlack, newsletterDiscord, newsletterEmail, suggestionDiscord, suggestionEmail, suggestionSlack (+13 more)
+Cohesion: 0.09
+Nodes (33): guestbookDiscord, guestbookEmail, guestbookSlack, newsletterDiscord, newsletterEmail, suggestionDiscord, suggestionEmail, suggestionSlack (+25 more)
 
-### Community 79 - "lucide-react"
-Cohesion: 0.05
-Nodes (48): lucide-react, ErrorProps, ARCHIVE_ITEMS, DraggableMemoryArchive(), PolaroidArtifact, AatamMovementStudio(), MovementCard, MOVEMENTS (+40 more)
+### Community 79 - "react"
+Cohesion: 0.03
+Nodes (50): react, ARCHIVE_ITEMS, DraggableMemoryArchive(), PolaroidArtifact, WashOverlayProps, GuestbookField, GuestbookFieldProps, AatamMovementStudio() (+42 more)
 
 ### Community 80 - "devDependencies"
 Cohesion: 0.12
@@ -659,60 +639,60 @@ Cohesion: 0.28
 Nodes (7): crc32(), crcTable, encodePNG(), createChunk(), OUT_DIR, pseudoRandom(), smoothNoise()
 
 ### Community 83 - "app/layout.tsx"
-Cohesion: 0.05
-Nodes (38): EventPageProps, generateMetadata(), alt, contentType, size, anekTamil, azeretMono, cormorant (+30 more)
+Cohesion: 0.08
+Nodes (28): react-dom, anekTamil, azeretMono, cormorant, fragmentMono, halant, jetbrainsMono, kavivanar (+20 more)
 
 ### Community 84 - "props.test.mjs"
 Cohesion: 0.16
 Nodes (3): createMockStrumMachine(), completeStrum(), updateScroll()
 
-### Community 85 - "LayeredFocusCompositor.ts"
-Cohesion: 0.10
-Nodes (13): BeachQuality, Clock, gamesDiagnosticsEnabled, GamesGpuTimer, GamesRenderDiagnostics, GamesStage, TimerExtension, blurFragment (+5 more)
+### Community 85 - "GamesFocusScene.tsx"
+Cohesion: 0.09
+Nodes (29): BeachQuality, heroProjection(), Clock, gamesDiagnosticsEnabled, GamesGpuTimer, GamesRenderDiagnostics, GamesStage, TimerExtension (+21 more)
 
 ### Community 86 - "seed.ts"
-Cohesion: 0.24
-Nodes (8): KolamPathPage(), metadata, KolamPathGame(), generateKolamPuzzle(), KolamCell, KolamPuzzle, getGamePrng(), hashString()
+Cohesion: 0.18
+Nodes (12): KolamPathPage(), metadata, KolamPathGame(), getDailyQuordleTargets(), isValidQuordleGuess(), QUORDLE_TARGET_WORDS, isValidSolluGuess(), generateKolamPuzzle() (+4 more)
 
-### Community 87 - "suggestion.ts"
-Cohesion: 0.14
-Nodes (19): submitSuggestion(), SuggestionActionState, SuggestionRecord, CATEGORIES, initialState, SubmitButton(), SuggestionForm(), SuggestionFormProps (+11 more)
+### Community 87 - "HeroScrollStage.tsx"
+Cohesion: 0.25
+Nodes (8): emptySubscribe(), stageExit(), useHeroStageVisibility(), VisibilityContext, PhotoTunnel(), PhotoTunnelProps, TunnelPlanes(), BlueprintSceneGL()
 
 ### Community 88 - "Join Hero — "The Morning Campus""
 Cohesion: 0.15
 Nodes (12): 0. What changed from your directive, and why, 1.1 Frozen scope, 1.2 Film and IP, 1.3 Material that stays out, 1.4 Culture, 1. Guardrails, 2. Art direction, 3. Lighting Rig (Procedural Lightformer Environment) (+4 more)
 
-### Community 89 - "Workflow 3: Adding a Past Event & Archiving"
-Cohesion: 0.14
-Nodes (13): 1. Master Event Record, 1. Navbar Upcoming Event Badge & Route, 2. Event Photos & Assets, 2. Homepage Next-Event Showcase (Hero & Dossier Section), 3. Left-Side 3D Dither-Veil Logo Asset Path, 3. Photo Carousel Archive, 4. Wiring the Bottom Google Photos Album External Link, 🎨 Design Engineering Ground Truth & Anti-Slop Directives (+5 more)
+### Community 89 - "Workflow 2: Updating the Linktree (`/links` Bio Hub)"
+Cohesion: 0.10
+Nodes (19): 1. Master Event Record, 1. Navbar Upcoming Event Badge & Route, 1. Page Implementation File, 2. Event Photos & Assets, 2. Featured Upcoming Event Card (Top of Links Stack), 2. Homepage Next-Event Showcase (Hero & Dossier Section), 3. Left-Side 3D Dither-Veil Logo Asset Path, 3. Photo Carousel Archive (+11 more)
 
 ### Community 90 - "SceneView.tsx"
-Cohesion: 0.09
-Nodes (30): gradeDisabledByUrl(), hdrServer(), hdrSnapshot(), SceneGrade, SceneView(), SceneViewProps, HeroCinematicKey, reportGpuBytes() (+22 more)
+Cohesion: 0.08
+Nodes (34): gradeDisabledByUrl(), hdrServer(), hdrSnapshot(), SceneGrade, SceneView(), SceneViewProps, Tier, TierContext (+26 more)
 
 ### Community 91 - "BlastLab.tsx"
 Cohesion: 0.21
 Nodes (13): BlastLab(), HeroLens(), readQuery(), SKY_HORIZON, SkyDome(), Stage(), SUV_X, WALLS (+5 more)
 
 ### Community 92 - "storage.ts"
-Cohesion: 0.24
-Nodes (11): DailyGauntletStrip(), getDailyDateString(), ARCADE_GAME_SLUGS, ArcadeStorageSchema, GameDailyRecord, GameStatus, GameStreakRecord, getDailyGauntletSummary() (+3 more)
+Cohesion: 0.23
+Nodes (12): DailyGauntletStrip(), getDailyDateString(), ARCADE_GAME_SLUGS, ARCADE_GAMES_CATALOG, ArcadeStorageSchema, GameDailyRecord, GameStatus, GameStreakRecord (+4 more)
 
 ### Community 93 - "DESIGN_SYSTEM.md — The "Muttram" (Courtyard / முற்றம்) Design System"
 Cohesion: 0.17
 Nodes (11): 1. System Foundation & Philosophy: The Open Courtyard, 2. DTCG Three-Tier Token Architecture, 3. Typography Hierarchy: Elegant Serifs & Airy Modern Sans, 4. Elevation, Shadow & Softness, 5. Motion & Kinetic Architecture, 6. Anti-Slop Enforcement & Banned Anti-Patterns, DESIGN_SYSTEM.md — The "Muttram" (Courtyard / முற்றம்) Design System, Fundamental Laws of the Muttram Architecture (+3 more)
 
-### Community 94 - "guideRail.ts"
-Cohesion: 0.13
-Nodes (17): clampProgress(), findSegment(), focusSpline, GUIDE_BOARD_WORLD_POSITION, GUIDE_HERO_SCROLL_VH, GUIDE_RAIL_KEYFRAMES, GUIDE_STATION_TIME_OF_DAY, GuideRailFrame (+9 more)
+### Community 94 - "BlastFxSystem"
+Cohesion: 0.33
+Nodes (3): BlastFxSystem, fenceDust(), fireballThermal
 
-### Community 95 - "chamferedBox"
-Cohesion: 0.16
-Nodes (25): AISLE_FROM_Z, AISLE_HALF_WIDTH, backlightGantry(), buildStageDrum(), buildSteelwork(), buildWalls(), DECK_Y, EMBLEM_POS (+17 more)
+### Community 95 - "Guide Hero v3 — Phase 1 checkpoint"
+Cohesion: 0.25
+Nodes (7): Frame evidence, Gate request, Guide Hero v3 — Phase 1 checkpoint, Locked implementation decisions, Scene-budget sample, Static scene graph, Verification
 
-### Community 96 - "masterTick.ts"
-Cohesion: 0.07
-Nodes (36): O-1. Measure the actual hybrid cost before changing quality, GlobalDebugHUD(), getTextureMemoryUsage(), asks, governor, GovernorLevel, heroScrollProgress, resetMasterClock() (+28 more)
+### Community 96 - "perfProbe.ts"
+Cohesion: 0.09
+Nodes (24): attach(), BYTES_PER_TYPE, collectTextures(), detach(), estimateTextureMb(), isPerfProbeEnabled(), pendingQueries, PerfSample (+16 more)
 
 ### Community 97 - "Project Aintinai (ஐந்திணை) — Official Design System & Token Ground Truth"
 Cohesion: 0.15
@@ -723,8 +703,8 @@ Cohesion: 0.17
 Nodes (17): acesFilmic(), agx(), assetRes, brandRes, clamp01(), deltaE2000(), identityRes, loadCube() (+9 more)
 
 ### Community 99 - "LeoFactoryEnvironment.tsx"
-Cohesion: 0.15
-Nodes (18): createArenaBackWallTexture(), createCrateTexture(), createFloorTexture(), createSideWallTexture(), FactorySparks(), FloorHazardRing(), HangingChain(), IBeamColumn() (+10 more)
+Cohesion: 0.13
+Nodes (20): DustCloud(), createArenaBackWallTexture(), createCrateTexture(), createFloorTexture(), createSideWallTexture(), FactorySparks(), FloorHazardRing(), HangingChain() (+12 more)
 
 ### Community 100 - "DatabaseSync"
 Cohesion: 0.18
@@ -754,33 +734,33 @@ Nodes (12): 1. Join Hero — "The Morning Campus" (`/join`), 1b. Home and Board 
 Cohesion: 0.12
 Nodes (16): 15. Purpose and authority, 17. Decisions that must be locked, 18.1 One phase per context, 18.2 Inspect, propose, execute, prove, 18.3 Evidence, not confidence language, 18.4 Checkpoint artifacts, 18. Terra operating protocol, 20. Standing Terra controller prompt (+8 more)
 
-### Community 108 - "AudioController.ts"
-Cohesion: 0.17
-Nodes (7): armAudioUnlock(), audio, AudioController, PlayOpts, SoundId, buckets, AudioProvider()
+### Community 108 - "soundEngine.ts"
+Cohesion: 0.12
+Nodes (10): armAudioUnlock(), audio, AudioController, PlayOpts, SoundId, buckets, AudioProvider(), MOHANAM_ASCENDING_SCALE (+2 more)
 
-### Community 109 - "wireframe.ts"
-Cohesion: 0.20
-Nodes (13): applyWireToObject(), applyWireToScene(), DiagnosticMaterials, getDiagnosticMaterials(), getDiagnosticWireMaterial(), originals, registerScene(), RenderableObject (+5 more)
+### Community 109 - "wa"
+Cohesion: 0.43
+Nodes (8): Aa(), ai(), $d(), ee(), Na(), Oa(), wa(), Yd()
 
 ### Community 110 - "check-frame-deltas.cjs"
 Cohesion: 0.15
 Nodes (12): typescript, assert, checkModuleScopeGpu(), checkSource(), visit(), failures, fs, inspect() (+4 more)
 
 ### Community 111 - "Providers.tsx"
-Cohesion: 0.09
-Nodes (30): 12. Debug and test tooling, 4.1 One callback, explicit order, 4.2 R3F on the same clock, 4.3 Frame governor, 4.4 Scroll and route behaviour, 4. Phase 2 — The master ticker, 16. Repository reconciliation snapshot (2026-10-05), 19. Phased execution map (+22 more)
+Cohesion: 0.21
+Nodes (12): Providers(), TierProvider(), LiteModeProvider(), LocaleProvider(), getTinaiFromHour(), Sirupozhuthu, Tinai, TinaiContext (+4 more)
 
-### Community 112 - "next"
+### Community 112 - "seo/JsonLd.tsx"
 Cohesion: 0.04
-Nodes (67): nextConfig, next, AboutPage(), metadata, BoardPage(), metadata, DancePage(), metadata (+59 more)
+Nodes (89): 3.1 Organization & Collegiate Binding (`RootGraphJsonLd`), AboutPage(), metadata, BoardPage(), metadata, EventsPage(), metadata, revalidate (+81 more)
 
-### Community 113 - "GuideClient.tsx"
-Cohesion: 0.16
-Nodes (15): categorySlug(), FaqPage(), DEFAULT_OPEN_FAQS, GuideFilterCategory, FaqAccordion(), FaqAccordionProps, FaqCategoryNav(), FaqCategoryNavProps (+7 more)
+### Community 113 - "useFaqSearch.ts"
+Cohesion: 0.67
+Nodes (3): FaqCategoryFilter, filterFaqs(), useFaqSearch()
 
 ### Community 114 - "three"
-Cohesion: 0.09
-Nodes (35): three, vitest, CholaCrown3D(), CholaCrown3DProps, CholaCrownFiligreeGlints(), GLINT_DUMMY, KolamRosetteAbaloneShader, SunburstSoundboardShader (+27 more)
+Cohesion: 0.11
+Nodes (25): three, vitest, KolamRosetteAbaloneShader, SunburstSoundboardShader, FRAME_TRANSFORMS, KODACHROME_PHOTOS, CameraRig(), SCROLL_PLUCK_THRESHOLDS (+17 more)
 
 ### Community 115 - "Guide Hero v3 — Phase 2 checkpoint"
 Cohesion: 0.20
@@ -788,11 +768,11 @@ Nodes (9): Automated luminance probe, Delivered, Frame evidence, Gate request, G
 
 ### Community 116 - "OSU Tamil Sangam — Master SEO Architecture & Ranking Playbook"
 Cohesion: 0.08
-Nodes (24): 1. Executive Summary & SEO Scorecard, 2.1 Single Source of Truth (SSOT): [`src/lib/seo.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/lib/seo.ts), 2.2 XML Sitemap (`/sitemap.xml`): [`src/app/sitemap.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/app/sitemap.ts), 2.3 Crawler Directives (`/robots.txt`): [`src/app/robots.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/app/robots.ts), 2.4 RSS Syndication Feed (`/feed.xml`): [`src/app/feed.xml/route.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/app/feed.xml/route.ts), 2.5 Progressive Web App Manifest (`/manifest.webmanifest`): [`src/app/manifest.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/app/manifest.ts), 2. Technical SEO Architecture, 3.1 Organization & Collegiate Binding (`RootGraphJsonLd`) (+16 more)
+Nodes (23): 1. Executive Summary & SEO Scorecard, 2.1 Single Source of Truth (SSOT): [`src/lib/seo.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/lib/seo.ts), 2.2 XML Sitemap (`/sitemap.xml`): [`src/app/sitemap.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/app/sitemap.ts), 2.3 Crawler Directives (`/robots.txt`): [`src/app/robots.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/app/robots.ts), 2.4 RSS Syndication Feed (`/feed.xml`): [`src/app/feed.xml/route.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/app/feed.xml/route.ts), 2.5 Progressive Web App Manifest (`/manifest.webmanifest`): [`src/app/manifest.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/app/manifest.ts), 2. Technical SEO Architecture, 3.2 Rich Snippets (`FAQPage` Schema) (+15 more)
 
 ### Community 117 - "Figma Agent Design Specification: Content Pages Renovation & Optimization"
-Cohesion: 0.14
-Nodes (13): 1. Executive Directive & Scope Boundary, 2.1 Perceptually Uniform OKLCH Color Palette, 2.2 Content Page Surface Hierarchy (The Atmosphere Tokens), 2.3 Strict Typography Stack & Sizing Scales, 2.4 Banned Anti-Patterns ("Anti-Slop" Checklist for Figma), 2. Global Design Foundations & Token Architecture, 3. The Hero-to-Content Seam Architecture, 6. Responsive Auto-Layout Rules & Breakpoints (+5 more)
+Cohesion: 0.29
+Nodes (7): 1. Executive Directive & Scope Boundary, 3. The Hero-to-Content Seam Architecture, 6. Responsive Auto-Layout Rules & Breakpoints, 7. Content Tone of Voice & Copywriting Directives, Figma Agent Design Specification: Content Pages Renovation & Optimization, Mobile Quality Gates, OSU Tamil Sangam Digital Presence · Frontend Redesign Directive
 
 ### Community 118 - "verify-contrast.mjs"
 Cohesion: 0.27
@@ -806,9 +786,9 @@ Nodes (9): metadata, SpellingBeePage(), SpellingBeeGame(), BeeHoneycomb, BeeWord
 Cohesion: 0.32
 Nodes (8): addOnPostRun(), addOnPreRun(), callRuntimeCallbacks(), initRuntime(), postRun(), preRun(), run(), doRun()
 
-### Community 122 - "TransitionProvider.tsx"
-Cohesion: 0.15
-Nodes (16): Loading(), useTierContext(), getSceneIdForPath(), TransitionContext, TransitionContextValue, TransitionProvider(), KolamLoader(), KolamLoaderProps (+8 more)
+### Community 122 - "spike/page.tsx"
+Cohesion: 0.11
+Nodes (26): Loading(), AlignmentBox(), GlowingDiamond(), InteractiveKnot(), SpikePage(), useWarmup(), getSceneIdForPath(), TransitionContext (+18 more)
 
 ### Community 123 - "kolamGeometry.ts"
 Cohesion: 0.32
@@ -827,16 +807,16 @@ Cohesion: 0.22
 Nodes (8): 1. Creative Direction: Option A (Live Per-Page Hero System), 2. 3D Canvas Architecture: Option A (Per-Page Independent Canvases), 3. Color Token System (DTCG 3-Tier OKLCH), 4. Anti-Roblox 3D Lighting & Materials Mandate, Architectural Decision Record (ADR 001), Authoritative Decisions (Phase 0), Context & Problem Statement, Resolution of Creative Direction & 3D Canvas Architecture
 
 ### Community 127 - "PART A — PRODUCT REQUIREMENTS"
-Cohesion: 0.04
-Nodes (47): 0. Executive summary, 10. Scene budget summary, 11. Delivery plan and gates, 12. QA checklist, 13. Risks and mitigations, 14. Open questions, 1. Goals, non-goals, success criteria, 2. Review of the submitted directive — what stays, what must change (+39 more)
+Cohesion: 0.06
+Nodes (34): 0. Executive summary, 10. Scene budget summary, 11. Delivery plan and gates, 12. QA checklist, 13. Risks and mitigations, 14. Open questions, 1. Goals, non-goals, success criteria, 2. Review of the submitted directive — what stays, what must change (+26 more)
 
-### Community 128 - "SideKolam.tsx"
+### Community 128 - "timeline.test.mjs"
 Cohesion: 0.36
-Nodes (7): ApprovedDesign, KOLAM_L_DESIGN, KOLAM_R_DESIGN, SideKolamProps, SideKolamsGroup(), TileType, heroDirectorState
+Nodes (6): createMockGuardedTriggerState(), setProgress(), setVelocity(), trigger(), ERA_RANGE, PROP_TWEENS
 
-### Community 129 - "getPuzzleNumber"
-Cohesion: 0.31
-Nodes (8): metadata, PaadalKandupidiPage(), HeardleGame(), UNLOCK_SECONDS, getDailyPaadal(), PAADAL_TRACKS, PaadalTrack, getPuzzleNumber()
+### Community 129 - "HeardleGame.tsx"
+Cohesion: 0.33
+Nodes (7): metadata, PaadalKandupidiPage(), HeardleGame(), UNLOCK_SECONDS, getDailyPaadal(), PAADAL_TRACKS, PaadalTrack
 
 ### Community 130 - "GamesHeroCanvas.tsx"
 Cohesion: 0.18
@@ -851,12 +831,12 @@ Cohesion: 0.25
 Nodes (7): Architecture Overview, Flagship Event Theming Engine & Seasonal Swap Protocol, Seasonal Color Palettes Reference, Step 1: Add High-Contrast Silhouette Asset, Step 2: Update `config/upcomingEvent.ts`, Step 3: Verify & Deploy, The Effortless Seasonal Swap Protocol
 
 ### Community 133 - "Master Product Requirements Document & Technical Architecture Ground Truth"
-Cohesion: 0.22
-Nodes (9): 10. Performance Budgets, Core Web Vitals & Draw Call Limits, 11. Accessibility (a11y) & WCAG 2.1 AA Compliance Architecture, 12. Privacy, Student Data Protection & Media Rights Compliance, 13. Operational Runbook, Developer CLI & Automated Test Harness, 14. Repository Architecture & Structural Map, 7.1 Grapheme Cluster Integrity Protocol, 7.2 Typography Tokens & Loading Strategy, 7. Tamil Text Engineering & Typography System (+1 more)
+Cohesion: 0.11
+Nodes (18): 10. Performance Budgets, Core Web Vitals & Draw Call Limits, 11. Accessibility (a11y) & WCAG 2.1 AA Compliance Architecture, 12. Privacy, Student Data Protection & Media Rights Compliance, 13. Operational Runbook, Developer CLI & Automated Test Harness, 14. Repository Architecture & Structural Map, 4.1 Digital Kolam Weaving & Parabolic Peel Vertex Shader, 4.2 Leo Concert Arena Instancing & Crowd Harmonic Bounce, 4.3 12-TET Mathematical Fret Spacing & 6-String Physics (+10 more)
 
 ### Community 134 - "GlobalCanvas.tsx"
 Cohesion: 0.07
-Nodes (31): Deferred work, Delivered, Guide Hero v3 — Phase 0B checkpoint, Important findings, Locked decisions, Required decision before Phase 1, Verification, Frame evidence (+23 more)
+Nodes (38): 4.1 One callback, explicit order, 4.2 R3F on the same clock, 4.3 Frame governor, 4.4 Scroll and route behaviour, 4. Phase 2 — The master ticker, Deferred work, Delivered, Guide Hero v3 — Phase 0B checkpoint (+30 more)
 
 ### Community 135 - "contracts.ts"
 Cohesion: 0.14
@@ -883,12 +863,12 @@ Cohesion: 0.33
 Nodes (5): Reproducible AI & Machine Learning Engineering Trajectory, Step 1: Environment Integrity, Step 2: Dummy Data Verification, Step 3: Metrics Dashboard, Workflow: /ml-experiment
 
 ### Community 141 - "SolluWordle.tsx"
-Cohesion: 0.19
-Nodes (18): SolluWordle(), SolluWordleProps, TileStatus, VICTORY_APPRAISALS, ThodarpuConnections(), SolluEdition, TANG_ENGLISH_VALID_DICTIONARY, getArcadeStorage() (+10 more)
+Cohesion: 0.25
+Nodes (11): SolluWordleProps, TileStatus, VICTORY_APPRAISALS, SolluEdition, SolluStats, extractTamilText(), getTamilVoice(), isSpeechSupported() (+3 more)
 
 ### Community 142 - "PART A: PRODUCT REQUIREMENTS"
-Cohesion: 0.05
-Nodes (40): 0. Why this document exists, 10.1 Feel, 10.2 Parameter table (all live-tunable in the lab), 10.3 Composition rules (normative, tune parameters to hit them), 10.4 Kural fit, 10. Motion quality rules and composition targets, 11. Fallbacks, 12.1 Unit tests on `flowMath.ts` / `pathBuilder.ts` (+32 more)
+Cohesion: 0.04
+Nodes (48): 0. Why this document exists, 10.1 Feel, 10.2 Parameter table (all live-tunable in the lab), 10.3 Composition rules (normative, tune parameters to hit them), 10.4 Kural fit, 10. Motion quality rules and composition targets, 11. Fallbacks, 12.1 Unit tests on `flowMath.ts` / `pathBuilder.ts` (+40 more)
 
 ### Community 143 - "projectionMath.ts"
 Cohesion: 0.12
@@ -907,16 +887,16 @@ Cohesion: 0.22
 Nodes (8): Renovated Post-Hero Content Specifications, Zone 1: Section Header (`CourtyardHeader`), Zone 2: Central River Timeline (`FlowingRiverTimeline`), Zone 3: Campus Collaborators & Partners Grid, Zone 4: Inter-Page Route Gateway (`OrganicRouteGateway`), FlowingRiverTimeline(), FlowingRiverTimelineProps, TimelineMilestone
 
 ### Community 147 - "4. Page-by-Page Content Renovation Wireframe Specs"
-Cohesion: 0.11
-Nodes (19): 4. Page-by-Page Content Renovation Wireframe Specs, Frozen Hero Context, Frozen Hero Context, Frozen Hero Context, Page 1: About & Mission (`/about`), Page 5: Student Guide & FAQ (`/guide`), Page 6: Join & Student Onboarding (`/join`), Page 7: Initiatives & Campus Hubs (`/initiatives`) (+11 more)
+Cohesion: 0.25
+Nodes (8): 4. Page-by-Page Content Renovation Wireframe Specs, Frozen Hero Context, Frozen Hero Context, Page 1: About & Mission (`/about`), Page 6: Join & Student Onboarding (`/join`), Renovated Post-Hero Content Specifications, Zone 1: The Courtyard Guestbook Form, Zone 2: Direct Social Circles Grid
 
 ### Community 148 - "Join Hero — "The Morning Campus" (`/join`)"
 Cohesion: 0.33
 Nodes (5): Join Hero — "The Morning Campus" (`/join`), String 1: "வாங்க நண்பா", String 2: "அனைத்தும் நலம்" / "ALL IS WELL", String 3: "ஓஹியோ தமிழ் சங்கம்", Tamil Typography and Cultural Strings Audit
 
 ### Community 149 - "framer-motion"
-Cohesion: 0.06
-Nodes (29): framer-motion, GlowingKolamField(), ParallaxScatterProps, PRINT_PROFILES, AazhamPressureGaugeProps, CornerUtilityDrawer(), CornerUtilityDrawerProps, CourtyardPhotoCardProps (+21 more)
+Cohesion: 0.05
+Nodes (49): framer-motion, CircularTextProps, DynamicKolamHero(), emptySubscribe(), Point, EditorialPhotoCarousel(), EventPhotoVault(), EventPhotoVaultProps (+41 more)
 
 ### Community 150 - "createWasm"
 Cohesion: 0.22
@@ -924,7 +904,7 @@ Nodes (10): addOnInit(), addRunDependency(), createWasm(), receiveInstance(), re
 
 ### Community 151 - "GamesHub.tsx"
 Cohesion: 0.21
-Nodes (17): AazhamThumbnail(), FlagshipGameCard(), FlagshipGameCardProps, GamesHub(), SolluThumbnail(), ThodarpuThumbnail(), BIWEEKLY_EDITIONS_LIST, DEFAULT_STORAGE (+9 more)
+Nodes (22): AazhamThumbnail(), FlagshipGameCard(), GamesHub(), SolluThumbnail(), SolluWordle(), ThodarpuConnections(), ThodarpuThumbnail(), BIWEEKLY_EDITIONS_LIST (+14 more)
 
 ### Community 152 - "**PRD — Games Page v1.1 · The Sangam Arcade & Beach Blast Sequence**"
 Cohesion: 0.13
@@ -934,57 +914,57 @@ Nodes (14): **Curves**, **Defect log: v1 versus v1.1**, **Document control and w
 Cohesion: 0.24
 Nodes (9): ArasigalPage(), metadata, ArasigalGame(), CellMark, applyArasigalIsometry(), ARASIGAL_PUZZLES, ARASIGAL_REGION_COLORS, ArasigalPuzzle (+1 more)
 
-### Community 154 - "designSearch.ts"
-Cohesion: 0.24
-Nodes (14): buildContactSheetSvg(), indexToConfig(), renderCandidateSvg(), runDesignSearch(), TILES, solveAlternatingWeave(), SideKolam(), expandFundamentalDomain() (+6 more)
+### Community 154 - "7. Dynamic "Most Asked" board system"
+Cohesion: 0.29
+Nodes (7): 7.1 Behaviour, 7.2 What counts as an engagement, 7.3 Data and API (use the project's existing datastore if any; otherwise Upstash Redis / Vercel KV or Supabase), 7.4 Abuse and privacy, 7.5 Content requirements, 7.6 Trigger logic (robust to deep links, refresh, and scroll-back), 7. Dynamic "Most Asked" board system
 
 ### Community 155 - "service.ts"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (15): dynamic, isLikelyBot(), POST(), runtime, dynamic, GET(), runtime, createDailyVisitorHash() (+7 more)
 
-### Community 156 - "blueprintProps.ts"
-Cohesion: 0.14
-Nodes (16): buildProps(), E, GROUP, LOCAL, ONE, place(), Placement, PROP_LAYOUT (+8 more)
+### Community 156 - "CampusGate.tsx"
+Cohesion: 0.57
+Nodes (5): CampusGate(), CampusGateProps, createBrickTexture(), createIronBumpTexture(), createStoneBumpTexture()
 
 ### Community 158 - "home/lab/page.tsx"
-Cohesion: 0.20
-Nodes (22): HomeLabPage(), LabConveyorController(), StrandVisualData, PeelAndFlowKolamMesh(), PowderKolam(), TubeKolam(), STRAND_COUNT, getAct3Start() (+14 more)
+Cohesion: 0.13
+Nodes (41): HomeLabPage(), LabConveyorController(), StrandVisualData, TubeKolam(), calcCameraAlignedFrame(), calcPeelLift(), calcStrandFeed(), calcWreathLaneLength() (+33 more)
 
 ### Community 159 - "Authentic Side Kolams Architectural Review & Verification"
 Cohesion: 0.40
 Nodes (4): 1. Mathematical & Topological Ground Truth, 2. Geometry Engine Implementation, 3. Verification & Test Evidence, Authentic Side Kolams Architectural Review & Verification
 
-### Community 160 - "heroes/README.md"
+### Community 160 - "PRD — Board Hero: "Chola Darbar Corridor" (Imperial Assembly)"
+Cohesion: 0.15
+Nodes (13): 1.1 The Problem with Conventional Board Directories, 1.2 The Solution: The Chola Darbar, 1. Creative Intent & Philosophical Genesis, 2.1 The *Ponniyin Selvan* Homage, 2.2 The Imperial Chola Royal Crown (*Karanda Makuta* — கரண்ட மகுடம்), 2. Cinematic Connections & Literary Homage, 3.1 Procedural Cloth Wave Shader (`TapestryPortrait.tsx`), 3.2 Floating Agal Vilakku Flame Physics (`OilLamp.tsx`) (+5 more)
+
+### Community 161 - "3. Creative direction"
+Cohesion: 0.33
+Nodes (6): 3.1 Pitch, 3.2 Mood and grade, 3.3 Palette, 3.4 Lens and camera language, 3.5 Staging (the shot, spatially), 3. Creative direction
+
+### Community 162 - "2. Global Design Foundations & Token Architecture"
+Cohesion: 0.33
+Nodes (6): 2.1 Perceptually Uniform OKLCH Color Palette, 2.2 Content Page Surface Hierarchy (The Atmosphere Tokens), 2.3 Strict Typography Stack & Sizing Scales, 2.4 Banned Anti-Patterns ("Anti-Slop" Checklist for Figma), 2. Global Design Foundations & Token Architecture, Tamil Typography Commandments
+
+### Community 163 - "heroes/README.md"
 Cohesion: 0.08
-Nodes (21): 1.1 The Problem with Conventional Board Directories, 1.2 The Solution: The Chola Darbar, 1. Creative Intent & Philosophical Genesis, 2.1 The *Ponniyin Selvan* Homage, 2.2 The Imperial Chola Royal Crown (*Karanda Makuta* — கரண்ட மகுடம்), 2. Cinematic Connections & Literary Homage, 3.1 Procedural Cloth Wave Shader (`TapestryPortrait.tsx`), 3.2 Floating Agal Vilakku Flame Physics (`OilLamp.tsx`) (+13 more)
-
-### Community 161 - "ref_node_fs"
-Cohesion: 0.12
-Nodes (11): OUT_DIR_DESKTOP, OUT_DIR_MOBILE, ROUTES, BROWN_HEXES, fileGroups, hits, regex, scanDir() (+3 more)
-
-### Community 162 - "chatEngine.ts"
-Cohesion: 0.23
-Nodes (11): dynamic, ipHits, isRateLimited(), POST(), BASELINE_KNOWLEDGE, KnowledgeItem, answerQuestion(), ChatMessage (+3 more)
-
-### Community 163 - "PRD — Join Hero: "The Morning Campus Courtyard Gates & Leaf Drift""
-Cohesion: 0.14
-Nodes (13): 1.1 The Anxiety of Arriving on Campus, 1.2 The Solution: The Open Morning Gates, 1. Creative Intent & Emotional Architecture, 2.1 The Buckeye & Madurai Jasmine Confluence (`LeafDrift.tsx`), 2.2 Collegiate Cinematic Nostalgia, 2. Cultural Metaphor & Cinematic Homage, 3.1 Procedural Hinge Kinematics (`CampusGate.tsx`), 3.2 Dual-Texture Atlas Leaf Shader (`LeafDrift.tsx`) (+5 more)
+Nodes (22): PART B — PASTE-READY AGENT DIRECTIVE (replaces the original), PRD — Guide Hero v3: "The Station Sequence", Window → Crane → Departure Board (Alaipayuthey-inspired cinematic expansion), PART B: PASTE-READY AGENT DIRECTIVE, PRD — Home Hero: "Peel & Flow" (Top-Only Split → Flowing Wreath), 1.1 The Anxiety of Arriving on Campus, 1.2 The Solution: The Open Morning Gates, 1. Creative Intent & Emotional Architecture (+14 more)
 
 ### Community 164 - "3. Detailed Page Intent & Narrative Architecture"
-Cohesion: 0.22
-Nodes (9): 3.1 Home (`/`): The Digital Kolam & Thirukkural Genesis, 3.2 Events (`/events`): The Leo Factory Concert Arena, 3.3 About (`/about`): The 5-Tala Gopuram Z-Scroll, 3.4 Board (`/board`): The Ponniyin Selvan Chola Darbar Corridor, 3.5 Gallery (`/gallery`): The Vaaranam Aayiram 24-Fret Acoustic Highway, 3.6 Guide (`/guide`): The Alaipayuthey Blue Hour Railway Station, 3.7 Suggestions (`/suggestions`): The Kaththi War Room & Ohio Stadium 3D Blueprint, 3.8 Join (`/join`): The Morning Campus Courtyard Gates & Leaf Drift (+1 more)
+Cohesion: 0.10
+Nodes (21): 1. Executive Philosophy: Why Tamil Cinema & Literature Anchor Our Campus Identity, 2. Master Hero Subsystem Matrix, 3.1 Home (`/`): The Digital Kolam & Thirukkural Genesis, 3.2 Events (`/events`): The Leo Factory Concert Arena, 3.3 About (`/about`): The 5-Tala Gopuram Z-Scroll, 3.4 Board (`/board`): The Ponniyin Selvan Chola Darbar Corridor, 3.5 Gallery (`/gallery`): The Vaaranam Aayiram 24-Fret Acoustic Highway, 3.6 Guide (`/guide`): The Alaipayuthey Blue Hour Railway Station (+13 more)
 
 ### Community 165 - "2. Exhaustive Route Specifications & Cinematic Easter Eggs"
 Cohesion: 0.15
 Nodes (13): 2.10 `/initiatives` — Campus Hubs, Cultural Pillars & Art Forms, 2.11 `/links` — Native High-Performance Linktree Replacement, 2.12 `/privacy` — Zero-Cookie Anonymous FAQ Engagement Policy, 2.13 Global Overlays & Modals, 2.1 `/` — Home (முகப்பு): Digital Kolam Conveyor & Thirukkural Genesis, 2.2 `/events` — Events (நிகழ்வுகள்): The Leo Concert Arena Gen 3, 2.3 `/about` — About (அறிமுகம்): 5-Tala Gopuram Z-Scroll Fly-Through, 2.4 `/board` — Board (அவை): Ponniyin Selvan Chola Darbar Corridor (+5 more)
 
-### Community 166 - "Tamil Sangam OSU — shared agent guidance"
-Cohesion: 0.40
-Nodes (5): Evidence and completion, Styling authority and reuse, Tamil, accessibility, and motion, Tamil Sangam OSU — shared agent guidance, Working agreement
+### Community 166 - "Renovated Post-Hero Content Specifications"
+Cohesion: 0.33
+Nodes (6): Frozen Hero Context, Page 5: Student Guide & FAQ (`/guide`), Renovated Post-Hero Content Specifications, Zone 1: Real-time Search & Filter Links, Zone 2: Open Book / Ola-chuvadi Q&A Accordion, Zone 3: "Still Got Questions?" Help Hub
 
-### Community 167 - "rateLimit.ts"
-Cohesion: 0.43
-Nodes (5): checkRateLimit(), MAX_REQUESTS, RATE_LIMIT_WINDOW, rateLimitMap, runRateLimitUnitTests()
+### Community 167 - "games/opengraph-image.tsx"
+Cohesion: 0.53
+Nodes (3): alt, contentType, size
 
 ### Community 168 - "ScrollExpand.tsx"
 Cohesion: 0.70
@@ -998,13 +978,13 @@ Nodes (4): CLUB_ACTIVITIES, CLUB_PURPOSE, GovernanceRule, MEMBERSHIP_GOVERNANCE
 Cohesion: 0.40
 Nodes (3): CONSONANT_MAP, VOWEL_DEPENDENT_SIGNS, VOWEL_INDEPENDENT
 
-### Community 171 - "GameShell"
-Cohesion: 0.24
-Nodes (10): GameDrawer(), GameDrawerProps, GameShell(), GameShellProps, HowToPlayModal(), HowToPlayModalProps, copyToClipboard(), ShareCardPayload (+2 more)
+### Community 171 - "CrowdInstancedSimulation.tsx"
+Cohesion: 0.47
+Nodes (5): crowdCache, CrowdInstancedSimulation(), CrowdInstancedSimulationProps, generateCrowdSimulationData(), getCrowdSimulationData()
 
-### Community 172 - "KolamKnotCurve"
-Cohesion: 0.12
-Nodes (14): 1.1 The Risk of Academic Dryness, 1.2 The Solution: The Gopuram Ascent, 1. Creative Intent & Philosophical Architecture, 2.1 Classical Sangam Literature (*Puranaanooru* 192), 2.2 The 5 Sacred Talas (Tiers) Sequence, 2. Cinematic & Literary Anchors, 3.1 The Brahma Mudi Parametric Knot, 3.2 High-Fidelity Geometry Specifications (+6 more)
+### Community 172 - "PRD — About Hero: "The 5-Tala Gopuram Z-Scroll Fly-Through""
+Cohesion: 0.15
+Nodes (12): 1.1 The Risk of Academic Dryness, 1.2 The Solution: The Gopuram Ascent, 1. Creative Intent & Philosophical Architecture, 2.1 Classical Sangam Literature (*Puranaanooru* 192), 2.2 The 5 Sacred Talas (Tiers) Sequence, 2. Cinematic & Literary Anchors, 3.1 The Brahma Mudi Parametric Knot, 3.2 High-Fidelity Geometry Specifications (+4 more)
 
 ### Community 173 - "PRD — Event Dossier: "The Sunlit Randomized Dossier & ReactBits Kinematics""
 Cohesion: 0.15
@@ -1015,28 +995,28 @@ Cohesion: 0.18
 Nodes (13): GuideClientProps, BoardContentItem, GuideHeroProps, DEFAULT_BOARD_ITEM, GuideSource, GuideStoreState, initialPopularRanking, useGuideStore (+5 more)
 
 ### Community 175 - "cells.tsx"
-Cohesion: 0.21
-Nodes (10): charToGlyph(), makeAtlas(), createCellGeometry(), createCellMaterial(), CellsProps, FlapCells(), MAX_CELLS, Window (+2 more)
+Cohesion: 0.15
+Nodes (13): cachedAtlasCanvas, charToGlyph(), GLYPH_MAP, GLYPHS, makeAtlas(), createCellGeometry(), createCellMaterial(), CellsProps (+5 more)
 
 ### Community 176 - "PRD — Events Hero: "The Leo Concert Arena Gen 3""
 Cohesion: 0.15
 Nodes (12): 1.1 The Stagnation of Event Calendars, 1.2 The Solution: The Theatrical Arena, 1. Creative Intent & Thematic Architecture, 2.1 The *Leo* (2023) Factory Sequence, 2. Cinematic Homage & Film Easter Eggs, 3.1 128 BPM Harmonic Vertex Shader (`JumpingCrowdSilhouettes.tsx`), 3.2 Stochastic Phone Torch Twinkle (`PhoneTorches.tsx`), 3. Kinematic Architecture & Scroll Progression (+4 more)
 
-### Community 177 - "blueprintLines.ts"
-Cohesion: 0.18
-Nodes (12): createLineGeometries(), createLineMaterial(), Item, LINE_KIND, LineBatch, LineKind, LinePalette, LinePriority (+4 more)
+### Community 177 - "Page 7: Initiatives & Campus Hubs (`/initiatives`)"
+Cohesion: 0.40
+Nodes (5): Page 7: Initiatives & Campus Hubs (`/initiatives`), Renovated Content Specifications, Visual Atmosphere, Zone 1: The Three Cultural Pillars Selector Tabs, Zone 2: Active Pillar Deep-Dive Showcase
 
-### Community 178 - "timeline.ts"
-Cohesion: 0.24
-Nodes (8): assertInEra(), buildMasterTimeline(), createGuardedTrigger(), Era, ERA_RANGE, lastEventTimestamps, PROP_TWEENS, TweenSpec
+### Community 178 - "props/types.ts"
+Cohesion: 0.15
+Nodes (16): getDefaultContactOrigin(), GoldDustBurst(), GoldDustBurstProps, seededRandom(), HeroRefs, PropHandle, registerDustBurstHandler(), unregisterDustBurstHandler() (+8 more)
 
-### Community 179 - "stringMath.ts"
-Cohesion: 0.19
-Nodes (6): StringEnergyModel, GUITAR_STRINGS, GuitarStringSpec, smoothstep(), StringPhysicsState, stringY()
+### Community 179 - "strings/Strings.tsx"
+Cohesion: 0.12
+Nodes (16): recordStringPluck(), registerPluckHandlers(), StringEnergyModel, AnamorphicStreakShader, createKajiyaKayStringMaterial(), SingleStringUniforms, StringFragmentShader, StringVertexShader (+8 more)
 
-### Community 180 - "useRenderMode.ts"
-Cohesion: 0.09
-Nodes (22): Commands (Git Bash; the project root must be passed as a Windows path), Hero art pass: working guide, Infrastructure you must use, Rules, The goal, What to return, Workflow, EventsGen3Canvas() (+14 more)
+### Community 180 - "EventsGen3Canvas.tsx"
+Cohesion: 0.36
+Nodes (4): EventsGen3Canvas(), EventsHeroPoster(), EventsHeroView, ShellErrorBoundary
 
 ### Community 181 - "Basis Universal GPU Texture Compression"
 Cohesion: 0.50
@@ -1054,33 +1034,29 @@ Nodes (4): ensureString(), intArrayFromString(), lengthBytesUTF8(), stringToUTF8
 Cohesion: 0.22
 Nodes (9): 🎨 Design Engineering Ground Truth, Development Server, ⚡ Getting Started, Installation, 📄 License & Student Organization, Prerequisites, 🧭 Repository Structure, Verification & Testing (+1 more)
 
-### Community 185 - "Vc"
-Cohesion: 0.24
-Nodes (15): Ba(), Ca(), Eg(), fh(), ic(), jc(), nb(), Nc() (+7 more)
+### Community 185 - "la"
+Cohesion: 0.13
+Nodes (28): Ba(), Be(), Ca(), Eb(), Eg(), fh(), Hc(), ic() (+20 more)
 
 ### Community 186 - "JumpingCrowdSilhouettes.tsx"
 Cohesion: 0.29
 Nodes (12): buildInstancedAttributes(), createCrowdMaterial(), createOrganicDuoTexture(), createOrganicSoloTexture(), createOrganicTrioTexture(), crowdUniforms, drawHumanCheeringSilhouette(), generateCuratedCrowdData() (+4 more)
 
-### Community 187 - "GopuramZScroll.tsx"
-Cohesion: 0.29
-Nodes (10): chapterCopyState(), emptySubscribe(), GopuramCanvas, GopuramScene(), GopuramZScroll(), RingModalCard(), STAGE_RANGES, StaticSpread() (+2 more)
+### Community 187 - "HeroToContentBridge.tsx"
+Cohesion: 0.40
+Nodes (3): HeroBridgeTheme, HeroToContentBridgeProps, THEME_SURFACE_MAP
 
 ### Community 188 - "AGENTS.md"
 Cohesion: 0.11
-Nodes (11): Autonomous Review Protocol, Execution Order, Deep Debug Protocol, Execution Order, Execution Order, ML Experiment Protocol, This is NOT the Next.js you know, 📂 Documentation Directory Map (+3 more)
-
-### Community 189 - "EventsSceneCanvas.tsx"
-Cohesion: 0.21
-Nodes (10): EventsSceneCanvas(), getIsMobileSnapshot(), SceneContent(), SceneContentProps, subscribeResize(), WebGLCanvasErrorBoundary, FinaleFlare(), Lighting() (+2 more)
+Nodes (14): Evidence and completion, Styling authority and reuse, Tamil, accessibility, and motion, Tamil Sangam OSU — shared agent guidance, This is NOT the Next.js you know, Working agreement, 📂 Documentation Directory Map, 🧭 Key Entry Points (+6 more)
 
 ### Community 190 - "kolamPaths.ts"
 Cohesion: 0.15
 Nodes (11): KOLAM_CORNER_BL, KOLAM_CORNER_BR, KOLAM_CORNER_TL, KOLAM_CORNER_TR, KOLAM_RIVER_BRAID_PATH, KOLAM_RIVER_PATH, KOLAM_RIVER_VIEWBOX, PULLI_DOTS_3X3 (+3 more)
 
 ### Community 192 - "15. Philosophical Intent, Literary Genesis & Media Artifacts"
-Cohesion: 0.40
-Nodes (5): 15.1 The Threshold Art & Thirukkural Genesis, 15.2 Content Integration: The Courtyard Unmasking, 15.3 Hero Media Artifacts, 15. Philosophical Intent, Literary Genesis & Media Artifacts, PART B: PASTE-READY AGENT DIRECTIVE
+Cohesion: 0.50
+Nodes (4): 15.1 The Threshold Art & Thirukkural Genesis, 15.2 Content Integration: The Courtyard Unmasking, 15.3 Hero Media Artifacts, 15. Philosophical Intent, Literary Genesis & Media Artifacts
 
 ### Community 194 - "Google Calendar Integration & Officer Guide"
 Cohesion: 0.17
@@ -1102,17 +1078,13 @@ Nodes (7): metadata, PadamKandupidiPage(), FramedGame(), getDailyPadam(), MovieC
 Cohesion: 0.27
 Nodes (9): metadata, SolVettaiPage(), StrandsGame(), getDailyStrands(), STRANDS_PUZZLES, StrandsPuzzle, StrandsWord, saveArcadeState() (+1 more)
 
-### Community 199 - "ThodarbuGame.tsx"
-Cohesion: 0.33
-Nodes (7): metadata, ThodarbuPage(), ThodarbuGame(), getThodarbuPuzzle(), THODARBU_PUZZLES, ThodarbuPuzzle, matchesTanglishFuzzy()
+### Community 199 - "getPuzzleNumber"
+Cohesion: 0.31
+Nodes (8): metadata, ThodarbuPage(), ThodarbuGame(), getThodarbuPuzzle(), THODARBU_PUZZLES, ThodarbuPuzzle, getPuzzleNumber(), matchesTanglishFuzzy()
 
 ### Community 208 - "Games hybrid cinematic implementation evidence"
 Cohesion: 0.12
 Nodes (13): Baseline, Current candidate and verification, Current checklist mapping, Games hybrid cinematic implementation evidence, Historical work-package snapshot (superseded by current summary), Implementation evidence, Release gates still requiring evidence (current revision), Subsequent steering: fixed camera and smoother playback (+5 more)
-
-### Community 209 - "games-hero.spec.ts"
-Cohesion: 0.24
-Nodes (5): createSvgScene(), run(), HeroState, setProgress(), showProgress()
 
 ### Community 210 - "EnPuthirGame.tsx"
 Cohesion: 0.26
@@ -1122,13 +1094,9 @@ Nodes (10): EnPuthirPage(), metadata, EnPuthirGame(), TileEval, evaluateArithmet
 Cohesion: 0.24
 Nodes (7): convertFile(), __dirname, EXTENSIONS, INPUT_DIRS, main(), ROOT, walk()
 
-### Community 212 - "buildOhioStadiumLines"
-Cohesion: 0.22
-Nodes (11): buildOhioStadiumLines(), addBoxLines(), addLine(), boxSolid(), drawArch(), horseshoeStrip(), quad(), horseshoePath() (+3 more)
-
 ### Community 213 - "@playwright/test"
 Cohesion: 0.10
-Nodes (6): @playwright/test, OUT_DIR_DESKTOP, OUT_DIR_MOBILE, ROUTES, ROUTES, ROUTES
+Nodes (6): @playwright/test, ROUTES, ROUTES, HeroState, setProgress(), showProgress()
 
 ### Community 214 - "postRun"
 Cohesion: 0.29
@@ -1142,41 +1110,29 @@ Nodes (4): Creative Commons CC0 1.0 Universal, Statement of Purpose, Games hybri
 Cohesion: 0.22
 Nodes (8): 1. Executive Summary & Brand Alignment, 2. Token Architecture & Hierarchy, 3. WCAG AA / AAA Accessibility & Contrast Verification, 4. Chromatic Aberration & Display Typography, 5. 3D Scene Lighting, Fog & Shaders, Core Token Mapping, Original Emblem Extraction (k-Means & Peak Saturation Sampling), Tamil Sangam OSU — Official Logo-Derived Color System
 
-### Community 217 - "geometry.ts"
+### Community 219 - "gsap"
 Cohesion: 0.20
-Nodes (10): Look kit: `src/gl/art/` (read the files; they are short and documented), buildStone(), DUMMY, E, M, P, polygonalShaft(), Q (+2 more)
-
-### Community 218 - "make-heritage-lut.mjs"
-Cohesion: 0.27
-Nodes (10): applyHeritageGrade(), clamp(), cube, cubePath, generateHeritageCube(), generateHeritageLUT(), outDir, { png } (+2 more)
-
-### Community 219 - "scrambleTerminal.ts"
-Cohesion: 0.47
-Nodes (5): initTerminalBootScramble(), registerPlugins(), SANGAM_CIPHER_CHARS, ScrambleTerminalOptions, triggerTerminalDecode()
+Nodes (7): gsap, ScrollRevealProps, initTerminalBootScramble(), registerPlugins(), SANGAM_CIPHER_CHARS, ScrambleTerminalOptions, triggerTerminalDecode()
 
 ### Community 220 - "Guide Hero v3: "The Station Sequence" Verification Report"
 Cohesion: 0.25
 Nodes (7): 1. Executive Summary & Mission Status, 2. Defects Eliminated, 3.1 Z-Ordered Window Assembly ($z = -2.4$ to $z = +0.8$), 3.2 Sangam Junction Hall & Crane Rail, 3. Architecture & Subsystem Specification, 4. Live Visual Inspection Keyframes (Verified in DevTools), Guide Hero v3: "The Station Sequence" Verification Report
 
-### Community 221 - "BakedEnvironment"
-Cohesion: 0.19
-Nodes (12): SangamStudioEnvironment(), Board(), CameraFitter(), ChassisProps, createHeaderSignTexture(), GuideChassis(), GuideEnvironment(), GuideEnvironmentProps (+4 more)
+### Community 221 - "Board.tsx"
+Cohesion: 0.09
+Nodes (26): Automated rail evidence, Choreography contract, Delivered, F6 evidence, Gate request, Guide Hero v3 - Phase 3 checkpoint, Verification, 16. Repository reconciliation snapshot (2026-10-05) (+18 more)
 
-### Community 222 - "DirectorHUD.tsx"
-Cohesion: 0.25
-Nodes (13): playToggleTick(), DirectorFooterButton(), DirectorHUD(), isDirectorEnabled(), DirectorState, useDirector(), useDirectorStore, initDirectorKeys() (+5 more)
-
-### Community 223 - "3.2. Inner Workings & Mathematical Implementation"
-Cohesion: 0.20
-Nodes (10): 3.1. Overview & Architectural Intent, 3.2. Inner Workings & Mathematical Implementation, 3.3. Detailed Results & Why Generation 2 Looked Horrible, 3. Generation 2: The 7-Phase Silhouette & Selective Bloom Overhaul, A. Selective Bloom & The Layer-1 Isolation Pipeline (`Lighting.tsx`, `PostFX.tsx`), B. The Hero Silhouette Billboard (`SilhouetteBillboard.tsx`), C. The 3-Tier Depth Crowd Field (`CrowdField.tsx`), D. The Volumetric Sunburst Radial Shader (`VolumetricSunburst.tsx`) (+2 more)
+### Community 222 - "useTier"
+Cohesion: 0.24
+Nodes (14): playToggleTick(), useTier(), DirectorFooterButton(), DirectorHUD(), isDirectorEnabled(), DirectorState, useDirector(), useDirectorStore (+6 more)
 
 ### Community 224 - "OSU Tamil Sangam — Off-Site SEO & Search Engine Authority Checklist"
 Cohesion: 0.25
 Nodes (7): 1. Domain Registration & Vercel Custom Domain Configuration, 2. Webmaster Console Verification & Sitemap Indexation, 3. High-Authority Backlink Acquisition, 4. Brand Name & Entity Consistency, 5. Continuous Content Publishing & Event Recaps, 6. Rich Results & PageSpeed Verification Links, OSU Tamil Sangam — Off-Site SEO & Search Engine Authority Checklist
 
 ### Community 225 - "peelConveyorShader.ts"
-Cohesion: 0.18
-Nodes (11): PathTextureBundle, TUBE_RADIUS_BASE, ConveyorShaderUniforms, createPowderConveyorMaterial(), createPowderSharedUniforms(), createShedGrainGeometry(), HV, PowderConveyor (+3 more)
+Cohesion: 0.25
+Nodes (8): PathTextureBundle, TUBE_RADIUS_BASE, ConveyorShaderUniforms, HV, PowderConveyor, PowderSharedUniforms, PowderUniforms, THRESHOLD_FLOOR_Z
 
 ### Community 226 - "Review Focus"
 Cohesion: 0.20
@@ -1198,25 +1154,21 @@ Nodes (7): BeachLabCanvas(), LabRig(), LabStats, readParams(), Window, BeachLabC
 Cohesion: 0.25
 Nodes (7): 1. The Core Idea, 2. Motion Vocabulary, 3. Home: The Sequence (Desktop; Mobile keeps the order, simplifies effects), 4. Type & Color Rules, 5. Copy Voice & Ban List, Creative Brief: "Emblem Engine", OSU Tamil Sangam — Redesign Ground Truth
 
-### Community 231 - "ref_node_assert"
-Cohesion: 0.07
-Nodes (14): gov, Governor, s, Spring, GUITAR_STRINGS, smoothstep(), stringY(), TestEnergyModel (+6 more)
+### Community 231 - "ref_node_test"
+Cohesion: 0.18
+Nodes (4): GUITAR_STRINGS, smoothstep(), stringY(), TestEnergyModel
 
-### Community 232 - "events.ts"
-Cohesion: 0.10
-Nodes (24): alt, contentType, size, dynamic, GET(), parseEventDate(), EventDossierViewProps, deriveAcademicYear() (+16 more)
-
-### Community 233 - "Navbar.tsx"
+### Community 232 - "PhotoVaultArchive.tsx"
 Cohesion: 0.30
-Nodes (11): Navbar(), NavBilingualItem(), NavBilingualItemProps, NAV_ROUTES, NavRoute, PRIMARY_NAV_ROUTES, SECONDARY_NAV_ROUTES, KOLAM_PATHS (+3 more)
+Nodes (10): deriveAcademicYear(), deriveSemester(), deriveShortStampDate(), getAllPhotoVaults(), getEventThumbnails(), PhotoVaultArchive(), PhotoVaultArchiveProps, PhotoVaultItem (+2 more)
+
+### Community 233 - "useLiteMode"
+Cohesion: 0.07
+Nodes (40): DancePage(), metadata, GlowingKolamField(), DancePerformanceSpace(), DancePerformanceSpaceProps, DANCER_FAQ, DEFAULT_DIWALI_FORM_DIRECT_URL, DEFAULT_DIWALI_FORM_EMBED_URL (+32 more)
 
 ### Community 234 - "director.test.ts"
-Cohesion: 0.11
-Nodes (17): closedState, customWireMat, mesh1, mesh2, meshNoWire, mockButton, mockEditable, mockInput (+9 more)
-
-### Community 235 - "soundEngine.ts"
-Cohesion: 0.27
-Nodes (4): AazhamInputBarProps, MOHANAM_ASCENDING_SCALE, RAGA_MOHANAM_HZ, VAARANAM_6_STRINGS_HZ
+Cohesion: 0.08
+Nodes (29): closedState, customWireMat, mesh1, mesh2, meshNoWire, mockButton, mockEditable, mockInput (+21 more)
 
 ### Community 236 - "Current Roadmap & Completed Epics"
 Cohesion: 0.22
@@ -1238,13 +1190,9 @@ Nodes (6): **Aspect policy**, **Hero 1: reference calibration and camera model**
 Cohesion: 0.33
 Nodes (4): createIco(), curvedBottom, curvedTop, main()
 
-### Community 241 - "2.2. Inner Workings & Mathematical Implementation"
-Cohesion: 0.22
-Nodes (9): 2.1. Overview & Architectural Intent, 2.2. Inner Workings & Mathematical Implementation, 2.3. Detailed Results & Why Generation 1 Failed, 2. Generation 1: The Industrial Cauldron & 8,000 Dancers, A. The Industrial Cauldron & Timber Platform (`DaturaCauldron.tsx`), B. The Extruded SVG Silhouette & Shoulder Joint (`CinematicSilhouette.tsx`), C. The 8,000-Dancer Instanced Simulation (`CrowdInstancedSimulation.tsx`), D. The Lighting Environment & "The God Light" (`ArenaLightingEnvironment.tsx`) (+1 more)
-
 ### Community 242 - "useDisposeOnUnmount"
 Cohesion: 0.05
-Nodes (73): ArenaCrowd(), Arm, createCrowdAtlas(), createCrowdMaterial(), CROWD_POSES, featherCell(), paintFigure(), Pose (+65 more)
+Nodes (82): ArenaCrowd(), Arm, createCrowdAtlas(), createCrowdMaterial(), CROWD_POSES, featherCell(), paintFigure(), Pose (+74 more)
 
 ### Community 243 - "instantiateArrayBuffer"
 Cohesion: 0.40
@@ -1254,17 +1202,9 @@ Nodes (5): abort(), getBinaryPromise(), getBinarySync(), instantiateArrayBuffer(
 Cohesion: 0.14
 Nodes (14): 10. Decisions and stop condition, 1. Product decision and authority, 2. Baseline to preserve, 3. What to extract from v1.1, 4. Experience and timeline contract, 6. Targets and acceptance matrix, 7. Calibration, source safety and release method, 8. Future work packages and owning paths (+6 more)
 
-### Community 245 - "debugState.ts"
-Cohesion: 0.31
-Nodes (7): DebugHUD(), getIsDebugSnapshot(), subscribeLocation(), DebugState, globalRef, Listener, TextureStatus
-
-### Community 246 - "Guide Hero v3 - Phase 3 checkpoint"
-Cohesion: 0.25
-Nodes (7): Automated rail evidence, Choreography contract, Delivered, F6 evidence, Gate request, Guide Hero v3 - Phase 3 checkpoint, Verification
-
-### Community 247 - "The Cinematic Universe of OSU Tamil Sangam"
-Cohesion: 0.29
-Nodes (7): 1. Executive Philosophy: Why Tamil Cinema & Literature Anchor Our Campus Identity, 2. Master Hero Subsystem Matrix, 4. Media Asset Directory Map, 5. Hero Quality Pass (November 2026), 6. Live Interactive Inspection Board, Master Hero Animation Architecture, Cultural PRDs & Movie Easter Eggs Matrix, The Cinematic Universe of OSU Tamil Sangam
+### Community 245 - "DebugHUD.tsx"
+Cohesion: 0.83
+Nodes (3): DebugHUD(), getIsDebugSnapshot(), subscribeLocation()
 
 ### Community 248 - "**Games hub: layout, shared systems, storage, share, audio, analytics**"
 Cohesion: 0.40
@@ -1291,12 +1231,8 @@ Cohesion: 0.40
 Nodes (5): 5.1 Single `<GlobalCanvas>` Singleton & Drei `<View>` Scissoring, 5.2 Dynamic Governor & Frame Budgeting ([`governor.ts`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/src/engine/governor.ts)), 5.3 Three-Tier Hardware Degradation Model, 5.4 State Management & LocalStorage Persistence Schema, 5. Global 3D Engine & Runtime Architecture
 
 ### Community 254 - "email.ts"
-Cohesion: 0.19
-Nodes (15): MembershipRequest, POST(), runtime, GET(), POST(), generateGuestbookConfirmationHtml(), dispatchEmail(), EmailDispatchResult (+7 more)
-
-### Community 258 - "faqStore.ts"
-Cohesion: 0.43
-Nodes (5): SplitFlapLiteHero(), SplitFlapLiteHeroProps, FaqStoreState, truncateToTeaser(), useFaqStore
+Cohesion: 0.11
+Nodes (23): MembershipRequest, POST(), runtime, checkRateLimit(), MAX_REQUESTS, RATE_LIMIT_WINDOW, rateLimitMap, runRateLimitUnitTests() (+15 more)
 
 ### Community 259 - "**Sollu spec**"
 Cohesion: 0.50
@@ -1338,13 +1274,9 @@ Nodes (4): **Hero 2: world layout**, **Lighting, fog and atmosphere**, **Silhoue
 Cohesion: 0.67
 Nodes (3): **Hero 7: master timeline and lens registration contract**, **Master scroll timeline (**p ∈ \[0.00, 1.00\]**)**, **Numeric Lens Registration Contract (**D-05 **&** D-15 **Gate)**
 
-### Community 272 - "LineBatchBuilder"
-Cohesion: 0.48
-Nodes (3): LineBatchBuilder, buildLineBatch(), vellumToWorld()
-
 ### Community 273 - "fsm.ts"
-Cohesion: 0.22
-Nodes (14): scheduleImpact(), cachedAtlasCanvas, GLYPH_MAP, GLYPHS, N, beginStep(), createCellState(), delayFor() (+6 more)
+Cohesion: 0.36
+Nodes (11): scheduleImpact(), N, beginStep(), createCellState(), delayFor(), FLAPPING, hingeAngle(), IDLE (+3 more)
 
 ### Community 274 - "8. Design Tokens & DTCG Three-Tier Architecture"
 Cohesion: 0.40
@@ -1354,45 +1286,25 @@ Nodes (5): 8.1 Primitive Tier (Raw Values), 8.2 Semantic Tier (Intent Mappings),
 Cohesion: 0.60
 Nodes (4): crc32(), makeChunk(), outDir, writePng()
 
-### Community 276 - "Codex workflow for Tamil Sangam OSU"
-Cohesion: 0.33
-Nodes (6): Checks by task, Codex workflow for Tamil Sangam OSU, Common task paths, Context and tool routing, Entry and execution, Where existing behavior lives
+### Community 276 - "codex.md"
+Cohesion: 0.12
+Nodes (12): Autonomous Review Protocol, Execution Order, Deep Debug Protocol, Execution Order, Execution Order, ML Experiment Protocol, Checks by task, Codex workflow for Tamil Sangam OSU (+4 more)
 
 ### Community 277 - "Renovated Post-Hero Content Specifications"
 Cohesion: 0.33
 Nodes (6): Frozen Hero Context, Page 3: Campus Gatherings & Events (`/events` & `/events/[slug]`), Renovated Post-Hero Content Specifications, Zone 1: Year & Category Filter Strip, Zone 2: Flowing River Gatherings List, Zone 3: Single Event Detail Template (`/events/[slug]`)
 
-### Community 278 - "Vaaranam Aayiram Gallery Hero (v2 Architecture & Tuning Guide)"
-Cohesion: 0.33
-Nodes (5): 1. Architectural Overview, 2. Core Tuning Constants (`heroTimeline.ts`), 3. String Physical Modeling (`GuitarString.tsx` & `pluckBus.ts`), 4. Master Scroll Choreography (`getHeroTimelineValues`), Vaaranam Aayiram Gallery Hero (v2 Architecture & Tuning Guide)
-
-### Community 279 - "Workflow 2: Updating the Linktree (`/links` Bio Hub)"
-Cohesion: 0.33
-Nodes (6): 1. Page Implementation File, 2. Featured Upcoming Event Card (Top of Links Stack), 3. Previous Event Photo Vaults Expandable Menu, 4. Action Link Cards Structure & Props, 5. Central Communication & Social Links Single Source of Truth, Workflow 2: Updating the Linktree (`/links` Bio Hub)
-
-### Community 280 - "ParallaxScatter"
-Cohesion: 0.40
-Nodes (5): 3.9 Event Dossier (`/events/[slug]`): The Sunlit Randomized Dossier, 0. Master Subsystem Implementation Matrix, 2.9 `/events/[slug]` — Event Dossier (நிகழ்ச்சி ஆவணம்): Sunlit Randomized Magazine, 3. The Master Cinematic & Pop-Culture Easter Egg Compendium, ParallaxScatter()
-
-### Community 283 - "4. Deep Mathematical, Physics & Shader Engineering"
-Cohesion: 0.40
-Nodes (5): 4.1 Digital Kolam Weaving & Parabolic Peel Vertex Shader, 4.2 Leo Concert Arena Instancing & Crowd Harmonic Bounce, 4.3 12-TET Mathematical Fret Spacing & 6-String Physics, 4.4 Solari Split-Flap Mechanical State Machine, 4. Deep Mathematical, Physics & Shader Engineering
-
 ### Community 284 - "5. Optimization requirements"
-Cohesion: 0.20
-Nodes (10): 5. Optimization requirements, Fire, smoke and debris, Ground interaction, O-2. Improve playback efficiency without undoing the cache fixes, O-3. Add image-based focus and lens-quality review, O-4. Refine the existing hand and eyewear, keeping their placement, O-5. Make the existing offline explosions more legible and detailed, O-6. Recover selected coastal details without rebuilding the set (+2 more)
+Cohesion: 0.18
+Nodes (11): 5. Optimization requirements, Fire, smoke and debris, Ground interaction, O-1. Measure the actual hybrid cost before changing quality, O-2. Improve playback efficiency without undoing the cache fixes, O-3. Add image-based focus and lens-quality review, O-4. Refine the existing hand and eyewear, keeping their placement, O-5. Make the existing offline explosions more legible and detailed (+3 more)
 
 ### Community 285 - "find-all-residual-browns.mjs"
 Cohesion: 0.40
 Nodes (4): files, hits, patterns, walk()
 
-### Community 286 - "HeroGradientTransition.tsx"
-Cohesion: 0.40
-Nodes (4): GRADIENT_CONFIGS, HeroGradientTransition(), HeroGradientTransitionProps, HeroGradientVariant
-
 ### Community 287 - "strumStateMachine.ts"
-Cohesion: 0.18
-Nodes (9): currentStrumState, history, historyPool, pickSpline, PickTransform, StrumFrameState, StrumPhase, triggerStrumSequence() (+1 more)
+Cohesion: 0.15
+Nodes (12): Pick(), currentStrumState, history, historyPool, pickSpline, PickTransform, StrumFrameState, StrumPhase (+4 more)
 
 ### Community 288 - "Page 8: Campus Blueprints & Suggestions (`/suggestions`)"
 Cohesion: 0.40
@@ -1406,10 +1318,6 @@ Nodes (7): Frozen Hero Context, Page 2: Executive Board & Governance (`/board`),
 Cohesion: 0.40
 Nodes (5): 9.1 Direct3D11 Headless Capture Engine ([`scripts/capture-all-heroes.mjs`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/scripts/capture-all-heroes.mjs)), 9.2 Adaptive 256-Color GIF Compiler ([`scripts/compile_gifs.py`](file:///c:/Users/hares/OneDrive/Desktop/CS_Projects/TamilSangamWebsiteOSU/scripts/compile_gifs.py)), 9.3 Live Interactive Content Audit Board, 9.4 Media Asset Archive Matrix, 9. Hardware-Accelerated Capture Pipeline & Visual Inspection Board
 
-### Community 291 - "splitTamilAksharas"
-Cohesion: 0.70
-Nodes (3): getGraphemeCount(), getGraphemes(), splitTamilAksharas()
-
 ### Community 292 - "craftInvokerFunction"
 Cohesion: 0.67
 Nodes (4): craftInvokerFunction(), createJsInvoker(), newFunc(), usesDestructorStack()
@@ -1418,45 +1326,33 @@ Nodes (4): craftInvokerFunction(), createJsInvoker(), newFunc(), usesDestructorS
 Cohesion: 0.50
 Nodes (3): destructor(), getPointee(), RegisteredPointer_fromWireType()
 
-### Community 295 - "gsap"
-Cohesion: 0.18
-Nodes (8): gsap, ScrollRevealProps, clamp(), DEFAULT_ITEMS, DepthCarousel(), DepthCarouselItem, DepthCarouselProps, normalizeItem()
-
-### Community 296 - "6. Sensory Layer: Cinematic Color Grading & Diegetic Audio"
-Cohesion: 0.50
-Nodes (4): 6.1 DaVinci Resolve AGX Tone Mapping & 33³ Compacted LUT, 6.2 Diegetic Web Audio Synthesis Engine, 6.3 Backend Services, Server Actions & Storage Architecture, 6. Sensory Layer: Cinematic Color Grading & Diegetic Audio
-
-### Community 297 - "Component-Scoped AGENTS.md — Design System Primitives & Cultural Components"
-Cohesion: 0.50
-Nodes (4): 1. Protected Primitives, 2. Token Discipline, 3. Strict Semantic HTML, Component-Scoped AGENTS.md — Design System Primitives & Cultural Components
+### Community 295 - "DepthCarousel.tsx"
+Cohesion: 0.38
+Nodes (6): clamp(), DEFAULT_ITEMS, DepthCarousel(), DepthCarouselItem, DepthCarouselProps, normalizeItem()
 
 ### Community 298 - "IvyField.tsx"
 Cohesion: 0.67
 Nodes (3): IvyClusterProps, IvyField(), PillarIvy()
 
-### Community 299 - "RenderMode"
-Cohesion: 0.67
-Nodes (3): SceneProps, RenderMode, BlueprintSceneGLProps
-
 ## Knowledge Gaps
 - **14 isolated node(s):** `npx`, `npx`, `@gsap/react`, `@tailwindcss/postcss`, `@types/canvas-confetti` (+9 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2246 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2254 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `useAudio`, `JoinHeroCanvas.tsx`, `createHeroKineticsTracker`, `mergeParts`, `Eyebrow`, `EventsArenaCanvas.tsx`, `useLocale`, `fretMath.ts`, `Rose.tsx`, `events-gen2/CameraRig.tsx`, `LinksClient.tsx`, `@react-three/fiber`, `Gizmos.tsx`, `GopuramArtScene.tsx`, `CrowdField.tsx`, `CommandPalette.tsx`, `latheProfile`, `registry.ts`, `BlueprintScene3D.tsx`, `AazhamGame.tsx`, `QuordleGame.tsx`, `BlueprintSceneGL.tsx`, `beachWorldBuild.ts`, `SplitFlapBoard.tsx`, `package.json`, `sounds.ts`, `GamesFocusScene.tsx`, `StationSet.tsx`, `isHeroCinematicEnabled`, `SmoothScroll.tsx`, `DitherVeil.tsx`, `DigitalKolamHero.tsx`, `gamesData.ts`, `ArcadeGameCard.tsx`, `useGradeLut.ts`, `BoardView.tsx`, `CorridorTreadmill.tsx`, `StationScene.tsx`, `Scene.tsx`, `lucide-react`, `seed.ts`, `suggestion.ts`, `SceneView.tsx`, `BlastLab.tsx`, `storage.ts`, `masterTick.ts`, `LeoFactoryEnvironment.tsx`, `Games hybrid optimization evidence`, `getDailyGameRecord`, `WorldleGame.tsx`, `KolamIcons.tsx`, `wireframe.ts`, `Providers.tsx`, `next`, `GuideClient.tsx`, `three`, `generateShareCard`, `TransitionProvider.tsx`, `SideKolam.tsx`, `getPuzzleNumber`, `GamesHeroCanvas.tsx`, `GlobalCanvas.tsx`, `SafeComponentBoundary.tsx`, `SolluWordle.tsx`, `Renovated Post-Hero Content Specifications`, `framer-motion`, `GamesHub.tsx`, `ArasigalGame.tsx`, `home/lab/page.tsx`, `ScrollExpand.tsx`, `GameShell`, `guideStore.ts`, `cells.tsx`, `useRenderMode.ts`, `JumpingCrowdSilhouettes.tsx`, `GopuramZScroll.tsx`, `EventsSceneCanvas.tsx`, `FramedGame.tsx`, `updateDailyGameRecord`, `ThodarbuGame.tsx`, `EnPuthirGame.tsx`, `BakedEnvironment`, `DirectorHUD.tsx`, `BeachLabCanvas.tsx`, `events.ts`, `Navbar.tsx`, `soundEngine.ts`, `useDisposeOnUnmount`, `debugState.ts`, `faqStore.ts`, `fsm.ts`, `HeroGradientTransition.tsx`, `gsap`, `IvyField.tsx`?**
-  _High betweenness centrality (0.286) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `HomeClient.tsx`, `JoinHeroCanvas.tsx`, `EventsHeroView.tsx`, `mergeParts`, `Eyebrow`, `EventsArenaCanvas.tsx`, `@react-three/fiber`, `lucide-react`, `fretMath.ts`, `Rose.tsx`, `EventsSceneCanvas.tsx`, `createSurfaceMaterial`, `SceneRoot.tsx`, `next`, `GopuramArtScene.tsx`, `CrowdField.tsx`, `BoardHeroCanvas.tsx`, `latheProfile`, `registry.ts`, `pillars/[slug]/page.tsx`, `AazhamGame.tsx`, `GameShell`, `BlueprintSceneGL.tsx`, `beachWorldBuild.ts`, `SplitFlapBoard.tsx`, `package.json`, `sounds.ts`, `gamesRail.ts`, `StationSet.tsx`, `Scene.tsx`, `tileGrammar.ts`, `isHeroCinematicEnabled`, `SmoothScroll.tsx`, `DitherVeil.tsx`, `DigitalKolamHero.tsx`, `gamesData.ts`, `ArcadeGameCard.tsx`, `useGradeLut.ts`, `masterTick.ts`, `CorridorTreadmill.tsx`, `StationScene.tsx`, `state.ts`, `app/layout.tsx`, `GamesFocusScene.tsx`, `seed.ts`, `HeroScrollStage.tsx`, `SceneView.tsx`, `BlastLab.tsx`, `storage.ts`, `LeoFactoryEnvironment.tsx`, `Games hybrid optimization evidence`, `getDailyGameRecord`, `WorldleGame.tsx`, `KolamIcons.tsx`, `Providers.tsx`, `seo/JsonLd.tsx`, `useFaqSearch.ts`, `three`, `generateShareCard`, `spike/page.tsx`, `HeardleGame.tsx`, `GamesHeroCanvas.tsx`, `GlobalCanvas.tsx`, `SafeComponentBoundary.tsx`, `SolluWordle.tsx`, `Renovated Post-Hero Content Specifications`, `framer-motion`, `GamesHub.tsx`, `ArasigalGame.tsx`, `CampusGate.tsx`, `home/lab/page.tsx`, `ScrollExpand.tsx`, `CrowdInstancedSimulation.tsx`, `guideStore.ts`, `cells.tsx`, `props/types.ts`, `strings/Strings.tsx`, `EventsGen3Canvas.tsx`, `JumpingCrowdSilhouettes.tsx`, `HeroToContentBridge.tsx`, `FramedGame.tsx`, `updateDailyGameRecord`, `getPuzzleNumber`, `EnPuthirGame.tsx`, `gsap`, `Board.tsx`, `useTier`, `BeachLabCanvas.tsx`, `PhotoVaultArchive.tsx`, `useLiteMode`, `director.test.ts`, `useDisposeOnUnmount`, `DebugHUD.tsx`, `strumStateMachine.ts`, `DepthCarousel.tsx`, `IvyField.tsx`?**
+  _High betweenness centrality (0.263) - this node is a cross-community bridge._
 - **Are the 144 inferred relationships involving `ha()` (e.g. with `Ae()` and `Af()`) actually correct?**
   _`ha()` has 144 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `npx`, `npx`, `@gsap/react` to the rest of the system?**
   _14 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `useAudio` be split into smaller, more focused modules?**
-  _Cohesion score 0.0701344243132671 - nodes in this community are weakly interconnected._
-- **Why does `three` connect `three` to `HalfCurve`, `HalfCurve`, `GamesHeroCanvas.tsx`, `createHeroKineticsTracker`, `SideKolam.tsx`, `mergeParts`, `EventsArenaCanvas.tsx`, `GlobalCanvas.tsx`, `JoinHeroCanvas.tsx`, `react`, `fretMath.ts`, `Rose.tsx`, `events-gen2/CameraRig.tsx`, `fsm.ts`, `generate-performer-glb.mjs`, `@react-three/fiber`, `Gizmos.tsx`, `GopuramArtScene.tsx`, `CrowdField.tsx`, `blueprintProps.ts`, `home/lab/page.tsx`, `latheProfile`, `strumStateMachine.ts`, `registry.ts`, `BlueprintSceneGL.tsx`, `beachWorldBuild.ts`, `SplitFlapBoard.tsx`, `package.json`, `IvyField.tsx`, `GamesFocusScene.tsx`, `cells.tsx`, `StationSet.tsx`, `flowMath.ts`, `blueprintLines.ts`, `tileGrammar.ts`, `isHeroCinematicEnabled`, `JumpingCrowdSilhouettes.tsx`, `DigitalKolamHero.tsx`, `EventsSceneCanvas.tsx`, `useGradeLut.ts`, `CorridorTreadmill.tsx`, `blastFxSystem.ts`, `StationScene.tsx`, `Scene.tsx`, `LayeredFocusCompositor.ts`, `geometry.ts`, `SceneView.tsx`, `BlastLab.tsx`, `BakedEnvironment`, `guideRail.ts`, `chamferedBox`, `masterTick.ts`, `peelConveyorShader.ts`, `LeoFactoryEnvironment.tsx`, `BeachLabCanvas.tsx`, `director.test.ts`, `wireframe.ts`, `useDisposeOnUnmount`, `kolamGeometry.ts`, `HalfCurve`?**
-  _High betweenness centrality (0.237) - this node is a cross-community bridge._
+- **Should `HomeClient.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.11954022988505747 - nodes in this community are weakly interconnected._
+- **Why does `three` connect `three` to `HalfCurve`, `HalfCurve`, `GamesHeroCanvas.tsx`, `EventsHeroView.tsx`, `mergeParts`, `JoinHeroCanvas.tsx`, `EventsArenaCanvas.tsx`, `GlobalCanvas.tsx`, `@react-three/fiber`, `lucide-react`, `fretMath.ts`, `Rose.tsx`, `EventsSceneCanvas.tsx`, `generate-performer-glb.mjs`, `createSurfaceMaterial`, `SceneRoot.tsx`, `GopuramArtScene.tsx`, `CrowdField.tsx`, `CampusGate.tsx`, `BoardHeroCanvas.tsx`, `home/lab/page.tsx`, `latheProfile`, `strumStateMachine.ts`, `registry.ts`, `BlueprintSceneGL.tsx`, `beachWorldBuild.ts`, `SplitFlapBoard.tsx`, `package.json`, `IvyField.tsx`, `CrowdInstancedSimulation.tsx`, `gamesRail.ts`, `cells.tsx`, `Scene.tsx`, `StationSet.tsx`, `props/types.ts`, `strings/Strings.tsx`, `tileGrammar.ts`, `isHeroCinematicEnabled`, `JumpingCrowdSilhouettes.tsx`, `DigitalKolamHero.tsx`, `useGradeLut.ts`, `CorridorTreadmill.tsx`, `blastFxSystem.ts`, `StationScene.tsx`, `state.ts`, `GamesFocusScene.tsx`, `HeroScrollStage.tsx`, `SceneView.tsx`, `BlastLab.tsx`, `Board.tsx`, `perfProbe.ts`, `peelConveyorShader.ts`, `LeoFactoryEnvironment.tsx`, `BeachLabCanvas.tsx`, `director.test.ts`, `useDisposeOnUnmount`, `spike/page.tsx`, `kolamGeometry.ts`, `HalfCurve`?**
+  _High betweenness centrality (0.242) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `ja()` (e.g. with `ha()` and `e()`) actually correct?**
   _`ja()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `ha` be split into smaller, more focused modules?**
-  _Cohesion score 0.04278197208876687 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.041237113402061855 - nodes in this community are weakly interconnected._

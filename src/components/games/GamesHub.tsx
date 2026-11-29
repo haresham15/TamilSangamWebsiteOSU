@@ -23,6 +23,7 @@ import { SolluThumbnail } from "./SolluThumbnail";
 import { ThodarpuThumbnail } from "./ThodarpuThumbnail";
 import { AazhamThumbnail } from "./AazhamThumbnail";
 import { DailyGauntletStrip } from "./DailyGauntletStrip";
+import { LeaderboardLedger } from "./LeaderboardLedger";
 import { ArcadeGameCard } from "./ArcadeGameCard";
 import { FlagshipGameCard } from "./FlagshipGameCard";
 import { ARCADE_GAMES_CATALOG } from "@/lib/games/storage";
@@ -530,6 +531,18 @@ export function GamesHub() {
                   <ArcadeGameCard key={game.slug} meta={game} />
                 ))}
               </div>
+            </div>
+
+            {/* Campus Overall Leaderboard Ledger */}
+            <div className="mt-12 pt-8 border-t border-[rgba(125,96,166,0.3)]">
+              <LeaderboardLedger
+                editionId={selectedEdition}
+                gameId="sollu"
+                variant="dark"
+                title="Campus Arcade Ledger · All-Time"
+                defaultScope="overall"
+                overallOnly
+              />
             </div>
           </div>
         ) : (

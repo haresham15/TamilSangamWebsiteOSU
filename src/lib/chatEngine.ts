@@ -77,18 +77,15 @@ function generateLocalAnswer(
     }
   }
 
-  // Deduplicate citations
-  const citationMap = new Map<string, string>();
+  // Deduplicate citations by route so users get clean, non-redundant navigation links
+  const citationMap = new Map<string, { title: string; route: string }>();
   matches.forEach((m) => {
-    if (m.item.route) {
-      citationMap.set(m.item.titleEn, m.item.route);
+    if (m.item.route && !citationMap.has(m.item.route)) {
+      citationMap.set(m.item.route, { title: m.item.titleEn, route: m.item.route });
     }
   });
 
-  const citations = Array.from(citationMap.entries()).map(([title, route]) => ({
-    title,
-    route,
-  }));
+  const citations = Array.from(citationMap.values());
 
   return {
     message: responseBody,
@@ -130,13 +127,23 @@ export async function answerQuestion(
         )
         .join("\n\n");
 
-      const systemPrompt = `You are Nanba (நண்பா), the friendly and official student AI guide for OSU Tamil Sangam at The Ohio State University in Columbus, OH.
+      const systemPrompt = `You are Nanba (நண்பா), the official student AI guide for OSU Tamil Sangam at The Ohio State University in Columbus, OH.
+Website Map:
+- /events: Upcoming & past events, RSVPs, Google Photos vaults
+- /guide: Columbus & Tamil Essentials (Indian groceries, South Indian food, FDFS Kollywood theaters, campus shortcuts, FAQs)
+- /join: Membership sign-up, GroupMe, dues/eligibility
+- /games: The Sangam Arcade (Sollu, Thodarpu, Aazham, 12 daily games, campus leaderboard)
+- /board: Executive Board & leadership contacts
+- /ideas: Submit event or initiative ideas
+- /dance: Sangam dance team & performances
+- /links: Quick bio links & forms
+
 Rules:
-1. Ground your answer STRICTLY and SOLELY in the provided Knowledge Base below.
+1. Ground your answer STRICTLY and SOLELY in the provided Knowledge Base below and Website Map above.
 2. If the user asks something not in the knowledge base, politely state that you do not have that specific information and refer them to osutamilsangam@gmail.com or /guide.
-3. Keep answers concise, factual, welcoming, and collegiate. Never invent fake attendee numbers, fake dates, or exaggerated claims.
+3. Keep answers concise, practical, and welcoming. Never invent fake attendee numbers, fake dates, or exaggerated claims.
 4. Respond in ${locale === "ta" ? "Tamil" : "English"}.
-5. Mention the relevant website page (e.g. /events, /join, /board, /guide) when appropriate.
+5. Point users to the exact page route (e.g., /events, /guide, /join, /games, /board) so they can act immediately.
 
 CURRENT KNOWLEDGE BASE CONTEXT:
 ${contextText}`;
