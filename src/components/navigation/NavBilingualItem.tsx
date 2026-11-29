@@ -29,17 +29,16 @@ export const NavBilingualItem: React.FC<NavBilingualItemProps> = ({
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -8, filter: "blur(3px)" }}
-      animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
       exit={{
         opacity: 0,
-        x: -4,
-        filter: "blur(2px)",
-        transition: { duration: 0.12, ease: "easeOut" },
+        y: -4,
+        transition: { duration: 0.14, ease: "easeOut" },
       }}
       transition={{
-        duration: 0.22,
-        delay: index * 0.025 + 0.04,
+        duration: 0.24,
+        delay: index * 0.022 + 0.03,
         ease: [0.16, 1, 0.3, 1],
       }}
       className="relative shrink-0"

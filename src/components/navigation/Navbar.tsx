@@ -189,17 +189,9 @@ export const Navbar: React.FC = () => {
   // Hide nav during initial 3D hero section so hero has full stage; show permanently on scroll into content
   const shouldHideNav = isHeroRoute && !isPastHero && !isOpen;
 
-  // Spring animation parameters for smooth width expansion without scale distortion
-  const containerSpring = {
-    type: "spring" as const,
-    stiffness: 280,
-    damping: 28,
-    mass: 0.85,
-  };
-
   return (
     <>
-      {/* Dimmed Courtyard Backdrop to intercept outside clicks and focus nav */}
+      {/* Atmospheric Obsidian Backdrop to intercept outside clicks and focus nav */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -207,13 +199,13 @@ export const Navbar: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => {
               playClick();
               setIsOpen(false);
             }}
             aria-hidden="true"
-            className="fixed inset-0 z-[45] bg-black/50 backdrop-blur-[2px] pointer-events-auto cursor-pointer"
+            className="fixed inset-0 z-[45] bg-[#0d0812]/80 backdrop-blur-xl pointer-events-auto cursor-pointer"
           />
         )}
       </AnimatePresence>
@@ -342,10 +334,10 @@ export const Navbar: React.FC = () => {
                 {isOpen && (
                   <motion.div
                     key="desktop-cta"
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 10 }}
-                    transition={{ duration: 0.25, delay: 0.15 }}
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.24, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <Magnet padding={20} magnetStrength={1.8} maxOffset={4}>
                       <Link
@@ -513,9 +505,19 @@ export const Navbar: React.FC = () => {
             </AnimatePresence>
           </div>
           </div>
-          {(isScrolled || isPastHero || isOpen) && (
-            <div className="sangam-hairline" aria-hidden="true" />
-          )}
+          <AnimatePresence>
+            {(isScrolled || isPastHero || isOpen) && (
+              <motion.div
+                key="nav-bottom-hairline"
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: 1 }}
+                exit={{ scaleX: 0, opacity: 0 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="sangam-hairline origin-center"
+                aria-hidden="true"
+              />
+            )}
+          </AnimatePresence>
         </div>
       </header>
     </>
