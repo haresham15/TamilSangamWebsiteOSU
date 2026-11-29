@@ -98,9 +98,9 @@ END:VCALENDAR`;
             <Link
               href="/#flagship-gathering"
               onClick={playClick}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-zari-muted px-4 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-alabaster transition-colors hover:border-accent-zari hover:text-accent-zari focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+              className="sangam-bracket inline-flex min-h-12 items-center gap-2 px-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-alabaster transition-colors hover:text-accent-zari focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
             >
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-zari" />
+              <span aria-hidden="true" className="w-1.5 h-1.5 rotate-45 bg-accent-zari" />
               <span>Home flagship showcase ↗</span>
             </Link>
           )}

@@ -156,7 +156,12 @@ function LinkCard({ href, external = false, icon: Icon, category, label, labelTa
                 {labelTa}
               </span>
             )}
-            {chip && <span className={`rounded-full px-2 py-0.5 ${SMALL_CAPS} text-[10px] ${tone.chip}`}>{chip}</span>}
+            {chip && (
+              <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-[10px] text-ink-umber`}>
+                <span className="w-1 h-1 rotate-45 bg-accent-zari" aria-hidden="true" />
+                {chip}
+              </span>
+            )}
           </span>
           <span className="mt-0.5 block truncate font-serif text-base font-medium text-ink-earth transition-colors group-hover:text-brand-purple">
             {title}
@@ -170,7 +175,7 @@ function LinkCard({ href, external = false, icon: Icon, category, label, labelTa
       />
     </>
   );
-  const linkClass = `group flex min-h-12 items-start justify-between gap-3 rounded-2xl p-4 text-left ${FOCUS_RING} focus-visible:ring-inset`;
+  const linkClass = `group flex min-h-12 items-start justify-between gap-3 p-4 text-left ${FOCUS_RING} focus-visible:ring-inset`;
 
   return (
     <CulturalCard as="li" variant="light">
@@ -226,7 +231,7 @@ export function LinksClient() {
         <CulturalCard variant="light" className="mb-8 w-full">
           <Link
             href="/"
-            className={`group flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl p-4 ${FOCUS_RING} focus-visible:ring-inset`}
+            className={`group flex min-h-12 w-full items-center justify-between gap-3 p-4 ${FOCUS_RING} focus-visible:ring-inset`}
           >
             <span className="flex items-center gap-2.5 pl-1">
               <span className="h-2.5 w-2.5 rounded-full bg-brand-purple" aria-hidden="true" />
@@ -265,7 +270,8 @@ export function LinksClient() {
         {/* Club Handle & Institutional Badge */}
         <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
           <h1 className="font-serif text-2xl font-bold text-ink-earth sm:text-3xl">{SITE_CONFIG.brandNameEn}</h1>
-          <span className={`inline-flex items-center rounded-full border border-brand-purple/30 bg-brand-purple-soft px-2.5 py-0.5 ${SMALL_CAPS} text-[10px] text-brand-purple`}>
+          <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-[10px] text-brand-purple`}>
+            <span className="w-1 h-1 rotate-45 bg-brand-purple" aria-hidden="true" />
             Official RSO
           </span>
         </div>
@@ -332,10 +338,11 @@ export function LinksClient() {
           <CulturalCard variant="pathirikai" as="article" className="p-5 sm:p-6" aria-labelledby="links-diwali-heading">
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
               <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-accent-zari" aria-hidden="true" />
+                <span className="w-1.5 h-1.5 rotate-45 bg-accent-zari" aria-hidden="true" />
                 <Eyebrow tone="dark">Upcoming Event · Diwali 2026</Eyebrow>
               </span>
-              <span className={`rounded-full border border-accent-zari/60 px-2 py-0.5 ${SMALL_CAPS} text-[10px] text-accent-zari`}>
+              <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-[10px] text-accent-zari`}>
+                <span className="w-1 h-1 rotate-45 bg-accent-zari" aria-hidden="true" />
                 Sign-ups open
               </span>
             </div>
@@ -410,7 +417,7 @@ export function LinksClient() {
                 onClick={() => setIsPhotosMenuOpen((prev) => !prev)}
                 aria-expanded={isPhotosMenuOpen}
                 aria-controls="photos-menu-content"
-                className={`flex min-h-12 w-full cursor-pointer items-start justify-between gap-3 rounded-2xl p-4 text-left ${FOCUS_RING} focus-visible:ring-inset`}
+                className={`flex min-h-12 w-full cursor-pointer items-start justify-between gap-3 p-4 text-left ${FOCUS_RING} focus-visible:ring-inset`}
               >
                 <span className="flex min-w-0 items-start gap-3">
                   <span className={`mt-0.5 shrink-0 rounded-lg border p-2.5 ${CATEGORY.bronze.badge}`}>
@@ -419,7 +426,8 @@ export function LinksClient() {
                   <span className="block min-w-0">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className={`${META} ${CATEGORY.bronze.label}`}>Photo Archive</span>
-                      <span className={`rounded-full px-2 py-0.5 ${SMALL_CAPS} text-[10px] ${CATEGORY.bronze.chip}`}>
+                      <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-[10px] text-ink-umber`}>
+                        <span className="w-1 h-1 rotate-45 bg-accent-zari" aria-hidden="true" />
                         {PREVIOUS_EVENT_ALBUMS.length} Albums
                       </span>
                     </span>

@@ -311,7 +311,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
             id="hero-skip-link"
             href="#membership-form"
             onClick={handleSkipToForm}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#140C20]/85 text-[#F4F0FA] border border-[#A6F0CF]/35 backdrop-blur-md rounded-full text-xs font-mono tracking-wider hover:border-[#A6F0CF] hover:bg-[#140C20] transition-[transform,opacity,background-color,border-color] will-change-[transform,opacity] cursor-pointer shrink-0 min-h-[44px] shadow-lg"
+            className="sangam-bracket inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#140C20]/75 text-[#F4F0FA] backdrop-blur-md text-xs font-mono tracking-wider hover:text-[#A6F0CF] hover:bg-[#140C20]/90 transition-[transform,opacity,background-color,color] will-change-[transform,opacity] cursor-pointer shrink-0 min-h-[44px]"
           >
             <span>{locale === "ta" ? "இப்போதே இணையுங்கள் ↓" : "Skip to Guestbook ↓"}</span>
             <span className="text-[10px] text-[#A6F0CF] font-body hidden md:inline">

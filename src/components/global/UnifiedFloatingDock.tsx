@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { Volume2, VolumeX, Search } from "lucide-react";
 import { useAudio } from "@/context/AudioContext";
 import { useLocale } from "@/context/LocaleContext";
-import { StarBorder } from "@/components/ui/react-bits";
 import { NanbaAvatar } from "@/components/chat/NanbaAvatar";
 
 interface UnifiedFloatingDockProps {
@@ -93,9 +92,9 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
       aria-label="Quick tools dock"
       className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 select-none transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         shouldHideDock ? "translate-y-24 opacity-0 pointer-events-none" : "translate-y-0 opacity-100 pointer-events-auto"
-      }`}>
-      <StarBorder className="rounded-xl shadow-[0_10px_28px_rgba(28,18,43,0.55)]" color="#C79347" trailColor="#2BB5A8" thickness={1}>
-        <div className="bg-bg-sangam-deep text-ink-alabaster border border-accent-zari/40 backdrop-blur-md rounded-xl h-12 px-1.5 sm:px-2 flex items-center gap-1 transition-[background-color,border-color] duration-200">
+      }`}
+    >
+      <div className="sangam-bracket bg-[#0d0812]/72 text-ink-alabaster backdrop-blur-md h-11 px-2 sm:px-2.5 flex items-center gap-1 transition-[background-color] duration-200">
         {/* 1. Ask Nanba Trigger */}
         <button
           type="button"
@@ -105,16 +104,16 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
           }}
           aria-label="Ask Nanba - OSU Tamil Sangam AI Assistant"
           aria-expanded={isChatOpen}
-          className="group flex h-11 min-w-11 items-center gap-2 rounded-lg px-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-alabaster hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+          className="group flex h-10 min-w-10 items-center gap-2 px-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-alabaster hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
         >
-          <NanbaAvatar size={18} className="w-[18px] h-[18px] shrink-0 transition-transform duration-200 group-hover:scale-115" />
-          <span {...(locale === "ta" ? { lang: "ta", className: "font-tamil normal-case tracking-normal" } : {})}>
+          <NanbaAvatar size={16} className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+          <span {...(locale === "ta" ? { lang: "ta", className: "font-tamil normal-case tracking-normal text-xs" } : {})}>
             {locale === "ta" ? "நண்பா" : "Ask Nanba"}
           </span>
         </button>
 
-        {/* Vertical Divider */}
-        <span className="w-px h-5 bg-accent-zari/25 shrink-0" aria-hidden="true" />
+        {/* Vertical Hairline Divider */}
+        <span className="w-px h-4 bg-accent-zari/25 shrink-0" aria-hidden="true" />
 
         {/* 2. Audio Wave / Hearth Synth Toggle */}
         <button
@@ -122,8 +121,8 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
           onClick={toggleSound}
           aria-label={isSoundEnabled ? "Mute interactive audio" : "Enable interactive audio"}
           title={isSoundEnabled ? "Mute sound" : "Unmute sound"}
-          className={`flex items-center justify-center w-11 h-11 rounded-lg hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark ${
-            isSoundEnabled ? "text-brand-teal-dark" : "text-ink-sand hover:text-ink-alabaster"
+          className={`flex items-center justify-center w-10 h-10 hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari ${
+            isSoundEnabled ? "text-brand-teal-dark" : "text-ink-sand"
           }`}
         >
           {isSoundEnabled ? (
@@ -133,8 +132,8 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
           )}
         </button>
 
-        {/* Vertical Divider */}
-        <span className="w-px h-5 bg-accent-zari/25 shrink-0" aria-hidden="true" />
+        {/* Vertical Hairline Divider */}
+        <span className="w-px h-4 bg-accent-zari/25 shrink-0" aria-hidden="true" />
 
         {/* 3. ⌘K Command Palette Search Badge */}
         <button
@@ -145,15 +144,14 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
           }}
           aria-label="Open command search"
           title="Search (⌘K)"
-          className="flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 font-sans text-[11px] text-ink-sand hover:text-ink-alabaster transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+          className="flex h-10 min-w-10 items-center justify-center gap-1.5 px-2 font-mono text-[11px] text-ink-sand hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
         >
-          <Search className="w-4 h-4 text-brand-lavender" aria-hidden="true" />
-          <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-sm bg-white/10 text-[10px] tracking-wide font-semibold text-brand-lavender">
+          <Search className="w-3.5 h-3.5 text-brand-lavender" aria-hidden="true" />
+          <span className="hidden sm:inline-block text-[10px] tracking-widest font-semibold text-brand-lavender/90">
             ⌘K
           </span>
         </button>
       </div>
-      </StarBorder>
     </aside>
   );
 };

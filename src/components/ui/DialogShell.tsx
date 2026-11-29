@@ -37,28 +37,28 @@ const SIZE = {
 
 const TONE = {
   ivory: {
-    panel: "bg-bg-ivory text-ink-earth border border-border-warm",
-    header: "border-b border-border-warm bg-bg-sandstone/60",
+    panel: "bg-bg-ivory/95 text-ink-earth border border-accent-zari/30",
+    header: "bg-transparent",
     title: "text-ink-earth",
     tamil: "text-brand-purple",
     eyebrow: "light" as const,
-    close: "text-ink-umber hover:text-brand-purple hover:bg-brand-purple-soft",
+    close: "text-ink-umber hover:text-brand-purple",
   },
   dark: {
-    panel: "bg-bg-sangam-deep text-ink-alabaster border border-accent-zari/30",
-    header: "border-b border-accent-zari/20 bg-surface-card-dark",
+    panel: "bg-transparent text-ink-alabaster",
+    header: "bg-transparent",
     title: "text-ink-alabaster",
     tamil: "text-brand-lavender",
     eyebrow: "dark" as const,
-    close: "text-ink-sand hover:text-ink-alabaster hover:bg-white/10",
+    close: "text-accent-zari hover:text-ink-alabaster",
   },
   media: {
-    panel: "bg-bg-sangam-deep/95 text-ink-alabaster border border-accent-zari/20",
-    header: "border-b border-accent-zari/15",
+    panel: "bg-transparent text-ink-alabaster",
+    header: "bg-transparent",
     title: "text-ink-alabaster",
     tamil: "text-brand-lavender",
     eyebrow: "dark" as const,
-    close: "text-ink-sand hover:text-ink-alabaster hover:bg-white/10",
+    close: "text-accent-zari hover:text-ink-alabaster",
   },
 };
 
@@ -137,14 +137,14 @@ export function DialogShell({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8">
           <motion.div
             aria-hidden="true"
-            className="absolute inset-0 bg-bg-sangam-deep/70 backdrop-blur-sm"
+            className="sangam-curtain"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0 : 0.2 }}
+            transition={{ duration: reduced ? 0 : 0.24 }}
             onClick={onClose}
           />
           <motion.div
@@ -154,35 +154,40 @@ export function DialogShell({
             aria-labelledby={title ? titleId : undefined}
             aria-label={title ? undefined : ariaLabel}
             tabIndex={-1}
-            initial={{ opacity: 0, y: reduced ? 0 : 16 }}
+            initial={{ opacity: 0, y: reduced ? 0 : 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduced ? 0 : 12 }}
-            transition={{ duration: reduced ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative z-10 flex max-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden rounded-2xl shadow-[0_24px_64px_rgba(28,18,43,0.45)] outline-none sm:max-h-[calc(100dvh-3rem)] ${SIZE[size]} ${t.panel} ${className}`.trim()}
+            exit={{ opacity: 0, y: reduced ? 0 : 8 }}
+            transition={{ duration: reduced ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className={`relative z-10 flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden outline-none sm:max-h-[calc(100dvh-4rem)] ${
+              tone === "ivory" ? "sangam-chamfer" : ""
+            } ${SIZE[size]} ${t.panel} ${className}`.trim()}
           >
             {hasHeader ? (
-              <div className={`flex items-start gap-4 px-5 py-4 sm:px-7 sm:py-5 ${t.header}`}>
-                <div className="min-w-0 flex-1 space-y-1">
-                  {eyebrow && <Eyebrow tone={t.eyebrow}>{eyebrow}</Eyebrow>}
-                  {title && (
-                    <h2 id={titleId} className={`font-serif text-2xl leading-tight sm:text-3xl ${t.title}`}>
-                      {title}
-                    </h2>
-                  )}
-                  {tamilTitle && (
-                    <p lang="ta" className={`font-tamil text-base leading-[1.6] ${t.tamil}`}>
-                      {tamilTitle}
-                    </p>
-                  )}
+              <>
+                <div className={`flex items-start gap-4 px-5 py-4 sm:px-7 sm:py-5 ${t.header}`}>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    {eyebrow && <Eyebrow tone={t.eyebrow}>{eyebrow}</Eyebrow>}
+                    {title && (
+                      <h2 id={titleId} className={`font-serif text-2xl leading-tight sm:text-3xl ${t.title}`}>
+                        {title}
+                      </h2>
+                    )}
+                    {tamilTitle && (
+                      <p lang="ta" className={`font-tamil text-base leading-[1.6] ${t.tamil}`}>
+                        {tamilTitle}
+                      </p>
+                    )}
+                  </div>
+                  {headerAction}
+                  <CloseButton label={closeLabel} onClose={onClose} className={t.close} />
                 </div>
-                {headerAction}
-                <CloseButton label={closeLabel} onClose={onClose} className={t.close} />
-              </div>
+                <div className="sangam-hairline shrink-0" aria-hidden="true" />
+              </>
             ) : (
               <CloseButton
                 label={closeLabel}
                 onClose={onClose}
-                className={`absolute right-3 top-3 z-20 bg-bg-sangam-deep/60 ${t.close}`}
+                className={`absolute right-3 top-3 z-20 ${t.close}`}
               />
             )}
             <div data-lenis-prevent className={`min-h-0 flex-1 overflow-y-auto overscroll-contain ${bodyClassName}`}>
@@ -202,9 +207,10 @@ function CloseButton({ label, onClose, className }: { label: string; onClose: ()
       type="button"
       onClick={onClose}
       aria-label={label}
-      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark ${className}`}
+      className={`sangam-bracket inline-flex h-10 shrink-0 items-center justify-center gap-1.5 px-3 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari cursor-pointer ${className}`}
     >
-      <X className="h-5 w-5" aria-hidden="true" />
+      <span>ESC / CLOSE</span>
+      <X className="h-3.5 w-3.5" aria-hidden="true" />
     </button>
   );
 }

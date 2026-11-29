@@ -47,6 +47,7 @@ export const Navbar: React.FC = () => {
 
   // Adaptive Backdrop & Hero Detection
   const [isPastHero, setIsPastHero] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const isDarkHero = isHeroRoute && !isPastHero;
 
   // Track active route
@@ -110,6 +111,7 @@ export const Navbar: React.FC = () => {
           }
         }
         setIsPastHero(pastHero);
+        setIsScrolled(scrollY > 24);
 
         // Auto-collapse only on desktop if user scrolls far past open position (> 350px)
         if (isOpen && typeof window !== "undefined" && window.innerWidth >= 1024 && Math.abs(scrollY - openScrollYRef.current) > 350) {
@@ -218,40 +220,33 @@ export const Navbar: React.FC = () => {
 
       <header
         id="global-floating-nav"
-        className={`fixed top-2.5 sm:top-3.5 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none flex justify-center items-center transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          shouldHideNav ? "-translate-y-28 opacity-0 pointer-events-none" : "translate-y-0 opacity-100"
+        className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          shouldHideNav ? "-translate-y-24 opacity-0 pointer-events-none" : "translate-y-0 opacity-100"
         }`}
       >
-        <motion.div
+        <div
           ref={navRef}
-          initial={false}
-          animate={{
-            maxWidth: isOpen ? 1152 : 440,
-            borderRadius: isOpen ? 24 : 9999,
-          }}
-          transition={containerSpring}
-          className={`pointer-events-auto relative border transition-colors duration-300 w-full ${
+          className={`pointer-events-auto relative w-full transition-[background-color,backdrop-filter] duration-300 ${
             isOpen
-              ? isDarkHero
-                ? "bg-[#1C122B]/95 border-[#C79347]/35 text-[#FAF5ED] shadow-[0_12px_44px_rgba(0,0,0,0.55)] backdrop-blur-xl"
-                : "bg-[#1C122B]/95 border-[#C79347]/35 text-[#FAF5ED] shadow-[0_12px_40px_-10px_rgba(0,0,0,0.45)] backdrop-blur-xl"
-              : isDarkHero
-              ? "bg-[#1C122B]/90 border-[#C79347]/30 text-[#FAF5ED] shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-md"
-              : "bg-[#1C122B]/92 border-[#C79347]/30 text-[#FAF5ED] shadow-[0_8px_30px_rgba(0,0,0,0.35),0_1px_2px_rgba(0,0,0,0.2)] backdrop-blur-md"
-          } p-1.5 sm:p-2`}
+              ? "bg-[#0d0812]/92 backdrop-blur-2xl text-[#FAF5ED]"
+              : isScrolled || isPastHero
+              ? "bg-[#0d0812]/78 backdrop-blur-xl text-[#FAF5ED]"
+              : "bg-transparent text-[#FAF5ED]"
+          }`}
         >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
           {/* ======================================================================= */}
-          {/* DESKTOP VIEW (>= 1024px): Seamless horizontal expansion                */}
+          {/* DESKTOP VIEW (>= 1024px): Full-bleed architectural top rail             */}
           {/* ======================================================================= */}
-          <div className="hidden lg:flex items-center justify-between gap-2 xl:gap-3 px-2">
+          <div className="hidden lg:flex items-center justify-between gap-3 xl:gap-4">
             {/* Left: Brand Lockup */}
             <Link
               href="/"
               onClick={handleBrandClick}
               aria-label="OSU Tamil Sangam Home"
-              className="group flex items-center gap-2.5 text-left shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2BB5A8] rounded-full select-none pr-2"
+              className="group flex items-center gap-2.5 text-left shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347] select-none pr-2"
             >
-              <div className="relative w-7 h-7 shrink-0 rounded-full bg-[#271A3C] border border-[#C79347]/40 flex items-center justify-center p-1">
+              <div className="relative w-7 h-7 shrink-0 rounded-full bg-[#1C122B]/80 border border-[#C79347]/40 flex items-center justify-center p-1">
                 <Image
                   src="/emblem.svg"
                   alt="OSU Tamil Sangam Emblem"
@@ -274,7 +269,7 @@ export const Navbar: React.FC = () => {
               </div>
             </Link>
 
-            {/* Center Context Pill: Visible ONLY when Collapsed (State A) */}
+            {/* Center Context Trigger: Visible ONLY when Collapsed (State A) */}
             <AnimatePresence mode="wait">
               {!isOpen && (
                 <div className="flex items-center gap-2">
@@ -284,17 +279,17 @@ export const Navbar: React.FC = () => {
                     onClick={handleToggle}
                     aria-label={`Current page: ${locale === "ta" ? activeRoute.ta : activeRoute.en}. Click to open navigation menu.`}
                     title="Click to explore all pages"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.2 }}
-                    className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-sans bg-[#271A3C] border border-[#C79347]/30 hover:border-[#C79347]/60 hover:bg-[#352254] text-[#FAF5ED] select-none cursor-pointer transition-colors"
+                    className="sangam-bracket group inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-sans text-[#FAF5ED] select-none cursor-pointer transition-colors hover:text-[#C79347] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347]"
                   >
-                    <span className="font-medium group-hover:text-[#FAF5ED] transition-colors">
+                    <span className="font-medium tracking-wide uppercase text-[11px] font-mono">
                       {locale === "ta" ? activeRoute.ta : activeRoute.en}
                     </span>
                     <span
-                      className="size-1.5 rounded-full bg-[#2BB5A8]"
+                      className="w-1 h-1 rotate-45 bg-[#2BB5A8]"
                       aria-hidden="true"
                     />
                     <span
@@ -319,7 +314,7 @@ export const Navbar: React.FC = () => {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25 }}
                   aria-label="Expanded Navigation"
-                  className="flex items-center gap-x-0.5 xl:gap-x-1.5 flex-1 justify-center py-0.5 px-0.5 sm:px-1"
+                  className="flex items-center gap-x-0.5 xl:gap-x-2 flex-1 justify-center py-0.5 px-1"
                 >
                   {PRIMARY_NAV_ROUTES.map((route, index) => {
                     const isActive = activeRoute.href === route.href;
@@ -342,7 +337,7 @@ export const Navbar: React.FC = () => {
             </AnimatePresence>
 
             {/* Right Cluster: CTA (Visible when Expanded) + Sikku Kolam Toggle */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-3 shrink-0">
               <AnimatePresence>
                 {isOpen && (
                   <motion.div
@@ -357,7 +352,7 @@ export const Navbar: React.FC = () => {
                         href="/join"
                         onClick={handleLinkClick}
                         tabIndex={isOpen ? 0 : -1}
-                        className="group inline-flex items-center gap-1 font-sans text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2BB5A8] rounded-full py-1 px-3 text-[#FAF5ED] hover:text-[#C79347] bg-[#271A3C] hover:bg-[#352254] border border-[#C79347]/30"
+                        className="sangam-chamfer-sm group inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.12em] text-[11px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347] py-1.5 px-3.5 text-[#FAF5ED] hover:text-[#C79347] bg-[#271A3C]/90 hover:bg-[#352254] border border-[#C79347]/40"
                       >
                         <span>{locale === "ta" ? "இணைந்திருங்கள்" : "Join the Hearth"}</span>
                         <span className="text-xs transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#2BB5A8]">
@@ -379,18 +374,18 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* ======================================================================= */}
-          {/* MOBILE & TABLET VIEW (< 1024px): Smooth vertical card expansion        */}
+          {/* MOBILE & TABLET VIEW (< 1024px): Full-bleed rail + curtain expansion    */}
           {/* ======================================================================= */}
           <div className="lg:hidden flex flex-col w-full">
-            {/* Top Bar inside Pill */}
-            <div className="flex items-center justify-between gap-2 px-2 py-0.5">
+            {/* Top Bar */}
+            <div className="flex items-center justify-between gap-2">
               <Link
                 href="/"
                 onClick={handleBrandClick}
                 aria-label="OSU Tamil Sangam Home"
                 className="group flex items-center gap-2 text-left shrink-0 cursor-pointer select-none"
               >
-                <div className="relative w-6 h-6 shrink-0 rounded-full bg-[#271A3C] border border-[#C79347]/40 flex items-center justify-center p-0.5">
+                <div className="relative w-6 h-6 shrink-0 rounded-full bg-[#1C122B]/80 border border-[#C79347]/40 flex items-center justify-center p-0.5">
                   <Image
                     src="/emblem.svg"
                     alt="OSU Tamil Sangam Emblem"
@@ -413,24 +408,22 @@ export const Navbar: React.FC = () => {
                 </div>
               </Link>
 
-              {/* Center Active Pill on Mobile */}
+              {/* Center Active Marker on Mobile */}
               {!isOpen && (
                 <button
                   type="button"
                   onClick={handleToggle}
                   aria-label={`Current page: ${locale === "ta" ? activeRoute.ta : activeRoute.en}. Click to open navigation menu.`}
                   title="Click to explore all pages"
-                  className="flex items-center gap-1.5 cursor-pointer"
+                  className="sangam-bracket flex items-center gap-1.5 px-2.5 py-1 cursor-pointer text-[11px] font-mono uppercase tracking-wider text-[#FAF5ED]"
                 >
-                  <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-sans bg-[#271A3C] text-[#FAF5ED] border border-[#C79347]/30 hover:border-[#C79347]/60 transition-colors">
-                    <span className="font-medium truncate max-w-[80px]">
-                      {locale === "ta" ? activeRoute.ta : activeRoute.en}
-                    </span>
-                    <span
-                      className="size-1 rounded-full bg-[#2BB5A8]"
-                      aria-hidden="true"
-                    />
-                  </div>
+                  <span className="font-medium truncate max-w-[84px]">
+                    {locale === "ta" ? activeRoute.ta : activeRoute.en}
+                  </span>
+                  <span
+                    className="w-1 h-1 rotate-45 bg-[#2BB5A8]"
+                    aria-hidden="true"
+                  />
                 </button>
               )}
 
@@ -451,9 +444,10 @@ export const Navbar: React.FC = () => {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden pt-3 mt-2 border-t border-[#C79347]/20 max-h-[75vh] overflow-y-auto"
+                  className="overflow-hidden pt-4 mt-3 max-h-[75vh] overflow-y-auto"
                 >
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="sangam-hairline mb-4" aria-hidden="true" />
+                  <div className="grid grid-cols-2 gap-2.5">
                     {PRIMARY_NAV_ROUTES.map((route, index) => {
                       const isActive = activeRoute.href === route.href;
                       return (
@@ -466,25 +460,27 @@ export const Navbar: React.FC = () => {
                           <Link
                             href={route.href}
                             onClick={handleLinkClick}
-                            className={`flex flex-col p-2.5 rounded-xl border transition-colors ${
+                            className={`sangam-bracket flex flex-col p-3 transition-colors ${
                               isActive
-                                ? "bg-[#271A3C] border-[#C79347]/50 text-[#FAF5ED]"
-                                : "bg-[#1C122B]/70 border-white/5 text-[#CBBBA8] hover:bg-[#271A3C]/60 hover:text-[#FAF5ED]"
+                                ? "bg-[#271A3C]/50 text-[#FAF5ED]"
+                                : "bg-transparent text-[#CBBBA8] hover:bg-[#271A3C]/30 hover:text-[#FAF5ED]"
                             }`}
                           >
                             <span className="font-sans text-xs font-semibold inline-flex items-center gap-1.5">
                               {locale === "ta" ? route.ta : route.en}
                               {route.isNextEvent ? (
-                                <span className="font-mono text-[7px] font-bold uppercase tracking-wider px-1 py-[0.5px] rounded-full bg-[#2BB5A8]/20 text-[#2BB5A8] border border-[#2BB5A8]/50">
+                                <span className="inline-flex items-center gap-1 font-mono text-[7.5px] font-bold uppercase tracking-wider text-[#2BB5A8]">
+                                  <span className="w-1 h-1 rotate-45 bg-[#2BB5A8]" aria-hidden="true" />
                                   NEXT
                                 </span>
                               ) : route.isNew ? (
-                                <span className="font-mono text-[7px] font-bold uppercase tracking-wider px-1 py-[0.5px] rounded-full bg-[#C79347]/20 text-[#C79347] border border-[#C79347]/35">
+                                <span className="inline-flex items-center gap-1 font-mono text-[7.5px] font-bold uppercase tracking-wider text-[#C79347]">
+                                  <span className="w-1 h-1 rotate-45 bg-[#C79347]" aria-hidden="true" />
                                   NEW
                                 </span>
                               ) : null}
                               {route.badge && !route.isNew && gamesUnsolved && (
-                                <span className="size-1 rounded-full bg-[#C79347]" />
+                                <span className="w-1 h-1 rotate-45 bg-[#C79347]" />
                               )}
                             </span>
                             <span
@@ -501,11 +497,12 @@ export const Navbar: React.FC = () => {
                   </div>
 
                   {/* Mobile CTA */}
-                  <div className="pt-3 mt-3 border-t border-[#C79347]/20">
+                  <div className="pt-4 mt-4">
+                    <div className="sangam-hairline mb-4" aria-hidden="true" />
                     <Link
                       href="/join"
                       onClick={handleLinkClick}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0F766E] text-[#FAF5ED] font-sans font-semibold text-xs hover:bg-[#0B5C56] transition-colors shadow-xs"
+                      className="sangam-chamfer w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#0F766E] text-[#FAF5ED] font-mono uppercase tracking-[0.14em] font-semibold text-xs hover:bg-[#0B5C56] transition-colors"
                     >
                       <span>{locale === "ta" ? "இணைந்திருங்கள்" : "Join the Hearth"}</span>
                       <span>↗</span>
@@ -515,7 +512,11 @@ export const Navbar: React.FC = () => {
               )}
             </AnimatePresence>
           </div>
-        </motion.div>
+          </div>
+          {(isScrolled || isPastHero || isOpen) && (
+            <div className="sangam-hairline" aria-hidden="true" />
+          )}
+        </div>
       </header>
     </>
   );

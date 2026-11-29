@@ -290,10 +290,10 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                 type="button"
                 aria-pressed={currentView === "list"}
                 onClick={() => setViewMode("list")}
-                className={`inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-5 font-sans text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
+                className={`inline-flex min-h-12 cursor-pointer items-center gap-2 px-5 font-sans text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
                   currentView === "list"
-                    ? "bg-brand-purple text-ink-alabaster"
-                    : "text-ink-umber hover:bg-brand-purple-soft hover:text-brand-purple"
+                    ? "sangam-chamfer bg-brand-purple text-ink-alabaster"
+                    : "sangam-bracket text-ink-umber hover:text-brand-purple"
                 }`}
               >
                 <ListIcon className="h-4 w-4" aria-hidden="true" />
@@ -304,10 +304,10 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                 type="button"
                 aria-pressed={currentView === "calendar"}
                 onClick={() => setViewMode("calendar")}
-                className={`inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-5 font-sans text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
+                className={`inline-flex min-h-12 cursor-pointer items-center gap-2 px-5 font-sans text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
                   currentView === "calendar"
-                    ? "bg-brand-purple text-ink-alabaster"
-                    : "text-ink-umber hover:bg-brand-purple-soft hover:text-brand-purple"
+                    ? "sangam-chamfer bg-brand-purple text-ink-alabaster"
+                    : "sangam-bracket text-ink-umber hover:text-brand-purple"
                 }`}
               >
                 <CalendarIcon className="h-4 w-4" aria-hidden="true" />

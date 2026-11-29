@@ -204,8 +204,8 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
           ========================================================================= */}
       <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="space-y-3.5">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4A36A]/35 bg-[#25173B]/90 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#D4A36A] shadow-sm backdrop-blur-md">
-            <span className="flex h-1.5 w-1.5 rounded-full bg-[#D4A36A]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-widest text-[#D4A36A]">
+            <span className="flex h-1.5 w-1.5 rotate-45 bg-[#D4A36A]" aria-hidden="true" />
             <span>GOOGLE PHOTOS VAULTS</span>
             <span className="text-[#D4A36A]/40">❖</span>
             <span lang="ta" className="font-tamil font-normal tracking-normal text-[#D4A36A]">
@@ -218,7 +218,7 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
             className="flex flex-wrap items-center gap-3.5 font-serif text-3xl font-normal tracking-tight text-[#FAF5ED] sm:text-4xl lg:text-5xl"
           >
             <span>The Sangam Photo Vaults</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2BB5A8]/50 bg-[#2BB5A8]/15 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-[#2BB5A8] shadow-[0_0_20px_rgba(43,181,168,0.2)]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#2BB5A8]">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               <span>{allVaults.length} Official Albums</span>
             </span>
@@ -456,7 +456,7 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
           ========================================================================= */}
       <div className="my-16 flex items-center justify-center gap-4 sm:my-20" aria-hidden="true">
         <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D4A36A]/25 to-[#D4A36A]/50" />
-        <div className="flex items-center gap-2.5 rounded-full border border-[#D4A36A]/35 bg-[#25173B]/95 px-4 py-1.5 font-mono text-[11px] tracking-widest text-[#D4A36A] uppercase shadow-sm">
+        <div className="flex items-center gap-2.5 px-3 py-1 font-mono text-[11px] tracking-widest text-[#D4A36A] uppercase">
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M12 2C12 2 14.5 7 17.5 8C20.5 9 22 12 22 12C22 12 17.5 13 16 16.5C14.5 20 12 22 12 22C12 22 9.5 20 8 16.5C6.5 13 2 12 2 12C2 12 3.5 9 6.5 8C9.5 7 12 2 12 2Z" />
             <circle cx="12" cy="12" r="2" fill="currentColor" />
@@ -471,7 +471,8 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
           ========================================================================= */}
       <div className="relative z-10 space-y-7">
         {/* Ledger Header & Interactive Search Deck */}
-        <div className="rounded-2xl border border-[#D4A36A]/25 bg-[#25173B]/70 p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-md space-y-5">
+        <div className="sangam-hairline" aria-hidden="true" />
+        <div className="py-5 sm:py-6 space-y-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1">
               <h4 className="font-serif text-2xl font-normal text-[#FAF5ED] sm:text-3xl">
@@ -515,10 +516,10 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
               <button
                 type="button"
                 onClick={() => setSelectedYear("all")}
-                className={`min-h-9 shrink-0 rounded-full px-4 font-mono text-xs transition-colors ${
+                className={`min-h-9 shrink-0 px-4 font-mono text-xs transition-colors cursor-pointer ${
                   selectedYear === "all"
-                    ? "border border-[#2BB5A8] bg-[#2BB5A8] font-bold text-[#0D0814] shadow-[0_2px_12px_rgba(43,181,168,0.3)]"
-                    : "border border-[#D4A36A]/25 bg-[#140C20]/80 text-[#C4B7D7] hover:border-[#D4A36A]/60 hover:text-[#FAF5ED]"
+                    ? "sangam-chamfer-sm bg-[#2BB5A8] font-bold text-[#0D0814]"
+                    : "sangam-bracket text-[#C4B7D7] hover:text-[#FAF5ED]"
                 }`}
               >
                 All Vaults ({allVaults.length})
@@ -533,10 +534,10 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
                     key={year}
                     type="button"
                     onClick={() => setSelectedYear(year)}
-                    className={`min-h-9 shrink-0 rounded-full px-4 font-mono text-xs transition-colors ${
+                    className={`min-h-9 shrink-0 px-4 font-mono text-xs transition-colors cursor-pointer ${
                       isSelected
-                        ? "border border-[#2BB5A8] bg-[#2BB5A8] font-bold text-[#0D0814] shadow-[0_2px_12px_rgba(43,181,168,0.3)]"
-                        : "border border-[#D4A36A]/25 bg-[#140C20]/80 text-[#C4B7D7] hover:border-[#D4A36A]/60 hover:text-[#FAF5ED]"
+                        ? "sangam-chamfer-sm bg-[#2BB5A8] font-bold text-[#0D0814]"
+                        : "sangam-bracket text-[#C4B7D7] hover:text-[#FAF5ED]"
                     }`}
                   >
                     {year} ({countForYear})
@@ -747,7 +748,7 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
             <button
               type="button"
               onClick={() => setShowAllVaults(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D4A36A]/40 bg-[#271A3C] px-5 py-2.5 font-mono text-xs font-semibold text-[#FAF5ED] transition-colors hover:border-[#D4A36A]"
+              className="sangam-bracket inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs font-semibold text-[#FAF5ED] transition-colors hover:text-[#D4A36A] cursor-pointer"
             >
               <span>Show All {filteredVaults.length} Vaults</span>
               <ChevronDown className="h-3.5 w-3.5 text-[#D4A36A]" />

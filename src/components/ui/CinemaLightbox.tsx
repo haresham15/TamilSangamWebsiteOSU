@@ -69,7 +69,7 @@ export function CinemaLightbox({
     : String(currentIndex + 1).padStart(2, "0");
 
   const stepButton =
-    "absolute z-20 w-12 h-12 rounded-full bg-bg-sangam-deep/60 hover:bg-brand-teal-dark hover:text-ink-on-teal border border-accent-zari/25 text-ink-alabaster flex items-center justify-center transition-colors cursor-pointer backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark";
+    "sangam-bracket absolute z-20 w-12 h-12 bg-bg-sangam-deep/50 hover:text-accent-zari text-ink-alabaster flex items-center justify-center transition-colors cursor-pointer backdrop-blur-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari";
 
   return (
     <DialogShell
@@ -160,7 +160,7 @@ export function CinemaLightbox({
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="min-h-12 px-3 rounded-full hover:text-brand-teal-dark transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+                  className="sangam-bracket min-h-11 px-3.5 hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
                 >
                   ← Prev
                 </button>
@@ -168,7 +168,7 @@ export function CinemaLightbox({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="min-h-12 px-3 rounded-full hover:text-brand-teal-dark transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+                  className="sangam-bracket min-h-11 px-3.5 hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
                 >
                   Next →
                 </button>

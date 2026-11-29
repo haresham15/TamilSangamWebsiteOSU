@@ -13,15 +13,15 @@ export interface CulturalCardProps extends React.HTMLAttributes<HTMLDivElement> 
 
 const VARIANT = {
   light:
-    "bg-surface-card-light border border-border-warm text-ink-earth shadow-[0_6px_24px_rgba(38,26,20,0.06)] hover:border-brand-purple/40 hover:shadow-[0_10px_30px_rgba(91,44,134,0.09)]",
+    "bg-surface-card-light/85 border border-border-warm/80 text-ink-earth hover:border-brand-purple/40",
   parchment:
-    "bg-surface-card-parchment border border-border-warm text-ink-earth",
+    "bg-surface-card-parchment/85 border border-border-warm/80 text-ink-earth",
   dark:
-    "bg-surface-card-dark border border-border-zari-muted text-ink-alabaster shadow-[0_12px_32px_rgba(10,6,18,0.35)] hover:border-accent-bronze-dark/55",
+    "sangam-chamfer bg-surface-card-dark/45 border border-accent-zari/20 text-ink-alabaster hover:border-accent-zari/45",
   peacock:
-    "bg-surface-card-peacock border border-border-zari-muted text-ink-alabaster shadow-[0_12px_32px_rgba(4,14,18,0.35)] hover:border-accent-bronze-dark/55",
+    "sangam-chamfer bg-surface-card-peacock/45 border border-accent-zari/20 text-ink-alabaster hover:border-accent-zari/45",
   pathirikai:
-    "card-pathirikai bg-bg-sangam-deep border border-accent-zari/50 text-ink-alabaster shadow-[0_16px_48px_rgba(28,18,43,0.35)]",
+    "sangam-chamfer card-pathirikai bg-bg-sangam-deep/90 border border-accent-zari/35 text-ink-alabaster",
 } as const;
 
 const STRIPE = {
@@ -48,7 +48,7 @@ export function CulturalCard({
     <Tag
       data-cultural-card="true"
       data-variant={variant}
-      className={`relative overflow-hidden rounded-2xl transition-[border-color,box-shadow] duration-200 ${VARIANT[variant]} ${STRIPE[topStripe]} ${className}`.trim()}
+      className={`relative overflow-hidden transition-colors duration-200 ${VARIANT[variant]} ${STRIPE[topStripe]} ${className}`.trim()}
       {...(props as React.HTMLAttributes<HTMLElement>)}
     >
       {variant === "pathirikai" &&

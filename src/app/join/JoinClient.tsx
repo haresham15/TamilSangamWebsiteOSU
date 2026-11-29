@@ -324,14 +324,15 @@ export function JoinClient() {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => handleSelectTrack(opt.id)}
-                      className="group flex h-full min-h-[132px] w-full cursor-pointer flex-col justify-between gap-4 rounded-2xl p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
+                      className="group flex h-full min-h-[132px] w-full cursor-pointer flex-col justify-between gap-4 p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
                     >
                       <span className="flex items-center justify-between gap-2">
-                        <span className="rounded-lg bg-brand-purple-soft p-2 text-brand-purple">
+                        <span className="bg-brand-purple-soft p-2 text-brand-purple">
                           <opt.icon className="h-5 w-5" aria-hidden="true" />
                         </span>
                         {isSelected && (
-                          <span className="rounded-full bg-brand-teal-soft px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
+                            <span className="w-1.5 h-1.5 rotate-45 bg-brand-teal" aria-hidden="true" />
                             Active track
                           </span>
                         )}

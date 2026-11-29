@@ -136,12 +136,12 @@ export function EventPhotoVault({
   };
 
   const tabClass = (active: boolean) =>
-    `inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full px-4 font-sans text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
-      active ? "bg-brand-purple text-ink-alabaster" : "text-ink-umber hover:bg-brand-purple-soft hover:text-brand-purple"
+    `inline-flex min-h-12 cursor-pointer items-center gap-2 px-4 font-sans text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
+      active ? "sangam-chamfer bg-brand-purple text-ink-alabaster" : "sangam-bracket text-ink-umber hover:text-brand-purple"
     }`;
 
   const navButton =
-    "absolute top-1/2 z-20 inline-flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border-zari-muted bg-bg-sangam-deep/85 text-ink-alabaster transition-colors hover:bg-brand-teal-dark hover:text-ink-on-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark";
+    "sangam-bracket absolute top-1/2 z-20 inline-flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center bg-bg-sangam-deep/85 text-ink-alabaster transition-colors hover:text-accent-zari focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari";
 
   return (
     <CulturalSection id="photo-vault" variant={surface} aria-labelledby={headingId} className="scroll-mt-24">
@@ -168,7 +168,7 @@ export function EventPhotoVault({
               <div
                 role="group"
                 aria-label="Archive view"
-                className="inline-flex rounded-full border border-border-warm bg-surface-card-light p-1"
+                className="inline-flex items-center gap-1"
               >
                 <button
                   type="button"
@@ -343,12 +343,13 @@ export function EventPhotoVault({
               </dl>
 
               {selectedPhoto.tags.length > 0 && (
-                <ul className="flex flex-wrap gap-1.5" aria-label="Photo tags">
+                <ul className="flex flex-wrap gap-3" aria-label="Photo tags">
                   {selectedPhoto.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="rounded-full border border-border-zari-muted px-2.5 py-1 font-sans text-xs text-brand-lavender"
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-brand-lavender"
                     >
+                      <span className="w-1 h-1 rotate-45 bg-accent-zari" aria-hidden="true" />
                       #{tag}
                     </li>
                   ))}

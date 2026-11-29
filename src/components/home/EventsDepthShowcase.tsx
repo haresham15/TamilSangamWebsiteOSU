@@ -215,9 +215,10 @@ export const EventsDepthShowcase: React.FC<EventsDepthShowcaseProps> = ({ classN
           />
           <div className="absolute inset-0 bg-gradient-to-t from-bg-sangam-deep via-transparent to-bg-sangam-deep/40" />
 
-          {/* Badge Overlay */}
+          {/* Unboxed Status Marker */}
           <div className="absolute top-4 left-4">
-            <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-accent-zari text-ink-earth shadow-md">
+            <span className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-accent-zari">
+              <span className="w-1.5 h-1.5 rotate-45 bg-accent-zari" aria-hidden="true" />
               {locale === "ta" ? activeEvent.statusBadgeTa : activeEvent.statusBadgeEn}
             </span>
           </div>

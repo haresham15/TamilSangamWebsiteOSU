@@ -48,24 +48,24 @@ export const MuttramButton: React.FC<MuttramButtonProps> = ({
   const variantStyles = (onDark
     ? {
         primary:
-          "bg-brand-teal-dark text-ink-on-teal font-semibold hover:bg-brand-teal-hover-dark hover:ring-2 hover:ring-accent-zari/40",
+          "sangam-chamfer bg-brand-teal-dark text-ink-on-teal font-semibold hover:bg-brand-teal-hover-dark",
         secondary:
-          "border border-brand-lavender/60 text-brand-lavender font-medium hover:bg-brand-lavender/10 hover:border-brand-lavender",
+          "sangam-bracket border border-brand-lavender/45 text-brand-lavender font-medium hover:bg-brand-lavender/10 hover:border-brand-lavender",
         outline:
-          "border border-accent-bronze-dark/50 text-ink-alabaster font-medium hover:border-accent-zari hover:bg-white/5",
-        ghost: "text-ink-sand font-medium hover:text-brand-teal-dark",
+          "sangam-bracket text-ink-alabaster font-medium hover:text-accent-zari",
+        ghost: "link-editorial-underline text-ink-sand font-medium hover:text-brand-teal-dark",
       }
     : {
         primary:
-          "bg-brand-teal text-ink-alabaster font-medium shadow-[0_6px_18px_rgba(15,118,110,0.18)] hover:bg-brand-teal-hover hover:ring-2 hover:ring-accent-zari/40",
+          "sangam-chamfer bg-brand-teal text-ink-alabaster font-medium hover:bg-brand-teal-hover",
         secondary:
-          "border border-brand-purple/45 text-brand-purple font-medium hover:bg-brand-purple-soft hover:border-brand-purple",
+          "sangam-bracket border border-brand-purple/40 text-brand-purple font-medium hover:bg-brand-purple-soft hover:border-brand-purple",
         outline:
-          "border border-accent-bronze/50 text-ink-earth font-medium hover:border-brand-purple/50 hover:bg-surface-card-parchment",
-        ghost: "text-ink-earth font-medium hover:text-brand-teal",
+          "sangam-bracket text-ink-earth font-medium hover:text-brand-purple",
+        ghost: "link-editorial-underline text-ink-earth font-medium hover:text-brand-teal",
       })[variant];
 
-  const baseStyles = `inline-flex items-center justify-center rounded-full font-sans transition-colors duration-200 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${sizeStyles} ${variantStyles} ${
+  const baseStyles = `inline-flex items-center justify-center font-sans transition-colors duration-200 select-none cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari ${sizeStyles} ${variantStyles} ${
     disabled ? "opacity-50 cursor-not-allowed pointer-events-none" : ""
   } ${className}`;
 

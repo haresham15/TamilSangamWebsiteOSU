@@ -579,7 +579,7 @@ export function HomeClient() {
                   <Link
                     href="/join"
                     onClick={playClick}
-                    className="group inline-flex items-center gap-3 px-7 py-3.5 bg-[#0F766E] hover:bg-[#0B5C56] text-[#FAF5ED] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider rounded-full shadow-[0_4px_24px_rgba(15,118,110,0.35)] hover:shadow-[0_8px_32px_rgba(15,118,110,0.5)] transition-[background-color,border-color,box-shadow,transform] duration-200 hover:scale-[1.02] active:scale-[0.98] border border-[#2BB5A8]/30"
+                    className="sangam-chamfer group inline-flex items-center gap-3 px-7 py-3.5 bg-[#0F766E] hover:bg-[#0B5C56] text-[#FAF5ED] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-200 border border-[#2BB5A8]/30"
                   >
                     <span>Join the Hearth</span>
                     <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -589,14 +589,15 @@ export function HomeClient() {
 
               {/* Beat 2: The Living Pillars — Interactive Showcase */}
               <div className="relative z-10 mt-20 sm:mt-28 w-full max-w-5xl mx-auto px-6 sm:px-10 lg:px-12">
-                <div className="flex flex-col divide-y divide-[#C79347]/20 border-y border-[#C79347]/20">
+                <div className="sangam-hairline" aria-hidden="true" />
+                <div className="flex flex-col">
                   {LIVING_PILLARS.map((pillar) => (
+                    <React.Fragment key={pillar.id}>
                     <Link
-                      key={pillar.id}
                       href={pillar.href}
                       onClick={playClick}
                       onMouseEnter={() => audioLayer.playTapeClack()}
-                      className="group block py-8 sm:py-10 px-4 sm:px-6 transition-[background-color,transform] duration-300 rounded-xl hover:bg-[#271A3C]/35 focus-visible:bg-[#271A3C]/35"
+                      className="group block py-8 sm:py-10 px-4 sm:px-6 transition-colors duration-300 hover:bg-[radial-gradient(ellipse_at_center,rgba(199,147,71,0.08),transparent_70%)] focus-visible:bg-[#271A3C]/35"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
                         <div className="flex items-start gap-5 transition-transform duration-300 ease-out group-hover:translate-x-3">
@@ -626,6 +627,8 @@ export function HomeClient() {
                         </div>
                       </div>
                     </Link>
+                    <div className="sangam-hairline" aria-hidden="true" />
+                    </React.Fragment>
                   ))}
                 </div>
               </div>

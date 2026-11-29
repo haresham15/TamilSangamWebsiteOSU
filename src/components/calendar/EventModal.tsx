@@ -91,7 +91,7 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playWoodClick()}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-teal px-4 py-2 font-sans text-sm font-medium text-ink-alabaster transition-colors hover:bg-brand-teal-hover"
+                className="sangam-chamfer inline-flex min-h-11 items-center gap-1.5 bg-brand-teal px-4 py-2 font-sans text-sm font-medium text-ink-alabaster transition-colors hover:bg-brand-teal-hover"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Google Calendar</span>
@@ -100,7 +100,7 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
                 href={icsDownloadUrl}
                 download
                 onClick={() => playWoodClick()}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-brand-purple/45 px-4 py-2 font-sans text-sm font-medium text-brand-purple transition-colors hover:bg-brand-purple-soft"
+                className="sangam-bracket inline-flex min-h-11 items-center gap-1.5 px-4 py-2 font-sans text-sm font-medium text-brand-purple transition-colors hover:bg-brand-purple-soft"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Apple / Outlook (.ics)</span>

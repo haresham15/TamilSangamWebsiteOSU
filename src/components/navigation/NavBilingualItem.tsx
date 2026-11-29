@@ -57,16 +57,20 @@ export const NavBilingualItem: React.FC<NavBilingualItemProps> = ({
             ? `${locale === "ta" ? route.ta : route.en}, new puzzles available`
             : undefined
         }
-        className={`relative flex flex-col items-center justify-center cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark rounded-full px-2 xl:px-2.5 py-1 transition-all duration-200 ${
+        className={`group relative flex flex-col items-center justify-center cursor-pointer select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari px-2 xl:px-2.5 py-1.5 transition-colors duration-200 ${
           isActive
-            ? isDarkHero
-              ? "bg-white/[0.12] border border-white/10 shadow-xs"
-              : "bg-surface-card-dark border border-border-zari-muted shadow-xs"
-            : isDarkHero
-            ? "hover:bg-white/[0.08]"
-            : "hover:bg-surface-card-dark/[0.05]"
+            ? "text-ink-alabaster"
+            : "text-ink-sand hover:text-ink-alabaster"
         }`}
       >
+        {/* Active architectural gold underline */}
+        {isActive && (
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0 left-2 right-2 h-px bg-gradient-to-r from-transparent via-accent-zari to-transparent"
+          />
+        )}
+
         {/* Primary Navigation Text */}
         <span
           className={`font-sans text-[12px] xl:text-[13px] leading-tight tracking-tight whitespace-nowrap transition-colors duration-200 inline-flex items-center gap-1.5 ${
@@ -76,28 +80,24 @@ export const NavBilingualItem: React.FC<NavBilingualItemProps> = ({
                 : "font-medium text-ink-sand group-hover:text-ink-alabaster"
               : isActive
               ? "font-semibold text-ink-alabaster"
-              : "font-medium text-ink-alabaster group-hover:text-ink-alabaster"
+              : "font-medium text-ink-alabaster group-hover:text-accent-zari"
           }`}
         >
           {locale === "ta" ? route.ta : route.en}
 
-          {/* Route Tags */}
+          {/* Unboxed Route Markers */}
           {route.isNextEvent ? (
-            <span
-              className="inline-flex items-center gap-1 font-sans text-[7.5px] xl:text-[8px] font-semibold uppercase tracking-[0.14em] px-1.5 py-[1px] rounded-full transition-all bg-brand-teal/25 text-brand-teal-dark border border-brand-teal-dark/50"
-            >
+            <span className="inline-flex items-center gap-1 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-brand-teal-dark">
               <span
-                className="size-1 rounded-full bg-brand-teal-dark"
+                className="w-1 h-1 rotate-45 bg-brand-teal-dark inline-block"
                 aria-hidden="true"
               />
               <span>{locale === "ta" ? "அடுத்தது" : "NEXT"}</span>
             </span>
           ) : route.isNew ? (
-            <span
-              className="inline-flex items-center gap-1 font-sans text-[7.5px] xl:text-[8px] font-semibold uppercase tracking-[0.14em] px-1.5 py-[1px] rounded-full transition-all bg-accent-zari/20 text-accent-zari border border-accent-zari/40"
-            >
+            <span className="inline-flex items-center gap-1 font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-accent-zari">
               <span
-                className="size-1 rounded-full bg-accent-zari"
+                className="w-1 h-1 rotate-45 bg-accent-zari inline-block"
                 aria-hidden="true"
               />
               <span>{locale === "ta" ? "புதிது" : "NEW"}</span>
@@ -106,7 +106,7 @@ export const NavBilingualItem: React.FC<NavBilingualItemProps> = ({
             route.badge &&
             gamesUnsolved && (
               <span
-                className="size-[5px] rounded-full bg-accent-zari ring-1 ring-bg-sangam-deep"
+                className="w-1 h-1 rotate-45 bg-accent-zari inline-block"
                 aria-hidden="true"
               />
             )

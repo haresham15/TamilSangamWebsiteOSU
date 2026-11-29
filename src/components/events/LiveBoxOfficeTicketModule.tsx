@@ -90,7 +90,8 @@ export function LiveBoxOfficeTicketModule({ className = "" }: LiveBoxOfficeTicke
               </p>
               <p className="mt-0.5 font-sans text-xs leading-relaxed text-ink-sand">{tier.description}</p>
             </div>
-            <span className="mt-1 shrink-0 rounded-full border border-accent-zari/50 bg-accent-zari/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-zari">
+            <span className="mt-1 inline-flex items-center gap-1.5 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-zari">
+              <span className="w-1 h-1 rotate-45 bg-accent-zari" aria-hidden="true" />
               TBA
             </span>
           </li>

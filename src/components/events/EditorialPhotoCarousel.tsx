@@ -59,11 +59,11 @@ export function EditorialPhotoCarousel() {
   };
 
   const pillBase =
-    "inline-flex min-h-12 shrink-0 cursor-pointer items-center rounded-full px-4 font-sans text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark";
-  const pillActive = "bg-brand-teal-dark font-semibold text-ink-on-teal";
-  const pillIdle = "border border-border-zari-muted text-ink-sand hover:border-accent-zari hover:text-ink-alabaster";
+    "inline-flex min-h-12 shrink-0 cursor-pointer items-center px-4 font-sans text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari";
+  const pillActive = "sangam-chamfer bg-brand-teal-dark font-semibold text-ink-on-teal";
+  const pillIdle = "sangam-bracket text-ink-sand hover:text-ink-alabaster";
   const navButton =
-    "inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-border-zari-muted text-ink-alabaster transition-colors hover:border-brand-teal-dark hover:text-brand-teal-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark";
+    "sangam-bracket inline-flex h-12 w-12 cursor-pointer items-center justify-center text-ink-alabaster transition-colors hover:text-accent-zari focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari";
 
   return (
     <div className="w-full text-left">

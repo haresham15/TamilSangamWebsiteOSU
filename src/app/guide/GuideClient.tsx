@@ -154,7 +154,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
           <Link
             href="/about"
             onClick={playClick}
-            className="mb-8 inline-flex min-h-12 items-center gap-2 rounded-full font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone"
+            className="mb-8 inline-flex min-h-12 items-center gap-2 font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone"
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
             <span>Back to About</span>
@@ -192,10 +192,10 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                         playClick();
                         setSelectedCategory(cat.id);
                       }}
-                      className={`inline-flex min-h-12 items-center gap-2 rounded-full border px-4 font-sans text-sm transition-colors duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone ${
+                      className={`inline-flex min-h-12 items-center gap-2 px-4 font-sans text-sm transition-colors duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone ${
                         isSelected
-                          ? "border-brand-purple bg-brand-purple font-semibold text-ink-alabaster shadow-[0_6px_18px_rgba(91,44,134,0.18)]"
-                          : "border-border-warm bg-surface-card-light font-medium text-ink-earth hover:border-brand-purple/50 hover:text-brand-purple"
+                          ? "sangam-chamfer bg-brand-purple font-semibold text-ink-alabaster"
+                          : "sangam-bracket border border-border-warm bg-surface-card-light/80 font-medium text-ink-earth hover:border-brand-purple/50 hover:text-brand-purple"
                       }`}
                     >
                       <Icon aria-hidden="true" className="size-4 opacity-80" />
@@ -224,7 +224,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search theaters, dosas, CABS..."
-                  className="min-h-12 w-full rounded-full border border-border-warm bg-surface-card-light pl-11 pr-4 font-sans text-sm text-ink-earth placeholder:text-ink-umber/70 outline-none focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/30"
+                  className="min-h-12 w-full border border-border-warm bg-surface-card-light pl-11 pr-4 font-sans text-sm text-ink-earth placeholder:text-ink-umber/70 outline-none focus:border-brand-teal focus:ring-1 focus:ring-brand-teal/30"
                 />
               </div>
             </div>
@@ -236,7 +236,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label={`Clear search for “${activeQuery}”`}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-teal-soft px-4 font-sans text-sm font-semibold text-brand-teal hover:bg-brand-teal-soft/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone"
+                className="sangam-bracket inline-flex min-h-12 items-center gap-2 bg-brand-teal-soft/60 px-4 font-sans text-sm font-semibold text-brand-teal hover:bg-brand-teal-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone"
               >
                 <span>Search: “{activeQuery}”</span>
                 <X aria-hidden="true" className="size-4" />

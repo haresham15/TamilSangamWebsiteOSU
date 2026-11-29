@@ -179,18 +179,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   return createPortal(
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-16 sm:pt-20 p-4 bg-bg-sangam-deep/80 backdrop-blur-md animate-fadeIn"
+      className="sangam-curtain z-[100] flex items-start justify-center pt-16 sm:pt-24 p-4 sm:p-8 animate-fadeIn"
     >
       <div 
         role="dialog"
         aria-modal="true"
         aria-label="Search and command palette"
-        className="box-ticket w-full max-w-[min(92vw,680px)] max-h-[min(85dvh,720px)] flex flex-col bg-bg-sangam-deep border-2 border-accent-zari/60 shadow-[8px_8px_0px_rgba(199,147,71,0.35)] overflow-hidden text-left"
+        className="w-full max-w-[min(92vw,720px)] max-h-[min(82dvh,720px)] flex flex-col overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center px-6 py-4 border-b-2 border-border-zari-muted gap-3 shrink-0">
-          <Search className="w-5 h-5 text-brand-teal-dark" aria-hidden="true" />
+        <div className="flex items-center px-2 py-4 gap-3 shrink-0">
+          <Search className="w-5 h-5 text-accent-zari shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             id="command-palette-input"
@@ -222,21 +222,28 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             }}
             placeholder={locale === "ta" ? "நிகழ்வுகள், குழு, பக்கங்கள் தேடுங்கள்..." : "Search events, people, pages, or FAQs..."}
             aria-label="Search query"
-            className="w-full bg-transparent text-ink-alabaster placeholder:text-ink-sand/70 text-sm sm:text-base outline-none font-sans"
+            className="w-full bg-transparent text-ink-alabaster placeholder:text-ink-sand/60 text-base sm:text-lg outline-none font-serif"
           />
           {query && (
             <button
+              type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search input"
-              className="text-ink-sand hover:text-ink-alabaster p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+              className="text-ink-sand hover:text-ink-alabaster p-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
-          <span className="hidden sm:inline-block px-2 py-0.5 border border-border-zari-muted text-[10px] font-mono bg-white/10 text-ink-sand">
-            ESC
-          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close search"
+            className="sangam-bracket px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-accent-zari hover:text-ink-alabaster cursor-pointer shrink-0"
+          >
+            ESC / CLOSE
+          </button>
         </div>
+        <div className="sangam-hairline shrink-0" aria-hidden="true" />
 
         {/* Results List */}
         <div
