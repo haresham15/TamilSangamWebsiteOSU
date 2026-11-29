@@ -218,6 +218,7 @@ export function HomeClient() {
           pin: viewport,
           invalidateOnRefresh: true,
           anticipatePin: 0, // 0 eliminates 1px twitch at start of scroll
+          fastScrollEnd: true,
           scrub: true, // Direct 1:1 synchronization with Lenis
         },
       });

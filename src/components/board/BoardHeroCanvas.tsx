@@ -88,6 +88,7 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
         scrub: true,
         invalidateOnRefresh: true,
         anticipatePin: 1,
+        fastScrollEnd: true,
         onUpdate: (self) => {
           const p = self.progress;
           localProgress.current = p;

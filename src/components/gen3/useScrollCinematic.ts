@@ -44,6 +44,7 @@ export function useScrollCinematic(triggerId: string = "events-hero-trigger") {
         scrub: true,
         invalidateOnRefresh: true,
         anticipatePin: 1,
+        fastScrollEnd: true,
         onUpdate: (self) => {
           scrollProgress = self.progress;
         },
