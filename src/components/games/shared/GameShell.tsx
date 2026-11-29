@@ -109,14 +109,14 @@ export function GameShell({
           <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/games#arcade"
-              className="p-2 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#A6F0CF] hover:border-[#A6F0CF]/50 transition-colors flex items-center justify-center shrink-0"
+              className="sangam-bracket p-2 text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors flex items-center justify-center shrink-0"
               aria-label="Back to Arcade Hub"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
 
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <h1 className="text-base sm:text-lg font-serif font-medium text-[#F4F0FA] truncate flex items-center gap-1.5">
                   {titleEn}
                   <span
@@ -128,11 +128,13 @@ export function GameShell({
                   </span>
                 </h1>
                 {isPracticeMode ? (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#E5B869]/20 text-[#E5B869] border border-[#E5B869]/40">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#E5B869]">
+                    <span className="w-1 h-1 rotate-45 bg-[#E5B869]" aria-hidden="true" />
                     Practice
                   </span>
                 ) : (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#A6F0CF]/15 text-[#A6F0CF] border border-[#A6F0CF]/30">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF]">
+                    <span className="w-1 h-1 rotate-45 bg-[#A6F0CF]" aria-hidden="true" />
                     #{puzzleNumber}
                   </span>
                 )}
@@ -147,9 +149,9 @@ export function GameShell({
 
           {/* Right: Metrics & Controls */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Live Timer / Score Pill */}
+            {/* Live Timer / Score */}
             {(elapsedSeconds > 0 || movesOrScore !== undefined) && (
-              <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#25173B]/80 border border-[rgba(125,96,166,0.3)] text-xs font-mono">
+              <div className="flex items-center gap-2 px-2.5 py-1 border-l border-accent-zari/25 text-xs font-mono">
                 {elapsedSeconds > 0 && (
                   <span className="text-[#A6F0CF] font-medium">
                     {formatTimer(elapsedSeconds)}

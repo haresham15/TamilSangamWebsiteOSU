@@ -121,7 +121,7 @@ export function PillarDetailView({ pillar }: PillarDetailViewProps) {
             <button
               type="button"
               onClick={handlePlayRaga}
-              className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-full bg-[#271A3C] hover:bg-[#352254] border border-[#C79347]/30 text-[#2BB5A8] transition-all hover:scale-105 active:scale-95"
+              className="sangam-bracket inline-flex items-center gap-2 text-xs font-mono px-3 py-1.5 text-[#2BB5A8] hover:text-[#FAF5ED] transition-colors cursor-pointer"
               title={`Play ${pillar.ragaNote} frequency`}
             >
               <Volume2 className="w-3.5 h-3.5" />
@@ -157,7 +157,7 @@ export function PillarDetailView({ pillar }: PillarDetailViewProps) {
               </p>
             </div>
 
-            <div className="lg:col-span-5 bg-[#271A3C] p-5 rounded-2xl border border-[#C79347]/30 space-y-2">
+            <div className="lg:col-span-5 p-5 border-l-2 border-[#C79347]/35 space-y-2">
               <div className="flex items-center gap-2 text-[11px] font-mono text-[#C79347] uppercase tracking-wider">
                 <Flame className="w-3.5 h-3.5 text-[#C79347]" />
                 <span>திண்ணை மரபு · Courtyard Ethos</span>

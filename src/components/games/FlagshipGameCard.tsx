@@ -56,11 +56,11 @@ export function FlagshipGameCard({
         whileHover={{ y: -5 }}
         transition={{ type: "spring", stiffness: 350, damping: 25 }}
         onClick={onSelect}
-        className={`cursor-pointer relative h-full min-h-[400px] bg-[#271A3C] rounded-2xl border-2 border-[rgba(212,163,106,0.24)] p-5 flex flex-col justify-between shadow-lg transition-all duration-200 text-[#FAF5ED] overflow-hidden ${hoverBorderColor}`}
+        className={`sangam-chamfer cursor-pointer relative h-full min-h-[400px] bg-[#1c122b]/75 border border-[rgba(212,163,106,0.22)] p-5 flex flex-col justify-between transition-colors duration-200 text-[#FAF5ED] overflow-hidden ${hoverBorderColor}`}
       >
         <div>
           {/* Top Bar: Eyebrow, Badge, Info Trigger */}
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-[rgba(212,163,106,0.2)]">
+          <div className="flex items-center justify-between pb-3 mb-3 border-b border-[rgba(212,163,106,0.18)]">
             <span
               className="font-mono text-xs uppercase tracking-wider font-semibold"
               style={{ color: accentColor }}
@@ -68,25 +68,26 @@ export function FlagshipGameCard({
               {eyebrowEn}
             </span>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setIsPinned((prev) => !prev);
                 }}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono text-[#C79347] bg-[#1C122B] border border-[rgba(212,163,106,0.35)] hover:border-[#C79347] hover:bg-[#C79347]/15 transition-colors"
+                className="sangam-bracket inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono text-[#C79347] hover:text-[#FAF5ED] transition-colors cursor-pointer"
                 title="Hover or tap for Original vs Tamil comparison"
                 aria-label="Show original game and Tamil adaptation info"
               >
                 <Sparkles className="w-2.5 h-2.5 text-[#C79347]" />
-                <span>Info ✦</span>
+                <span>Info</span>
               </button>
 
               <span
-                className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/5 border border-white/10"
-                style={{ color: accentColor, borderColor: `${accentColor}40` }}
+                className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider"
+                style={{ color: accentColor }}
               >
+                <span className="w-1 h-1 rotate-45" style={{ backgroundColor: accentColor }} aria-hidden="true" />
                 {badgeText}
               </span>
             </div>

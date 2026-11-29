@@ -92,20 +92,20 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
         <motion.article
           whileHover={{ y: -5 }}
           transition={{ type: "spring", stiffness: 350, damping: 25 }}
-          className={`relative h-full min-h-[350px] rounded-2xl bg-[#271A3C] border-2 p-5 flex flex-col justify-between shadow-lg transition-all duration-200 text-[#FAF5ED] overflow-hidden ${
+          className={`sangam-chamfer relative h-full min-h-[350px] bg-[#1c122b]/75 border p-5 flex flex-col justify-between transition-colors duration-200 text-[#FAF5ED] overflow-hidden ${
             isSolved
-              ? "border-[#10B981]/40 shadow-[0_4px_20px_rgba(16,185,129,0.08)]"
-              : "border-[rgba(212,163,106,0.24)] hover:border-[#C79347]/70 hover:shadow-[0_8px_25px_rgba(199,147,71,0.12)]"
+              ? "border-[#10B981]/35"
+              : "border-[rgba(212,163,106,0.22)] hover:border-[#C79347]/60 hover:bg-[radial-gradient(ellipse_at_top,rgba(199,147,71,0.08),rgba(28,18,43,0.8)_70%)]"
           }`}
         >
-          {/* Top Row: Glyph & Status Badge & Info Trigger */}
+          {/* Top Row: Glyph & Unboxed Status Marker & Info Trigger */}
           <div>
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[rgba(212,163,106,0.2)]">
-              <div className="p-2.5 rounded-xl bg-[#1C122B] border border-[rgba(212,163,106,0.3)] shadow-inner">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[rgba(212,163,106,0.18)]">
+              <div className="p-2.5 bg-[#140C20]/80 border border-[rgba(212,163,106,0.25)]">
                 {renderGlyph()}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
                 {/* Mobile / Direct Blueprint Pin Toggle */}
                 <button
                   type="button"
@@ -114,30 +114,30 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
                     e.stopPropagation();
                     setIsPinned((prev) => !prev);
                   }}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-mono text-[#C79347] bg-[#1C122B] border border-[rgba(212,163,106,0.35)] hover:border-[#C79347] hover:bg-[#C79347]/15 transition-colors"
+                  className="sangam-bracket inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono text-[#C79347] hover:text-[#FAF5ED] transition-colors cursor-pointer"
                   title="Hover or click for Original vs Tamil comparison"
                   aria-label="Show original game and Tamil adaptation info"
                 >
                   <Sparkles className="w-2.5 h-2.5 text-[#C79347]" />
-                  <span>Info ✦</span>
+                  <span>Info</span>
                 </button>
 
-                {/* Status Pill */}
+                {/* Unboxed Status Marker */}
                 {isSolved ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#10B981]/20 border border-[#10B981]/50 text-[#34D399]">
-                    <Check className="w-3 h-3" />
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#34D399]">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#34D399]" aria-hidden="true" />
                     <span>
                       SOLVED {record.solveTimeSeconds ? `· ${formatTimer(record.solveTimeSeconds)}` : ""}
                     </span>
                   </span>
                 ) : isInProgress ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#F59E0B]/20 border border-[#F59E0B]/50 text-[#FBBF24]">
-                    <Clock className="w-3 h-3" />
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#FBBF24]">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#FBBF24]" aria-hidden="true" />
                     <span>IN PROGRESS</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1C122B] border border-[#C79347]/40 text-[#C79347] group-hover:bg-[#C79347] group-hover:text-[#1C122B] transition-colors">
-                    <Play className="w-3 h-3 fill-current" />
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#C79347] group-hover:text-[#2BB5A8] transition-colors">
+                    <Play className="w-2.5 h-2.5 fill-current" />
                     <span>PLAY</span>
                   </span>
                 )}

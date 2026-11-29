@@ -353,7 +353,7 @@ export function TangoGame() {
         </div>
 
         {/* 6x6 Grid Container */}
-        <div className="relative w-full aspect-square bg-[#1A1228] rounded-2xl border-2 border-[rgba(125,96,166,0.5)] shadow-2xl p-2 select-none">
+        <div className="relative w-full aspect-square bg-[#1A1228] border border-[rgba(125,96,166,0.45)] p-2 select-none">
           <div className="w-full h-full grid grid-cols-6 grid-rows-6 gap-1.5">
             {board.map((row, r) =>
               row.map((cell, c) => {

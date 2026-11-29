@@ -193,7 +193,7 @@ export function WorldleGame() {
     >
       <div className="w-full max-w-md mx-auto flex flex-col items-center">
         {/* District Vector Silhouette Card */}
-        <div className="relative w-48 h-48 sm:w-56 sm:h-56 mb-4 p-4 rounded-3xl bg-[#1B112B] border-2 border-[rgba(166,240,207,0.3)] shadow-[0_10px_35px_rgba(0,0,0,0.5)] flex items-center justify-center overflow-hidden">
+        <div className="sangam-chamfer relative w-48 h-48 sm:w-56 sm:h-56 mb-4 p-4 bg-[#1B112B]/80 border border-[rgba(166,240,207,0.28)] flex items-center justify-center overflow-hidden">
           <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_15px_rgba(166,240,207,0.4)]">
             <path
               d={targetDistrict.svgPath}
@@ -220,7 +220,7 @@ export function WorldleGame() {
 
         {/* Bonus Trivia Round on Victory */}
         {isWon && targetDistrict.bonus && (
-          <div className="w-full mb-4 p-4 rounded-2xl bg-[#25173B] border border-[rgba(229,184,105,0.4)]">
+          <div className="sangam-chamfer w-full mb-4 p-4 bg-[#25173B]/75 border border-[rgba(229,184,105,0.35)]">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#E5B869] font-bold flex items-center gap-1.5 mb-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               BONUS CULTURAL ROUND

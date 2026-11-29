@@ -255,7 +255,7 @@ export function StrandsGame() {
     >
       <div className="w-full max-w-md mx-auto flex flex-col items-center">
         {/* Theme Clue Banner */}
-        <div className="w-full mb-3 p-3.5 rounded-2xl bg-[#25173B] border border-[rgba(166,240,207,0.35)] text-center shadow-lg">
+        <div className="sangam-chamfer w-full mb-3 p-3.5 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
           <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-0.5">
             TODAY&apos;S THEME
           </span>
@@ -284,7 +284,7 @@ export function StrandsGame() {
           onPointerUp={handlePointerUp}
           onPointerLeave={handlePointerUp}
           style={{ touchAction: "none" }}
-          className="relative w-full aspect-[6/8] p-2 rounded-2xl bg-[#140C20] border-2 border-[rgba(125,96,166,0.5)] shadow-2xl select-none mb-3 overflow-hidden"
+          className="relative w-full aspect-[6/8] p-2 bg-[#140C20] border border-[rgba(125,96,166,0.45)] select-none mb-3 overflow-hidden"
         >
           {/* Active SVG Selection Trace */}
           {selectedCells.length > 1 && (

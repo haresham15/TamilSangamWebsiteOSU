@@ -302,7 +302,7 @@ export function KolamPathGame() {
           onPointerUp={handlePointerUp}
           onPointerLeave={handlePointerUp}
           style={{ touchAction: "none" }}
-          className="relative w-full aspect-square bg-[#1B112B] rounded-2xl border-2 border-[rgba(166,240,207,0.35)] shadow-[0_10px_35px_rgba(0,0,0,0.5)] p-2 select-none overflow-hidden cursor-crosshair"
+          className="sangam-chamfer relative w-full aspect-square bg-[#1B112B]/80 border border-[rgba(166,240,207,0.3)] p-2 select-none overflow-hidden cursor-crosshair"
         >
           {/* Subtle Pulli Grid Background */}
           <div

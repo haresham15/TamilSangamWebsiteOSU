@@ -86,15 +86,15 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="relative overflow-hidden rounded-2xl bg-radial from-[#25173B] via-[#140C20] to-[#0A0710] p-6 sm:p-8 border-2 border-[#A6F0CF]/40 shadow-2xl text-center"
+        className="sangam-chamfer relative overflow-hidden bg-radial from-[#25173B] via-[#140C20] to-[#0A0710] p-6 sm:p-8 border border-[#A6F0CF]/30 text-center"
       >
         <div lang="ta" className="absolute top-0 right-0 p-8 opacity-10 font-tamil text-8xl pointer-events-none select-none text-[#A6F0CF]">
           ஆழம்
         </div>
 
         <div className="relative z-10 flex flex-col items-center">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#140C20] border border-[#A6F0CF]/40 text-[#A6F0CF] text-xs font-mono font-bold uppercase tracking-wider mb-3">
-            <Compass className="size-3.5" />
+          <span className="inline-flex items-center gap-1.5 text-[#A6F0CF] text-xs font-mono font-bold uppercase tracking-wider mb-3">
+            <span className="w-1.5 h-1.5 rotate-45 bg-[#A6F0CF]" aria-hidden="true" />
             <span>Descent Completed · {edition.titleEn}</span>
           </span>
 
@@ -222,14 +222,16 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
                   {tierMeta ? (
                     <div className="flex items-center gap-2">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${tierMeta.bgStyle} ${tierMeta.borderColor}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider"
                         style={{ color: tierMeta.textColor }}
                       >
+                        <span className="w-1 h-1 rotate-45" style={{ backgroundColor: tierMeta.textColor }} aria-hidden="true" />
                         {tierMeta.nameEn} (+{tierMeta.depthMeters}m)
                       </span>
                     </div>
                   ) : (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-red-950/60 border border-red-500/40 text-red-300">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-red-300">
+                      <span className="w-1 h-1 rotate-45 bg-red-400" aria-hidden="true" />
                       Timeout (0m)
                     </span>
                   )}

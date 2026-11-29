@@ -223,7 +223,7 @@ export function SpellingBeeGame() {
     >
       <div className="w-full max-w-lg mx-auto flex flex-col items-center">
         {/* Score & Rank Progress */}
-        <div className="w-full mb-4 p-3 rounded-2xl bg-[#1E142E] border border-[rgba(125,96,166,0.35)] flex items-center justify-between text-xs font-mono">
+        <div className="sangam-bracket w-full mb-4 p-3 bg-[#1E142E]/70 flex items-center justify-between text-xs font-mono">
           <div>
             <span className="text-[#C4B7D7] block text-[10px] uppercase">
               Current Rank
@@ -258,7 +258,7 @@ export function SpellingBeeGame() {
 
         {/* Error notification */}
         {errorMessage && (
-          <div className="mb-3 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/50 text-red-200 text-xs font-mono flex items-center gap-1.5">
+          <div className="mb-3 px-3 py-1 text-red-300 text-xs font-mono flex items-center gap-1.5">
             <AlertCircle className="w-3.5 h-3.5" />
             {errorMessage}
           </div>
@@ -321,7 +321,7 @@ export function SpellingBeeGame() {
 
         {/* Found Words Drawer with Tamil Script + English Meanings */}
         {foundWords.length > 0 && (
-          <div className="w-full mt-2 p-4 rounded-2xl bg-[#1B112B] border border-[rgba(125,96,166,0.35)] max-h-48 overflow-y-auto">
+          <div className="sangam-chamfer w-full mt-2 p-4 bg-[#1B112B]/80 border border-[rgba(125,96,166,0.3)] max-h-48 overflow-y-auto">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold flex items-center gap-1.5 mb-2.5">
               <BookOpen className="w-3.5 h-3.5" />
               FOUND WORDS ({foundWords.length})

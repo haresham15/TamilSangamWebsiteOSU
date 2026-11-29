@@ -163,7 +163,7 @@ export function GamesHub() {
                 <button
                   type="button"
                   onClick={() => setIsHelpOpen(true)}
-                  className="inline-flex min-h-12 items-center gap-1.5 rounded-full px-3 font-semibold text-brand-teal underline-offset-4 transition-colors hover:text-brand-teal-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                  className="sangam-bracket inline-flex min-h-11 items-center gap-1.5 px-3 font-semibold text-brand-teal underline-offset-4 transition-colors hover:text-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal cursor-pointer"
                 >
                   <HelpCircle className="size-4" aria-hidden="true" />
                   <span>
@@ -174,7 +174,7 @@ export function GamesHub() {
                 <button
                   type="button"
                   onClick={handleShareHub}
-                  className="inline-flex min-h-12 items-center gap-1.5 rounded-full px-3 font-semibold text-brand-teal underline-offset-4 transition-colors hover:text-brand-teal-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                  className="sangam-bracket inline-flex min-h-11 items-center gap-1.5 px-3 font-semibold text-brand-teal underline-offset-4 transition-colors hover:text-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal cursor-pointer"
                 >
                   {copiedHub ? <Check className="size-4" aria-hidden="true" /> : <Share2 className="size-4" aria-hidden="true" />}
                   <span aria-live="polite">
@@ -202,78 +202,134 @@ export function GamesHub() {
           </header>
 
           {/* ---------------------------------------------------------------- */}
-          {/* 2. BIWEEKLY EDITION NAVIGATION BAR                               */}
+          {/* 2. ARCHIVAL FOLIO INDEX (BIWEEKLY EDITION RAIL)                  */}
           {/* ---------------------------------------------------------------- */}
           <nav aria-label="Biweekly Editions">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <Eyebrow tamil="பதிப்பைத் தேர்ந்தெடுக்கவும்">Select edition</Eyebrow>
 
               {nextUnlock && (
-                <div className="hidden items-center gap-1.5 font-sans text-xs font-medium text-ink-umber sm:flex">
-                  <Clock className="size-3.5 text-brand-purple" aria-hidden="true" />
+                <div className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] tabular-nums text-ink-umber">
+                  <span className="relative flex size-2 items-center justify-center" aria-hidden="true">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-zari/60" />
+                    <span className="relative size-1.5 rotate-45 bg-accent-zari" />
+                  </span>
                   {/* Clock-derived text differs between the static prerender and the client; that drift is expected. */}
-                  <span suppressHydrationWarning>Next drop in {nextUnlock.days}d {nextUnlock.hours}h</span>
+                  <span suppressHydrationWarning>
+                    NEXT DROP · {String(nextUnlock.days).padStart(2, "0")}D {String(nextUnlock.hours).padStart(2, "0")}H
+                  </span>
                 </div>
               )}
             </div>
 
-            {/* Horizontal scrollable edition strip */}
-            <div className="flex items-center gap-2.5 overflow-x-auto pb-2">
-              {BIWEEKLY_EDITION_IDS.map((edId) => {
-                const meta = SOLLU_BIWEEKLY_EDITIONS[edId];
-                const unlocked = isEditionUnlocked(edId);
-                const isSelected = selectedEdition === edId;
-                const isLive = edId === currentLiveId;
-                const solved = isEditionComplete(edId);
+            {/* Continuous baseline rail with horizontal scroll on mobile */}
+            <div className="relative">
+              {/* Mobile horizontal scroll fade edges */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-5 bg-gradient-to-r from-bg-sandstone to-transparent sm:hidden"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-bg-sandstone to-transparent sm:hidden"
+              />
 
-                return (
-                  <button
-                    key={edId}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => selectEdition(edId)}
-                    className={`group relative flex min-h-12 shrink-0 items-center gap-2 rounded-full border px-4 py-1.5 font-sans text-xs transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone ${
-                      isSelected
-                        ? "border-brand-purple bg-brand-purple text-ink-alabaster shadow-[0_6px_18px_rgba(91,44,134,0.18)]"
-                        : unlocked
-                        ? "border-border-warm bg-surface-card-light text-ink-umber hover:border-brand-purple/50 hover:text-ink-earth"
-                        : "border-dashed border-border-warm bg-surface-card-parchment text-ink-umber hover:border-brand-purple/40"
-                    }`}
-                  >
-                    {/* Status indicator */}
-                    {solved ? (
-                      <Check className={`size-3.5 shrink-0 ${isSelected ? "text-ink-alabaster" : "text-brand-teal"}`} aria-label="Solved" />
-                    ) : isLive ? (
-                      <span className="relative flex size-2 shrink-0" aria-hidden="true">
-                        <span className="size-2 rounded-full bg-accent-zari" />
-                      </span>
-                    ) : !unlocked ? (
-                      <Lock className="size-3 shrink-0" aria-label="Locked" />
-                    ) : (
-                      <span className="size-1.5 shrink-0 rounded-full bg-accent-bronze/50" aria-hidden="true" />
-                    )}
+              <div className="flex items-end overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div className="flex min-w-full items-stretch">
+                  {BIWEEKLY_EDITION_IDS.map((edId) => {
+                    const meta = SOLLU_BIWEEKLY_EDITIONS[edId];
+                    const unlocked = isEditionUnlocked(edId);
+                    const isSelected = selectedEdition === edId;
+                    const isLive = edId === currentLiveId;
+                    const solved = isEditionComplete(edId);
+                    const numeral = meta.editionNo.replace(/^NO\.\s*/i, "");
+                    const dateRange = meta.periodEn.split(",")[0];
+                    const unlockLabel = `Unlocks ${dateRange.split("–")[0].trim()}`;
 
-                    {/* Edition tag & dates */}
-                    <div className="text-left leading-tight">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-semibold">{meta.editionNo}</span>
+                    return (
+                      <button
+                        key={edId}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => selectEdition(edId)}
+                        className={`group relative flex min-w-[84px] flex-1 flex-col items-center justify-end px-2 pt-5 pb-3.5 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone ${
+                          unlocked
+                            ? "cursor-pointer border-b border-[rgba(74,37,116,0.25)]"
+                            : "cursor-not-allowed border-b border-dashed border-[rgba(74,37,116,0.2)]"
+                        }`}
+                      >
+                        {/* Live micro-label floating cleanly above numeral */}
                         {isLive && (
-                          <span
-                            className={`rounded px-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${
-                              isSelected ? "bg-ink-alabaster/15 text-ink-alabaster" : "bg-brand-purple-soft text-brand-purple"
-                            }`}
-                          >
-                            Live
+                          <span className="mb-1 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-accent-zari">
+                            LIVE
                           </span>
                         )}
-                      </div>
-                      <span className={`block whitespace-nowrap text-[11px] ${isSelected ? "text-ink-alabaster/80" : "text-ink-umber"}`}>
-                        {meta.periodEn.split(",")[0]}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
+
+                        {/* Numeral + status dot */}
+                        <div
+                          className={`relative inline-flex items-center justify-center gap-1.5 transition-all duration-200 ${
+                            unlocked
+                              ? isSelected
+                                ? "text-brand-purple"
+                                : "text-ink-earth/85 group-hover:-translate-y-0.5 group-hover:text-brand-purple"
+                              : "text-ink-umber opacity-35"
+                          }`}
+                        >
+                          <span className="font-serif text-2xl leading-none tracking-tight tabular-nums sm:text-[26px]">
+                            {numeral}
+                          </span>
+
+                          {isLive ? (
+                            <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
+                              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-zari/75" />
+                              <span className="relative inline-flex size-1.5 rounded-full bg-accent-zari" />
+                            </span>
+                          ) : solved ? (
+                            <Check
+                              className={`size-3 shrink-0 ${isSelected ? "text-brand-purple" : "text-brand-teal"}`}
+                              aria-label="Solved"
+                            />
+                          ) : null}
+                        </div>
+
+                        {/* Date range (or crossfade to unlock date on hover for locked editions) */}
+                        {unlocked ? (
+                          <span
+                            className={`mt-1.5 block whitespace-nowrap font-mono text-[10px] tracking-[0.05em] transition-colors duration-200 ${
+                              isSelected
+                                ? "font-medium text-brand-purple/80"
+                                : "text-ink-umber/80 group-hover:text-brand-purple/75"
+                            }`}
+                          >
+                            {dateRange}
+                          </span>
+                        ) : (
+                          <span className="relative mt-1.5 block h-3.5 w-full overflow-hidden whitespace-nowrap font-mono text-[10px] tracking-[0.05em] text-ink-umber opacity-35 transition-opacity duration-200 group-hover:opacity-65 group-focus-visible:opacity-65">
+                            <span className="block transition-opacity duration-200 group-hover:opacity-0 group-focus-visible:opacity-0">
+                              {dateRange}
+                            </span>
+                            <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                              {unlockLabel}
+                            </span>
+                          </span>
+                        )}
+
+                        {/* Selected 2px sliding rail bar + 4px rotated diamond */}
+                        {isSelected && (
+                          <motion.span
+                            layoutId="edition-rail"
+                            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-2 -bottom-px h-[2px] bg-brand-purple"
+                          >
+                            <span className="absolute left-1/2 top-0 size-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-brand-purple" />
+                          </motion.span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </nav>
         </div>
@@ -551,8 +607,8 @@ export function GamesHub() {
                 )
               ) : (
                 /* Locked Edition Teaser with Biweekly Countdown */
-                <div className="w-full max-w-md mx-auto p-8 bg-[#25173B] rounded-2xl border-2 border-[#A6F0CF]/35 shadow-xl text-center">
-                  <div className="size-14 mx-auto mb-4 rounded-full bg-[#140C20] text-[#A6F0CF] flex items-center justify-center shadow-md">
+                <div className="sangam-chamfer w-full max-w-md mx-auto p-8 bg-[#1c122b]/80 border border-[#A6F0CF]/30 text-center">
+                  <div className="size-14 mx-auto mb-4 bg-[#140C20] border border-[#A6F0CF]/25 text-[#A6F0CF] flex items-center justify-center">
                     <Lock className="size-7" />
                   </div>
 
@@ -568,7 +624,7 @@ export function GamesHub() {
                     {currentEditionMeta.periodTa}
                   </p>
 
-                  <div className="flex items-center justify-center gap-2 py-2.5 px-4 bg-[#140C20] rounded-xl border border-[rgba(125,96,166,0.25)] mb-6 text-sm font-mono text-[#F4F0FA]">
+                  <div className="flex items-center justify-center gap-2 py-2.5 px-4 bg-[#140C20]/70 border border-accent-zari/25 mb-6 text-sm font-mono text-[#F4F0FA]">
                     <Clock className="size-4 text-[#A6F0CF]" />
                     <span>
                       Unlocks in {countdown.days}d {countdown.hours}h
@@ -577,7 +633,7 @@ export function GamesHub() {
 
                   <button
                     onClick={() => selectEdition(currentLiveId)}
-                    className="w-full py-3 px-4 bg-[#140C20] hover:bg-[#A6F0CF] hover:text-[#140C20] text-[#F4F0FA] rounded-xl font-bold text-xs tracking-wider uppercase transition-colors shadow-md"
+                    className="sangam-chamfer-sm w-full py-3 px-4 bg-[#140C20] hover:bg-[#A6F0CF] hover:text-[#140C20] text-[#F4F0FA] font-bold text-xs tracking-wider uppercase transition-colors cursor-pointer"
                   >
                     Play Current Biweekly Edition ({liveEditionMeta.editionNo})
                   </button>
@@ -588,26 +644,33 @@ export function GamesHub() {
         )}
 
         {/* ---------------------------------------------------------------- */}
-        {/* 4. HOW TO PLAY MODAL                                             */}
+        {/* 4. HOW TO PLAY CURTAIN                                           */}
         {/* ---------------------------------------------------------------- */}
         <AnimatePresence>
           {isHelpOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#140C20]/80 backdrop-blur-xs">
+            <div className="sangam-curtain z-50 flex items-center justify-center p-4 sm:p-8">
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-[#140C20] border-2 border-[rgba(125,96,166,0.25)] text-[#F4F0FA] max-w-lg w-full rounded-2xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                className="text-[#F4F0FA] max-w-xl w-full p-2 sm:p-4 relative max-h-[88vh] overflow-y-auto"
               >
-                <button
-                  onClick={() => setIsHelpOpen(false)}
-                  className="absolute top-5 right-5 text-[#F4F0FA]/50 hover:text-[#F4F0FA] transition-colors"
-                >
-                  <X className="size-5" />
-                </button>
-
-                <h3 className="font-serif text-2xl font-bold mb-1">How to Play The Sangam Arcade</h3>
-                <p className="font-tamil text-sm text-[#A6F0CF] font-semibold mb-6">விதிமுறைகள் மற்றும் வழிகாட்டி</p>
+                <div className="flex items-start justify-between gap-4 pb-4">
+                  <div>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-normal mb-1">How to Play The Sangam Arcade</h3>
+                    <p lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-sm text-[#A6F0CF] font-medium">விதிமுறைகள் மற்றும் வழிகாட்டி</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsHelpOpen(false)}
+                    className="sangam-bracket px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-zari hover:text-ink-alabaster transition-colors cursor-pointer shrink-0 flex items-center gap-1.5"
+                  >
+                    <span>ESC / CLOSE</span>
+                    <X className="size-3.5" />
+                  </button>
+                </div>
+                <div className="sangam-hairline mb-6" aria-hidden="true" />
 
                 <div className="space-y-6 text-xs sm:text-sm font-sans leading-relaxed text-[#F4F0FA]/85">
                   <div className="border-b border-[rgba(125,96,166,0.25)] pb-4">
@@ -662,10 +725,11 @@ export function GamesHub() {
                   </div>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-[rgba(125,96,166,0.25)] flex justify-end">
+                <div className="sangam-hairline mt-8 mb-5" aria-hidden="true" />
+                <div className="flex justify-end">
                   <button
                     onClick={() => setIsHelpOpen(false)}
-                    className="px-6 py-2.5 bg-[#140C20] hover:bg-[#A6F0CF] hover:text-[#140C20] text-[#F4F0FA] rounded-xl text-xs font-bold font-mono transition-colors shadow-md"
+                    className="sangam-chamfer-sm px-6 py-2.5 bg-[#0F766E] hover:bg-[#0B5C56] text-[#FAF5ED] text-xs font-bold font-mono uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     Got It · தொடங்குக
                   </button>

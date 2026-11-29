@@ -673,7 +673,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
-            className="w-full bg-[#1C122B] border-2 border-[#C79347]/50 rounded-2xl p-6 mb-8 shadow-2xl relative overflow-hidden card-pathirikai"
+            className="sangam-chamfer w-full bg-[#1C122B]/85 border border-[#C79347]/40 p-6 mb-8 relative overflow-hidden card-pathirikai"
           >
             {/* Celebratory Sparkle Particles Effect */}
             {gameStatus === "won" && (
@@ -712,10 +712,10 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
               {isSpeechSupported() && (
                 <button
                   onClick={handleListenPronunciation}
-                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-medium transition-all ${
+                  className={`sangam-bracket inline-flex items-center gap-1 px-3 py-1 text-xs font-mono font-medium transition-colors cursor-pointer ${
                     isPlayingAudio
                       ? "bg-[#0F766E] text-[#FAF5ED]"
-                      : "bg-[#271A3C] hover:bg-[#34224f] text-[#2BB5A8] border border-[#2BB5A8]/30"
+                      : "text-[#2BB5A8] hover:text-[#FAF5ED]"
                   }`}
                   title="Listen to Tamil pronunciation"
                 >
@@ -737,7 +737,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
               {/* WhatsApp 1-Click Share Button */}
               <button
                 onClick={handleWhatsAppShare}
-                className="flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20BA5A] text-[#0B1E13] px-4 py-2 rounded-full text-xs font-bold transition-all shadow-md active:scale-95"
+                className="sangam-chamfer-sm flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20BA5A] text-[#0B1E13] px-4 py-2 text-xs font-bold transition-colors active:scale-95 cursor-pointer"
               >
                 <Share2 className="size-3.5" />
                 <span>WhatsApp-ல் பகிர்</span>
@@ -746,7 +746,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
               {/* Copy Grid Button for GroupMe / Instagram */}
               <button
                 onClick={copyShareGrid}
-                className="flex items-center gap-1.5 bg-[#A6F0CF] hover:bg-[#85E2B8] text-[#140C20] px-4 py-2 rounded-full text-xs font-bold transition-all shadow-md active:scale-95"
+                className="sangam-chamfer-sm flex items-center gap-1.5 bg-[#A6F0CF] hover:bg-[#85E2B8] text-[#140C20] px-4 py-2 text-xs font-bold transition-colors active:scale-95 cursor-pointer"
               >
                 {copiedShare ? (
                   <>

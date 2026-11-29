@@ -58,7 +58,7 @@ export const AgendaList: React.FC<AgendaListProps> = ({
   }, [events, selectedYearMonth, todayKey]);
 
   const navButton =
-    "w-12 h-12 rounded-full border border-border-warm bg-surface-card-light flex items-center justify-center text-ink-earth hover:border-brand-teal hover:text-brand-teal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory";
+    "sangam-bracket w-12 h-12 bg-surface-card-light flex items-center justify-center text-ink-earth hover:text-brand-teal transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory";
 
   return (
     <div className="w-full text-left space-y-6">

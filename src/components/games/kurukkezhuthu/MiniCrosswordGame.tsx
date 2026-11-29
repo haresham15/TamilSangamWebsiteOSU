@@ -301,7 +301,7 @@ export function MiniCrosswordGame() {
       <div className="w-full max-w-md mx-auto flex flex-col items-center">
         {/* Active Clue Header Banner */}
         {activeClue && (
-          <div className="w-full mb-4 p-3 rounded-2xl bg-[#25173B] border border-[rgba(166,240,207,0.4)] text-center shadow-lg">
+          <div className="sangam-chamfer w-full mb-4 p-3 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-0.5">
               {direction.toUpperCase()} · CLUE {activeClue.num}
             </span>
@@ -319,7 +319,7 @@ export function MiniCrosswordGame() {
         )}
 
         {/* 5x5 Crossword Grid */}
-        <div className="w-64 h-64 sm:w-72 sm:h-72 p-2 rounded-2xl bg-[#140C20] border-2 border-[rgba(125,96,166,0.5)] shadow-2xl grid grid-cols-5 grid-rows-5 gap-1.5 select-none mb-4">
+        <div className="w-64 h-64 sm:w-72 sm:h-72 p-2 bg-[#140C20] border border-[rgba(125,96,166,0.45)] grid grid-cols-5 grid-rows-5 gap-1.5 select-none mb-4">
           {grid.map((row, r) =>
             row.map((cell, c) => {
               const isBlock = solutionGrid[r][c] === "#";

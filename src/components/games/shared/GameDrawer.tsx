@@ -57,32 +57,33 @@ export function GameDrawer({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#0A0612]/80 backdrop-blur-md">
+      <div className="sangam-curtain z-50 flex items-center justify-center p-4 sm:p-8">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 40 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-[#1A1228] border border-[rgba(125,96,166,0.4)] shadow-2xl p-6 sm:p-7 text-[#F4F0FA] max-h-[90vh] overflow-y-auto"
+          exit={{ opacity: 0, y: 12 }}
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full max-w-lg p-4 sm:p-6 text-[#F4F0FA] max-h-[90vh] overflow-y-auto"
         >
           {/* Status Header */}
-          <div className="text-center pb-5 border-b border-[rgba(125,96,166,0.2)]">
-            <div className="inline-flex p-3 rounded-2xl bg-[#25173B] border border-[rgba(166,240,207,0.3)] text-[#A6F0CF] mb-3 shadow-[0_0_20px_rgba(166,240,207,0.15)]">
+          <div className="text-center pb-5">
+            <div className="inline-flex p-3 bg-[#1c122b]/80 border border-[rgba(166,240,207,0.3)] text-[#A6F0CF] mb-3">
               {status === "won" ? <Trophy className="w-8 h-8" /> : <Sparkles className="w-8 h-8 text-[#E5B869]" />}
             </div>
 
-            <h2 className="text-2xl font-serif font-medium text-[#F4F0FA]">
+            <h2 className="text-2xl sm:text-3xl font-serif font-normal text-[#F4F0FA]">
               {status === "won" ? "Splendid! வெற்றி!" : "Good Try! தொடருங்கள்!"}
             </h2>
             <p className="text-xs font-mono uppercase tracking-widest text-[#A6F0CF] mt-1">
               {titleEn} #{puzzleNumber} · <span lang="ta" style={{ letterSpacing: 0 }}>{titleTa}</span>
             </p>
           </div>
+          <div className="sangam-hairline" aria-hidden="true" />
 
           {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-3 my-5">
             {timeFormatted && (
-              <div className="p-3.5 rounded-xl bg-[#25173B]/60 border border-[rgba(125,96,166,0.25)] text-center">
+              <div className="sangam-bracket p-3.5 bg-[#1c122b]/50 text-center">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#C4B7D7] block">
                   Time
                 </span>
@@ -92,7 +93,7 @@ export function GameDrawer({
               </div>
             )}
             {movesOrGuesses !== undefined && (
-              <div className="p-3.5 rounded-xl bg-[#25173B]/60 border border-[rgba(125,96,166,0.25)] text-center">
+              <div className="sangam-bracket p-3.5 bg-[#1c122b]/50 text-center">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#C4B7D7] block">
                   Effort
                 </span>
@@ -105,7 +106,7 @@ export function GameDrawer({
 
           {/* Cultural Trivia Blurb */}
           {culturalTrivia && (
-            <div className="mb-5 p-4 rounded-xl bg-[#140C20] border border-[rgba(229,184,105,0.3)]">
+            <div className="mb-5 p-4 border-l-2 border-[#E5B869]/60 bg-[#140C20]/60">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#E5B869] font-semibold flex items-center gap-1.5 mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 CULTURAL CONTEXT
@@ -121,11 +122,7 @@ export function GameDrawer({
             {/* Copy Share Card */}
             <button
               onClick={handleCopy}
-              className={`w-full py-3 px-4 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-all ${
-                copied
-                  ? "bg-[#A6F0CF] text-[#140C20] shadow-[0_0_20px_rgba(166,240,207,0.3)]"
-                  : "bg-[#A6F0CF] text-[#140C20] hover:bg-[#bbf4dc]"
-              }`}
+              className="sangam-chamfer-sm w-full py-3 px-4 font-mono uppercase tracking-wider text-xs font-semibold flex items-center justify-center gap-2 transition-colors bg-[#A6F0CF] text-[#140C20] hover:bg-[#bbf4dc] cursor-pointer"
             >
               {copied ? (
                 <>

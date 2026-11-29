@@ -209,7 +209,7 @@ export function FramedGame() {
         </div>
 
         {/* Current Active Clue Frame Card */}
-        <div className="w-full mb-4 p-5 rounded-3xl bg-[#1B112B] border-2 border-[rgba(166,240,207,0.3)] shadow-2xl flex flex-col items-center text-center">
+        <div className="sangam-chamfer w-full mb-4 p-5 bg-[#1B112B]/80 border border-[rgba(166,240,207,0.28)] flex flex-col items-center text-center">
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#A6F0CF] font-bold mb-3">
             CLUE FRAME {activeFrame} OF 6
           </span>
@@ -311,7 +311,7 @@ export function FramedGame() {
 
         {/* Revealed Movie Card on Finish */}
         {(isWon || isLost) && (
-          <div className="w-full mb-4 p-4 rounded-2xl bg-[#25173B] border border-[rgba(166,240,207,0.4)] text-center">
+          <div className="sangam-chamfer w-full mb-4 p-4 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-1">
               {isWon ? "FRAMED!" : "TODAY'S FILM"}
             </span>

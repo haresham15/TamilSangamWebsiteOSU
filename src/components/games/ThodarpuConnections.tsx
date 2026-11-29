@@ -434,7 +434,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full flex flex-col items-center bg-[#25173B] p-6 rounded-2xl border border-[#A6F0CF]/35 shadow-xl"
+          className="sangam-chamfer w-full flex flex-col items-center bg-[#1c122b]/80 p-6 border border-[#A6F0CF]/30"
         >
           <div className="flex items-center gap-2 mb-2">
             <Sparkles className="size-5 text-[#A6F0CF]" />
@@ -452,7 +452,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={copyShareResults}
-              className="flex items-center gap-2 bg-[#140C20] hover:bg-[#A6F0CF] text-[#140C20] px-5 py-2.5 rounded-full text-xs font-semibold transition-colors shadow-md"
+              className="sangam-chamfer-sm flex items-center gap-2 bg-[#A6F0CF] hover:bg-[#85E2B8] text-[#140C20] px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer"
             >
               {copiedShare ? (
                 <>
@@ -489,7 +489,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
                 setMistakesRemaining(4);
                 setGuessHistory([]);
               }}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono text-[#F4F0FA]/70 hover:text-[#F4F0FA]"
+              className="sangam-bracket flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono text-[#F4F0FA]/70 hover:text-[#F4F0FA] cursor-pointer"
             >
               <RotateCcw className="size-3.5" />
               <span>Play Again</span>

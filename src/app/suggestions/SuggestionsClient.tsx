@@ -241,7 +241,7 @@ export function SuggestionsClient() {
           <button
             type="button"
             onClick={scrollToForm}
-            className="group flex items-center gap-2.5 whitespace-nowrap min-h-12 px-6 py-2.5 rounded-full border border-accent-zari bg-bg-sangam-deep/70 text-accent-zari font-sans text-xs font-semibold uppercase tracking-[0.14em] shadow-lg backdrop-blur-md transition-colors hover:bg-accent-zari/10 hover:text-ink-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sangam-deep cursor-pointer"
+            className="sangam-bracket group flex items-center gap-2.5 whitespace-nowrap min-h-12 px-6 py-2.5 bg-bg-sangam-deep/75 text-accent-zari font-mono text-xs font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition-colors hover:text-ink-alabaster focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari cursor-pointer"
           >
             <span>Dispatch suggestion</span>
             <ArrowDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -362,7 +362,7 @@ export function SuggestionsClient() {
                               audioLayer.playTapeClack();
                               setMessage(pillarPrompt);
                             }}
-                            className="inline-flex min-h-12 items-center gap-1.5 rounded-full border border-brand-teal/40 bg-brand-teal-soft px-4 font-sans text-sm font-medium text-brand-teal transition-colors hover:border-brand-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                            className="sangam-bracket inline-flex min-h-12 items-center gap-1.5 bg-brand-teal-soft/60 px-4 font-sans text-sm font-medium text-brand-teal transition-colors hover:bg-brand-teal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal cursor-pointer"
                           >
                             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Insert Pillar Starter Template</span>
@@ -409,10 +409,10 @@ export function SuggestionsClient() {
                                 audioLayer.playTapeClack();
                                 setSelectedCategory(cat);
                               }}
-                              className={`inline-flex min-h-12 items-center rounded-full border px-5 font-sans text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory ${
+                              className={`inline-flex min-h-12 items-center px-5 font-sans text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory ${
                                 active
-                                  ? "border-brand-purple bg-brand-purple-soft font-semibold text-brand-purple"
-                                  : "border-border-warm bg-surface-card-light text-ink-umber hover:border-brand-purple/50 hover:text-ink-earth"
+                                  ? "sangam-chamfer bg-brand-purple font-semibold text-ink-alabaster"
+                                  : "sangam-bracket border border-border-warm bg-surface-card-light/80 text-ink-umber hover:border-brand-purple/50 hover:text-ink-earth"
                               }`}
                             >
                               {cat}

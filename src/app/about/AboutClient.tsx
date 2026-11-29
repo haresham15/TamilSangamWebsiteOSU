@@ -241,7 +241,8 @@ export function AboutClient() {
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div className="md:col-span-5 space-y-2">
-                    <span className="inline-flex items-center rounded-full bg-brand-teal-soft px-3 py-1 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-teal">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
+                      <span className="w-1.5 h-1.5 rotate-45 bg-brand-teal" aria-hidden="true" />
                       {partner.type}
                     </span>
                     <h3 className="font-serif text-2xl sm:text-3xl font-normal leading-snug text-ink-earth">

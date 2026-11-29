@@ -372,7 +372,7 @@ export function BoardClient() {
                     <div className="flex flex-wrap items-center gap-2 border-t border-border-zari-muted pt-3">
                       <a
                         href={"mailto:" + hoveredMember.email}
-                        className={`inline-flex min-h-12 items-center gap-2 rounded-full border border-border-zari-muted px-4 font-sans text-sm text-ink-alabaster transition-colors hover:border-accent-zari ${FOCUS_DARK}`}
+                        className={`sangam-bracket inline-flex min-h-12 items-center gap-2 px-4 font-sans text-sm text-ink-alabaster transition-colors hover:text-accent-zari ${FOCUS_DARK}`}
                       >
                         <Mail className="size-4 shrink-0 text-brand-teal-dark" aria-hidden="true" />
                         <span>{hoveredMember.email}</span>
@@ -382,7 +382,7 @@ export function BoardClient() {
                           href={"https://instagram.com/" + hoveredMember.instagram.replace("@", "")}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex min-h-12 items-center gap-2 rounded-full border border-border-zari-muted px-4 font-sans text-sm text-ink-alabaster transition-colors hover:border-accent-zari ${FOCUS_DARK}`}
+                          className={`sangam-bracket inline-flex min-h-12 items-center gap-2 px-4 font-sans text-sm text-ink-alabaster transition-colors hover:text-accent-zari ${FOCUS_DARK}`}
                         >
                           <InstagramIcon className="size-4 shrink-0 text-brand-teal-dark" />
                           <span>{hoveredMember.instagram}</span>
@@ -452,8 +452,8 @@ export function BoardClient() {
                             {member.roleEn}
                           </span>
                           {isSelected && (
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-teal-soft px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
-                              <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-teal" />
+                            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
+                              <span aria-hidden="true" className="w-1.5 h-1.5 rotate-45 bg-brand-teal" />
                               <span className="hidden sm:inline">Viewing profile</span>
                               <span className="sm:hidden">Active</span>
                             </span>
@@ -549,7 +549,7 @@ export function BoardClient() {
                           <div className="flex flex-wrap items-center gap-2 pt-2">
                             <a
                               href={"mailto:" + member.email}
-                              className={`inline-flex min-h-12 items-center gap-2 rounded-full border border-border-warm bg-surface-card-light px-4 font-sans text-sm text-ink-earth transition-colors hover:border-brand-teal ${FOCUS_LIGHT}`}
+                              className={`sangam-bracket inline-flex min-h-12 items-center gap-2 bg-surface-card-light px-4 font-sans text-sm text-ink-earth transition-colors hover:text-brand-teal ${FOCUS_LIGHT}`}
                             >
                               <Mail className="size-4 shrink-0 text-brand-teal" aria-hidden="true" />
                               <span>{member.email}</span>
@@ -559,7 +559,7 @@ export function BoardClient() {
                                 href={"https://instagram.com/" + member.instagram.replace("@", "")}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`inline-flex min-h-12 items-center gap-2 rounded-full border border-border-warm bg-surface-card-light px-4 font-sans text-sm text-ink-earth transition-colors hover:border-brand-teal ${FOCUS_LIGHT}`}
+                                className={`sangam-bracket inline-flex min-h-12 items-center gap-2 bg-surface-card-light px-4 font-sans text-sm text-ink-earth transition-colors hover:text-brand-teal ${FOCUS_LIGHT}`}
                               >
                                 <InstagramIcon className="size-4 shrink-0 text-brand-teal" />
                                 <span>{member.instagram}</span>

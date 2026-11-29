@@ -252,7 +252,7 @@ export function ThodarbuGame() {
 
         {/* Revealed Solution Banner on End */}
         {(isWon || isLost) && (
-          <div className="w-full mb-4 p-4 rounded-2xl bg-[#25173B] border border-[rgba(166,240,207,0.4)] text-center">
+          <div className="sangam-chamfer w-full mb-4 p-4 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#A6F0CF] block mb-1">
               THE HIDDEN CONNECTION
             </span>
@@ -274,7 +274,7 @@ export function ThodarbuGame() {
             {pastGuesses.map((g, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-0.5 rounded-full bg-red-950/40 border border-red-500/30 text-red-300 text-xs font-serif line-through"
+                className="px-2 py-0.5 text-red-300/80 text-xs font-serif line-through"
               >
                 {g}
               </span>
@@ -284,7 +284,7 @@ export function ThodarbuGame() {
 
         {/* Error notification */}
         {errorMessage && (
-          <div className="mb-3 px-3.5 py-1.5 rounded-full bg-red-950/80 border border-red-500/50 text-red-200 text-xs font-mono flex items-center gap-1.5">
+          <div className="mb-3 px-3 py-1 text-red-300 text-xs font-mono flex items-center gap-1.5">
             <AlertCircle className="w-3.5 h-3.5" />
             {errorMessage}
           </div>

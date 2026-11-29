@@ -334,7 +334,7 @@ export function ArasigalGame() {
           onPointerUp={() => setIsDragging(false)}
           onPointerLeave={() => setIsDragging(false)}
           style={{ touchAction: "none" }}
-          className="relative w-full aspect-square bg-[#140C20] rounded-2xl border-2 border-[rgba(125,96,166,0.5)] shadow-2xl p-1 select-none overflow-hidden"
+          className="relative w-full aspect-square bg-[#140C20] border border-[rgba(125,96,166,0.45)] p-1 select-none overflow-hidden"
         >
           <div
             className="w-full h-full grid gap-1"
