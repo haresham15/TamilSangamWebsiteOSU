@@ -7,10 +7,12 @@ const MAX_SCORE = 10000;
 const BAD_WORDS_RE = /\b(fuck|shit|bitch|asshole|cunt|nigger|nigga|faggot|retard|whore|slut)\b/i;
 
 function getRedisClient(): Redis | null {
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (!url || !token) {
     return null;
   }
-  return Redis.fromEnv();
+  return new Redis({ url, token });
 }
 
 function sanitizeKeySegment(value: unknown): string | null {
