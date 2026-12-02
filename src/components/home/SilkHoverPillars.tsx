@@ -6,7 +6,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { useAudio } from "@/context/AudioContext";
 import { soundEngine } from "@/lib/soundEngine";
 import { audioLayer } from "@/utils/audioLayer";
-import { ArrowUpRight, Sparkles, HeartHandshake, Compass } from "lucide-react";
+import { ArrowUpRight, Gamepad2, Compass, Camera } from "lucide-react";
 import { CourtyardHeader } from "@/components/muttram/CourtyardHeader";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 
@@ -20,60 +20,64 @@ interface PillarItem {
   subtitleTa: string;
   descEn: string;
   descTa: string;
+  ctaLabel: string;
   href: string;
-  /** Token text-color class for the pillar glyph. */
+  /** Token text-color class for the item glyph. */
   accent: string;
-  icon: typeof Sparkles;
+  icon: typeof Gamepad2;
 }
 
 const THREE_PILLARS: PillarItem[] = [
   {
-    id: "culture-arts",
+    id: "sangam-arcade",
     num: "01",
     numTa: "௧",
-    nameEn: "Culture & Arts",
-    nameTa: "கலை & பண்பாடு",
-    subtitleEn: "Music, Dance & Language",
-    subtitleTa: "மரபு, இசை & நடனம்",
+    nameEn: "Sangam Arcade",
+    nameTa: "விளையாட்டு அரங்கம்",
+    subtitleEn: "Daily Tamil Word & Music Games",
+    subtitleTa: "தினசரி தமிழ் விளையாட்டுகள்",
     descEn:
-      "Dance sets, live music jams, conversational Tamil workshops, and film nights.",
+      "Play Sollu (Tamil Wordle), Thodarpu (Connections), and Kollywood song & movie trivia.",
     descTa:
-      "உரையாடல் தமிழ், அக்யூஸ்டிக் கல்லூரிப் பாடல்கள், திரைப்பட இசை மற்றும் மேடை நடனங்கள்.",
-    href: "/pillars/culture-arts",
+      "சொல்லு (தமிழ் வேர்டில்), தொடர்பு, மற்றும் தமிழ் இசை, திரைப்படப் புதிர்களை விளையாடுங்கள்.",
+    ctaLabel: "Play games",
+    href: "/games",
     accent: "text-brand-purple",
-    icon: Sparkles,
+    icon: Gamepad2,
   },
   {
-    id: "community-brotherhood",
+    id: "columbus-guide",
     num: "02",
     numTa: "௨",
-    nameEn: "Food & Hangouts",
-    nameTa: "விருந்து & தோழமை",
-    subtitleEn: "Picnics, Dinners & Trivia",
-    subtitleTa: "மாணவர் தோழமை & திருவிழா",
+    nameEn: "Columbus Student Guide",
+    nameTa: "கொலம்பஸ் வழிகாட்டி",
+    subtitleEn: "Food, Groceries & Campus Tips",
+    subtitleTa: "உணவு, மளிகை & வளாக வழிகாட்டி",
     descEn:
-      "South Oval picnics, Diwali and Pongal dinners, street food nights, and trivia.",
+      "Upperclassman picks for South Indian restaurants, Indian grocery runs, and getting around OSU.",
     descTa:
-      "ஓவல் புல்வெளி பிக்னிக், விளையாட்டு இரவுகள், சுவையான பிரியாணி விருந்து மற்றும் மாறாத நட்பு.",
-    href: "/pillars/community-brotherhood",
+      "கொலம்பஸ் உணவகங்கள், இந்திய மளிகைக் கடைகள் மற்றும் வளாக வாழ்க்கைக்கான மாணவர் வழிகாட்டி.",
+    ctaLabel: "Read the guide",
+    href: "/guide",
     accent: "text-brand-teal",
-    icon: HeartHandshake,
+    icon: Compass,
   },
   {
-    id: "impact-innovation",
+    id: "photo-vault",
     num: "03",
     numTa: "௩",
-    nameEn: "Mentorship & Service",
-    nameTa: "வழிகாட்டல் & சேவை",
-    subtitleEn: "Careers, Grad Advice & Volunteering",
-    subtitleTa: "வழிகாட்டல் & அறப்பணி",
+    nameEn: "Photo Vault & Archive",
+    nameTa: "புகைப்படக் காப்பகம்",
+    subtitleEn: "Memories from Past Campus Nights",
+    subtitleTa: "கடந்த நிகழ்வுகளின் நினைவுகள்",
     descEn:
-      "Upperclassman mentorship, grad and career chats, and volunteering around Columbus.",
+      "Browse photo albums from Diwali, South Oval picnics, Streetside Sapad, and Halloween nights.",
     descTa:
-      "தொழில்நுட்பக் கலந்துரையாடல், ஆராய்ச்சி வழிகாட்டல், தொழில்முறைப் பயிலரங்கம் மற்றும் சமூகத் தொண்டு.",
-    href: "/pillars/impact-innovation",
+      "தீபாவளி, ஓவல் பிக்னிக் மற்றும் கடந்த சங்கம நிகழ்வுகளின் புகைப்படத் தொகுப்புகளைப் பாருங்கள்.",
+    ctaLabel: "Browse photos",
+    href: "/gallery",
     accent: "text-accent-bronze",
-    icon: Compass,
+    icon: Camera,
   },
 ];
 
@@ -95,10 +99,10 @@ export function SilkHoverPillars() {
       <div className="mx-auto max-w-7xl px-6 sm:px-10 py-20 sm:py-28 grid grid-cols-1 md:grid-cols-12 gap-10">
         <div className="md:col-span-5 md:sticky md:top-28 self-start">
           <CourtyardHeader
-            eyebrow="What We Do"
-            title={locale === "ta" ? "நாங்கள் செய்வது" : "Three Things We're About"}
-            tamilTitle={locale !== "ta" ? "மூன்று தூண்கள்" : undefined}
-            description="From South Indian street food to dance sets and study breaks, here is what happens around campus."
+            eyebrow="Around the Site"
+            title={locale === "ta" ? "மேலும் பார்க்க" : "More to Explore"}
+            tamilTitle={locale !== "ta" ? "மேலும் பார்க்க" : undefined}
+            description="Daily Tamil word games, local Columbus food & grocery picks, and photos from past campus nights."
             titleId="three-pillars-title"
           />
         </div>
@@ -156,7 +160,7 @@ export function SilkHoverPillars() {
                     </p>
 
                     <span className="mt-4 inline-flex min-h-12 items-center gap-1.5 font-sans text-sm font-semibold text-brand-teal group-hover:text-brand-teal-hover group-hover:underline underline-offset-[6px]">
-                      Explore pillar
+                      {pillar.ctaLabel}
                       <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>
