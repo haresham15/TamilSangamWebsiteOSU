@@ -19,8 +19,8 @@ export function KolamPathGame() {
   const dailyDate = useMemo(() => getDailyDateString(), []);
   const puzzleNum = useMemo(() => getPuzzleNumber(dailyDate), [dailyDate]);
 
-  // Determine grid size: 6x6 Mon-Thu, 7x7 Fri-Sun
-  const dayOfWeek = useMemo(() => new Date().getDay(), []);
+  // Determine grid size: 6x6 Mon-Thu, 7x7 Fri-Sun (derived deterministically from dailyDate for SSR parity)
+  const dayOfWeek = useMemo(() => new Date(`${dailyDate}T12:00:00Z`).getUTCDay(), [dailyDate]);
   const gridSize = dayOfWeek === 0 || dayOfWeek === 5 || dayOfWeek === 6 ? 7 : 6;
 
   const currentSeed = isPractice ? `practice-${practiceIndex}` : dailyDate;

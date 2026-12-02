@@ -36,6 +36,7 @@ export function HeardleGame() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackProgress, setPlaybackProgress] = useState(0); // 0 to 1
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [audioStatus, setAudioStatus] = useState<"loading" | "ready" | "unavailable">("loading");
   const [searchQuery, setSearchQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [guesses, setGuesses] = useState<Array<{ text: string; status: "wrong" | "skipped" | "right_movie" | "correct" }>>([]);
@@ -53,17 +54,24 @@ export function HeardleGame() {
       audioRef.current = null;
     }
     setAudioUrl(null);
+    setAudioStatus("loading");
     setIsPlaying(false);
     setPlaybackProgress(0);
 
     fetch(`/api/games/paadal/${targetTrack.trackId}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (active && data?.previewUrl) {
+        if (!active) return;
+        if (data?.previewUrl) {
           setAudioUrl(data.previewUrl);
+          setAudioStatus("ready");
+        } else {
+          setAudioStatus("unavailable");
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setAudioStatus("unavailable");
+      });
     return () => {
       active = false;
     };
@@ -311,14 +319,27 @@ export function HeardleGame() {
           {/* Play/Pause Button */}
           <div className="flex items-center gap-4">
             <button
+              type="button"
               onClick={togglePlay}
-              className="w-14 h-14 rounded-full bg-[#A6F0CF] text-[#140C20] shadow-[0_0_20px_rgba(166,240,207,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
+              aria-label={isPlaying ? "Pause song snippet" : "Play song snippet"}
+              className="w-14 h-14 rounded-full bg-[#A6F0CF] text-[#140C20] shadow-[0_0_20px_rgba(166,240,207,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer"
             >
               {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-0.5" />}
             </button>
-            <span className="text-xs font-mono text-[#C4B7D7]">
-              {unlockedSeconds}s snippet
-            </span>
+            <div className="text-left">
+              <span className="block text-xs font-mono text-[#C4B7D7]">
+                {unlockedSeconds}s snippet
+              </span>
+              <span className="block text-[10px] font-mono text-[#E5B869]/80">
+                {audioStatus === "loading"
+                  ? "Loading audio preview..."
+                  : audioStatus === "unavailable"
+                  ? `Preview offline · ${targetTrack.composer} (${targetTrack.year})`
+                  : step >= 2
+                  ? `Hint: ${targetTrack.composer} (${targetTrack.year})`
+                  : "Audio preview ready"}
+              </span>
+            </div>
           </div>
         </div>
 

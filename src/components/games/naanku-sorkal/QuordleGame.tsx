@@ -337,21 +337,21 @@ export function QuordleGame() {
         )}
 
         {/* 2x2 Grid of Boards (or single active board on mobile) */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">
           {boardsState.map((board, bIdx) => {
             const isHiddenOnMobile = activeTab !== bIdx;
 
             return (
               <div
                 key={bIdx}
-                className={`p-2.5 rounded-xl bg-[#1B112B] border transition-all ${
+                className={`p-2 rounded-xl bg-[#1B112B] border transition-all ${
                   board.isSolved
                     ? "border-[#10B981]/50 shadow-[0_0_15px_rgba(16,185,129,0.1)]"
                     : "border-[rgba(125,96,166,0.35)]"
                 } ${isHiddenOnMobile ? "hidden sm:block" : "block"}`}
               >
                 {/* Board Mini Header */}
-                <div className="flex items-center justify-between mb-1.5 px-1 text-[11px] font-mono">
+                <div className="flex items-center justify-between mb-1 px-1 text-[11px] font-mono">
                   <span className="text-[#C4B7D7]">Board {bIdx + 1}</span>
                   {board.isSolved ? (
                     <span className="text-[#10B981] font-bold flex items-center gap-1">
@@ -365,7 +365,7 @@ export function QuordleGame() {
                 </div>
 
                 {/* 9-Row Guess Grid */}
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-0.5">
                   {Array.from({ length: 9 }).map((_, rowIdx) => {
                     const guess = board.guesses[rowIdx];
                     const isCurrent =
@@ -383,14 +383,14 @@ export function QuordleGame() {
                     return (
                       <div
                         key={rowIdx}
-                        className="flex justify-center gap-1"
+                        className="flex justify-center gap-0.5"
                       >
                         {letters.map((char, colIdx) => {
                           const evalStatus = evaluations[colIdx];
                           return (
                             <div
                               key={colIdx}
-                              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-md flex items-center justify-center font-mono font-bold text-xs sm:text-sm border transition-all ${getTileBg(
+                              className={`w-6 h-6 sm:w-7 sm:h-6 rounded flex items-center justify-center font-mono font-bold text-xs border transition-all ${getTileBg(
                                 evalStatus
                               )}`}
                             >

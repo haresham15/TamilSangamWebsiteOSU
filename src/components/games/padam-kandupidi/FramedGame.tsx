@@ -181,7 +181,7 @@ export function FramedGame() {
         setPracticeIndex((i) => i + 1);
       }}
     >
-      <div className="w-full max-w-md mx-auto flex flex-col items-center">
+      <div className="w-full max-w-lg mx-auto flex flex-col items-center">
         {/* Frame Number Tabs (Clickable to review past clues) */}
         <div className="flex gap-1.5 w-full mb-3 justify-center">
           {Array.from({ length: 6 }).map((_, idx) => {
@@ -195,118 +195,153 @@ export function FramedGame() {
                 type="button"
                 disabled={!isUnlocked}
                 onClick={() => isUnlocked && setActiveFrame(frameNum)}
-                className={`h-2.5 flex-1 rounded-full transition-all cursor-pointer ${
+                className={`h-7 flex-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
                   isCurrent
-                    ? "bg-[#A6F0CF] shadow-[0_0_8px_#A6F0CF]"
+                    ? "bg-[#A6F0CF] text-[#140C20] border-[#A6F0CF] shadow-[0_0_10px_rgba(166,240,207,0.4)]"
                     : isUnlocked
-                    ? "bg-[#E5B869] hover:bg-[#fde047]"
-                    : "bg-[#25173B] cursor-not-allowed opacity-40"
+                    ? "bg-[#25173B] text-[#E5B869] border-[#E5B869]/50 hover:bg-[#32204D]"
+                    : "bg-[#1B112B] text-[#C4B7D7]/30 border-white/5 cursor-not-allowed"
                 }`}
                 title={`Frame ${frameNum}${isUnlocked ? " (View Clue)" : " (Locked)"}`}
-              />
+              >
+                F{frameNum}
+              </button>
             );
           })}
         </div>
 
-        {/* Current Active Clue Frame Card */}
-        <div className="sangam-chamfer w-full mb-4 p-5 bg-[#1B112B]/80 border border-[rgba(166,240,207,0.28)] flex flex-col items-center text-center">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#A6F0CF] font-bold mb-3">
-            CLUE FRAME {activeFrame} OF 6
-          </span>
+        {/* Cinematic 35mm Widescreen Projector Frame */}
+        <div
+          className="relative w-full aspect-[16/10] mb-4 rounded-2xl overflow-hidden border-2 border-[#C79347]/60 shadow-[0_20px_50px_rgba(0,0,0,0.6)] flex flex-col justify-between text-center"
+          style={{
+            background: `radial-gradient(ellipse at 30% 20%, ${targetMovie.clues.frame1.palette[0]}33, transparent 60%), radial-gradient(ellipse at 75% 80%, ${targetMovie.clues.frame1.palette[1] || "#C79347"}28, transparent 60%), #120A1E`,
+          }}
+        >
+          {/* Top 35mm Film Sprocket Strip */}
+          <div className="h-5 w-full bg-black/50 border-b border-white/10 px-3 flex items-center justify-between" aria-hidden="true">
+            <div className="flex gap-2">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <span key={i} className="w-2.5 h-1.5 rounded-[2px] bg-white/20" />
+              ))}
+            </div>
+            <span className="text-[9px] font-mono tracking-widest text-[#E5B869]/80">
+              35MM · REEL {activeFrame}/6
+            </span>
+          </div>
 
-          {/* Frame 1: Palette + Year + Music */}
-          {activeFrame === 1 && (
-            <div className="w-full flex flex-col items-center">
-              <span className="text-xs text-[#C4B7D7] font-mono mb-2">
-                Color Palette of the Film
-              </span>
-              <div className="flex gap-2 mb-4">
-                {targetMovie.clues.frame1.palette.map((color, i) => (
-                  <div
-                    key={i}
-                    style={{ backgroundColor: color }}
-                    className="w-12 h-12 rounded-xl shadow-md border border-white/20"
-                  />
-                ))}
+          {/* Center Projected Clue Content */}
+          <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-4">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#A6F0CF] font-bold mb-2.5">
+              <Film className="w-3.5 h-3.5" aria-hidden="true" />
+              CLUE FRAME {activeFrame} OF 6
+            </span>
+
+            {/* Frame 1: Palette + Year + Music */}
+            {activeFrame === 1 && (
+              <div className="w-full flex flex-col items-center">
+                <span className="text-xs text-[#C4B7D7] font-mono mb-2">
+                  Color Grade Palette
+                </span>
+                <div className="flex gap-2.5 mb-3">
+                  {targetMovie.clues.frame1.palette.map((color, i) => (
+                    <div
+                      key={i}
+                      style={{ backgroundColor: color }}
+                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl shadow-lg border border-white/25"
+                    />
+                  ))}
+                </div>
+                <p className="text-sm font-serif font-medium text-[#F4F0FA]">
+                  Released: <span className="text-[#E5B869] font-mono">{targetMovie.clues.frame1.year}</span> · Music:{" "}
+                  <span className="text-[#A6F0CF] font-bold">{targetMovie.clues.frame1.music}</span>
+                </p>
               </div>
-              <p className="text-sm font-serif font-medium text-[#F4F0FA]">
-                Released: <span className="text-[#E5B869] font-mono">{targetMovie.clues.frame1.year}</span> · Music by:{" "}
-                <span className="text-[#A6F0CF] font-bold">{targetMovie.clues.frame1.music}</span>
-              </p>
-            </div>
-          )}
+            )}
 
-          {/* Frame 2: Prop / Atmosphere */}
-          {activeFrame === 2 && (
-            <div className="w-full flex flex-col items-center py-2">
-              <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1">
-                Iconic Prop & Atmosphere
-              </span>
-              <p className="text-base font-serif text-[#F4F0FA] mb-1">
-                {targetMovie.clues.frame2.propOrAtmosphere}
-              </p>
-              <p lang="ta" className="text-xs text-[#E5B869]" style={{ letterSpacing: 0 }}>
-                {targetMovie.clues.frame2.tamilProp}
-              </p>
-            </div>
-          )}
+            {/* Frame 2: Prop / Atmosphere */}
+            {activeFrame === 2 && (
+              <div className="w-full flex flex-col items-center">
+                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                  Iconic Prop &amp; Atmosphere
+                </span>
+                <p className="text-base sm:text-lg font-serif text-[#F4F0FA] mb-1.5 max-w-md">
+                  {targetMovie.clues.frame2.propOrAtmosphere}
+                </p>
+                <p lang="ta" className="text-xs sm:text-sm text-[#E5B869]" style={{ letterSpacing: 0 }}>
+                  {targetMovie.clues.frame2.tamilProp}
+                </p>
+              </div>
+            )}
 
-          {/* Frame 3: Famous Dialogue */}
-          {activeFrame === 3 && (
-            <div className="w-full flex flex-col items-center py-2">
-              <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1">
-                Iconic Dialogue
-              </span>
-              <p className="text-base sm:text-lg font-serif italic text-[#A6F0CF] mb-1">
-                {targetMovie.clues.frame3.dialogueEn}
-              </p>
-              <p lang="ta" className="text-sm text-[#E5B869] font-medium" style={{ letterSpacing: 0 }}>
-                {targetMovie.clues.frame3.dialogueTa}
-              </p>
-            </div>
-          )}
+            {/* Frame 3: Famous Dialogue */}
+            {activeFrame === 3 && (
+              <div className="w-full flex flex-col items-center">
+                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                  Iconic Dialogue
+                </span>
+                <p className="text-base sm:text-xl font-serif italic text-[#A6F0CF] mb-1.5 max-w-md">
+                  {targetMovie.clues.frame3.dialogueEn}
+                </p>
+                <p lang="ta" className="text-sm text-[#E5B869] font-medium" style={{ letterSpacing: 0 }}>
+                  {targetMovie.clues.frame3.dialogueTa}
+                </p>
+              </div>
+            )}
 
-          {/* Frame 4: Setting / Backdrop */}
-          {activeFrame === 4 && (
-            <div className="w-full flex flex-col items-center py-2">
-              <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1">
-                Primary Setting
-              </span>
-              <p className="text-base font-serif text-[#F4F0FA] mb-1">
-                {targetMovie.clues.frame4.setting}
-              </p>
-              <p lang="ta" className="text-xs text-[#E5B869]" style={{ letterSpacing: 0 }}>
-                {targetMovie.clues.frame4.tamilSetting}
-              </p>
-            </div>
-          )}
+            {/* Frame 4: Setting / Backdrop */}
+            {activeFrame === 4 && (
+              <div className="w-full flex flex-col items-center">
+                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                  Primary Setting
+                </span>
+                <p className="text-base sm:text-lg font-serif text-[#F4F0FA] mb-1.5 max-w-md">
+                  {targetMovie.clues.frame4.setting}
+                </p>
+                <p lang="ta" className="text-xs sm:text-sm text-[#E5B869]" style={{ letterSpacing: 0 }}>
+                  {targetMovie.clues.frame4.tamilSetting}
+                </p>
+              </div>
+            )}
 
-          {/* Frame 5: Cast Initials & Director */}
-          {activeFrame === 5 && (
-            <div className="w-full flex flex-col items-center py-2">
-              <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1">
-                Cast & Director
-              </span>
-              <p className="text-base font-serif text-[#A6F0CF] font-bold mb-1">
-                {targetMovie.clues.frame5.castInitials}
-              </p>
-              <p className="text-xs text-[#E5B869]">
-                Directed by {targetMovie.clues.frame5.director}
-              </p>
-            </div>
-          )}
+            {/* Frame 5: Cast Initials & Director */}
+            {activeFrame === 5 && (
+              <div className="w-full flex flex-col items-center">
+                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                  Cast &amp; Director
+                </span>
+                <p className="text-lg sm:text-xl font-serif text-[#A6F0CF] font-bold mb-1">
+                  {targetMovie.clues.frame5.castInitials}
+                </p>
+                <p className="text-xs sm:text-sm text-[#E5B869]">
+                  Directed by {targetMovie.clues.frame5.director}
+                </p>
+              </div>
+            )}
 
-          {/* Frame 6: Iconic Scene Clue */}
-          {activeFrame === 6 && (
-            <div className="w-full flex flex-col items-center py-2">
-              <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1">
-                Climax / Iconic Scene
-              </span>
-              <p className="text-base font-serif text-[#F4F0FA]">
-                {targetMovie.clues.frame6.iconicScene}
-              </p>
+            {/* Frame 6: Iconic Scene Clue */}
+            {activeFrame === 6 && (
+              <div className="w-full flex flex-col items-center">
+                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                  Climax / Iconic Scene
+                </span>
+                <p className="text-base sm:text-lg font-serif text-[#F4F0FA] max-w-md">
+                  {targetMovie.clues.frame6.iconicScene}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Bottom 35mm Film Sprocket Strip */}
+          <div className="h-5 w-full bg-black/50 border-t border-white/10 px-3 flex items-center justify-between" aria-hidden="true">
+            <span className="text-[9px] font-mono tracking-widest text-[#C4B7D7]/60">
+              KOLLYWOOD ARCHIVE
+            </span>
+            <div className="flex gap-2">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <span key={i} className="w-2.5 h-1.5 rounded-[2px] bg-white/20" />
+              ))}
             </div>
-          )}
+          </div>
         </div>
 
         {/* Revealed Movie Card on Finish */}

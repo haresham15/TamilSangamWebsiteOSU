@@ -65,7 +65,7 @@ export function GameShell({
 }: GameShellProps) {
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [isMuted, setIsMuted] = useState(() => arcadeAudio.getMuted());
+  const [isMuted, setIsMuted] = useState(false);
   const [nextUnplayed, setNextUnplayed] = useState<ArcadeGameSlug | null>(null);
 
   // Sync mute state on mount
@@ -101,9 +101,9 @@ export function GameShell({
   };
 
   return (
-    <div className="relative min-h-[100dvh] w-full bg-[#140C20] text-[#F4F0FA] flex flex-col justify-between selection:bg-[#A6F0CF]/20">
+    <div className="relative min-h-[100dvh] w-full pt-16 lg:pt-[72px] bg-[#140C20] text-[#F4F0FA] flex flex-col justify-between selection:bg-[#A6F0CF]/20">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 w-full bg-[#1A1228]/90 backdrop-blur-md border-b border-[rgba(125,96,166,0.3)] px-4 py-3 sm:px-6">
+      <header className="sticky top-16 lg:top-[72px] z-30 w-full bg-[#1A1228]/90 backdrop-blur-md border-b border-[rgba(125,96,166,0.3)] px-4 py-2.5 sm:px-6">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
           {/* Left: Back Link & Title */}
           <div className="flex items-center gap-3 min-w-0">

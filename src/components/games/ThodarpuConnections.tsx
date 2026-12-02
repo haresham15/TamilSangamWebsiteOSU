@@ -62,26 +62,8 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
     return edition.categories.flatMap((cat: ThodarpuCategory) => cat.tiles);
   }, [edition]);
 
-  // Load initial state from storage if available
-  const [solvedCategories, setSolvedCategories] = useState<ThodarpuCategory[]>(() => {
-    const store = getArcadeStorage();
-    const saved = store.thodarpu[editionKey];
-    if (saved?.solvedTierIds) {
-      return edition.categories.filter((cat) => saved.solvedTierIds.includes(cat.tier as 1 | 2 | 3 | 4));
-    }
-    return [];
-  });
-
-  // Shuffled tile array state excluding solved tiles
-  const [boardTiles, setBoardTiles] = useState<ThodarpuTile[]>(() => {
-    const store = getArcadeStorage();
-    const saved = store.thodarpu[editionKey];
-    const solvedTiers = saved?.solvedTierIds || [];
-    const remaining = initialTiles.filter((t) => {
-      const cat = edition.categories.find((c) => c.titleEn === t.categoryTitle);
-      return !cat || !solvedTiers.includes(cat.tier as 1 | 2 | 3 | 4);
-    });
-    const shuffled = [...remaining];
+  const shuffleTiles = useCallback((tiles: ThodarpuTile[]) => {
+    const shuffled = [...tiles];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const seed = Math.sin((i + 1) * 93.123) * 43758.5453;
       const r = seed - Math.floor(seed);
@@ -89,23 +71,40 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     return shuffled;
-  });
+  }, []);
+
+  const [solvedCategories, setSolvedCategories] = useState<ThodarpuCategory[]>([]);
+  const [boardTiles, setBoardTiles] = useState<ThodarpuTile[]>(() => shuffleTiles(initialTiles));
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [mistakesRemaining, setMistakesRemaining] = useState<number>(() => {
-    const store = getArcadeStorage();
-    const saved = store.thodarpu[editionKey];
-    return saved ? saved.mistakesRemaining : 4;
-  });
+  const [mistakesRemaining, setMistakesRemaining] = useState<number>(4);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [shakeSelection, setShakeSelection] = useState<boolean>(false);
   const [showHints, setShowHints] = useState<boolean>(false);
-  const [guessHistory, setGuessHistory] = useState<number[][]>(() => {
-    const store = getArcadeStorage();
-    const saved = store.thodarpu[editionKey];
-    return saved?.guessHistory || [];
-  });
+  const [guessHistory, setGuessHistory] = useState<number[][]>([]);
   const [submittedCombos, setSubmittedCombos] = useState<string[]>([]);
   const [copiedShare, setCopiedShare] = useState<boolean>(false);
+
+  // Hydrate saved progress after mount to avoid SSR hydration mismatch (#418)
+  React.useEffect(() => {
+    const store = getArcadeStorage();
+    const saved = store.thodarpu[editionKey];
+    if (saved?.solvedTierIds?.length) {
+      setSolvedCategories(
+        edition.categories.filter((cat) => saved.solvedTierIds.includes(cat.tier as 1 | 2 | 3 | 4))
+      );
+      const remaining = initialTiles.filter((t) => {
+        const cat = edition.categories.find((c) => c.titleEn === t.categoryTitle);
+        return !cat || !saved.solvedTierIds.includes(cat.tier as 1 | 2 | 3 | 4);
+      });
+      setBoardTiles(shuffleTiles(remaining));
+    } else {
+      setSolvedCategories([]);
+      setBoardTiles(shuffleTiles(initialTiles));
+    }
+    setMistakesRemaining(saved ? saved.mistakesRemaining : 4);
+    setGuessHistory(saved?.guessHistory || []);
+    setSelectedIds([]);
+  }, [editionKey, edition.categories, initialTiles, shuffleTiles]);
 
   // Toggle selection
   const toggleSelect = useCallback(
