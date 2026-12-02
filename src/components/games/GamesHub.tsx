@@ -584,7 +584,7 @@ export function GamesHub() {
             </div>
 
             {/* Active Game Component Canvas */}
-            <div className="w-full bg-[#140C20] min-h-[520px] flex items-center justify-center">
+            <div className="w-full bg-[#140C20] min-h-[520px] px-4 sm:px-6 py-6 flex items-center justify-center overflow-hidden">
               {isUnlocked ? (
                 activeGame === "sollu" ? (
                   <SolluWordle

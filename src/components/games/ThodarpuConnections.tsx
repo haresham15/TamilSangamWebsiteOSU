@@ -24,7 +24,7 @@ interface ThodarpuConnectionsProps {
 const TIER_COLORS = {
   1: {
     bg: "bg-[#E8B94F]",
-    text: "text-[#F4F0FA]",
+    text: "text-[#140C20]",
     border: "border-[#A6F0CF]",
     label: "Straightforward · எளிது",
     emoji: "🟨",
@@ -338,7 +338,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
 
       {/* Remaining Tile Grid (4x4) */}
       {boardTiles.length > 0 && (
-        <div className="w-full grid grid-cols-4 gap-2.5 mb-6">
+        <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
           {boardTiles.map((tile) => {
             const isSelected = selectedIds.includes(tile.id);
             return (
@@ -347,10 +347,10 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
                 animate={isSelected && shakeSelection ? { x: [-6, 6, -4, 4, 0] } : {}}
                 transition={{ duration: 0.35 }}
                 onClick={() => toggleSelect(tile.id)}
-                className={`aspect-4/3 rounded-xl p-2.5 flex flex-col items-center justify-center text-center transition-all duration-150 relative ${
+                className={`aspect-4/3 rounded-xl p-2.5 flex flex-col items-center justify-center text-center transition-all duration-150 relative cursor-pointer ${
                   isSelected
-                    ? "bg-[#140C20] text-[#F4F0FA] shadow-md scale-[1.02]"
-                    : "bg-[#25173B] hover:bg-[#EBE0D2] text-[#F4F0FA] border border-[rgba(125,96,166,0.25)]"
+                    ? "bg-[#C79347] text-[#140C20] border border-[#E5B869] shadow-md scale-[1.02]"
+                    : "bg-[#25173B] hover:bg-[#352254] hover:border-[#C79347]/60 text-[#F4F0FA] border border-[rgba(125,96,166,0.3)]"
                 }`}
               >
                 <span className="font-bold text-xs sm:text-sm tracking-wide leading-snug">
@@ -359,7 +359,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
                 <span
                   lang="ta"
                   className={`font-tamil text-[10px] mt-0.5 leading-tight ${
-                    isSelected ? "text-[#C4B7D7]" : "text-[#F4F0FA]/60"
+                    isSelected ? "text-[#140C20]/80" : "text-[#F4F0FA]/70"
                   }`}
                 >
                   {tile.termTa}
