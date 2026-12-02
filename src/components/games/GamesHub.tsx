@@ -47,26 +47,23 @@ import {
 export function GamesHub() {
   const currentLiveId = useMemo(() => getCurrentBiweeklyEditionId(), []);
 
-  const [selectedEdition, setSelectedEdition] = useState<string>(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const ed = params.get("edition");
-      if (ed) {
-        const norm = normalizeEditionId(ed);
-        if (SOLLU_BIWEEKLY_EDITIONS[norm]) return norm;
+  const [selectedEdition, setSelectedEdition] = useState<string>(currentLiveId);
+  const [activeGame, setActiveGame] = useState<"sollu" | "thodarpu" | "aazham" | null>(null);
+
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const ed = params.get("edition");
+    if (ed) {
+      const norm = normalizeEditionId(ed);
+      if (SOLLU_BIWEEKLY_EDITIONS[norm]) {
+        setSelectedEdition(norm);
       }
     }
-    return currentLiveId;
-  });
-
-  const [activeGame, setActiveGame] = useState<"sollu" | "thodarpu" | "aazham" | null>(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const game = params.get("game");
-      if (game === "sollu" || game === "thodarpu" || game === "aazham") return game;
+    const game = params.get("game");
+    if (game === "sollu" || game === "thodarpu" || game === "aazham") {
+      setActiveGame(game);
     }
-    return null;
-  });
+  }, []);
 
   const [isHelpOpen, setIsHelpOpen] = useState<boolean>(false);
   const [copiedHub, setCopiedHub] = useState<boolean>(false);
