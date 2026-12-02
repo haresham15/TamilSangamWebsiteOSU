@@ -59,8 +59,8 @@ const LIVING_PILLARS: LivingPillar[] = [
     description:
       "Tamil workshops, acoustic jams & film nights.",
     href: "/about",
-    image: "/events/yaar-andha-killer/killer-03.jpg",
-    imageAlt: "Tamil Sangam cultural presentation and community gathering at Ohio State",
+    image: "/events/namma-deepavali-2026/photo-01.jpg",
+    imageAlt: "Tamil Sangam cultural celebration and community gathering at Ohio State",
     badge: "CULTURE",
     actionLabel: "About Us ↗",
   },
@@ -72,7 +72,7 @@ const LIVING_PILLARS: LivingPillar[] = [
     description:
       "Diwali, Pongal, street food nights & South Oval picnics.",
     href: "/events",
-    image: "/events/yaar-andha-killer/killer-02.jpg",
+    image: "/events/streetside-sapad/photo-01.jpg",
     imageAlt: "Students sharing South Indian food together",
     badge: "EVENTS",
     actionLabel: "See Events ↗",
@@ -85,7 +85,7 @@ const LIVING_PILLARS: LivingPillar[] = [
     description:
       "Upperclassman advice, volunteering & campus hangouts.",
     href: "/join",
-    image: "/events/yaar-andha-killer/killer-04.jpg",
+    image: "/events/berry-cute-picnic/picnic-01.jpg",
     imageAlt: "Buckeyes sharing laughs and bonding together during a Sangam gathering",
     badge: "COMMUNITY",
     actionLabel: "Join Us ↗",

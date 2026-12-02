@@ -99,8 +99,8 @@ const PREVIOUS_EVENT_ALBUMS: PreviousEventAlbum[] = [
   {
     id: "autumn-gathering",
     num: "06",
-    title: "TS x TT Autumn Gathering",
-    season: "Fall 2025 · Inter-Club Hangout",
+    title: "TS x TT Diwali 2025",
+    season: "Fall 2025 · Joint Diwali Celebration",
     location: "Ohio State Campus Spaces",
     url: SITE_CONFIG.googlePhotosAlbums.album5,
   },
