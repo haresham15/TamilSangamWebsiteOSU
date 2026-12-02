@@ -351,7 +351,7 @@ export const Navbar: React.FC = () => {
                         tabIndex={isOpen ? 0 : -1}
                         className="sangam-chamfer-sm group inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.12em] text-[11px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347] py-1.5 px-3.5 text-[#FAF5ED] hover:text-[#C79347] bg-[#271A3C]/90 hover:bg-[#352254] border border-[#C79347]/40"
                       >
-                        <span>{locale === "ta" ? "இணைந்திருங்கள்" : "Join the Hearth"}</span>
+                        <span>{locale === "ta" ? "இணைந்திருங்கள்" : "Join Us"}</span>
                         <span className="text-xs transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#2BB5A8]">
                           ↗
                         </span>
@@ -496,7 +496,7 @@ export const Navbar: React.FC = () => {
                       onClick={handleLinkClick}
                       className="sangam-chamfer w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#0F766E] text-[#FAF5ED] font-mono uppercase tracking-[0.14em] font-semibold text-xs hover:bg-[#0B5C56] transition-colors"
                     >
-                      <span>{locale === "ta" ? "இணைந்திருங்கள்" : "Join the Hearth"}</span>
+                      <span>{locale === "ta" ? "இணைந்திருங்கள்" : "Join Us"}</span>
                       <span>↗</span>
                     </Link>
                   </div>

@@ -104,7 +104,7 @@ export function DancePerformanceSpace({
               className="inline-flex min-h-12 items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-teal-dark underline-offset-4 transition-colors hover:text-brand-teal-hover-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Return to hearth</span>
+              <span>Back to Home</span>
             </Link>
           </nav>
 

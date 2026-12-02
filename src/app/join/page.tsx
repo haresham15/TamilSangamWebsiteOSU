@@ -29,7 +29,7 @@ export default function JoinPage() {
       <JoinPageJsonLd />
       {/* Semantic SSR H1 for immediate crawlability */}
       <h1 className="sr-only">
-        Join OSU Tamil Sangam — 100% Free Membership &amp; Campus Guestbook at The Ohio State University
+        Join OSU Tamil Sangam · 100% Free Membership at The Ohio State University
       </h1>
       <JoinClient />
     </>

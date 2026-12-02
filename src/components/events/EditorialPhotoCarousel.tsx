@@ -78,7 +78,7 @@ export function EditorialPhotoCarousel() {
             id="editorial-photo-carousel-heading"
             className="font-serif text-3xl font-normal leading-[1.12] tracking-tight text-ink-alabaster sm:text-5xl"
           >
-            Memories on the Banks of the Olentangy
+            Campus Event Photos
           </h2>
           <p className="max-w-xl font-sans text-base leading-relaxed text-ink-sand">
             Candid captures from our welcome picnics, murder mystery game nights, student jam circles, and joint spring carnivals.

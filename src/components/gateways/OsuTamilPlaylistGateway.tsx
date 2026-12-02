@@ -33,7 +33,7 @@ export function OsuTamilPlaylistGateway({
           </Eyebrow>
           <span className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-sand">
             <Disc3 className="h-3.5 w-3.5 text-accent-zari" aria-hidden="true" />
-            Olentangy FM · Only Tamil tracks
+            OSU Tamil Sangam · Only Tamil tracks
           </span>
         </div>
 

@@ -314,7 +314,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
             onClick={handleSkipToForm}
             className="sangam-bracket inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#140C20]/75 text-[#F4F0FA] backdrop-blur-md text-xs font-mono tracking-wider hover:text-[#A6F0CF] hover:bg-[#140C20]/90 transition-[transform,opacity,background-color,color] will-change-[transform,opacity] cursor-pointer shrink-0 min-h-[44px]"
           >
-            <span>{locale === "ta" ? "இப்போதே இணையுங்கள் ↓" : "Skip to Guestbook ↓"}</span>
+            <span>{locale === "ta" ? "இப்போதே இணையுங்கள் ↓" : "Skip to Sign-Up Form ↓"}</span>
             <span className="text-[10px] text-[#A6F0CF] font-body hidden md:inline">
               {locale === "ta" ? "(படிவம்)" : "(Form)"}
             </span>
