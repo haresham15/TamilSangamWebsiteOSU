@@ -27,6 +27,17 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
   const isHeroRoute = darkHeroRoutes.includes(normalizedPath);
   const [isInHeroZone, setIsInHeroZone] = useState(() => isHeroRoute);
   const inHeroZoneRef = useRef(isHeroRoute);
+  const [shortcutLabel, setShortcutLabel] = useState<string | null>(null);
+
+  useEffect(() => {
+    const isCoarse = window.matchMedia?.("(pointer: coarse)").matches;
+    if (isCoarse) {
+      setShortcutLabel(null);
+      return;
+    }
+    const isMac = /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
+    setShortcutLabel(isMac ? "⌘K" : "Ctrl K");
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -144,7 +155,7 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
         {/* Vertical Hairline Divider */}
         <span className="w-px h-4 bg-accent-zari/25 shrink-0" aria-hidden="true" />
 
-        {/* 3. ⌘K Command Palette Search Badge */}
+        {/* 3. Command Palette Search Badge */}
         <button
           type="button"
           onClick={() => {
@@ -152,13 +163,15 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
             onOpenSearch();
           }}
           aria-label="Open command search"
-          title="Search (⌘K)"
+          title={shortcutLabel ? `Search (${shortcutLabel})` : "Search"}
           className="flex h-10 min-w-10 items-center justify-center gap-1.5 px-2 font-mono text-[11px] text-ink-sand hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
         >
           <Search className="w-3.5 h-3.5 text-brand-lavender" aria-hidden="true" />
-          <span className="hidden sm:inline-block text-[10px] tracking-widest font-semibold text-brand-lavender/90">
-            ⌘K
-          </span>
+          {shortcutLabel && (
+            <span className="hidden md:inline-block text-[10px] tracking-widest font-semibold text-brand-lavender/90">
+              {shortcutLabel}
+            </span>
+          )}
         </button>
       </LiquidGlass>
     </aside>

@@ -34,7 +34,7 @@ export default function HomePage() {
       <EventJsonLd />
       {/* Semantic SSR H1 for immediate crawlability by Googlebot & AI answer engines */}
       <h1 className="sr-only">
-        OSU Tamil Sangam | Official Tamil Student Organization at The Ohio State University in Columbus, Ohio
+        OSU Tamil Sangam | Student-Led Tamil Organization at The Ohio State University in Columbus, Ohio
       </h1>
       <HomeClient />
     </>

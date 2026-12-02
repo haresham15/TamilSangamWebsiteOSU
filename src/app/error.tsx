@@ -31,7 +31,7 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
               Something unexpected occurred
             </h1>
             <p className="text-sm text-ink-sand leading-relaxed font-body">
-              An unexpected render or network glitch occurred while loading this view. You can reload this component, return to the main courtyard, or alert the executive board if the issue persists.
+              An unexpected render or network glitch occurred while loading this view. You can reload this component, return to the home page, or alert the executive board if the issue persists.
             </p>
             {error.digest && (
               <div className="p-3 rounded-xl bg-bg-sangam-deep border border-border-zari-muted text-[11px] font-mono text-ink-sand">

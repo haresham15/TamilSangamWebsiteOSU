@@ -149,7 +149,7 @@ export const Footer: React.FC<FooterProps> = () => {
           {/* Infinite Running Marquee Film Credits */}
           <div className="relative flex overflow-x-clip">
             <div className="py-0.5 animate-[marquee-left_36s_linear_infinite] whitespace-nowrap flex items-center font-sans text-xs uppercase tracking-wider text-ink-sand font-medium">
-              <span className="mx-4 text-accent-zari font-semibold">★ EXECUTIVE PRODUCTION: OSU TAMIL SANGAM</span>
+              <span className="mx-4 text-accent-zari font-semibold">2026–27 EXECUTIVE BOARD · OSU TAMIL SANGAM</span>
               {CURRENT_BOARD.map((officer) => (
                 <React.Fragment key={officer.id}>
                   <span className="mx-4 text-ink-alabaster/30">·</span>
@@ -166,7 +166,7 @@ export const Footer: React.FC<FooterProps> = () => {
               aria-hidden="true"
               className="py-0.5 animate-[marquee-left_36s_linear_infinite] whitespace-nowrap flex items-center font-sans text-xs uppercase tracking-wider text-ink-sand font-medium"
             >
-              <span className="mx-4 text-accent-zari font-semibold">★ EXECUTIVE PRODUCTION: OSU TAMIL SANGAM</span>
+              <span className="mx-4 text-accent-zari font-semibold">2026–27 EXECUTIVE BOARD · OSU TAMIL SANGAM</span>
               {CURRENT_BOARD.map((officer) => (
                 <React.Fragment key={`dup-${officer.id}`}>
                   <span className="mx-4 text-ink-alabaster/30">·</span>
@@ -210,7 +210,7 @@ export const Footer: React.FC<FooterProps> = () => {
               </div>
               <p className="text-sm text-ink-alabaster/80 max-w-lg leading-relaxed mb-6 font-sans">
                 {locale === "ta"
-                  ? "ஓஹியோ பல்கலைக்கழகத்தில் தமிழ் மாணவர்கள் மற்றும் அனைத்து நண்பர்களையும் ஒன்றிணைக்கும் மாணவர் அமைப்பு — நல்ல உணவு, இசை, மற்றும் நட்பின் சங்கமம்."
+                  ? "ஒஹையோ பல்கலைக்கழகத்தில் தமிழ் மாணவர்கள் மற்றும் அனைத்து நண்பர்களையும் ஒன்றிணைக்கும் மாணவர் அமைப்பு. நல்ல உணவு, இசை, மற்றும் நட்பின் சங்கமம்."
                   : "A student organization connecting Tamil students and friends of all backgrounds at Ohio State through social events, casual hangouts, food, and music."}
               </p>
             </div>
@@ -274,7 +274,7 @@ export const Footer: React.FC<FooterProps> = () => {
                       {locale === "ta" ? "அடுத்த நிகழ்வு:" : "Next Event:"}
                     </span>
                     <span className="text-ink-alabaster/90 group-hover:text-ink-alabaster transition-colors">
-                      {locale === "ta" ? "அறிவிக்கப்படும் (TBA) · GroupMe-ல் இணைக" : "TBA · Join GroupMe for Date Drops"}
+                      {locale === "ta" ? "வசந்த 2027 · GroupMe-ல் இணைக" : "Spring 2027 · Join GroupMe for updates"}
                     </span>
                     <span className="text-brand-teal-dark transition-transform group-hover:translate-x-1">→</span>
                   </a>
@@ -288,7 +288,7 @@ export const Footer: React.FC<FooterProps> = () => {
             <div className="border-b border-white/10 pb-3 flex items-center justify-between">
               <h4 className="text-sm font-semibold text-ink-alabaster font-sans uppercase tracking-[0.14em] flex items-center gap-2">
                 <span lang={locale === "ta" ? "ta" : undefined} className={locale === "ta" ? "normal-case tracking-normal" : undefined}>
-                  {locale === "ta" ? "நிகழ்வு தகவல்கள் பெறுக" : "Stay in Sangam"}
+                  {locale === "ta" ? "நிகழ்வு தகவல்கள் பெறுக" : "Stay in the Loop"}
                 </span>
               </h4>
             </div>
@@ -448,7 +448,7 @@ export const Footer: React.FC<FooterProps> = () => {
 
           {/* 1-Hop Crawler Links for Event Dossiers */}
           <div className="w-full pt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-sans text-ink-alabaster/50 border-t border-white/5">
-            <span className="font-sans font-semibold text-accent-zari/80 uppercase tracking-[0.14em] text-[10px]">Campus Dossiers:</span>
+            <span className="font-sans font-semibold text-accent-zari/80 uppercase tracking-[0.14em] text-[10px]">Past Events:</span>
             <Link href="/events/yaar-andha-killer" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Yaar Andha Killer?</Link>
             <Link href="/events/berry-cute-picnic" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Berry Cute Picnic</Link>
             <Link href="/events/streetside-sapad" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Streetside Sapad</Link>

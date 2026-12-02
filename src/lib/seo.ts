@@ -201,33 +201,33 @@ export const buildRouteMetadata = buildMetadata;
 
 export const ROUTE_METADATA = {
   home: {
-    title: "OSU Tamil Sangam | Official Tamil Student Organization at The Ohio State University",
+    title: "OSU Tamil Sangam | Student-Led Tamil Organization at Ohio State",
     description:
-      "Official Tamil student organization at The Ohio State University in Columbus, OH. Join for free cultural festivals, Diwali & Pongal celebrations, dance, games, and fellowship.",
+      "A student-run community at Ohio State for Tamil food, music, festivals, and good company. Open to everyone, free to join, no Tamil required.",
     path: "/",
   },
   events: {
-    title: "Campus Events & Cultural Festivals | OSU Tamil Sangam",
+    title: "Events & Campus Nights | OSU Tamil Sangam",
     description:
-      "Explore Tamil and South Asian events at Ohio State University: Diwali galas, Pongal harvest feasts, murder mystery nights, dance showcases, and campus picnics in Columbus.",
+      "Explore Tamil and South Asian events at Ohio State: Diwali, Pongal, murder mystery nights, dance showcases, and South Oval picnics in Columbus.",
     path: "/events",
   },
   about: {
-    title: "About Us, Heritage & Five Pillars | OSU Tamil Sangam",
+    title: "About Us | OSU Tamil Sangam",
     description:
-      "Learn about OSU Tamil Sangam's mission, history since 2021, and the Five Pillars of fellowship rooted in Purananuru 192 on the banks of the Olentangy River in Columbus.",
+      "Learn about OSU Tamil Sangam's story since 2021 and how we bring Tamil food, music, and student community to Ohio State.",
     path: "/about",
   },
   board: {
-    title: "Executive Board Leadership 2026-2027 | OSU Tamil Sangam",
+    title: "Executive Board 2026-2027 | OSU Tamil Sangam",
     description:
-      "Meet the elected student executive board officers and committee directors leading OSU Tamil Sangam at The Ohio State University in Columbus, Ohio.",
+      "Meet the student executive board officers leading OSU Tamil Sangam at The Ohio State University in Columbus, Ohio.",
     path: "/board",
   },
   gallery: {
-    title: "Campus Photo Vault & Event Archive | OSU Tamil Sangam",
+    title: "Photo Vault & Past Events | OSU Tamil Sangam",
     description:
-      "Browse high-resolution 35mm photos, cultural performances, Diwali banquets, and campus memories from Tamil Sangam at The Ohio State University.",
+      "Browse photos from OSU Tamil Sangam events, dance performances, Diwali, picnics, and campus nights at Ohio State.",
     path: "/gallery",
   },
   games: {
@@ -239,43 +239,43 @@ export const ROUTE_METADATA = {
   guide: {
     title: "Columbus Tamil Survival Guide & FAQs | OSU Tamil Sangam",
     description:
-      "The ultimate guide for Indian & South Asian students at Ohio State: authentic Indian grocery stores in Columbus, Tamil restaurants near OSU campus, housing, and FAQs.",
+      "Upperclassman tips for Indian & South Asian students at Ohio State: Indian grocery stores in Columbus, Tamil restaurants near campus, housing, and FAQs.",
     path: "/guide",
   },
   dance: {
     title: "Dance Troupe Auditions & Sign-Ups | OSU Tamil Sangam",
     description:
-      "Audition for OSU Tamil Sangam collegiate dance troupes. Kuthu, Gaana, classical Bharatanatyam, and Kollywood choreography for Ohio State cultural galas. 100% free.",
+      "Sign up for OSU Tamil Sangam dance sets: Kuthu, Gaana, classical, and Kollywood choreography for campus shows. 100% free.",
     path: "/dance",
   },
   ideas: {
     title: "Suggest an Event & Collaborative Playlist | OSU Tamil Sangam",
     description:
-      "Submit event proposals, music jam ideas, and collaborate on the All-OSU Tamil Spotify playlist directly with the OSU Tamil Sangam Executive Board.",
+      "Submit event ideas, music jam requests, and add tracks to the OSU Tamil Spotify playlist with the Executive Board.",
     path: "/ideas",
   },
   suggestions: {
-    title: "The Ideas Hearth: Campus Proposals | OSU Tamil Sangam",
+    title: "Ideas & Suggestions | OSU Tamil Sangam",
     description:
-      "Submit event proposals, community initiatives, and collaborate on the All-OSU Tamil playlist directly with the OSU Tamil Sangam leadership.",
+      "Submit event ideas, community suggestions, and add songs to the OSU Tamil playlist.",
     path: "/suggestions",
   },
   join: {
-    title: "Join OSU Tamil Sangam | Free Membership Portal",
+    title: "Join OSU Tamil Sangam | Free Membership",
     description:
-      "Sign the campus guestbook to join Tamil Sangam at The Ohio State University. 100% free membership, zero dues, open to all students and language backgrounds.",
+      "Join Tamil Sangam at The Ohio State University. Free, no dues, no Tamil required, and open to all majors.",
     path: "/join",
   },
   initiatives: {
-    title: "Campus Initiatives & The Three Pillars | OSU Tamil Sangam",
+    title: "What We Do & The Three Pillars | OSU Tamil Sangam",
     description:
-      "Discover the three pillars of OSU Tamil Sangam — Aatam (Dance), Paatam (Music), and Kondatam (Celebration) — uniting Buckeyes through arts and fellowship.",
+      "Discover the three pillars of OSU Tamil Sangam: Culture & Arts, Food & Hangouts, and Mentorship & Service at Ohio State.",
     path: "/initiatives",
   },
   links: {
-    title: "Official Quick Links & Social Hub | OSU Tamil Sangam",
+    title: "Quick Links & Socials | OSU Tamil Sangam",
     description:
-      "All official links for OSU Tamil Sangam: student GroupMe chat, Instagram @tamilsangam.osu, TikTok, event RSVP forms, photo vaults, and campus resources.",
+      "All links for OSU Tamil Sangam: student GroupMe chat, Instagram @tamilsangam.osu, TikTok, event sign-ups, photo albums, and campus resources.",
     path: "/links",
   },
   privacy: {

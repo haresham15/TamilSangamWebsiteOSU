@@ -37,32 +37,32 @@ export const EVENTS: SangamEvent[] = [
     taglineEn: "Tamil Sangam, Kannada Sangam, and Mallu Society hosting Diwali on November 15th! Lights, sweets, music, and dance showcases.",
     taglineTa: "தமிழ் சங்கம், கன்னட சங்கம், மற்றும் மல்லு சொசைட்டி இணைந்து வழங்கும் தீபாவளித் திருவிழா!",
     date: "November 15, 2026",
-    time: "Evening · Details TBA",
+    time: "Evening",
     tamilDate: "ஐப்பசி 2026 · விசுவாவசு ஆண்டு",
     location: "Ohio Union (Archie Griffin Ballroom)",
     venueAddress: "1739 N High St, Columbus, OH 43210",
     price: "Subsidized student-tier tickets / Free admission options",
-    statusBadgeEn: "Next Flagship Gathering · Sign-Ups Live",
-    statusBadgeTa: "அடுத்த முக்கிய நிகழ்வு · பதிவுகள் தொடங்கின",
-    status: "upcoming",
+    statusBadgeEn: "Fall 2026 · Joint Diwali Celebration",
+    statusBadgeTa: "இலையுதிர் 2026 · தீபாவளி விழா",
+    status: "past",
     academicYear: "2026-2027",
     descriptionEn:
-      "Tamil Sangam, Kannada Sangam, and Mallu Society are hosting Diwali 2026 on November 15th at The Ohio State University! Experience an electric evening of collaborative collegiate dance showcases, authentic South Indian sweets, cultural music performances, and campus celebration. Sign up now using the official Google Form for performance acts, attendance, and stage participation.",
+      "Tamil Sangam, Kannada Sangam, and Mallu Society co-hosted Diwali 2026 on November 15th at The Ohio State University. The evening featured student dance showcases, South Indian sweets, live music, and campus celebration.",
     descriptionTa:
-      "ஓஹியோ ஸ்டேட் பல்கலைக்கழகத்தில் தமிழ் சங்கம், கன்னட சங்கம், மற்றும் மல்லு சொசைட்டி இணைந்து பெருமையுடன் நடத்தும் தீபாவளி 2026! நடனப் போட்டிகள், சுவையான உணவு, மற்றும் கலாச்சாரக் கொண்டாட்டங்கள். இப்போதே பதிவு செய்யுங்கள்.",
+      "ஓஹையோ ஸ்டேட் பல்கலைக்கழகத்தில் தமிழ் சங்கம், கன்னட சங்கம், மற்றும் மல்லு சொசைட்டி இணைந்து நடத்திய தீபாவளி 2026! நடன நிகழ்ச்சிகள், சுவையான உணவு, மற்றும் கலாச்சாரக் கொண்டாட்டங்கள்.",
     dressCodeEn: "Festive Traditional (Veshti, Saree, Kurta) or Smart Casual",
     dressCodeTa: "பாரம்பரிய ஆடைகள் அல்லது விருப்ப உடை",
     schedule: [
-      { time: "TBA", activityEn: "Doors Open & Welcome Sweet Distribution", activityTa: "அரங்கம் திறப்பு மற்றும் தீபாவளி இனிப்பு வழங்கல்" },
-      { time: "TBA", activityEn: "Diwali Diya Lighting Ceremony", activityTa: "தீபம் ஏற்றுதல் விழா" },
-      { time: "TBA", activityEn: "Live Acoustic Jam, Gaana & Dance Performances", activityTa: "இசை மற்றும் நடன நிகழ்ச்சிகள்" },
-      { time: "TBA", activityEn: "Festive Banquet Feast & Sparkler Fellowship", activityTa: "சுவையான இரவு விருந்து & கொண்டாட்டம்" },
+      { time: "5:00 PM", activityEn: "Doors Open & Sweet Distribution", activityTa: "அரங்கம் திறப்பு மற்றும் தீபாவளி இனிப்பு வழங்கல்" },
+      { time: "5:30 PM", activityEn: "Diwali Diya Lighting Ceremony", activityTa: "தீபம் ஏற்றுதல் விழா" },
+      { time: "6:15 PM", activityEn: "Live Acoustic Jam, Gaana & Dance Performances", activityTa: "இசை மற்றும் நடன நிகழ்ச்சிகள்" },
+      { time: "7:45 PM", activityEn: "Dinner & Sparkler Hangout", activityTa: "சுவையான இரவு உணவு & கொண்டாட்டம்" },
     ],
     posterImage: "/images/themes/firecracker.png",
     hoverImage: "/emblem.svg",
     interestFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSes22yw_nxw1WnmTWIbgWFXsri0v-P7FB_wqkvI8XxE1epgfA/viewform",
     ticketUrl: "https://docs.google.com/forms/d/e/1FAIpQLSes22yw_nxw1WnmTWIbgWFXsri0v-P7FB_wqkvI8XxE1epgfA/viewform",
-    tags: ["deepavali", "diwali", "ts-ms-ks", "mallu-society", "kannada-sangam", "flagship", "festival", "sweets", "music", "dance", "upcoming", "cultural"],
+    tags: ["deepavali", "diwali", "ts-ms-ks", "mallu-society", "kannada-sangam", "festival", "sweets", "music", "dance", "cultural"],
   },
   {
     slug: "yaar-andha-killer",
@@ -234,9 +234,12 @@ export const EVENTS: SangamEvent[] = [
 ];
 
 export function isEventUpcoming(event: SangamEvent): boolean {
-  if (event.status === "upcoming") return true;
+  if (event.status !== "upcoming") return false;
   const eventTime = new Date(event.date).getTime();
-  return !isNaN(eventTime) && eventTime >= Date.now();
+  if (isNaN(eventTime)) return true;
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  return eventTime >= startOfToday.getTime();
 }
 
 export function getUpcomingEvents(): SangamEvent[] {

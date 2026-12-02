@@ -384,7 +384,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                       onClick={playClick}
                       className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4"
                     >
-                      <span>Open event dossier</span>
+                      <span>Event details</span>
                       <span aria-hidden="true">→</span>
                     </Link>
                   </>
@@ -464,15 +464,15 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
 
       {/* Closer: the page's one route gateway (bottom clearance keeps the Ask Nanba pill off it on mobile) */}
       <OrganicRouteGateway
-        eyebrow="Student Fellowship"
+        eyebrow="Join Us"
         tamilEyebrow="இணைவு"
-        title="Step Into the Warm Courtyard"
-        tamilTitle="பாசமிகு திண்ணையில் இணையுங்கள்"
-        description="100% Free · Open to every Ohio State student and friend regardless of language. Pull up a chair and become part of our campus community."
+        title="Come Pull Up to the Next One"
+        tamilTitle="நம்ம குடும்பத்தில் இணையுங்கள்"
+        description="Free to join, no dues, and open to every Ohio State student. Come for the food, music, and good company."
         primaryHref="/join"
-        primaryLabel="Sign the Guestbook"
+        primaryLabel="Join OSU Tamil Sangam"
         secondaryHref="/links"
-        secondaryLabel="Explore Social Links"
+        secondaryLabel="All Links & Socials"
         className="pb-24 md:pb-0"
       />
     </div>

@@ -47,7 +47,7 @@ export function RootGraphJsonLd() {
         logo: `${SITE_URL}/emblem.svg`,
         image: `${SITE_URL}/emblem.svg`,
         description:
-          "Official Tamil student organization at The Ohio State University in Columbus, Ohio. 100% free membership, cultural events, Diwali & Pongal celebrations, dance, games, and fellowship.",
+          "Student-led Tamil organization at The Ohio State University in Columbus, Ohio. 100% free membership, cultural events, Diwali & Pongal celebrations, dance, games, and campus hangouts.",
         email: SEO_ENTITY.email,
         foundingDate: "2021",
         contactPoint: {
@@ -99,7 +99,7 @@ export function RootGraphJsonLd() {
         name: SEO_ENTITY.name,
         alternateName: SEO_ENTITY.alternateNames,
         description:
-          "Official website of Tamil Sangam at The Ohio State University. A welcoming campus hub for Tamil culture, good food, casual hangouts, collegiate dance, and fellowship in Columbus — open to all students and languages.",
+          "Website of Tamil Sangam at The Ohio State University. A welcoming campus hub for Tamil food, music, festivals, dance, and casual hangouts in Columbus, open to all students and languages.",
         inLanguage: ["en-US", "ta"],
         publisher: {
           "@id": `${SITE_URL}/#organization`,
@@ -405,7 +405,7 @@ export function AboutPageJsonLd() {
     url: `${SITE_URL}/about`,
     name: "About Us, Heritage & Five Pillars | OSU Tamil Sangam",
     description:
-      "Mission, history, and Five Pillars of Tamil Sangam at The Ohio State University — an open cultural home for all students on the banks of the Olentangy River.",
+      "Story, mission, and community programs of Tamil Sangam at The Ohio State University in Columbus, Ohio.",
     isPartOf: {
       "@id": `${SITE_URL}/#website`,
     },
@@ -427,7 +427,7 @@ export function JoinPageJsonLd() {
     "@type": "WebPage",
     "@id": `${SITE_URL}/join#webpage`,
     url: `${SITE_URL}/join`,
-    name: "Join OSU Tamil Sangam | Free Membership Guestbook",
+    name: "Join OSU Tamil Sangam | Free Membership",
     description:
       "Join Tamil Sangam at The Ohio State University. 100% free, zero dues, open to every Buckeye student regardless of language.",
     isPartOf: {
@@ -436,7 +436,7 @@ export function JoinPageJsonLd() {
     potentialAction: {
       "@type": "JoinAction",
       target: `${SITE_URL}/join`,
-      name: "Sign Campus Guestbook",
+      name: "Join OSU Tamil Sangam",
       result: {
         "@type": "Role",
         roleName: "Member",
@@ -681,7 +681,7 @@ export function PlaylistJsonLd() {
         "@type": "WebPage",
         "@id": `${SITE_URL}/suggestions#webpage`,
         url: `${SITE_URL}/suggestions`,
-        name: "The Ideas Hearth & Collaborative Tamil Playlist | OSU Tamil Sangam",
+        name: "Ideas, Suggestions & Collaborative Tamil Playlist | OSU Tamil Sangam",
         description:
           "Submit campus event proposals and collaborate on the All-OSU Collaborative Tamil Spotify Playlist.",
       },
@@ -713,9 +713,9 @@ export function LinksPageJsonLd() {
     "@type": "ProfilePage",
     "@id": `${SITE_URL}/links#webpage`,
     url: `${SITE_URL}/links`,
-    name: "Official Quick Links & Social Hub | OSU Tamil Sangam",
+    name: "Quick Links & Socials | OSU Tamil Sangam",
     description:
-      "All official channels, GroupMe chats, Instagram handles, photo vaults, and membership portals for OSU Tamil Sangam at The Ohio State University.",
+      "All channels, GroupMe chats, Instagram handles, photo albums, and membership links for OSU Tamil Sangam at The Ohio State University.",
     mainEntity: {
       "@type": "ItemList",
       name: "OSU Tamil Sangam Quick Links",

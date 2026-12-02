@@ -106,8 +106,8 @@ export const CornerUtilityDrawer: React.FC<CornerUtilityDrawerProps> = ({ onOpen
                       <Search className="w-3.5 h-3.5 text-[#2BB5A8]" />
                       <span className="font-medium">{t("control.search")}</span>
                     </span>
-                    <kbd className="text-[10px] font-mono px-1.5 py-0.5 bg-[#25173B]/5 border border-[rgba(125,96,166,0.25)] text-[#C4B7D7]">
-                      ⌘K
+                    <kbd className="hidden md:inline-block text-[10px] font-mono px-1.5 py-0.5 bg-[#25173B]/5 border border-[rgba(125,96,166,0.25)] text-[#C4B7D7]">
+                      {typeof navigator !== "undefined" && /mac/i.test(navigator.platform || "") ? "⌘K" : "Ctrl K"}
                     </kbd>
                   </button>
                 )}

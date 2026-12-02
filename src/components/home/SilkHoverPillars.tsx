@@ -33,10 +33,10 @@ const THREE_PILLARS: PillarItem[] = [
     numTa: "௧",
     nameEn: "Culture & Arts",
     nameTa: "கலை & பண்பாடு",
-    subtitleEn: "Heritage, Music & Movement",
+    subtitleEn: "Music, Dance & Language",
     subtitleTa: "மரபு, இசை & நடனம்",
     descEn:
-      "Conversational Tamil workshops, student acoustic jam circles, living Sangam poetry, and high-energy cinematic & folk dance sets.",
+      "Dance sets, live music jams, conversational Tamil workshops, and film nights.",
     descTa:
       "உரையாடல் தமிழ், அக்யூஸ்டிக் கல்லூரிப் பாடல்கள், திரைப்பட இசை மற்றும் மேடை நடனங்கள்.",
     href: "/pillars/culture-arts",
@@ -47,12 +47,12 @@ const THREE_PILLARS: PillarItem[] = [
     id: "community-brotherhood",
     num: "02",
     numTa: "௨",
-    nameEn: "Community & Brotherhood",
-    nameTa: "தோழமை & சமூகம்",
-    subtitleEn: "Campus Family & Banquets",
+    nameEn: "Food & Hangouts",
+    nameTa: "விருந்து & தோழமை",
+    subtitleEn: "Picnics, Dinners & Trivia",
     subtitleTa: "மாணவர் தோழமை & திருவிழா",
     descEn:
-      "South Oval lawn picnics, authentic festive banquets, Kahoot trivia showdowns, and a warm welcoming porch for every Buckeye on campus.",
+      "South Oval picnics, Diwali and Pongal dinners, street food nights, and trivia.",
     descTa:
       "ஓவல் புல்வெளி பிக்னிக், விளையாட்டு இரவுகள், சுவையான பிரியாணி விருந்து மற்றும் மாறாத நட்பு.",
     href: "/pillars/community-brotherhood",
@@ -63,12 +63,12 @@ const THREE_PILLARS: PillarItem[] = [
     id: "impact-innovation",
     num: "03",
     numTa: "௩",
-    nameEn: "Impact & Innovation",
-    nameTa: "முன்னேற்றம் & தலைமை",
-    subtitleEn: "Mentorship & Leadership",
+    nameEn: "Mentorship & Service",
+    nameTa: "வழிகாட்டல் & சேவை",
+    subtitleEn: "Careers, Grad Advice & Volunteering",
     subtitleTa: "வழிகாட்டல் & அறப்பணி",
     descEn:
-      "Connecting Buckeyes with graduate researchers, faculty, and industry professionals through tech firesides, career advice, and community service.",
+      "Upperclassman mentorship, grad and career chats, and volunteering around Columbus.",
     descTa:
       "தொழில்நுட்பக் கலந்துரையாடல், ஆராய்ச்சி வழிகாட்டல், தொழில்முறைப் பயிலரங்கம் மற்றும் சமூகத் தொண்டு.",
     href: "/pillars/impact-innovation",
@@ -95,10 +95,10 @@ export function SilkHoverPillars() {
       <div className="mx-auto max-w-7xl px-6 sm:px-10 py-20 sm:py-28 grid grid-cols-1 md:grid-cols-12 gap-10">
         <div className="md:col-span-5 md:sticky md:top-28 self-start">
           <CourtyardHeader
-            eyebrow="Foundational Commitments"
-            title={locale === "ta" ? "மூன்று தூண்கள்" : "The 3 Core Pillars"}
-            tamilTitle={locale !== "ta" ? "மூன்று தூண்கள் · திண்ணை மரபு" : undefined}
-            description="Solid stone foundations of our campus community. Each pillar gives every student an open, welcoming home to dance, create, and belong."
+            eyebrow="What We Do"
+            title={locale === "ta" ? "நாங்கள் செய்வது" : "Three Things We're About"}
+            tamilTitle={locale !== "ta" ? "மூன்று தூண்கள்" : undefined}
+            description="From South Indian street food to dance sets and study breaks, here is what happens around campus."
             titleId="three-pillars-title"
           />
         </div>

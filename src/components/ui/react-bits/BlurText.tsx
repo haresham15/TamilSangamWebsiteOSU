@@ -83,13 +83,15 @@ export function BlurText({
         viewport={{ once: true, margin: "-10% 0px" }}
       >
         {words.map((word, i) => (
-          <motion.span
-            key={i}
-            variants={wordVariants}
-            className="inline-block mr-[0.3em] last:mr-0 will-change-[filter,opacity,transform]"
-          >
-            {word}
-          </motion.span>
+          <React.Fragment key={i}>
+            <motion.span
+              variants={wordVariants}
+              className="inline-block will-change-[filter,opacity,transform]"
+            >
+              {word}
+            </motion.span>
+            {i < words.length - 1 ? " " : ""}
+          </React.Fragment>
         ))}
       </motion.span>
     </Tag>

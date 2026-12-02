@@ -15,9 +15,9 @@ export const SITE_CONFIG = {
   // Brand Identity
   brandNameEn: "OSU Tamil Sangam",
   officialNameEn: "Tamil Sangam",
-  officialNameTa: "ஓஹியோ பல்கலைக்கழக தமிழ் சங்கம்",
+  officialNameTa: "ஒஹையோ பல்கலைக்கழக தமிழ் சங்கம்",
   universityAffiliationEn: "The Ohio State University · Columbus, OH",
-  universityAffiliationTa: "தி ஓஹியோ ஸ்டேட் பல்கலைக்கழகம் · கொலம்பஸ், ஓஹியோ",
+  universityAffiliationTa: "தி ஓஹியோ ஸ்டேட் பல்கலைக்கழகம் · கொலம்பஸ், ஒஹையோ",
   
   // Historical & Metric Facts
   informalFoundingYear: "2021",
@@ -26,7 +26,7 @@ export const SITE_CONFIG = {
   membershipMetricEn: "120+ Buckeyes & Growing Community",
   membershipMetricTa: "120+ உறுப்பினர்கள் & வளரும் நட்பு",
   chapterStatusEn: "Registered Student Organization at Ohio State. Not an official university entity.",
-  chapterStatusTa: "ஓஹியோ பல்கலைக்கழகத்தின் பதிவுசெய்யப்பட்ட மாணவர் அமைப்பு.",
+  chapterStatusTa: "ஒஹையோ பல்கலைக்கழகத்தின் பதிவுசெய்யப்பட்ட மாணவர் அமைப்பு.",
 
   // External Portals & Communications
   contactEmail: "osutamilsangam@gmail.com",

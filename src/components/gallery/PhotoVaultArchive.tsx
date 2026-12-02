@@ -433,7 +433,7 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
                           href={vault.detailHref}
                           className="mt-2 text-[11px] font-sans text-[#C4B7D7]/80 transition-colors hover:text-[#FAF5ED]"
                         >
-                          Dossier →
+                          Event Details →
                         </Link>
                       </div>
                     </div>
@@ -648,7 +648,7 @@ export function PhotoVaultArchive({ className = "", id = "google-photos-vaults" 
                             href={vault.detailHref}
                             className="hidden text-xs font-sans text-[#C4B7D7]/75 transition-colors hover:text-[#FAF5ED] sm:inline-block"
                           >
-                            Dossier →
+                            Event Details →
                           </Link>
 
                           <a

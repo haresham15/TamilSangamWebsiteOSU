@@ -67,7 +67,6 @@ export function SplitText({
 
   return (
     <Tag className={className} aria-label={text}>
-      <span className="sr-only">{text}</span>
       <motion.span
         aria-hidden="true"
         className="inline-block"
@@ -77,11 +76,14 @@ export function SplitText({
         viewport={{ once: true, margin: "-10% 0px" }}
       >
         {words.map((word, i) => (
-          <span key={i} className="inline-block overflow-hidden mr-[0.25em] last:mr-0 align-top leading-tight">
-            <motion.span variants={wordVariants} className="inline-block">
-              {word}
-            </motion.span>
-          </span>
+          <React.Fragment key={i}>
+            <span className="inline-block overflow-hidden align-top leading-tight">
+              <motion.span variants={wordVariants} className="inline-block">
+                {word}
+              </motion.span>
+            </span>
+            {i < words.length - 1 ? " " : ""}
+          </React.Fragment>
         ))}
       </motion.span>
     </Tag>

@@ -32,9 +32,9 @@ export const translations: Record<string, Record<Locale, string>> = {
   "nav.underTheHood": { en: "Under the Hood", ta: "தொழில்நுட்பம்" },
 
   // Brand and Tagline
-  "brand.name": { en: "OSU Tamil Sangam", ta: "ஓஹியோ தமிழ் சங்கம்" },
+  "brand.name": { en: "OSU Tamil Sangam", ta: "ஒஹையோ தமிழ் சங்கம்" },
   "brand.tagline": { en: "Start the Aatam, Paatam, and Kondatam!", ta: "ஆட்டம் · பாட்டம் · கொண்டாட்டம்!" },
-  "brand.classicalTitle": { en: "The Ohio State University", ta: "ஓஹியோ மாநிலப் பல்கலைக்கழகம்" },
+  "brand.classicalTitle": { en: "The Ohio State University", ta: "ஒஹையோ மாநிலப் பல்கலைக்கழகம்" },
 
   // Controls
   "control.soundOn": { en: "Sound: On", ta: "ஒலி: இயக்கு" },

@@ -54,41 +54,41 @@ const LIVING_PILLARS: LivingPillar[] = [
   {
     id: "cultural-heritage",
     num: "01",
-    title: "Cultural Heritage & Language",
+    title: "Culture & Language",
     tamilSubtitle: "மரபு & மொழி",
     description:
-      "Conversational Tamil workshops, living Sangam literature explorations, historical linguistics & Dravidian living arts.",
+      "Tamil workshops, acoustic jams & film nights.",
     href: "/about",
     image: "/events/yaar-andha-killer/killer-03.jpg",
     imageAlt: "Tamil Sangam cultural presentation and community gathering at Ohio State",
-    badge: "LIVING TRADITIONS",
-    actionLabel: "Explore Archive ↗",
+    badge: "CULTURE",
+    actionLabel: "About Us ↗",
   },
   {
     id: "festivals-banquet",
     num: "02",
-    title: "Festivals & Banquet Table",
+    title: "Food & Festivals",
     tamilSubtitle: "விழாக்கள் & விருந்து",
     description:
-      "Authentic South Indian feast tables, streetside sapad & major campus festivals like Diwali and Pongal.",
+      "Diwali, Pongal, street food nights & South Oval picnics.",
     href: "/events",
     image: "/events/yaar-andha-killer/killer-02.jpg",
-    imageAlt: "Students sharing authentic South Indian festive cuisine and banquet dining",
-    badge: "CAMPUS CELEBRATIONS",
-    actionLabel: "View Gatherings ↗",
+    imageAlt: "Students sharing South Indian food together",
+    badge: "EVENTS",
+    actionLabel: "See Events ↗",
   },
   {
     id: "peer-mentorship",
     num: "03",
-    title: "Peer Mentorship & Kinship",
+    title: "Community & Mentorship",
     tamilSubtitle: "தோழமை & வழிகாட்டல்",
     description:
-      "Freshman peer guidance, community volunteering, student solidarity & inclusive Buckeye kinship.",
+      "Upperclassman advice, volunteering & campus hangouts.",
     href: "/join",
     image: "/events/yaar-andha-killer/killer-04.jpg",
     imageAlt: "Buckeyes sharing laughs and bonding together during a Sangam gathering",
-    badge: "COMMUNITY HEARTH",
-    actionLabel: "Join the Community ↗",
+    badge: "COMMUNITY",
+    actionLabel: "Join Us ↗",
   },
 ];
 
@@ -377,37 +377,26 @@ export function HomeClient() {
 
   return (
     <div className="relative w-full overflow-clip font-body text-left">
-      {/* Flagship Event Schema for Search Engine Rich Snippets */}
-      <EventJsonLd />
-
-      {/* Semantic SSR Knowledge Entity for AI Bots & Search Engine Crawlers */}
-      <header className="sr-only">
-        <p className="font-bold">OSU Tamil Sangam · Official Tamil Cultural Student Organization at The Ohio State University</p>
-        <p>
-          Welcome to OSU Tamil Sangam (ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்), the official student-led cultural organization serving students, scholars, and alumni at The Ohio State University in Columbus, Ohio.
-          Founded in 2021 as a registered student organization with Ohio State Student Activities, Tamil Sangam is dedicated to cultivating an inclusive, welcoming home away from home.
-          Membership is 100% free with zero dues, no language requirement, and open to all Buckeyes regardless of background.
-          Flagship events include Namma Deepavali, Pongal harvest feasts, South Oval picnics, collegiate dance, and Tamil language workshops.
-        </p>
-        <nav aria-label="Core Campus Portals">
-          <Link href="/events">Tamil Events at Ohio State</Link>
-          <Link href="/join">Join OSU Tamil Sangam (Free Membership)</Link>
-          <Link href="/about">About Our Mission & Heritage</Link>
-          <Link href="/board">Student Executive Board</Link>
-          <Link href="/gallery">Campus Photo Gallery & Archives</Link>
-          <Link href="/games">Sangam Arcade · Tamil Wordle & Games</Link>
-          <Link href="/guide">Student Life & Columbus Dining Guide</Link>
-          <Link href="/links">Official Links & GroupMe</Link>
-        </nav>
-      </header>
-
-      {/* Accessible Skip Link (PRD §7.11) */}
+      {/* Accessible Skip Link (PRD §7.11) — First focusable element */}
       <a
         href={staticHero ? "#flagship-gathering" : "#monolith"}
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0F766E] focus:text-[#FAF5ED] focus:font-space-mono focus:text-xs focus:font-bold focus:outline-none"
       >
         SKIP TO CONTENT &rarr;
       </a>
+
+      {/* Flagship Event Schema for Search Engine Rich Snippets */}
+      <EventJsonLd />
+
+      {/* Semantic SSR Knowledge Entity for Search Engine Crawlers */}
+      <div className="sr-only">
+        <p className="font-bold">OSU Tamil Sangam · Student-Led Tamil Organization at The Ohio State University</p>
+        <p>
+          OSU Tamil Sangam (ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்) is a registered student organization at The Ohio State University in Columbus, Ohio.
+          Founded in 2021, it brings together students and friends for Tamil food, music, festivals, and campus hangouts.
+          Membership is free with no dues, no language requirement, and open to all majors.
+        </p>
+      </div>
 
       {/* 0. Tactile Heritage Sandstone Texture Overlay */}
       <HeritageTextureOverlay variant="sandstone" opacity={0.02} />
@@ -478,7 +467,7 @@ export function HomeClient() {
                 ref={kuralEnglishRef}
                 className="font-space-mono text-xs sm:text-sm text-white/85 max-w-lg mt-6 sm:mt-7 leading-relaxed sm:leading-loose tracking-wide [text-shadow:0_0_6px_#2A1A14,0_0_14px_#2A1A14,0_0_2px_#2A1A14]"
               >
-                &ldquo;The entire virtue of establishing a home is to welcome guests with an open heart and extend generosity.&rdquo;
+                &ldquo;The purpose of building a home is to welcome others in and share what you have.&rdquo;
               </p>
 
               {/* Tier 3: Clean, unboxed monospace line with subtle audio button (§MASTER DIRECTIVE) */}
@@ -507,7 +496,7 @@ export function HomeClient() {
           ========================================================================= */}
       <EditorialSheetHandoff
         id="monolith"
-        badge="CAMPUS HEARTH"
+        badge="OSU TAMIL SANGAM"
         sublabel="COLUMBUS, OH"
         overlapHero={true}
         seam="full"
@@ -537,13 +526,13 @@ export function HomeClient() {
                 {/* Bilingual Eyebrow */}
                 <div className="relative z-10 flex items-center justify-center gap-2.5">
                   <span className="font-space-mono text-xs sm:text-[13px] text-[#C79347] tracking-[0.24em] uppercase font-semibold">
-                    COLUMBUS CHAPTER · EST. 2021
+                    OHIO STATE · EST. 2021
                   </span>
                 </div>
 
                 {/* Main Display Headline */}
                 <h2 className="relative z-10 mt-4 font-serif text-[clamp(2.1rem,4.5vw,4.25rem)] font-normal text-[#FAF5ED] leading-[1.14] tracking-tight max-w-4xl mx-auto">
-                  Where Tamil Heritage Meets Ohio State.
+                  Tamil Culture at Ohio State.
                 </h2>
 
                 {/* Tamil Tagline right underneath in muted gold */}
@@ -553,7 +542,7 @@ export function HomeClient() {
                   style={{ letterSpacing: 0 }}
                   className="relative z-10 mt-3.5 font-tamil text-xl sm:text-2xl md:text-3xl text-[#C79347] font-normal leading-[1.6] max-w-3xl mx-auto"
                 >
-                  ஓஹியோ மாநிலத்தில் தமிழ் மரபையும் மாணவர் தோழமையையும் ஒன்றிணைக்கும் கலாச்சாரப் பீடம்.
+                  ஒஹையோ மாநிலப் பல்கலைக்கழக மாணவர்களின் தமிழ் சங்கமம்.
                 </p>
 
                 {/* Scannable Identity Strip: Crisp 2-line welcome summary */}
@@ -561,16 +550,16 @@ export function HomeClient() {
                   ref={monolithPrologueRef}
                   className="relative z-10 mt-5 font-body text-sm sm:text-base md:text-lg text-[#CBBBA8] leading-relaxed max-w-2xl mx-auto"
                 >
-                  The official collegiate student fellowship celebrating Tamil language, living arts, and lifelong community at The Ohio State University in Columbus, Ohio.
+                  A student-run community at Ohio State for Tamil food, music, festivals, and good company. Open to everyone.
                 </p>
 
                 {/* Hairline Metadata Strip */}
                 <div className="relative z-10 mt-8 pt-6 border-t border-[#C79347]/20 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs sm:text-sm text-[#2BB5A8] tracking-wider uppercase font-medium">
-                  <span>100% Free Membership</span>
+                  <span>Free to join</span>
                   <span className="text-[#C79347]/40" aria-hidden="true">·</span>
-                  <span>No Language Requirement</span>
+                  <span>No Tamil required</span>
                   <span className="text-[#C79347]/40" aria-hidden="true">·</span>
-                  <span>Open to All Majors</span>
+                  <span>Open to all majors</span>
                 </div>
 
                 {/* Single Primary Action: Emerald Button */}
@@ -580,7 +569,7 @@ export function HomeClient() {
                     onClick={playClick}
                     className="sangam-chamfer group inline-flex items-center gap-3 px-7 py-3.5 bg-[#0F766E] hover:bg-[#0B5C56] text-[#FAF5ED] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-200 border border-[#2BB5A8]/30"
                   >
-                    <span>Join the Hearth</span>
+                    <span>Join Us</span>
                     <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                   </Link>
                 </div>
@@ -651,7 +640,7 @@ export function HomeClient() {
                   className="group mt-4 inline-flex flex-col items-center gap-1.5 font-space-mono text-[11px] sm:text-xs text-[#C79347] hover:text-[#2BB5A8] tracking-[0.25em] uppercase font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2BB5A8] rounded-md px-4 py-2"
                 >
                   <span className="flex items-center gap-2">
-                    <span>NEXT GATHERING</span>
+                    <span>UP NEXT</span>
                     <span className="transition-transform duration-300 group-hover:translate-y-1">↓</span>
                   </span>
                   <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-[11px] text-[#CBBBA8]/75 group-hover:text-[#2BB5A8]/90 font-normal">
@@ -667,12 +656,6 @@ export function HomeClient() {
           <div className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-20">
             <h2 id="puranaanuru-title" className="sr-only">Puranaanuru 192</h2>
             <figure className="relative max-w-4xl border-l-2 border-accent-zari pl-6 sm:pl-10">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-10 left-3 sm:-top-14 sm:left-6 select-none font-serif text-[6rem] sm:text-[8rem] leading-none text-accent-zari/25"
-              >
-                &ldquo;
-              </span>
               <PronounceableQuote
                 tamilText="யாதும் ஊரே யாவரும் கேளிர்"
                 label="Puranaanuru 192: Yaathum Oore Yaavarum Kaelir"
@@ -684,7 +667,7 @@ export function HomeClient() {
                     யாதும் ஊரே யாவரும் கேளிர்
                   </p>
                   <p className="mt-2 font-serif italic text-xl sm:text-2xl lg:text-3xl leading-snug text-ink-alabaster">
-                    &ldquo;To us all towns are home, everyone our kin.&rdquo;
+                    &ldquo;Every town is home, and everyone is family.&rdquo;
                   </p>
                 </blockquote>
               </PronounceableQuote>
@@ -709,30 +692,30 @@ export function HomeClient() {
         {/* 3. The 3 core pillars (ivory, recipe A) */}
         <SilkHoverPillars />
 
-        {/* 4. Community kinship ledger (sandstone, recipe B) */}
-        <CulturalSection variant="sandstone" divider="korvai" aria-labelledby="kinship-title">
+        {/* 4. Community numbers ledger (sandstone, recipe B) */}
+        <CulturalSection variant="sandstone" divider="korvai" aria-labelledby="community-numbers-title">
           <div className="mx-auto max-w-7xl px-6 sm:px-10 py-20 sm:py-28">
-            <h2 id="kinship-title" className="sr-only">Our community in numbers</h2>
+            <h2 id="community-numbers-title" className="sr-only">Our community in numbers</h2>
             <dl className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 divide-border-warm border-y border-border-warm">
               <div className="relative flex flex-col gap-3 py-8 md:py-10 md:px-8 lg:px-10">
                 <motion.span aria-hidden="true" className="absolute left-0 top-10 bottom-10 hidden w-px origin-top bg-accent-bronze/40 md:block" initial={reducedMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
-                <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Buckeyes &amp; Community</dt>
-                <dd className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-purple"><span aria-hidden="true"><CountUp to={120} />+</span><span className="sr-only">120+</span></dd>
+                <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Members &amp; Friends</dt>
+                <dd aria-label="120+" className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-purple"><span aria-hidden="true"><CountUp to={120} />+</span></dd>
                 <dd className="text-sm text-ink-umber font-sans leading-relaxed max-w-xs">
                   Undergraduate and graduate students from every college, alumni, and friends across Columbus.
                 </dd>
               </div>
               <div className="relative flex flex-col gap-3 py-8 md:py-10 md:px-8 lg:px-10">
                 <motion.span aria-hidden="true" className="absolute left-0 top-10 bottom-10 hidden w-px origin-top bg-accent-bronze/40 md:block" initial={reducedMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
-                <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Years of Kinship</dt>
-                <dd className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-purple"><span aria-hidden="true">0<CountUp to={4} />+</span><span className="sr-only">04+</span></dd>
+                <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Years at OSU</dt>
+                <dd aria-label="05+" className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-purple"><span aria-hidden="true">0<CountUp to={Math.max(5, new Date().getFullYear() - 2021)} />+</span></dd>
               </div>
               <div className="relative flex flex-col gap-3 py-8 md:py-10 md:px-8 lg:px-10">
                 <motion.span aria-hidden="true" className="absolute left-0 top-10 bottom-10 hidden w-px origin-top bg-accent-bronze/40 md:block" initial={reducedMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
-                <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Zero Dues · Open Hearth</dt>
-                <dd className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-teal"><span aria-hidden="true"><CountUp to={100} />%</span><span className="sr-only">100%</span></dd>
+                <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Free Membership</dt>
+                <dd aria-label="$0" className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-teal"><span aria-hidden="true">$<CountUp to={0} /></span></dd>
                 <dd className="text-sm text-ink-umber font-sans leading-relaxed max-w-xs">
-                  Membership is completely voluntary and free. No language test. No attendance quotas to participate.
+                  No dues, no language test, and no attendance requirements. Show up whenever you can.
                 </dd>
               </div>
             </dl>
@@ -742,14 +725,14 @@ export function HomeClient() {
         {/* 5. Closer: exactly one route gateway, always last (peacock-deep) */}
         <div className="bg-bg-peacock-deep texture-silk text-ink-alabaster">
           <OrganicRouteGateway
-            eyebrow="Student Fellowship & Social Hub"
+            eyebrow="Join Us"
             tamilEyebrow="இணைவு"
-            title="A Warm Hearth on the Banks of the Olentangy"
-            tamilTitle="ஓலண்டாஞ்சி நதிக்கரையில் ஒரு பாசமிகு திண்ணை"
+            title="Come Pull Up to the Next One."
+            tamilTitle="அடுத்த நிகழ்வில் சந்திப்போம்."
             primaryHref="/join"
-            primaryLabel="Sign the Free Guestbook"
+            primaryLabel="Join Tamil Sangam"
             secondaryHref="/links"
-            secondaryLabel="Open Bio Links & Socials"
+            secondaryLabel="All Links & Socials"
           />
         </div>
       </EditorialSheetHandoff>

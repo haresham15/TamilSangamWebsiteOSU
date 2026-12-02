@@ -136,16 +136,16 @@ const COMMUNITY_BROTHERHOOD_PILLAR: PillarData = {
   slug: "community-brotherhood",
   number: "02",
   numberTa: "௨",
-  titleEn: "Community & Brotherhood",
-  titleTa: "தோழமை & சமூகம்",
-  categoryLabel: "Campus Family, Mixers & Festive Banquets",
+  titleEn: "Food & Hangouts",
+  titleTa: "விருந்து & தோழமை",
+  categoryLabel: "Picnics, Dinners & Campus Nights",
   categoryLabelTa: "மாணவர் தோழமை மற்றும் திருவிழாக்கள்",
-  heroTagline: "The Campus Hearth: Sapad Tables, South Oval Lawn Picnics & Kinship",
-  heroTaglineTa: "திண்ணை நட்பு: சுவையான சாப்பாடு, புல்வெளி பிக்னிக் மற்றும் மாறாத தோழமை",
+  heroTagline: "South Oval picnics, Diwali and Pongal dinners, street food nights, and trivia.",
+  heroTaglineTa: "சுவையான சாப்பாடு, புல்வெளி பிக்னிக் மற்றும் மாறாத தோழமை",
   manifestoLead:
-    "A welcoming porch on campus for every student. Whether you grew up in Tamil Nadu, across the diaspora, or are discovering Tamil culture for the very first time, our community is united through shared meals, festive celebrations like Pongal and Diwali, Kahoot trivia nights, and enduring friendships.",
+    "An open community on campus for every student. Whether you grew up in Tamil Nadu, across the diaspora, or are discovering Tamil culture for the first time, we connect over shared meals, Pongal and Diwali nights, game and trivia nights, and good company.",
   manifestoLeadTa:
-    "ஓஹியோ பல்கலைக்கழகத்தில் அனைத்து மாணவர்களையும் அன்போடு ஒன்றிணைக்கும் குடும்பம். தென்னிந்திய சுவையான சாப்பாடு, ஓவல் புல்வெளி பிக்னிக், விளையாட்டு இரவுகள், மற்றும் புதிய மாணவர்களை வரவேற்கும் வழிகாட்டல் ஆகியவற்றின் மூலம் தோழமை மலர்கிறது.",
+    "ஒஹையோ பல்கலைக்கழகத்தில் அனைத்து மாணவர்களையும் அன்போடு ஒன்றிணைக்கும் குடும்பம். தென்னிந்திய சுவையான சாப்பாடு, ஓவல் புல்வெளி பிக்னிக், விளையாட்டு இரவுகள், மற்றும் புதிய மாணவர்களை வரவேற்கும் வழிகாட்டல் ஆகியவற்றின் மூலம் தோழமை மலர்கிறது.",
   futureEventVision:
     "Building an inclusive home away from home. We host annual welcome picnics, festive dinners with catered South Indian dishes, murder mystery game nights, and joint campus celebrations uniting students from all colleges.",
   futureEventVisionTa:
@@ -178,16 +178,16 @@ const COMMUNITY_BROTHERHOOD_PILLAR: PillarData = {
     },
   ],
   primaryDestination: {
-    title: "Pull Up a Chair at Our Hearth",
+    title: "Join OSU Tamil Sangam",
     titleTa: "எங்கள் குடும்பத்தில் இணைந்திடுங்கள்",
     subtitle:
-      "Membership is 100% free with zero dues. Sign the guestbook and get connected to our active student GroupMe.",
-    buttonLabel: "Sign the Free Guestbook →",
+      "Membership is 100% free with zero dues. Join online and hop into our active student GroupMe.",
+    buttonLabel: "Join OSU Tamil Sangam →",
     href: "/join",
   },
   secondaryDestinations: [
     {
-      title: "Browse Upcoming Gatherings & Banquets",
+      title: "Browse Upcoming & Past Events",
       subtitle:
         "Check our schedule of lawn picnics, sparkler nights, and campus dinner socials.",
       href: "/events",

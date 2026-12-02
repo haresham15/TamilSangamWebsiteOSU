@@ -160,7 +160,7 @@ export function PillarDetailView({ pillar }: PillarDetailViewProps) {
             <div className="lg:col-span-5 p-5 border-l-2 border-[#C79347]/35 space-y-2">
               <div className="flex items-center gap-2 text-[11px] font-mono text-[#C79347] uppercase tracking-wider">
                 <Flame className="w-3.5 h-3.5 text-[#C79347]" />
-                <span>திண்ணை மரபு · Courtyard Ethos</span>
+                <span>திண்ணை மரபு · Campus Culture</span>
               </div>
               <p
                 lang="ta"

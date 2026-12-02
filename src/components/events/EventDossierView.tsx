@@ -42,7 +42,7 @@ export function EventDossierView({ event, photos }: EventDossierViewProps) {
   const secondaryTitle = locale === "ta" ? event.titleEn : event.titleTa;
   const displayTagline = locale === "ta" ? event.taglineTa : event.taglineEn;
   const displayDescription = locale === "ta" ? event.descriptionTa : event.descriptionEn;
-  const hasRegistration = event.slug === "namma-deepavali-2026";
+  const hasRegistration = event.status === "upcoming" && Boolean(event.interestFormUrl);
   const vaultUrl =
     GALLERY_ALBUMS.find((a) => a.eventSlug === event.slug || a.slug === event.slug)?.googlePhotosUrl ||
     event.googlePhotosUrl ||

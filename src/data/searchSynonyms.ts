@@ -33,13 +33,13 @@ export const SEARCH_SYNONYMS: SynonymMapping[] = [
   {
     synonyms: ["dues", "fee", "free", "zero dues", "cost", "money", "rules", "bylaws", "constitution", "charter", "rso", "requirements"],
     targetIds: ["p-join", "p-about", "faq-gen-01", "faq-gen-04", "faq-gov-01"],
-    keywords: ["Zero-Dues FAQ", "Constitution of Tamil Sangam", "Open Hearth Membership", "Voting Rights", "RSO Bylaws"],
+    keywords: ["Zero-Dues FAQ", "Constitution of Tamil Sangam", "Free Membership", "Voting Rights", "RSO Bylaws"],
   },
   // Suggestions & Ideas
   {
-    synonyms: ["idea", "ideas", "suggestion", "feedback", "proposal", "hearth", "blueprint", "terminal"],
+    synonyms: ["idea", "ideas", "suggestion", "feedback", "proposal", "blueprint", "terminal"],
     targetIds: ["p-suggestions"],
-    keywords: ["The Ideas Hearth", "Submit a Proposal", "Interactive Campus Blueprint", "Community Feedback"],
+    keywords: ["Ideas & Suggestions", "Submit a Proposal", "Community Feedback"],
   },
   // FAQ & General Guides
   {

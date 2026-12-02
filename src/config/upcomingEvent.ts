@@ -2,6 +2,7 @@ import { EVENTS } from "@/data/events";
 
 export interface FlagshipEventConfig {
   id: string;
+  isoDate: string; // YYYY-MM-DD used for automatic date-expiry fallback
   seasonKey: "halloween" | "diwali" | "pongal" | "spring" | "custom";
   title: string;
   tamilTitle: string;
@@ -44,15 +45,21 @@ export interface FlagshipEventConfig {
 // Single source of truth: titles, date, venue and form links come from src/data/events.ts.
 const flagship = EVENTS.find((e) => e.slug === "namma-deepavali-2026")!;
 
+export function isUpcomingEventExpired(config: FlagshipEventConfig, now = new Date()): boolean {
+  const parsed = new Date(`${config.isoDate}T23:59:59`);
+  if (isNaN(parsed.getTime())) return false;
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return parsed.getTime() < startOfToday.getTime();
+}
+
 export const activeUpcomingEvent: FlagshipEventConfig = {
   id: flagship.slug,
+  isoDate: "2026-11-15",
   seasonKey: "diwali",
   title: flagship.titleEn,
   tamilTitle: flagship.titleTa,
-  teaserQuote:
-    "Festival lights, sweet feasts, live melodies, and campus celebration. Diwali 2026 with Tamil Sangam, Kannada Sangam, and Mallu Society is coming soon.",
-  description:
-    "Tamil Sangam, Kannada Sangam, and Mallu Society are hosting Diwali 2026 on November 15th! Sign up now for dance performances, cultural acts, and celebration.",
+  teaserQuote: "",
+  description: flagship.descriptionEn,
   telemetry: {
     date: flagship.date,
     time: flagship.time,
@@ -74,13 +81,13 @@ export const activeUpcomingEvent: FlagshipEventConfig = {
     },
   },
   action: {
-    label: "Explore Event Dossier",
+    label: "Event Details",
     tamilLabel: "நிகழ்வு விவரங்கள்",
     href: `/events/${flagship.slug}`,
     external: false,
   },
   signUpAction: {
-    label: "Sign-Up / Performance Form",
+    label: "RSVP / Sign Up",
     tamilLabel: "நிகழ்வு பதிவு",
     href: flagship.interestFormUrl ?? `/events/${flagship.slug}`,
     external: Boolean(flagship.interestFormUrl),

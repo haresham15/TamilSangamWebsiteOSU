@@ -33,8 +33,8 @@ export function InitiativesClient() {
         </h1>
         <p className="text-sm sm:text-base text-[#CBBBA8] leading-relaxed font-body" {...(locale === "ta" ? { lang: "ta" } : {})}>
           {locale === "ta"
-            ? "ஆட்டம், பாட்டம், கொண்டாட்டம் என்ற மூன்று தூண்களின் வழியே ஓஹியோ வளாகத்தில் மாணவர்கள் இணைந்து கலைகள், நல்ல உணவு மற்றும் நட்பை முன்னெடுத்துச் செல்கிறோம்."
-            : "Anchored by our core community spirit — Aatam (Dance), Paatam (Music), and Kondatam (Celebration) — we welcome students to explore movement, music, food, and inclusive campus fellowship."}
+            ? "ஆட்டம், பாட்டம், கொண்டாட்டம் என்ற மூன்று தூண்களின் வழியே ஒஹையோ வளாகத்தில் மாணவர்கள் இணைந்து கலைகள், நல்ல உணவு மற்றும் நட்பை முன்னெடுத்துச் செல்கிறோம்."
+            : "Centered on Aatam (Dance), Paatam (Music), and Kondatam (Celebration), we bring students together for dance, live music, food, and campus hangouts."}
         </p>
       </div>
 

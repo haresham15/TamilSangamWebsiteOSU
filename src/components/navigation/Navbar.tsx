@@ -254,7 +254,7 @@ export const Navbar: React.FC = () => {
               </div>
               <div className="flex flex-col">
                 <span className="font-serif font-bold text-sm tracking-tight text-[#FAF5ED] group-hover:text-[#C79347] transition-colors leading-tight">
-                  {locale === "ta" ? "ஓஹியோ தமிழ் சங்கம்" : "OSU Tamil Sangam"}
+                  {locale === "ta" ? "ஒஹையோ தமிழ் சங்கம்" : "OSU Tamil Sangam"}
                 </span>
                 <span
                   lang="ta"
@@ -393,7 +393,7 @@ export const Navbar: React.FC = () => {
                 </div>
                 <div className="flex flex-col">
                   <span className="font-serif font-bold text-sm tracking-tight text-[#FAF5ED] leading-tight">
-                    {locale === "ta" ? "ஓஹியோ தமிழ் சங்கம்" : "OSU Tamil Sangam"}
+                    {locale === "ta" ? "ஒஹையோ தமிழ் சங்கம்" : "OSU Tamil Sangam"}
                   </span>
                   <span
                     lang="ta"

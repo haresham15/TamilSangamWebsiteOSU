@@ -34,7 +34,7 @@ export function AboutClient() {
       titleEn: "Informal Student Cohort Founded",
       titleTa: "மாணவர் தோழமை தொடக்கம்",
       descriptionEn:
-        "Ohio State undergraduate and graduate students organized informal campus meetups to provide a warm community space for Tamil culture, language, and peer support on the banks of the Olentangy.",
+        "Ohio State undergraduate and graduate students organized informal campus meetups to provide a warm community space for Tamil culture, language, and peer support in Columbus.",
       descriptionTa:
         "வளாகத்தில் தமிழ் மாணவர்கள் ஒன்றிணைந்து பழகவும், பண்பாட்டைப் பகிர்ந்து கொள்ளவும் ஆரம்பகால நட்பு வட்டம் தொடங்கப்பட்டது.",
     },
@@ -43,9 +43,9 @@ export function AboutClient() {
       titleEn: "Annual Cultural Celebrations at Ohio Union",
       titleTa: "ஆண்டு கலாச்சார பெருவிழாக்கள்",
       descriptionEn:
-        "Expanded into recurring campus celebrations, partnering with local Columbus kitchens to bring authentic South Indian cuisine, live student musical jams, and festive banquets to the Ohio Union.",
+        "Expanded into recurring campus celebrations, partnering with local Columbus kitchens to bring South Indian food, live student music jams, and Diwali & Pongal nights to the Ohio Union.",
       descriptionTa:
-        "மாணவர் கலை நிகழ்ச்சிகள் மற்றும் தென் இந்திய உணவுடன் கூடிய பெருவிழாக்கள் ஓஹியோ யூனியனில் முறைப்படுத்தப்பட்டன.",
+        "மாணவர் கலை நிகழ்ச்சிகள் மற்றும் தென் இந்திய உணவுடன் கூடிய பெருவிழாக்கள் ஒஹையோ யூனியனில் முறைப்படுத்தப்பட்டன.",
     },
     {
       year: SITE_CONFIG.officialRegistrationYear,
@@ -54,7 +54,7 @@ export function AboutClient() {
       // RSO status wording comes from the site's single source of truth.
       descriptionEn: `${SITE_CONFIG.chapterStatusEn} Our first democratic constitution was ratified the same year.`,
       descriptionTa:
-        "ஓஹியோ மாநில பல்கலைக்கழக மாணவர் அமைப்பாக அதிகாரப்பூர்வமாகப் பதிவு செய்யப்பட்டு, ஜனநாயக விதிகள் உறுதிசெய்யப்பட்டன.",
+        "ஒஹையோ மாநில பல்கலைக்கழக மாணவர் அமைப்பாக அதிகாரப்பூர்வமாகப் பதிவு செய்யப்பட்டு, ஜனநாயக விதிகள் உறுதிசெய்யப்பட்டன.",
     },
     {
       year: "2026",
@@ -124,7 +124,7 @@ export function AboutClient() {
 
             <div className="md:col-span-7 space-y-12">
               <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light leading-snug text-ink-earth">
-                Tamil Sangam was born from the deep longing for home-cooked flavors, authentic kinship, and the resonant
+                Tamil Sangam was born from missing home-cooked food, wanting real community, and the sound of
                 cadence of <span className="text-brand-purple">Sangam verses</span> beneath Midwest skies.
               </p>
 
@@ -156,7 +156,7 @@ export function AboutClient() {
                 id="about-journey-heading"
                 className="font-serif text-3xl sm:text-5xl font-normal leading-[1.12] tracking-tight text-ink-earth"
               >
-                Our Journey on the Olentangy
+                Our Story at Ohio State
               </h2>
               <p className="font-sans text-base sm:text-lg leading-relaxed text-ink-umber">
                 From informal campus chai circles to a chartered, democratic student organization hosting flagship festivals.

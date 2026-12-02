@@ -78,7 +78,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-05",
     category: "Membership",
     catCode: "COMM",
-    boardText: "CAN COMMUNITY PARTICIPATE? WELCOME TO FESTIVALS & BANQUETS",
+    boardText: "CAN COMMUNITY PARTICIPATE? WELCOME TO FESTIVALS & EVENTS",
     questionEn: "Can non-student community members participate in Sangam activities?",
     questionTa: "மாணவர் அல்லாத சமூகத்தினரும் சங்க நிகழ்வுகளில் கலந்துகொள்ளலாமா?",
     answerEn:

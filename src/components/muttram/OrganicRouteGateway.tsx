@@ -6,7 +6,6 @@ import { ArrowUpRight } from "lucide-react";
 import { useAudio } from "@/context/AudioContext";
 import { useLocale } from "@/context/LocaleContext";
 import { Magnet } from "@/components/ui/react-bits";
-import { Eyebrow } from "./Eyebrow";
 
 export interface OrganicRouteGatewayProps {
   eyebrow?: string;
@@ -22,14 +21,14 @@ export interface OrganicRouteGatewayProps {
 }
 
 const ROUTE_CHAPTER_MAP: Record<string, { chapter: string; fallbackTitleEn: string; fallbackTitleTa: string }> = {
-  "/": { chapter: "01", fallbackTitleEn: "The Hearth", fallbackTitleTa: "முகப்பு" },
-  "/events": { chapter: "02", fallbackTitleEn: "The Gatherings River", fallbackTitleTa: "நிகழ்வுகள்" },
-  "/about": { chapter: "03", fallbackTitleEn: "The Sangam Epic", fallbackTitleTa: "அறிமுகம்" },
+  "/": { chapter: "01", fallbackTitleEn: "Home", fallbackTitleTa: "முகப்பு" },
+  "/events": { chapter: "02", fallbackTitleEn: "Events", fallbackTitleTa: "நிகழ்வுகள்" },
+  "/about": { chapter: "03", fallbackTitleEn: "About", fallbackTitleTa: "அறிமுகம்" },
   "/board": { chapter: "04", fallbackTitleEn: "The Executive Board", fallbackTitleTa: "அவை" },
   "/guide": { chapter: "06", fallbackTitleEn: "Student Guide & FAQ", fallbackTitleTa: "வழிகாட்டி" },
-  "/suggestions": { chapter: "07", fallbackTitleEn: "The Ideas Hearth", fallbackTitleTa: "கருத்து" },
-  "/ideas": { chapter: "07", fallbackTitleEn: "The Ideas Hearth", fallbackTitleTa: "கருத்து" },
-  "/join": { chapter: "08", fallbackTitleEn: "Join the Fellowship", fallbackTitleTa: "இணைவு" },
+  "/suggestions": { chapter: "07", fallbackTitleEn: "Ideas & Suggestions", fallbackTitleTa: "கருத்து" },
+  "/ideas": { chapter: "07", fallbackTitleEn: "Ideas & Suggestions", fallbackTitleTa: "கருத்து" },
+  "/join": { chapter: "08", fallbackTitleEn: "Join OSU Tamil Sangam", fallbackTitleTa: "இணைவு" },
 };
 
 export const OrganicRouteGateway: React.FC<OrganicRouteGatewayProps> = ({
@@ -77,14 +76,7 @@ export const OrganicRouteGateway: React.FC<OrganicRouteGatewayProps> = ({
         {/* Content Container */}
         <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 sm:px-12 py-10 sm:py-14 lg:py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-colors duration-400 group-hover:text-ink-alabaster">
           
-          {/* Left: Chapter Index */}
-          <div className="flex items-center gap-3 shrink-0">
-            <Eyebrow tone="peacock" className="group-hover:text-ink-alabaster transition-colors duration-300">
-              Next chapter · {routeMeta.chapter}
-            </Eyebrow>
-          </div>
-
-          {/* Center: Editorial Serif Headline + Tamil Script + optional one-line description */}
+          {/* Editorial Serif Headline + Tamil Script + optional one-line description */}
           <div className="flex-1 min-w-0 space-y-3">
           <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-5">
             <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight leading-tight transition-transform duration-300 group-hover:translate-x-1 text-ink-alabaster">

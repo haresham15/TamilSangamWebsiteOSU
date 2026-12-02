@@ -265,12 +265,12 @@ export function BoardClient() {
             {/* Desktop sticky spotlight */}
             <aside
               className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28 self-start z-20 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto"
-              aria-label="Selected officer dossier"
+              aria-label="Selected officer profile"
               data-testid="officer-portrait"
             >
               <CulturalCard variant="pathirikai" className="p-6">
                 <div className="mb-4 flex items-center justify-between border-b border-border-zari-muted pb-3 select-none">
-                  <Eyebrow tone="dark">{locale === "ta" ? "நிர்வாக ஆவணம்" : "Officer dossier"}</Eyebrow>
+                  <Eyebrow tone="dark">{locale === "ta" ? "நிர்வாக விவரம்" : "Officer profile"}</Eyebrow>
                   <div className="flex items-center gap-1">
                     <span className="mr-1 font-sans text-xs tabular-nums text-ink-sand">
                       {String(currentIndex + 1).padStart(2, "0")} / {String(CURRENT_BOARD.length).padStart(2, "0")}
@@ -607,11 +607,11 @@ export function BoardClient() {
         {/* 3 · Peacock closer, always last */}
         <OrganicRouteGateway
           primaryHref="/join"
-          primaryLabel="Sign the Guestbook"
-          eyebrow="Step Across the Threshold · அடுத்த வாசல்"
-          title="Join the Sangam Fellowship"
+          primaryLabel="Join OSU Tamil Sangam"
+          eyebrow="Join Us · அடுத்த வாசல்"
+          title="Join OSU Tamil Sangam"
           tamilTitle="எங்களுடன் இணையுங்கள்"
-          description="Membership is open to every student, alumni, and community member in Columbus. Sign the digital guestbook and take your place at the hearth."
+          description="Membership is free and open to every student, grad, and friend in Columbus. No dues, no Tamil required."
         />
       </EditorialSheetHandoff>
     </div>

@@ -45,12 +45,12 @@ export const SECONDARY_NAV_ROUTES: NavRoute[] = [
     descriptionTa: "புகைப்படக் காப்பகங்கள்",
   },
   {
-    href: "/events/namma-deepavali-2026",
+    href: "/events",
     en: "Next Event",
     ta: "அடுத்த நிகழ்வு",
     isNextEvent: true,
-    descriptionEn: "Upcoming flagship event dossier",
-    descriptionTa: "அடுத்த முக்கிய நிகழ்வு",
+    descriptionEn: "Upcoming and past campus events",
+    descriptionTa: "வரவிருக்கும் மற்றும் கடந்த நிகழ்வுகள்",
   },
   {
     href: "/faq",

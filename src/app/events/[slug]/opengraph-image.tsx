@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { EVENTS } from "@/data/events";
 import { SITE_URL } from "@/lib/seo";
 
-export const alt = "OSU Tamil Sangam Event Dossier";
+export const alt = "OSU Tamil Sangam Event Details";
 export const size = {
   width: 1200,
   height: 630,
@@ -101,7 +101,7 @@ export default async function Image({
                 fontWeight: 700,
               }}
             >
-              The Ohio State University · Event Dossier
+              The Ohio State University · Event Details
             </span>
           </div>
 

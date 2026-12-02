@@ -29,9 +29,9 @@ export const ROUTE_INFO_MAP: Record<
   { titleEn: string; titleTa: string; subtitleEn: string }
 > = {
   "/": {
-    titleEn: "The Hearth",
+    titleEn: "OSU Tamil Sangam",
     titleTa: "முகப்பு · கோலம்",
-    subtitleEn: "Entering the Courtyard",
+    subtitleEn: "Columbus, OH",
   },
   "/events": {
     titleEn: "Events & Festivals",
@@ -69,7 +69,7 @@ export const ROUTE_INFO_MAP: Record<
     subtitleEn: "Mapping Columbus",
   },
   "/suggestions": {
-    titleEn: "Ideas Hearth",
+    titleEn: "Ideas & Suggestions",
     titleTa: "கருத்துக்களம்",
     subtitleEn: "Opening the Floor",
   },

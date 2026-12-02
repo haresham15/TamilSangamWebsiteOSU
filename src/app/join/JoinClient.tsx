@@ -283,8 +283,8 @@ export function JoinClient() {
           ========================================================================= */}
       <EditorialSheetHandoff
         id="membership-form"
-        badge="STUDENT FELLOWSHIP"
-        sublabel="GUESTBOOK REGISTRATION"
+        badge="JOIN FREE"
+        sublabel="MEMBERSHIP"
         surface="sandstone"
         overflowClass="overflow-x-clip"
       >
@@ -292,9 +292,9 @@ export function JoinClient() {
           <CourtyardHeader
             align="left"
             titleId="join-heading"
-            title={locale === "ta" ? "எங்களுடன் இணையுங்கள்" : "Sign Our Guestbook"}
+            title={locale === "ta" ? "எங்களுடன் இணையுங்கள்" : "Join OSU Tamil Sangam"}
             tamilTitle={locale !== "ta" ? "இணைவு · நல்வரவு" : undefined}
-            description="100% Free · Zero Dues · Open to every Ohio State student and friend regardless of language. Pull up a chair and become part of our campus community."
+            description="Free, no dues, no Tamil required. Open to every Ohio State student and friend."
           />
 
           <div id="find-your-fit" className="scroll-mt-28">
@@ -376,9 +376,9 @@ export function JoinClient() {
                     className="scroll-mt-28 space-y-12"
                   >
                     <div className="space-y-2">
-                      <Eyebrow>Student Fellowship</Eyebrow>
+                      <Eyebrow>Free Membership</Eyebrow>
                       <h2 id="join-form-heading" className="font-serif text-3xl font-normal tracking-tight text-ink-earth sm:text-4xl">
-                        Guestbook registration
+                        Sign up in 30 seconds
                       </h2>
                     </div>
 
@@ -467,7 +467,7 @@ export function JoinClient() {
                       id="guestbook-email"
                       type="email"
                       label="What's the best email to reach you?"
-                      sublabel="We'll send you invitations to lawn picnics, banquets, and meetups."
+                      sublabel="We'll send you invites to South Oval picnics, dinners, and campus nights."
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="buckeye.1@osu.edu"
@@ -624,10 +624,10 @@ export function JoinClient() {
                         {isSubmitting ? (
                           <span className="flex items-center gap-2">
                             <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-                            <span>Signing the guestbook...</span>
+                            <span>Submitting...</span>
                           </span>
                         ) : (
-                          "Sign the Guestbook"
+                          "Join OSU Tamil Sangam"
                         )}
                       </MuttramButton>
 
@@ -641,11 +641,11 @@ export function JoinClient() {
                 /* Warm Celebration Confirmation (Unboxed) */
                 <div className="space-y-6 py-8 animate-in fade-in duration-500">
                   <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-teal">
-                    Guestbook Signed Successfully
+                    Membership Confirmed
                   </p>
 
                   <h2 id="join-form-heading" className="font-serif text-3xl text-ink-earth sm:text-5xl">
-                    Welcome to the Family, {name}!
+                    Welcome to Tamil Sangam, {name}!
                   </h2>
 
                   <p className="font-tamil text-xl leading-[1.6] text-brand-purple" lang="ta">
@@ -653,8 +653,8 @@ export function JoinClient() {
                   </p>
 
                   <p className="max-w-xl font-sans text-base leading-relaxed text-ink-umber sm:text-lg">
-                    You are officially plugged into the Tamil Sangam hearth at Ohio State as a{" "}
-                    <strong className="text-ink-earth">{selectedTrackLabel}</strong>. We will send you updates on upcoming Oval picnics, rehearsal calls, and banquet feasts.
+                    You&apos;re now on the OSU Tamil Sangam list as a{" "}
+                    <strong className="text-ink-earth">{selectedTrackLabel}</strong>. We&apos;ll send you updates on upcoming Oval picnics, rehearsals, and food nights.
                   </p>
 
                   <div className="flex flex-wrap gap-4 pt-4">
@@ -688,7 +688,7 @@ export function JoinClient() {
                   <h2 className="mt-4 font-serif text-2xl text-ink-alabaster">Your membership pass</h2>
                   {submitted && (
                     <p className="mt-2 font-sans text-sm text-brand-teal-dark" role="status">
-                      Guestbook signed
+                      Membership confirmed
                     </p>
                   )}
                 </div>
@@ -707,7 +707,7 @@ export function JoinClient() {
                 <p className="mt-8 border-t border-border-zari-muted pt-6 font-sans text-xs leading-relaxed text-ink-sand">
                   {submitted
                     ? "Your membership request has been saved."
-                    : "Preview only. Sign the guestbook to submit your membership request."}
+                    : "Preview only. Submit the form to join OSU Tamil Sangam."}
                 </p>
               </CulturalCard>
             </div>

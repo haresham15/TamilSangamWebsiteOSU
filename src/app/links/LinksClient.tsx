@@ -92,7 +92,7 @@ const PREVIOUS_EVENT_ALBUMS: PreviousEventAlbum[] = [
     id: "autumn-gathering",
     num: "05",
     title: "TS x TT Autumn Gathering",
-    season: "Fall 2025 · Inter-Club Fellowship",
+    season: "Fall 2025 · Inter-Club Hangout",
     location: "Ohio State Campus Spaces",
     url: SITE_CONFIG.googlePhotosAlbums.album5,
   },
@@ -332,7 +332,7 @@ export function LinksClient() {
 
         {/* Interactive Link Stack */}
         <div className="w-full space-y-6 text-left">
-          {/* FEATURED: Diwali 2026 Sign-Up Form (TS × MS × KS) — the page's only deep glass plate */}
+          {/* FEATURED: Spring 2027 / Upcoming Event Card */}
           <LiquidGlass
             as="article"
             variant="obsidian"
@@ -342,44 +342,43 @@ export function LinksClient() {
             interactive
             chamfered
             className="p-5 sm:p-6 text-ink-alabaster overflow-hidden"
-            aria-labelledby="links-diwali-heading"
+            aria-labelledby="links-upcoming-heading"
           >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
-              <Eyebrow tone="dark">Upcoming Event · Diwali 2026</Eyebrow>
+              <Eyebrow tone="dark">Spring 2027</Eyebrow>
               <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-[10px] text-accent-zari`}>
-                Sign-ups open
+                Updates in GroupMe
               </span>
             </div>
 
-            <h2 id="links-diwali-heading" className="font-serif text-xl font-bold leading-tight text-ink-alabaster">
-              Diwali 2026: TS × MS × KS
+            <h2 id="links-upcoming-heading" className="font-serif text-xl font-bold leading-tight text-ink-alabaster">
+              Spring 2027 Events Dropping Soon
             </h2>
             <p className="mt-1 font-tamil text-sm leading-[1.6] text-brand-lavender" lang="ta">
-              நம்ம தீபாவளி · நிகழ்ச்சி &amp; நடனப் பதிவு
+              வசந்த 2027 நிகழ்வுகள் விரைவில்
             </p>
             <p className="mt-2 font-sans text-sm leading-relaxed text-ink-sand">
-              Tamil Sangam, Kannada Sangam, and Mallu Society are hosting Diwali on Nov 15th! Sign up for dance performances, cultural acts, or attend.
+              Hop into our GroupMe or follow @tamilsangam.osu on Instagram for Pongal, food nights, and Spring 2027 dates.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border-zari-muted pt-4">
               <MuttramButton
-                href={DIWALI_FORM_URL}
-                external={DIWALI_FORM_URL.startsWith("http")}
+                href={SITE_CONFIG.groupMeUrl}
+                external
                 onDark
                 icon={<Sparkles className="h-4 w-4" aria-hidden="true" />}
               >
-                Open sign-up form
+                Join GroupMe
               </MuttramButton>
               <MuttramButton
-                href="/dance"
+                href="/events"
                 variant="secondary"
                 onDark
-                icon={<Music2 className="h-4 w-4" aria-hidden="true" />}
               >
-                Dance Hub
+                Past Events
               </MuttramButton>
               <MuttramButton href={`/events/${DIWALI_SLUG}`} variant="ghost" onDark>
-                Dossier →
+                Diwali 2026 Recap →
               </MuttramButton>
             </div>
           </LiquidGlass>
@@ -392,26 +391,25 @@ export function LinksClient() {
               category="purple"
               label="Stage Sign-Ups"
               labelTa="ஆடல் அரங்கம்"
-              chip="Form Live Now"
-              title="Dance Performance Registration"
-              description="Diwali 2026 dance troupes · Kuthu, Gaana, and cinematic fusion"
+              title="Dance Team & Performances"
+              description="Kuthu, Gaana, classical, and Kollywood dance sets at OSU"
             />
             <LinkCard
               href="/events"
               icon={Calendar}
               category="purple"
               label="Events & Calendar · All Welcome"
-              title="Event Schedule & Gatherings"
-              description="Celebrations, festivals, dates, and campus event dossiers"
+              title="Events & Past Recaps"
+              description="Upcoming dates, past event recaps, and campus nights"
             />
             <LinkCard
               href="/join"
               icon={Users}
               category="purple"
-              label="Join the Family"
-              chip="100% Free · $0 Dues"
-              title="Membership & Community Guestbook"
-              description="Sign the guestbook, performer signups & freshman mentorship"
+              label="Join Free"
+              chip="Free · $0 Dues"
+              title="Join OSU Tamil Sangam"
+              description="Free membership, performer sign-ups, and campus updates"
             />
 
             {/* Photos Archive with Expandable Previous Events Menu */}
@@ -571,7 +569,7 @@ export function LinksClient() {
                 icon={Lightbulb}
                 category="purple"
                 label="Propose Events & Feedback"
-                title="The Ideas Hearth"
+                title="Ideas & Suggestions"
                 description="Submit anonymous suggestions, workshop ideas & event requests"
               />
               <LinkCard

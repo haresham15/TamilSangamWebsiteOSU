@@ -27,7 +27,7 @@ const LINK_FOCUS =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
 
 const QUICK_LINKS = [
-  { eyebrow: "Membership", href: "/join", label: "Sign Guestbook" },
+  { eyebrow: "Membership", href: "/join", label: "Join OSU Tamil Sangam" },
   { eyebrow: "Columbus", href: "/guide", label: "Columbus Guide" },
 ] as const;
 
@@ -59,7 +59,7 @@ export default function FaqPage() {
               className={`inline-flex min-h-12 items-center gap-2 rounded-full font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4 focus-visible:ring-brand-teal focus-visible:ring-offset-bg-sandstone ${LINK_FOCUS}`}
             >
               <ArrowLeft aria-hidden="true" className="size-4" />
-              <span>Return to Hearth</span>
+              <span>Back to Home</span>
             </Link>
           </nav>
 

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "OSU Tamil Sangam · The Ohio State University",
     short_name: "OSU Tamil Sangam",
     description:
-      "Official Tamil cultural student organization at The Ohio State University in Columbus, Ohio. Recognized student organization connecting Buckeyes through heritage, banquets, galas, and community.",
+      "Student-led Tamil organization at The Ohio State University in Columbus, Ohio. Registered student organization connecting Buckeyes through food, music, festivals, and campus hangouts.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait-primary",
@@ -60,7 +60,7 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: "Join Sangam (Free)",
         short_name: "Join",
-        description: "Sign our campus guestbook with zero dues",
+        description: "Join OSU Tamil Sangam for free with zero dues",
         url: "/join",
       },
       {

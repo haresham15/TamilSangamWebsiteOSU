@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/lib/seo";
 
-export const alt = "OSU Tamil Sangam · The Ohio State University Official Seal";
+export const alt = "OSU Tamil Sangam · Student-Led Tamil Organization at Ohio State";
 export const size = {
   width: 1200,
   height: 630,
@@ -266,7 +266,7 @@ export default async function Image() {
                 maxWidth: 620,
               }}
             >
-              Official student organization connecting Buckeyes through Tamil heritage, banquets, galas, arts, and community. 100% free membership.
+              Student-led organization connecting Buckeyes through Tamil food, music, festivals, arts, and community. 100% free membership.
             </p>
           </div>
         </div>

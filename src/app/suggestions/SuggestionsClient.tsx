@@ -223,7 +223,7 @@ export function SuggestionsClient() {
         {/* Hero Editorial Header Overlay */}
         <div className="absolute top-28 sm:top-32 left-6 sm:left-12 lg:left-16 z-20 pointer-events-none max-w-xl">
           <h1 className="font-serif text-4xl sm:text-6xl text-[#F4F0FA] font-normal tracking-tight leading-none mb-2">
-            The Blueprint Hearth <span className="sr-only">— Propose a Campus Event | OSU Tamil Sangam at The Ohio State University</span>
+            Ideas &amp; Suggestions <span className="sr-only">· Propose a Campus Event | OSU Tamil Sangam at The Ohio State University</span>
           </h1>
           <p lang="ta" className="font-tamil text-lg sm:text-xl text-[#C79347] leading-relaxed font-medium">
             கருத்துக்களம் · திட்டங்கள்
@@ -272,7 +272,7 @@ export function SuggestionsClient() {
                     id="ideas-hearth-title"
                     className="font-serif text-4xl font-normal leading-[1.08] tracking-tight text-ink-earth sm:text-5xl"
                   >
-                    The Ideas Hearth
+                    Ideas &amp; Suggestions
                   </h2>
                   <p className="font-tamil text-lg leading-[1.6] text-brand-purple" lang="ta">
                     {locale === "ta" ? "விருப்பங்கள் & வரைபடம்" : "கருத்துக்களம் · திட்டங்கள்"}
