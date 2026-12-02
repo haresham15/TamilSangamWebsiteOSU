@@ -103,8 +103,8 @@ export function AboutClient() {
       {/* Purananuru 192 lives in the hero's first tier, so no repeat quote band here. */}
       <EditorialSheetHandoff
         id="about-epic"
-        badge="THE SANGAM EPIC"
-        sublabel="MISSION & ROOTS"
+        badge="OUR STORY"
+        sublabel="OHIO STATE · EST. 2021"
         surface="ivory"
         overlapHero={true}
         overflowClass="overflow-x-clip"
@@ -116,16 +116,16 @@ export function AboutClient() {
               <CourtyardHeader
                 className="!mb-0"
                 titleId="about-intro-heading"
-                eyebrow="Heritage & Roots"
-                title={locale === "ta" ? "எங்கள் வரலாறு & சங்கப் பார்வை" : "The Sangam Epic"}
-                tamilTitle={locale !== "ta" ? "வரலாறு · தமிழ் மன்றம்" : undefined}
+                eyebrow="How It Started"
+                title={locale === "ta" ? "எங்கள் வரலாறு" : "How Tamil Sangam Started"}
+                tamilTitle={locale !== "ta" ? "வரலாறு · தமிழ் சங்கம்" : undefined}
               />
             </div>
 
             <div className="md:col-span-7 space-y-12">
               <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light leading-snug text-ink-earth">
-                Tamil Sangam was born from missing home-cooked food, wanting real community, and the sound of
-                cadence of <span className="text-brand-purple">Sangam verses</span> beneath Midwest skies.
+                OSU Tamil Sangam started in 2021 because Tamil students at Ohio State wanted a place to{" "}
+                <span className="text-brand-purple">find each other</span>, share home-cooked food, and feel a little closer to home.
               </p>
 
               <div className="border-t border-border-warm pt-8 space-y-3">
