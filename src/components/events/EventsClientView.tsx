@@ -327,7 +327,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
             />
           ) : (
             <div className="relative">
-              <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] h-[500px] w-screen sm:h-[560px]">
+              <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] h-[540px] w-screen sm:h-[600px]">
                 <FlexCarousel
                   ref={carouselRef}
                   items={carouselItems}
