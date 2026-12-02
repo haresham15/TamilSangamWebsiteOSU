@@ -32,6 +32,43 @@ export interface GalleryAlbum {
 
 export const GALLERY_ALBUMS: GalleryAlbum[] = [
   {
+    slug: "namma-deepavali-2026",
+    titleEn: "TS × MS × KS Namma Deepavali 2026",
+    titleTa: "நம்ம தீபாவளி 2026 · TS × MS × KS",
+    eventSlug: "namma-deepavali-2026",
+    academicYear: "2026-2027",
+    eventDate: "November 15, 2026",
+    location: "Ohio Union (Archie Griffin Ballroom)",
+    attendance: "Joint Diwali Celebration",
+    coverImage: "/images/themes/firecracker.png",
+    photoCount: 1,
+    googlePhotosUrl: "https://photos.app.goo.gl/t9Y536AgijAugq9C8",
+    descriptionEn:
+      "Joint Diwali 2026 celebration with Tamil Sangam, Kannada Sangam, and Mallu Society at the Ohio Union: dance showcases, South Indian sweets, live music, and campus celebration.",
+    descriptionTa:
+      "தமிழ் சங்கம், கன்னட சங்கம், மற்றும் மல்லு சொசைட்டி இணைந்து நடத்திய தீபாவளி 2026 கொண்டாட்டம்: நடன நிகழ்ச்சிகள், இனிப்புகள், இசை மற்றும் மாணவர் சந்திப்பு.",
+    highlights: [
+      "Joint TS × MS × KS cultural dance showcases",
+      "Diwali diya lighting and live music",
+      "South Indian sweets and dinner",
+      "Full album hosted on Google Photos",
+    ],
+    photos: [
+      {
+        id: "namma-deepavali-2026-01",
+        albumSlug: "namma-deepavali-2026",
+        titleEn: "Namma Deepavali 2026",
+        titleTa: "நம்ம தீபாவளி 2026",
+        captionEn: "Full high-resolution album hosted in the Google Photos Vault.",
+        captionTa: "முழுப் புகைப்படத் தொகுப்பு கூகுள் போட்டோஸ் ஆல்பத்தில் உள்ளது.",
+        imageUrl: "/images/themes/firecracker.png",
+        photographer: "OSU Tamil Sangam Archives",
+        eventDate: "Nov 15, 2026",
+        tags: ["diwali", "deepavali", "dance", "music"],
+      },
+    ],
+  },
+  {
     slug: "yaar-andha-killer",
     titleEn: 'TS "Yaar Andha Killer?" Murder Mystery',
     titleTa: "யார் அந்த கில்லர்? (ஹாலோவீன் மர்ம இரவு)",

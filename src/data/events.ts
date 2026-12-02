@@ -60,6 +60,8 @@ export const EVENTS: SangamEvent[] = [
     ],
     posterImage: "/images/themes/firecracker.png",
     hoverImage: "/emblem.svg",
+    albumSlug: "namma-deepavali-2026",
+    googlePhotosUrl: SITE_CONFIG.googlePhotosAlbums.diwali2026,
     interestFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSes22yw_nxw1WnmTWIbgWFXsri0v-P7FB_wqkvI8XxE1epgfA/viewform",
     ticketUrl: "https://docs.google.com/forms/d/e/1FAIpQLSes22yw_nxw1WnmTWIbgWFXsri0v-P7FB_wqkvI8XxE1epgfA/viewform",
     tags: ["deepavali", "diwali", "ts-ms-ks", "mallu-society", "kannada-sangam", "festival", "sweets", "music", "dance", "cultural"],

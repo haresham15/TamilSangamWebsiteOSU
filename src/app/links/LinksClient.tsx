@@ -57,8 +57,16 @@ interface PreviousEventAlbum {
 
 const PREVIOUS_EVENT_ALBUMS: PreviousEventAlbum[] = [
   {
-    id: "yaar-andha-killer",
+    id: "namma-deepavali-2026",
     num: "01",
+    title: "TS × MS × KS Namma Deepavali 2026",
+    season: "Fall 2026 · Diwali Celebration",
+    location: "Ohio Union (Archie Griffin Ballroom)",
+    url: SITE_CONFIG.googlePhotosAlbums.diwali2026,
+  },
+  {
+    id: "yaar-andha-killer",
+    num: "02",
     title: 'TS "Yaar Andha Killer?" Mystery',
     season: "Fall 2026 · Murder Mystery Night",
     location: "Houston Grove Room, Ohio Union",
@@ -66,7 +74,7 @@ const PREVIOUS_EVENT_ALBUMS: PreviousEventAlbum[] = [
   },
   {
     id: "berry-cute-picnic",
-    num: "02",
+    num: "03",
     title: 'TS "A Berry Cute Picnic"',
     season: "Fall 2025 · Welcome Kickback",
     location: "South Oval Lawn",
@@ -74,7 +82,7 @@ const PREVIOUS_EVENT_ALBUMS: PreviousEventAlbum[] = [
   },
   {
     id: "streetside-sapad",
-    num: "03",
+    num: "04",
     title: "TS Streetside Sapad & Game Night",
     season: "Spring 2026 · General Body Gathering",
     location: "Campus Hall / Ohio Union",
@@ -82,7 +90,7 @@ const PREVIOUS_EVENT_ALBUMS: PreviousEventAlbum[] = [
   },
   {
     id: "namma-jathara",
-    num: "04",
+    num: "05",
     title: "TS x TT: Namma Jathara Carnival",
     season: "Spring 2026 · Joint Spring Carnival",
     location: "RPAC Plaza / South Oval",
@@ -90,7 +98,7 @@ const PREVIOUS_EVENT_ALBUMS: PreviousEventAlbum[] = [
   },
   {
     id: "autumn-gathering",
-    num: "05",
+    num: "06",
     title: "TS x TT Autumn Gathering",
     season: "Fall 2025 · Inter-Club Hangout",
     location: "Ohio State Campus Spaces",

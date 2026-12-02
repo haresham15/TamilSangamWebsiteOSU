@@ -36,8 +36,9 @@ export const SITE_CONFIG = {
   tiktokUrl: "https://www.tiktok.com/@osutamilsangam",
   constitutionPdfPath: "/docs/constitution-2026-2027.pdf",
 
-  // Official Google Photos Event Vaults (All 5 Albums)
+  // Official Google Photos Event Vaults (All 6 Albums)
   googlePhotosAlbums: {
+    diwali2026: "https://photos.app.goo.gl/t9Y536AgijAugq9C8", // TS x MS x KS Namma Deepavali 2026
     album1: "https://photos.app.goo.gl/k2Kg17MX4nriMbnw7", // Yaar Andha Killer
     album2: "https://photos.app.goo.gl/XUS5MJz4vFRSefJa7", // Berry Cute Picnic
     album3: "https://photos.app.goo.gl/PnkceBh19PqytYQ89", // Streetside Sapad
