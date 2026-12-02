@@ -199,11 +199,11 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 6 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 z-30 rounded-2xl bg-[#180E27]/98 backdrop-blur-md p-4 sm:p-5 flex flex-col justify-between border-2 border-[#C79347] shadow-[0_16px_40px_rgba(0,0,0,0.65)] text-[#FAF5ED]"
+            className="absolute inset-0 z-30 rounded-2xl bg-[#180E27]/98 backdrop-blur-md p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden border-2 border-[#C79347] shadow-[0_16px_40px_rgba(0,0,0,0.65)] text-[#FAF5ED]"
           >
             {/* Overlay Header */}
-            <div>
-              <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-[rgba(212,163,106,0.25)] text-xs font-mono">
+            <div className="flex-1 min-h-0 flex flex-col">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-[rgba(212,163,106,0.25)] text-xs font-mono shrink-0">
                 <div className="flex items-center gap-1.5 text-[#C79347] font-bold">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span className="uppercase tracking-wider">Game Blueprint</span>
@@ -229,57 +229,59 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
                 </div>
               </div>
 
-              {/* Original Mainstream Game Inspiration */}
-              <div className="rounded-xl bg-[#140C20]/80 border border-[rgba(212,163,106,0.2)] p-2.5 sm:p-3 mb-2.5">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[9px] font-mono uppercase tracking-widest text-[#CBBBA8]/80 font-bold flex items-center gap-1.5">
-                    <Landmark className="w-3 h-3 text-[#D4A36A]" />
-                    <span>Original Game</span>
-                  </span>
-                  <span className="text-[10px] font-mono text-[#D4A36A] font-semibold">
-                    {meta.originalGame}
-                  </span>
+              <div className="flex-1 min-h-0 overflow-y-auto space-y-2">
+                {/* Original Mainstream Game Inspiration */}
+                <div className="rounded-xl bg-[#140C20]/80 border border-[rgba(212,163,106,0.2)] p-2.5">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[9px] font-mono uppercase tracking-widest text-[#CBBBA8]/80 font-bold flex items-center gap-1.5 shrink-0">
+                      <Landmark className="w-3 h-3 text-[#D4A36A]" />
+                      <span>Original Game</span>
+                    </span>
+                    <span className="text-[10px] font-mono text-[#D4A36A] font-semibold truncate">
+                      {meta.originalGame}
+                    </span>
+                  </div>
+                  <div className="text-xs font-serif font-medium text-[#FAF5ED] mb-0.5 truncate">
+                    {meta.originalGameSubtitle}
+                  </div>
+                  <p className="text-[11px] text-[#CBBBA8] leading-snug font-sans line-clamp-2">
+                    {meta.originalGameDescription}
+                  </p>
                 </div>
-                <div className="text-xs font-serif font-medium text-[#FAF5ED] mb-0.5">
-                  {meta.originalGameSubtitle}
-                </div>
-                <p className="text-[11px] text-[#CBBBA8] leading-relaxed font-sans line-clamp-2">
-                  {meta.originalGameDescription}
-                </p>
-              </div>
 
-              {/* Altered Tamil Cultural Adaptation */}
-              <div className="rounded-xl bg-[#25173B]/90 border border-[#2BB5A8]/30 p-2.5 sm:p-3 shadow-inner">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[9px] font-mono uppercase tracking-widest text-[#2BB5A8] font-bold flex items-center gap-1.5">
-                    <Sparkles className="w-3 h-3 text-[#2BB5A8]" />
-                    <span>Tamil Adaptation</span>
-                  </span>
-                  <span
-                    lang="ta"
-                    className="text-[11px] font-sans text-[#2BB5A8]"
-                    style={{ letterSpacing: 0 }}
-                  >
-                    {meta.tagTa}
-                  </span>
+                {/* Altered Tamil Cultural Adaptation */}
+                <div className="rounded-xl bg-[#25173B]/90 border border-[#2BB5A8]/30 p-2.5 shadow-inner">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[9px] font-mono uppercase tracking-widest text-[#2BB5A8] font-bold flex items-center gap-1.5 shrink-0">
+                      <Sparkles className="w-3 h-3 text-[#2BB5A8]" />
+                      <span>Tamil Adaptation</span>
+                    </span>
+                    <span
+                      lang="ta"
+                      className="text-[11px] font-sans text-[#2BB5A8] truncate"
+                      style={{ letterSpacing: 0 }}
+                    >
+                      {meta.tagTa}
+                    </span>
+                  </div>
+                  <div className="text-xs font-serif font-medium text-[#FAF5ED] mb-0.5 line-clamp-1">
+                    {meta.alteredTamilVersion}
+                  </div>
+                  <p className="text-[11px] text-[#E0D7C9] leading-snug font-sans line-clamp-2">
+                    {meta.alteredTamilTwist}
+                  </p>
                 </div>
-                <div className="text-xs font-serif font-medium text-[#FAF5ED] mb-0.5">
-                  {meta.alteredTamilVersion}
-                </div>
-                <p className="text-[11px] text-[#E0D7C9] leading-relaxed font-sans line-clamp-3">
-                  {meta.alteredTamilTwist}
-                </p>
               </div>
             </div>
 
             {/* Launch Action */}
-            <div className="pt-2.5 border-t border-[rgba(212,163,106,0.25)] flex items-center justify-between">
-              <span className="text-[10px] font-mono text-[#CBBBA8]">
-                Deterministic Daily Drop
+            <div className="mt-2 pt-2 border-t border-[rgba(212,163,106,0.25)] flex items-center justify-between gap-2 shrink-0">
+              <span className="text-[10px] font-mono text-[#CBBBA8] truncate">
+                Daily Drop
               </span>
               <Link
                 href={`/games/${meta.slug}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#C79347] to-[#D4A36A] text-[#1C122B] text-xs font-mono font-bold uppercase tracking-wider hover:brightness-110 shadow transition-all"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#C79347] to-[#D4A36A] text-[#1C122B] text-xs font-mono font-bold uppercase tracking-wider hover:brightness-110 shadow transition-all whitespace-nowrap shrink-0"
               >
                 <span>Play Drop</span>
                 <ArrowRight className="w-3.5 h-3.5" />
