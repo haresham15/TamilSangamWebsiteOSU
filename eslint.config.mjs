@@ -6,6 +6,9 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    // Same glob eslint-config-next registers its plugins for; without it the override
+    // also reaches files where "react-hooks" is not defined and ESLint aborts.
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     rules: {
       "react-hooks/immutability": "off",
       "react-hooks/set-state-in-effect": "warn",
@@ -30,6 +33,8 @@ const eslintConfig = defineConfig([
     "public/**",
     "scratch/**",
     "scripts/**",
+    // Gitignored Playwright/QA output.
+    "tests/artifacts/**",
   ]),
 ]);
 

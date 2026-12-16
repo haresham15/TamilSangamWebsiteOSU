@@ -76,7 +76,7 @@ export function AazhamGame({
 
   // Animation frame & timer tracking
   const timerRafRef = useRef<number | null>(null);
-  const roundStartTimeRef = useRef<number>(performance.now());
+  const roundStartTimeRef = useRef<number>(0); // set when each round's timer effect starts
   const roundActiveRef = useRef<boolean>(true);
 
   // Current Depth (0 to 7000)
@@ -297,7 +297,7 @@ export function AazhamGame({
             prompt={activePrompt}
             roundIndex={currentPromptIdx}
             timeLeft={timeLeft}
-            disabled={!roundActiveRef.current || isPlunging}
+            disabled={currentResult !== null || isPlunging}
             currentResult={currentResult}
             onGuessSubmit={handleGuessSubmit}
             onKeystroke={playSonarTick}
