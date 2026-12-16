@@ -40,6 +40,8 @@ export function StrandsGame() {
   const [hintCharge, setHintCharge] = useState(0); // 0 to 3
   const [highlightedHintCells, setHighlightedHintCells] = useState<Array<{ r: number; c: number }>>([]);
   const boardRef = useRef<HTMLDivElement>(null);
+  // Hit-testing uses the cell grid, not the padded board, so drags near the edges land on the right cell.
+  const gridRef = useRef<HTMLDivElement>(null);
 
   // Initialize or load record
   useEffect(() => {
@@ -120,8 +122,9 @@ export function StrandsGame() {
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDragging || isWon || !boardRef.current) return;
-    const rect = boardRef.current.getBoundingClientRect();
+    const grid = gridRef.current ?? boardRef.current;
+    if (!isDragging || isWon || !grid) return;
+    const rect = grid.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
@@ -255,7 +258,7 @@ export function StrandsGame() {
     >
       <div className="w-full max-w-md mx-auto flex flex-col items-center">
         {/* Theme Clue Banner */}
-        <div className="sangam-chamfer w-full mb-3 p-3.5 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
+        <div className="sangam-chamfer w-full mb-2 sm:mb-3 p-2.5 sm:p-3.5 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
           <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-0.5">
             TODAY&apos;S THEME
           </span>
@@ -269,7 +272,7 @@ export function StrandsGame() {
         </div>
 
         {/* Current Traced Word Display */}
-        <div className="h-8 flex items-center justify-center mb-2">
+        <div className="h-7 sm:h-8 flex items-center justify-center mb-1 sm:mb-2">
           {selectedCells.length > 0 && (
             <span className="text-xl font-mono font-bold tracking-wider text-[#A6F0CF]">
               {selectedCells.map((p) => puzzle.grid[p.r][p.c]).join("")}
@@ -282,9 +285,10 @@ export function StrandsGame() {
           ref={boardRef}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           onPointerLeave={handlePointerUp}
           style={{ touchAction: "none" }}
-          className="relative w-full aspect-[6/8] p-2 bg-[#140C20] border border-[rgba(125,96,166,0.45)] select-none mb-3 overflow-hidden"
+          className="game-board relative w-full max-w-[max(16rem,calc((100dvh_-_20.5rem)*0.75))] aspect-[6/8] p-2 bg-[#140C20] border border-[rgba(125,96,166,0.45)] select-none mb-3 overflow-hidden"
         >
           {/* Active SVG Selection Trace */}
           {selectedCells.length > 1 && (
@@ -305,7 +309,7 @@ export function StrandsGame() {
             </svg>
           )}
 
-          <div className="w-full h-full grid grid-cols-6 grid-rows-8 gap-1.5">
+          <div ref={gridRef} className="w-full h-full grid grid-cols-6 grid-rows-8 gap-1.5">
             {puzzle.grid.map((row, r) =>
               row.map((letter, c) => {
                 const key = `${r},${c}`;
@@ -361,7 +365,7 @@ export function StrandsGame() {
           <button
             onClick={handleUseHint}
             disabled={hintCharge < 3}
-            className={`px-3 py-1.5 rounded-xl border flex items-center gap-1.5 transition-all ${
+            className={`tap-target px-3 py-1.5 rounded-xl border flex items-center gap-1.5 transition-all ${
               hintCharge >= 3
                 ? "bg-[#E5B869] text-[#140C20] font-bold border-[#FDE047] shadow-[0_0_12px_rgba(229,184,105,0.4)]"
                 : "bg-[#25173B] text-[#C4B7D7]/40 border-[rgba(125,96,166,0.2)] opacity-60"

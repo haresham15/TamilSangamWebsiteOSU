@@ -74,7 +74,7 @@ export function VirtualKeyboard({
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto flex flex-col gap-1.5 p-2 select-none">
+    <div className="game-board w-full max-w-xl mx-auto flex flex-col gap-1.5 p-2 select-none">
       {customRows.map((row, rIdx) => (
         <div key={rIdx} className="flex justify-center gap-1 sm:gap-1.5">
           {row.map((key) => {

@@ -274,7 +274,7 @@ export function EnPuthirGame() {
         <div className="w-full flex items-center justify-between mb-3 px-1">
           <button
             onClick={() => setUseTamilNumerals((t) => !t)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2 border transition-all ${
+            className={`tap-target px-3 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2 border transition-all ${
               useTamilNumerals
                 ? "bg-[#E5B869]/20 text-[#E5B869] border-[#E5B869]/50 shadow-[0_0_12px_rgba(229,184,105,0.2)]"
                 : "bg-[#25173B] text-[#C4B7D7] border-[rgba(125,96,166,0.35)] hover:text-[#F4F0FA]"
@@ -343,7 +343,7 @@ export function EnPuthirGame() {
         </div>
 
         {/* Calculator-style On-Screen Keyboard */}
-        <div className="w-full flex flex-col gap-1.5 select-none">
+        <div className="game-board w-full flex flex-col gap-1.5 select-none">
           {KEYBOARD_ROWS.map((row, rIdx) => (
             <div key={rIdx} className="flex justify-center gap-1.5">
               {row.map((key) => {

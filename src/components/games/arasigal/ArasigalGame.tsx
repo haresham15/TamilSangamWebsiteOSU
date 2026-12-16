@@ -43,6 +43,8 @@ export function ArasigalGame() {
   const [isDragging, setIsDragging] = useState(false);
   const [dragAction, setDragAction] = useState<CellMark | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
+  // Hit-testing uses the cell grid, not the padded board, so drags near the edges land on the right cell.
+  const gridRef = useRef<HTMLDivElement>(null);
 
   // Initialize or load record
   useEffect(() => {
@@ -220,8 +222,9 @@ export function ArasigalGame() {
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDragging || isWon || dragAction !== "cross" || !boardRef.current) return;
-    const rect = boardRef.current.getBoundingClientRect();
+    const grid = gridRef.current ?? boardRef.current;
+    if (!isDragging || isWon || dragAction !== "cross" || !grid) return;
+    const rect = grid.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
@@ -321,7 +324,7 @@ export function ArasigalGame() {
           </span>
           <button
             onClick={handleReset}
-            className="flex items-center gap-1 text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors"
+            className="tap-target flex items-center gap-1 text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Clear Board
           </button>
@@ -332,11 +335,13 @@ export function ArasigalGame() {
           ref={boardRef}
           onPointerMove={handlePointerMove}
           onPointerUp={() => setIsDragging(false)}
+          onPointerCancel={() => setIsDragging(false)}
           onPointerLeave={() => setIsDragging(false)}
           style={{ touchAction: "none" }}
-          className="relative w-full aspect-square bg-[#140C20] border border-[rgba(125,96,166,0.45)] p-1 select-none overflow-hidden"
+          className="game-board relative w-full aspect-square bg-[#140C20] border border-[rgba(125,96,166,0.45)] p-1 select-none overflow-hidden"
         >
           <div
+            ref={gridRef}
             className="w-full h-full grid gap-1"
             style={{
               gridTemplateColumns: `repeat(${puzzle.gridSize}, 1fr)`,

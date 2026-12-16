@@ -175,7 +175,7 @@ export function LeaderboardLedger({
                   isDark
                     ? "border-[#E5B869]/50 text-[#FAF5ED] placeholder:text-[#CBBBA8]/40 focus:border-[#E5B869]"
                     : "border-brand-purple/40 text-ink-earth placeholder:text-ink-umber/40 focus:border-brand-purple"
-                } py-1.5 font-mono text-xs uppercase tracking-[0.08em] focus:outline-none`}
+                } py-1.5 font-mono text-base sm:text-xs uppercase tracking-[0.08em] focus:outline-none`}
               />
             </div>
 

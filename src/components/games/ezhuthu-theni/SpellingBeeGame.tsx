@@ -265,7 +265,7 @@ export function SpellingBeeGame() {
         )}
 
         {/* 7-Tile Honeycomb Layout */}
-        <div className="relative w-64 h-64 sm:w-72 sm:h-72 my-2 select-none">
+        <div className="game-board relative w-64 h-64 sm:w-72 sm:h-72 my-2 select-none">
           {/* Center Button (Gold) */}
           <button
             onClick={() => handleLetterClick(honeycomb.centerLetter)}
@@ -300,20 +300,21 @@ export function SpellingBeeGame() {
         <div className="flex gap-2.5 my-4">
           <button
             onClick={handleDelete}
-            className="px-4 py-2.5 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#F4F0FA] text-xs font-mono font-bold flex items-center gap-1.5 transition-colors"
+            className="min-h-11 px-4 py-2.5 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#F4F0FA] text-xs font-mono font-bold flex items-center gap-1.5 transition-colors"
           >
             <Delete className="w-4 h-4" /> Delete
           </button>
           <button
             onClick={handleShuffle}
-            className="p-2.5 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#A6F0CF] hover:bg-[#342052] transition-colors"
+            className="min-h-11 min-w-11 flex items-center justify-center p-2.5 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#A6F0CF] hover:bg-[#342052] transition-colors"
             title="Shuffle Outer Letters"
+            aria-label="Shuffle Outer Letters"
           >
             <Shuffle className="w-4 h-4" />
           </button>
           <button
             onClick={handleEnter}
-            className="px-5 py-2.5 rounded-xl bg-[#A6F0CF] text-[#140C20] font-mono font-bold text-xs flex items-center gap-1.5 hover:bg-[#bbf4dc] transition-colors"
+            className="min-h-11 px-5 py-2.5 rounded-xl bg-[#A6F0CF] text-[#140C20] font-mono font-bold text-xs flex items-center gap-1.5 hover:bg-[#bbf4dc] transition-colors"
           >
             Enter <CornerDownLeft className="w-3.5 h-3.5" />
           </button>

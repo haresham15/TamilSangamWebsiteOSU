@@ -346,14 +346,14 @@ export function TangoGame() {
           </span>
           <button
             onClick={handleReset}
-            className="flex items-center gap-1 text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors"
+            className="tap-target flex items-center gap-1 text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset
           </button>
         </div>
 
         {/* 6x6 Grid Container */}
-        <div className="relative w-full aspect-square bg-[#1A1228] border border-[rgba(125,96,166,0.45)] p-2 select-none">
+        <div className="game-board relative w-full aspect-square bg-[#1A1228] border border-[rgba(125,96,166,0.45)] p-2 select-none">
           <div className="w-full h-full grid grid-cols-6 grid-rows-6 gap-1.5">
             {board.map((row, r) =>
               row.map((cell, c) => {

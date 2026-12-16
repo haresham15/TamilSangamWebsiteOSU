@@ -289,7 +289,7 @@ export function KolamPathGame() {
           </span>
           <button
             onClick={handleReset}
-            className="flex items-center gap-1 text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors"
+            className="tap-target flex items-center gap-1 text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset
           </button>
@@ -300,9 +300,10 @@ export function KolamPathGame() {
           ref={boardRef}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           onPointerLeave={handlePointerUp}
           style={{ touchAction: "none" }}
-          className="sangam-chamfer relative w-full aspect-square bg-[#1B112B]/80 border border-[rgba(166,240,207,0.3)] p-2 select-none overflow-hidden cursor-crosshair"
+          className="game-board sangam-chamfer relative w-full aspect-square bg-[#1B112B]/80 border border-[rgba(166,240,207,0.3)] p-2 select-none overflow-hidden cursor-crosshair"
         >
           {/* Subtle Pulli Grid Background */}
           <div

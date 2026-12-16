@@ -607,7 +607,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
       </div>
 
       {/* Nx6 Tile Grid (Strictly wordLength columns) */}
-      <div className="grid gap-2 mb-6">
+      <div className="game-board grid gap-2 mb-6">
         {Array.from({ length: maxGuesses }).map((_, rowIdx) => {
           const isSubmitted = rowIdx < guesses.length;
           const isCurrent = rowIdx === guesses.length;
@@ -804,7 +804,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
 
       {/* Virtual Keyboard (High-Contrast Courtyard Palette) */}
       {mode === "tanglish" ? (
-        <div className="w-full flex flex-col gap-1.5 select-none">
+        <div className="game-board w-full flex flex-col gap-1.5 select-none">
           {qwertyRows.map((row, rIdx) => (
             <div key={rIdx} className="flex justify-center gap-1 sm:gap-1.5 w-full">
               {row.map((key) => {

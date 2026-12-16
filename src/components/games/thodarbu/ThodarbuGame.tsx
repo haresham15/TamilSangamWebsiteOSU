@@ -299,15 +299,21 @@ export function ThodarbuGame() {
             <div className="flex gap-2">
               <input
                 type="text"
+                enterKeyHint="go"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 value={guessInput}
                 onChange={(e) => setGuessInput(e.target.value)}
                 placeholder="What connects them? (e.g. flowers, malar)"
-                className="flex-1 px-4 py-3 rounded-xl bg-[#1A1228] border border-[rgba(125,96,166,0.4)] text-[#F4F0FA] placeholder-[#C4B7D7]/40 text-sm focus:outline-none focus:border-[#A6F0CF] transition-colors"
+                className="flex-1 px-4 py-3 rounded-xl bg-[#1A1228] border border-[rgba(125,96,166,0.4)] text-[#F4F0FA] placeholder-[#C4B7D7]/40 text-base sm:text-sm focus:outline-none focus:border-[#A6F0CF] transition-colors"
                 autoFocus
               />
               <button
                 type="submit"
                 disabled={!guessInput.trim()}
+                aria-label="Submit guess"
                 className="px-5 py-3 rounded-xl bg-[#A6F0CF] text-[#140C20] font-medium text-sm flex items-center gap-1.5 hover:bg-[#bbf4dc] disabled:opacity-40 transition-all shrink-0"
               >
                 <Send className="w-4 h-4" />
@@ -319,7 +325,7 @@ export function ThodarbuGame() {
               <button
                 type="button"
                 onClick={handleRevealNext}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#25173B]/70 border border-[rgba(125,96,166,0.3)] text-[#C4B7D7] hover:text-[#A6F0CF] hover:border-[#A6F0CF]/40 text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+                className="w-full min-h-11 py-2.5 px-4 rounded-xl bg-[#25173B]/70 border border-[rgba(125,96,166,0.3)] text-[#C4B7D7] hover:text-[#A6F0CF] hover:border-[#A6F0CF]/40 text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
               >
                 <Eye className="w-3.5 h-3.5" />
                 Reveal Clue {revealedCount + 1} of 5 ({5 - revealedCount} Pts)

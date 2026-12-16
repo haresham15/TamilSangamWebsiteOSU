@@ -338,7 +338,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
 
       {/* Remaining Tile Grid (4x4) */}
       {boardTiles.length > 0 && (
-        <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+        <div className="game-board w-full grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
           {boardTiles.map((tile) => {
             const isSelected = selectedIds.includes(tile.id);
             return (

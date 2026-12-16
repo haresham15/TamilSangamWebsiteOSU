@@ -195,7 +195,7 @@ export function FramedGame() {
                 type="button"
                 disabled={!isUnlocked}
                 onClick={() => isUnlocked && setActiveFrame(frameNum)}
-                className={`h-7 flex-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                className={`tap-target h-7 flex-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
                   isCurrent
                     ? "bg-[#A6F0CF] text-[#140C20] border-[#A6F0CF] shadow-[0_0_10px_rgba(166,240,207,0.4)]"
                     : isUnlocked
@@ -368,6 +368,11 @@ export function FramedGame() {
             <div className="flex gap-2">
               <input
                 type="text"
+                enterKeyHint="go"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -381,7 +386,7 @@ export function FramedGame() {
                   }
                 }}
                 placeholder="Guess movie (e.g. Vikram, Master, Baasha)..."
-                className="flex-1 px-4 py-3 rounded-xl bg-[#1A1228] border border-[rgba(125,96,166,0.4)] text-[#F4F0FA] placeholder-[#C4B7D7]/40 text-sm focus:outline-none focus:border-[#A6F0CF] transition-colors"
+                className="flex-1 px-4 py-3 rounded-xl bg-[#1A1228] border border-[rgba(125,96,166,0.4)] text-[#F4F0FA] placeholder-[#C4B7D7]/40 text-base sm:text-sm focus:outline-none focus:border-[#A6F0CF] transition-colors"
               />
               <button
                 onClick={handleSkip}

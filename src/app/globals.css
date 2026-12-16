@@ -1667,3 +1667,36 @@ input, textarea {
 }
 
 
+
+/* ========================================================================= */
+/* TOUCH ERGONOMICS (games and compact toolbars)                             */
+/* ========================================================================= */
+
+/* Extends a compact control's hit area to at least 44 x 44 px without changing how it looks,
+   so dense toolbars keep their layout on 375 px phones. Registered as a Tailwind utility so it
+   layers with (and never silently overrides) utilities such as `absolute`. Needs a positioned
+   element: `relative` is set here and `absolute`/`fixed`/`sticky` in markup still win by order.
+   Do not combine with .sangam-bracket, which already uses both pseudo-elements. Keep 8 px or
+   more between neighbouring targets. */
+@utility tap-target {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Game boards: rapid taps and drags must never select text, open the iOS callout, flash the
+   tap highlight, or double-tap-zoom. Drag boards also set touch-action: none inline. */
+@utility game-board {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}

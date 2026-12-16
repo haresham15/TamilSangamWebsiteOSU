@@ -101,7 +101,7 @@ export function GameShell({
   };
 
   return (
-    <div className="relative min-h-[100dvh] w-full pt-16 lg:pt-[72px] bg-[#140C20] text-[#F4F0FA] flex flex-col justify-between selection:bg-[#A6F0CF]/20">
+    <div className="relative min-h-[100dvh] w-full pt-16 lg:pt-[72px] pb-[env(safe-area-inset-bottom)] bg-[#140C20] text-[#F4F0FA] flex flex-col justify-between selection:bg-[#A6F0CF]/20">
       {/* Top Bar */}
       <header className="sticky top-16 lg:top-[72px] z-30 w-full bg-[#1A1228]/90 backdrop-blur-md border-b border-[rgba(125,96,166,0.3)] px-4 py-2.5 sm:px-6">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
@@ -109,7 +109,7 @@ export function GameShell({
           <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/games#arcade"
-              className="sangam-bracket p-2 text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors flex items-center justify-center shrink-0"
+              className="sangam-bracket size-11 -ml-2 -my-[5px] text-[#C4B7D7] hover:text-[#A6F0CF] active:scale-95 transition flex items-center justify-center shrink-0"
               aria-label="Back to Arcade Hub"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -148,7 +148,7 @@ export function GameShell({
           </div>
 
           {/* Right: Metrics & Controls */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             {/* Live Timer / Score */}
             {(elapsedSeconds > 0 || movesOrScore !== undefined) && (
               <div className="flex items-center gap-2 px-2.5 py-1 border-l border-accent-zari/25 text-xs font-mono">
@@ -170,7 +170,9 @@ export function GameShell({
               <button
                 onClick={onTogglePractice}
                 title={isPracticeMode ? "Switch to Daily Puzzle" : "Switch to Practice Mode"}
-                className={`p-2 rounded-lg border transition-colors ${
+                aria-label={isPracticeMode ? "Switch to Daily Puzzle" : "Switch to Practice Mode"}
+                aria-pressed={isPracticeMode}
+                className={`tap-target p-2 rounded-lg border transition active:scale-95 ${
                   isPracticeMode
                     ? "bg-[#E5B869]/20 border-[#E5B869]/40 text-[#E5B869]"
                     : "bg-[#25173B] border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#F4F0FA]"
@@ -184,7 +186,8 @@ export function GameShell({
             <button
               onClick={toggleSound}
               title={isMuted ? "Unmute Sound" : "Mute Sound"}
-              className="p-2 rounded-lg bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors"
+              aria-label={isMuted ? "Unmute Sound" : "Mute Sound"}
+              className="tap-target active:scale-95 p-2 rounded-lg bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#A6F0CF] transition"
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#A6F0CF]" />}
             </button>
@@ -193,7 +196,8 @@ export function GameShell({
             <button
               onClick={() => setIsHelpOpen(true)}
               title="How to Play"
-              className="p-2 rounded-lg bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#A6F0CF] transition-colors"
+              aria-label="How to Play"
+              className="tap-target active:scale-95 p-2 rounded-lg bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#A6F0CF] transition"
             >
               <HelpCircle className="w-4 h-4" />
             </button>
@@ -203,7 +207,8 @@ export function GameShell({
               <button
                 onClick={() => setIsDrawerOpen(true)}
                 title="View Results & Share"
-                className="p-2 rounded-lg bg-[#A6F0CF] text-[#140C20] font-medium hover:bg-[#bbf4dc] transition-colors flex items-center gap-1.5 text-xs"
+                aria-label="View Results & Share"
+                className="tap-target active:scale-95 p-2 rounded-lg bg-[#A6F0CF] text-[#140C20] font-medium hover:bg-[#bbf4dc] transition flex items-center gap-1.5 text-xs"
               >
                 <Trophy className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Summary</span>
@@ -214,7 +219,7 @@ export function GameShell({
       </header>
 
       {/* Center Playfield */}
-      <main className="flex-1 w-full max-w-4xl mx-auto p-4 sm:p-6 flex flex-col items-center justify-center">
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-3 sm:p-6 flex flex-col items-center justify-center">
         {children}
       </main>
 

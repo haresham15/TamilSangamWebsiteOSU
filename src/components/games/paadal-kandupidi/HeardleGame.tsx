@@ -372,6 +372,11 @@ export function HeardleGame() {
             <div className="flex gap-2">
               <input
                 type="text"
+                enterKeyHint="go"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -386,7 +391,7 @@ export function HeardleGame() {
                   }
                 }}
                 placeholder="Search song or movie..."
-                className="flex-1 px-4 py-3 rounded-xl bg-[#1A1228] border border-[rgba(125,96,166,0.4)] text-[#F4F0FA] placeholder-[#C4B7D7]/40 text-sm focus:outline-none focus:border-[#A6F0CF] transition-colors"
+                className="flex-1 px-4 py-3 rounded-xl bg-[#1A1228] border border-[rgba(125,96,166,0.4)] text-[#F4F0FA] placeholder-[#C4B7D7]/40 text-base sm:text-sm focus:outline-none focus:border-[#A6F0CF] transition-colors"
               />
               <button
                 onClick={handleSkip}

@@ -316,7 +316,7 @@ export function QuordleGame() {
             <button
               key={idx}
               onClick={() => setActiveTab(idx)}
-              className={`flex-1 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center justify-center gap-1 border transition-colors ${
+              className={`tap-target flex-1 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center justify-center gap-1 border transition-colors ${
                 activeTab === idx
                   ? "bg-[#25173B] text-[#A6F0CF] border-[#A6F0CF]/60"
                   : "bg-[#140C20] text-[#C4B7D7] border-[rgba(125,96,166,0.3)]"
@@ -337,7 +337,7 @@ export function QuordleGame() {
         )}
 
         {/* 2x2 Grid of Boards (or single active board on mobile) */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">
+        <div className="game-board w-full grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">
           {boardsState.map((board, bIdx) => {
             const isHiddenOnMobile = activeTab !== bIdx;
 

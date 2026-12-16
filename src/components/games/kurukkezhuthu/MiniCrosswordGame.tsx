@@ -301,7 +301,7 @@ export function MiniCrosswordGame() {
       <div className="w-full max-w-md mx-auto flex flex-col items-center">
         {/* Active Clue Header Banner */}
         {activeClue && (
-          <div className="sangam-chamfer w-full mb-4 p-3 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
+          <div className="sangam-chamfer w-full mb-2 sm:mb-4 p-2.5 sm:p-3 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-0.5">
               {direction.toUpperCase()} · CLUE {activeClue.num}
             </span>
@@ -319,7 +319,7 @@ export function MiniCrosswordGame() {
         )}
 
         {/* 5x5 Crossword Grid */}
-        <div className="w-64 h-64 sm:w-72 sm:h-72 p-2 bg-[#140C20] border border-[rgba(125,96,166,0.45)] grid grid-cols-5 grid-rows-5 gap-1.5 select-none mb-4">
+        <div className="game-board size-[clamp(11rem,calc(100dvh_-_29rem),16rem)] sm:size-72 p-2 bg-[#140C20] border border-[rgba(125,96,166,0.45)] grid grid-cols-5 grid-rows-5 gap-1.5 select-none mb-2 sm:mb-4">
           {grid.map((row, r) =>
             row.map((cell, c) => {
               const isBlock = solutionGrid[r][c] === "#";
@@ -381,18 +381,18 @@ export function MiniCrosswordGame() {
         </div>
 
         {/* Toolbar: Toggle Direction, Reveal Letter */}
-        <div className="flex gap-2 mb-4">
+        <div className="flex gap-2 mb-2 sm:mb-4">
           <button
             onClick={() =>
               setDirection((d) => (d === "across" ? "down" : "across"))
             }
-            className="px-3.5 py-2 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-xs font-mono uppercase text-[#A6F0CF] hover:bg-[#342052] transition-colors"
+            className="tap-target px-3.5 py-2 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-xs font-mono uppercase text-[#A6F0CF] hover:bg-[#342052] transition-colors"
           >
             Direction: {direction.toUpperCase()}
           </button>
           <button
             onClick={handleRevealLetter}
-            className="px-3.5 py-2 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-xs font-mono uppercase text-[#C4B7D7] hover:text-[#F4F0FA] hover:bg-[#342052] flex items-center gap-1.5 transition-colors"
+            className="tap-target px-3.5 py-2 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-xs font-mono uppercase text-[#C4B7D7] hover:text-[#F4F0FA] hover:bg-[#342052] flex items-center gap-1.5 transition-colors"
           >
             <Eye className="w-3.5 h-3.5" /> Reveal Letter
           </button>
