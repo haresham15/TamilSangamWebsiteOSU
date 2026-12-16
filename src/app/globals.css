@@ -1507,6 +1507,17 @@ input, textarea {
   --glass-blur: blur(24px) saturate(190%) brightness(1.06);
 }
 
+/* Phones: the navbar and dock stay on screen over a moving WebGL stage, so the backdrop is
+   re-filtered every scroll frame. A smaller radius without the brightness pass keeps the
+   frosted read at a fraction of the paint cost on iOS Safari. */
+@media (max-width: 767px) {
+  .sangam-liquid-surface,
+  .sangam-liquid-surface[data-intensity="subtle"],
+  .sangam-liquid-surface[data-intensity="deep"] {
+    --glass-blur: blur(12px) saturate(160%);
+  }
+}
+
 /* Chromium desktop SVG displacement refraction (Safari/Firefox safely stay on high-index blur) */
 .sangam-liquid-surface[data-refraction="svg"][data-intensity="subtle"] {
   backdrop-filter: url(#sangam-glass-subtle) blur(20px) saturate(175%);

@@ -199,7 +199,7 @@ export function SuggestionsClient() {
   ];
 
   return (
-    <div className="relative min-h-screen bg-transparent text-white">
+    <div className="relative min-h-[100svh] bg-transparent text-white">
       
       {/* =========================================================================
           CRITICAL / IMMUTABLE: 3D Axonometric Blueprint Pin Scene

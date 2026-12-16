@@ -355,7 +355,7 @@ export const Footer: React.FC<FooterProps> = () => {
                       autoComplete="email"
                       required
                       disabled={status === "loading"}
-                      className="w-full py-2.5 bg-transparent border-b border-white/20 text-ink-alabaster placeholder:text-ink-alabaster/40 text-xs outline-none focus:border-brand-teal-dark transition-colors font-sans disabled:opacity-50"
+                      className="w-full py-2.5 bg-transparent border-b border-white/20 text-ink-alabaster placeholder:text-ink-alabaster/40 text-base sm:text-xs outline-none focus:border-brand-teal-dark transition-colors font-sans disabled:opacity-50"
                     />
                   </div>
                   <button

@@ -46,7 +46,7 @@ export default function FaqPage() {
   }));
 
   return (
-    <main className="min-h-screen bg-bg-sangam-deep pb-24">
+    <main className="min-h-[100svh] bg-bg-sangam-deep pb-24">
       <BreadcrumbJsonLd items={breadcrumbs} />
       <FaqJsonLd />
 

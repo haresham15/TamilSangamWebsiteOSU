@@ -17,7 +17,7 @@ export function InitiativesClient() {
   const activePillar = INITIATIVE_PILLARS.find((p) => p.id === selectedPillar) || INITIATIVE_PILLARS[0];
 
   return (
-    <div className="min-h-screen bg-[#1C122B] text-[#FAF5ED]">
+    <div className="min-h-[100svh] bg-[#1C122B] text-[#FAF5ED]">
       <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 pt-32 pb-24 text-left overflow-hidden">
       {/* Structural Watermark Glyphs */}
       <WatermarkGlyph text="முன்னெடுப்பு" position="top-right" theme="dark" opacity={0.035} />

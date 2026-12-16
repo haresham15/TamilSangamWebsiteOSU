@@ -125,7 +125,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
   };
 
   return (
-    <div className="w-full bg-transparent min-h-screen text-left overflow-x-clip">
+    <div className="w-full bg-transparent min-h-[100svh] text-left overflow-x-clip">
       {/* =========================================================================
           CRITICAL / IMMUTABLE: 3D Split-Flap Departure Board Hero Scene
           HERO ANIMATIONS ARE NEVER TOUCHED OR MODIFIED UNDER ANY CIRCUMSTANCES.
@@ -267,7 +267,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search theaters, dosas, CABS..."
-                  className="min-h-12 w-full border border-border-warm bg-surface-card-light pl-11 pr-4 font-sans text-sm text-ink-earth placeholder:text-ink-umber/70 outline-none focus:border-brand-teal focus:ring-1 focus:ring-brand-teal/30"
+                  className="min-h-12 w-full border border-border-warm bg-surface-card-light pl-11 pr-4 font-sans text-base sm:text-sm text-ink-earth placeholder:text-ink-umber/70 outline-none focus:border-brand-teal focus:ring-1 focus:ring-brand-teal/30"
                 />
               </div>
             </div>

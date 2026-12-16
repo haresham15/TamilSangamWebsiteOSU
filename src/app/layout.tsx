@@ -159,6 +159,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  // Lets env(safe-area-inset-*) resolve on notched phones (game header, floating dock).
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {

@@ -46,7 +46,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const isLinksPage = pathname === "/links";
 
   return (
-    <div className="relative min-h-screen flex flex-col justify-between overflow-x-clip">
+    <div className="relative min-h-[100svh] flex flex-col justify-between overflow-x-clip">
       {/* Kolam Gold Click Spark Particles Overlay */}
       <ClickSpark sparkColor="#C79347" sparkCount={8} sparkRadius={18} duration={420} />
 

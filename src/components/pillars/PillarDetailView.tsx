@@ -39,7 +39,7 @@ export function PillarDetailView({ pillar }: PillarDetailViewProps) {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#1C122B] text-[#FAF5ED] selection:bg-[#2BB5A8] selection:text-[#1C122B] pb-28">
+    <div className="w-full min-h-[100svh] bg-[#1C122B] text-[#FAF5ED] selection:bg-[#2BB5A8] selection:text-[#1C122B] pb-28">
       {/* 1. TOP SUBPAGE ARCHITECTURAL BREADCRUMB BAR (Below Navbar) */}
       <section
         aria-label="Breadcrumb Bar"
