@@ -1,5 +1,15 @@
 # Project Aintinai (ஐந்திணை) — Engineering Progress & Milestone Ledger
 
+## Project Thirai
+
+Eight active heroes received material and lighting passes. Gallery still redirects to the Events photo archives. The dormant guitar scene is excluded by request. Native touch keeps the shared render clock, static Events retains poster navigation, and the Arcade clears the Games still controls.
+
+Production build, typecheck, scoped lint, 226 unit tests, 90 frame callbacks and nine Guide contracts passed. Desktop and touch checks, rollback boundaries, timing outliers and incomplete acceptance gates are in the [Thirai verification record](docs/heroes/thirai.md).
+
+The local follow-up exposed an opaque Home matte, an inline Events script, an obsolete shadow default and repeated ANGLE diagnostics. The revised scenes emphasize visible material and light differences. Home → Events, keyboard year selection and WebGL-disabled navigation passed in development. The original performance figures describe the first pass.
+
+The current desktop comparison covers all eight routes at three scroll positions. The reduced-motion Home check and Guide lab contrast check passed. After the shader warm-up fix, a live Guide probe reached both scroll targets without WebGL errors. All 226 unit tests passed on the final run with unchanged timing limits. See the verification record for measurements and local artifact paths.
+
 ## Milestone: Kanchipuram Courtyard Refinement, Arcade Suite & Navigation Engine (November 2026)
 
 - [x] **Master Kanchipuram Courtyard & Temple Stone System**:

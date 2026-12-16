@@ -245,13 +245,13 @@ export function CholaCrownArt({ position = [0, 0.65, 23.5] as Vec3, scale = 0.88
 
     const gold = createSurfaceMaterial(
       "bronze",
-      { color: "#d9a245", roughness: 0.27, metalness: 1, envMapIntensity: 1.9 },
+      { color: "#d9a245", roughness: 0.3, metalness: 1, envMapIntensity: 1.75 },
       { cavity: true, space: "local", scale: 18, tint: "#6b4a1e", tintAmount: 0.25, wearColor: "#f6d488", wearAmount: 0.85, wearRoughness: -0.16, cavityStrength: 0.9 }
     );
     const bronze = createSurfaceMaterial(
       "bronze",
       { color: "#9a6c38", roughness: 0.38, envMapIntensity: 1.7 },
-      { cavity: true, space: "local", scale: 10, tintAmount: 0.2, wearColor: "#e2b56a", wearAmount: 0.8, cavityStrength: 0.55 }
+      { cavity: true, space: "local", scale: 10, tintAmount: 0.24, wearColor: "#e2b56a", wearAmount: 0.8, cavityStrength: 0.74, roughnessVariation: 0.16 }
     );
     // Lamp-warm bounce in the petal recesses so they read as bronze, not holes.
     bronze.emissive = new THREE.Color("#4a2a10");

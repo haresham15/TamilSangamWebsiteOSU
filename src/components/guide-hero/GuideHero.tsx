@@ -8,6 +8,7 @@ import { useGuideStore } from "./store/guideStore";
 import { GuideHeroPoster } from "./GuideHeroPoster";
 import type { RankedFaq } from "@/lib/faq-engagement/contracts";
 import { getGuideStationProgress } from "./station/useGuideStationTimeline";
+import { smoothScrollToY } from "@/lib/scrollTo";
 
 const noopSubscribe = () => () => {};
 
@@ -116,7 +117,7 @@ export function GuideHero({
     if (!runway) return;
     // Scroll directly to board arrival (p = 0.90)
     const top = runway.offsetTop + (runway.offsetHeight - window.innerHeight) * 0.90;
-    window.scrollTo({ top, behavior: "smooth" });
+    smoothScrollToY(top);
   }, []);
 
   const breakpoint = useSyncExternalStore(
@@ -144,13 +145,13 @@ export function GuideHero({
       ref={runwayRef}
       id={id}
       aria-label="Sangam Junction Departure Board Introduction"
-      className="relative w-full h-[360vh] max-md:h-[280vh] bg-transparent select-none"
+      className="relative w-full h-[360svh] max-md:h-[280svh] bg-transparent select-none"
       suppressHydrationWarning
     >
-      {/* Sticky 100dvh viewport that stays locked for the entire 360vh runway */}
+      {/* Sticky 100svh viewport that stays locked for the entire 360svh runway */}
       <div
         ref={stickyViewportRef}
-        className="sticky top-0 left-0 h-dvh w-full overflow-hidden bg-transparent m-0 p-0"
+        className="sticky top-0 left-0 h-[100svh] w-full overflow-hidden bg-transparent m-0 p-0"
       >
         <p aria-live="polite" className="sr-only">
           {source === "station" ? `Most asked: ${liveTitle}` : `Showing: ${liveTitle}`}

@@ -113,7 +113,7 @@ export function RainField({ count, getWindowX, getDensity }: RainFieldProps) {
           vec4 mv = viewMatrix * vec4(p, 1.0);
           float dist = -mv.z;
           // At least ~1.2 px wide; thinner-than-pixel drops trade width for alpha.
-          float baseW = 0.0018;
+          float baseW = mix(0.00125, 0.0024, (aParams.x - 6.2) / 2.2);
           float w = max(baseW, dist * uPixel * 1.2);
           mv.x += position.x * w;
           gl_Position = projectionMatrix * mv;
@@ -131,7 +131,7 @@ export function RainField({ count, getWindowX, getDensity }: RainFieldProps) {
           float tail = smoothstep(0.0, 0.35, vV) * (1.0 - smoothstep(0.75, 1.0, vV));
           float a = tail * vFade * uDensity * 0.42;
           if (a < 0.002) discard;
-          gl_FragColor = vec4(vLight * a, a);
+          gl_FragColor = vec4(vLight * 0.32, a);
         }
       `,
     });

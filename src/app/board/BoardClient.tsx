@@ -184,7 +184,7 @@ export function BoardClient() {
         });
 
         // If the user manually clicked within the last 3.5 seconds, don't let scroll-jitter flip their selection
-        const now = Date.now();
+        const now = typeof window !== "undefined" ? window.performance.now() : 0;
         if (userPinnedRef.current && now - userPinnedRef.current < 3500) {
           return;
         }
@@ -199,7 +199,7 @@ export function BoardClient() {
         const member = CURRENT_BOARD.find((item) => item.id === id);
         if (member) {
           setHoveredMember(member);
-          setExpandedMobileId(member.id);
+          // Do not auto-toggle mobile accordions on scroll; mobile height changes cause severe scroll jump.
         }
       },
       { rootMargin: "-10% 0px -30% 0px", threshold: [0, 0.25, 0.5] }

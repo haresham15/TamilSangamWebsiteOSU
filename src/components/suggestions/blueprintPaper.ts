@@ -77,9 +77,10 @@ const FRAG_PARS = /* glsl */ `
     vec2 c = p / spacing;
     vec2 fw = max(fwidth(c), vec2(1e-5));
     vec2 g = abs(fract(c - 0.5) - 0.5) / fw;
-    float l = min(g.x, g.y);
-    float line = 1.0 - smoothstep(widthPx * 0.5 - 0.5, widthPx * 0.5 + 0.5, l);
-    return line * (1.0 - smoothstep(0.1, 0.32, max(fw.x, fw.y)));
+    // At grazing angles one axis can still be legible after the other goes subpixel.
+    vec2 line = 1.0 - smoothstep(vec2(widthPx * 0.5 - 0.5), vec2(widthPx * 0.5 + 0.5), g);
+    line *= 1.0 - smoothstep(vec2(0.1), vec2(0.32), fw);
+    return max(line.x, line.y);
   }
   // Scan wavefront: a circle growing from the north end of the table, so in perspective it
   // reads as a wave crossing the sheet (and climbing the model), not a screen-space band.
@@ -96,7 +97,9 @@ const FRAG_COLOR = /* glsl */ `
   float fibre = pFbm(sp * vec2(1.2, 6.0));
   float mottle = pFbm(sp * 0.3 + 11.0);
   // Paper tooth: fine height field, applied as a derivative bump below so it catches the lamp.
-  float tooth = pNoise(sp * 60.0) * 0.55 + pNoise(sp * 150.0) * 0.3 + fibre * 0.15;
+  float footprint = length(fwidth(sp));
+  float fine = mix(pNoise(sp * 150.0), 0.5, smoothstep(0.004, 0.012, footprint));
+  float tooth = pNoise(sp * 60.0) * 0.55 + fine * 0.3 + fibre * 0.15;
   float pdz = scanFront(vPaperW);
   // Soft leading edge ahead of the front, a longer glow and gloss in its wake.
   float scanWave = pdz > 0.0 ? exp(-pdz * pdz / (2.0 * 0.8 * 0.8)) : exp(pdz / 2.2);
@@ -119,7 +122,7 @@ const FRAG_COLOR = /* glsl */ `
     // Ink sits in the tooth: lines break up slightly where the paper is rough.
     float inkTake = 0.75 + 0.25 * smoothstep(0.2, 0.7, tooth);
     // Outside the lamp pool the ruled grid recedes.
-    float gridInk = clamp((minor * 0.12 + major * 0.28 + frame * 0.45) * inkTake * mix(0.3, 1.0, pool), 0.0, 1.0);
+    float gridInk = clamp((minor * 0.1 + major * 0.34 + frame * 0.45) * inkTake * mix(0.38, 1.0, pool), 0.0, 1.0);
     diffuseColor.rgb = mix(diffuseColor.rgb, uGridColor, gridInk);
   #elif defined(PAPER_VELLUM)
     float vg = pGrid(sp, 0.25, 1.0) * 0.5 + pGrid(sp, 1.0, 1.2);
@@ -173,6 +176,7 @@ const FRAG_NORMAL = /* glsl */ `
 const FRAG_EMISSIVE = /* glsl */ `
   #if defined(PAPER_SHEET)
     float sparkle = smoothstep(0.55, 0.95, tooth);
+    totalEmissiveRadiance += uGridColor * gridInk * paperMask * (0.10 + 0.20 * pool);
     totalEmissiveRadiance += uScanColor * paperMask * (scanWave * (0.06 + gridInk * 0.9) + scanTrail * sparkle * 0.08);
   #elif defined(PAPER_CARD)
     totalEmissiveRadiance *= cardTone;

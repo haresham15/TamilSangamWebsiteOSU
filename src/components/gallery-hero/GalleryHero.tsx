@@ -8,6 +8,8 @@ import { HeroScrollStage } from "@/components/canvas/HeroScrollStage";
 import { useTier } from "@/components/providers/TierProvider";
 import { useLiteMode } from "@/context/LiteModeContext";
 import { useLocale } from "@/context/LocaleContext";
+import { registerSystem } from "@/engine/masterTick";
+import { smoothScrollToTarget } from "@/lib/scrollTo";
 import {
   subscribeEasterEgg,
   subscribePluckedStrings,
@@ -86,23 +88,25 @@ export function GalleryHero() {
 
   useEffect(() => {
     if (isStatic) return;
-    let rafId: number;
-    const updateTitleOpacity = () => {
-      const p = progress.current || 0;
-      if (title.current) {
-        // Smoothly fade hero title out (p = 0.18 -> 0.28)
-        title.current.style.opacity = String(Math.max(0, 1.0 - p * 3.4));
-      }
-      if (cta.current) {
-        const exit = Math.max(0, Math.min(1, (p - 0.65) / 0.12));
-        cta.current.style.opacity = String(1 - exit);
-        cta.current.style.transform = `translateY(${-18 * exit}px)`;
-        cta.current.style.pointerEvents = exit >= 1 ? "none" : "auto";
-      }
-      rafId = requestAnimationFrame(updateTitleOpacity);
-    };
-    rafId = requestAnimationFrame(updateTitleOpacity);
-    return () => cancelAnimationFrame(rafId);
+    let lastP = -1;
+    return registerSystem({
+      order: 47,
+      step: () => {
+        const p = progress.current || 0;
+        if (Math.abs(p - lastP) < 0.001) return;
+        lastP = p;
+        if (title.current) {
+          // Smoothly fade hero title out (p = 0.18 -> 0.28)
+          title.current.style.opacity = String(Math.max(0, 1.0 - p * 3.4));
+        }
+        if (cta.current) {
+          const exit = Math.max(0, Math.min(1, (p - 0.65) / 0.12));
+          cta.current.style.opacity = String(1 - exit);
+          cta.current.style.transform = `translateY(${-18 * exit}px)`;
+          cta.current.style.pointerEvents = exit >= 1 ? "none" : "auto";
+        }
+      },
+    });
   }, [isStatic]);
 
   return (
@@ -165,14 +169,18 @@ export function GalleryHero() {
           <a
             ref={cta}
             href="#gallery-vault-content"
-            className="pointer-events-auto absolute bottom-14 inline-flex min-h-12 items-center gap-3 border-b border-[rgba(125,96,166,0.25)] px-4 font-mono text-xs uppercase tracking-widest text-[#F4F0FA] transition-colors hover:border-[#A6F0CF] hover:text-[#A6F0CF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4FD6E0]"
+            onClick={(e) => {
+              e.preventDefault();
+              smoothScrollToTarget("#gallery-vault-content");
+            }}
+            className="pointer-events-auto absolute bottom-20 sm:bottom-14 inline-flex min-h-12 items-center gap-3 border-b border-[rgba(125,96,166,0.25)] px-4 font-mono text-xs uppercase tracking-widest text-[#F4F0FA] transition-colors hover:border-[#A6F0CF] hover:text-[#A6F0CF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4FD6E0]"
           >
             Explore the archive <span aria-hidden="true">↓</span>
           </a>
 
           {/* 6-String Kolam Indicator & "♪ Strum Chord" Interactive Pill */}
           {!isStatic && (
-            <div className="pointer-events-auto absolute bottom-6 left-6 sm:bottom-8 sm:left-10 flex items-center gap-3 rounded-full border border-[#A6F0CF]/35 bg-[#120B16]/85 px-4 py-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-md">
+            <div className="pointer-events-auto absolute bottom-5 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:bottom-8 sm:left-10 flex items-center gap-3 rounded-full border border-[#A6F0CF]/35 bg-[#120B16]/85 px-4 py-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-md">
               {/* 6-Dot Kolam String Indicator */}
               <div className="flex items-center gap-1.5 pr-2 border-r border-[rgba(125,96,166,0.25)]" title="Pluck all 6 strings to unlock the acoustic reverie">
                 {[0, 1, 2, 3, 4, 5].map((strIdx) => {

@@ -479,12 +479,11 @@ function PowderKolam({ isMobile, tier }: { isMobile: boolean; tier: string }) {
     const cam = state.camera;
     const aimDist = Math.max(1, cam.position.z - THRESHOLD_FLOOR_Z) / Math.max(0.2, Math.cos(cam.rotation.x));
     const introT = 1 - THREE.MathUtils.smoothstep(p, 0.06, 0.14);
-    built.shared.uDepthDim.value.set(aimDist * (0.95 - 0.1 * introT), aimDist * 1.6, 0.5 + 0.4 * introT);
+    built.shared.uDepthDim.value.set(aimDist * (0.95 - 0.1 * introT), aimDist * 1.6, 0.3);
     // Grains about 0.012 world units across, in framebuffer pixels.
     const fov = (state.camera as THREE.PerspectiveCamera).fov;
     built.shared.uPointScale.value =
       (0.012 * state.size.height * state.viewport.dpr) / (2 * Math.tan(THREE.MathUtils.degToRad(fov * 0.5)));
-    built.shared.uDepthDim.value.z = 0.3; // lifted ground: keep distant kolam lines readable
     if (containerRef.current) {
       // Portal push-through (Act II → III): the wreath opens radially past the frustum.
       const pushT = heroPushT(p);
@@ -492,6 +491,7 @@ function PowderKolam({ isMobile, tier }: { isMobile: boolean; tier: string }) {
       containerRef.current.scale.set(radialScale, radialScale, 1.0);
       // The skirt is a decal on the stone; once the ring scales off the floor it would float.
       built.shared.uSkirtOpacity.value = 1 - Math.min(1, pushT * 3);
+      built.right.skirtMaterial.visible = built.left.skirtMaterial.visible = built.shared.uSkirtOpacity.value > 0;
     }
   });
 
@@ -674,7 +674,7 @@ function TubeKolam({ isMobile, tier }: { isMobile: boolean; tier: string }) {
 // Intro surround colour (warm espresso, same as the scene's darkest value).
 const INTRO_MATTE = HERO_SCENE_BG;
 
-function ScrollExpandIntroOverlay() {
+function ScrollExpandIntroOverlay({ cinematic }: { cinematic: boolean }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
@@ -705,7 +705,8 @@ function ScrollExpandIntroOverlay() {
 
       const expandT = Math.min(1, Math.max(0, p / EXPAND_END));
       const easeE = expandT * expandT * (3 - 2 * expandT);
-      const borderOpacity = 1 - easeE;
+      // The courtyard already shades its edges. Leave the outer powder strands visible.
+      const borderOpacity = (cinematic ? 0.43 : 1) * (1 - easeE);
 
       // Cinematic sound whoosh on hero frame expansion
       if (p > 0.015 && p < EXPAND_END && !hasTriggeredWhoosh.current) {
@@ -773,7 +774,7 @@ function ScrollExpandIntroOverlay() {
 
     update();
     return registerSystem({ order: 42, step: update });
-  }, []);
+  }, [cinematic]);
 
   return (
     <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden select-none">
@@ -958,8 +959,8 @@ function CastEmblem({ isMobile, tier }: { isMobile: boolean; tier: string }) {
       createSurfaceMaterial(
         "agedBrass",
         // Lower roughness than the preset so the key draws a hot line along the bevel.
-        { color: "#ad8f62", roughness: 0.3, envMapIntensity: 1.35 },
-        { space: "local", scale: 11, bump: 0.0012, roughnessVariation: 0.18, albedoVariation: 0.1, tintAmount: 0.08 }
+        { color: "#ad8f62", roughness: 0.33, envMapIntensity: 1.5 },
+        { space: "local", scale: 11, bump: 0.0009, roughnessVariation: 0.22, albedoVariation: 0.08, tintAmount: 0.12 }
       ),
     []
   );
@@ -967,8 +968,8 @@ function CastEmblem({ isMobile, tier }: { isMobile: boolean; tier: string }) {
   // Mobile frames the scene from much further back; 1.4x keeps the letter the subject.
   const letterSize = isMobile ? 1.96 : 1.85;
   const scale = 1.35;
-  const depth = 0.09;
-  const bevelThickness = 0.024;
+  const depth = 0.105;
+  const bevelThickness = 0.029;
   const restZ = THRESHOLD_FLOOR_Z + ((depth + 2 * bevelThickness) / 2) * scale - 0.01;
   const footprint = letterSize * scale;
   const contact = useMemo(
@@ -1097,7 +1098,7 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
       <BakedEnvironment resolution={128}>
         {/* Dawn sky through the doorway (matches the key), a cool open sky, dark ground bounce */}
         <Lightformer form="rect" intensity={3.4} color="#ffc58a" position={[-6, 5, 4]} scale={[7, 4, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={0.6} color="#e0a8a0" position={[5, 4, 6]} scale={[8, 6, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={0.82} color="#c8d7eb" position={[5, 4, 6]} scale={[8, 6, 1]} target={[0, 0, 0]} />
         <Lightformer form="rect" intensity={0.5} color="#7a5236" position={[0, -6, 2]} scale={[12, 4, 1]} target={[0, 0, 0]} />
         {/* Lit stone all around at low angle: what the bevels mirror (else they read as black outlines) */}
         <Lightformer form="rect" intensity={0.9} color="#c9b49a" position={[-8, 0, 1]} scale={[3, 14, 1]} target={[0, 0, 0]} />
@@ -1326,7 +1327,7 @@ export function DigitalKolamHero() {
       )}
 
       {/* React Bits ScrollExpand Title & Hint DOM Overlay */}
-      {mounted && <ScrollExpandIntroOverlay />}
+      {mounted && <ScrollExpandIntroOverlay cinematic={cinematic} />}
 
       {/* Tier C / Lite Mode / reduced-motion SVG Fallback (§PRD 10) */}
       {mounted && !isWebglEnabled && (

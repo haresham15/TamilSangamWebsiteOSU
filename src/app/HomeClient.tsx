@@ -13,13 +13,13 @@ const DigitalKolamHero = dynamic(
   () => import("@/components/hero/DigitalKolamHero").then((mod) => mod.DigitalKolamHero),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/" minHeight="100dvh" />,
+    loading: () => <HeroKolamLoader route="/" minHeight="100svh" />,
   }
 );
 import { SilkHoverPillars } from "@/components/home/SilkHoverPillars";
 import { HeritageTextureOverlay } from "@/components/ui/HeritageTextureOverlay";
 import { setHeroScrollProgress } from "@/engine/heroScrollStore";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import CountUp from "@/components/CountUp";
 import { useLiteMode } from "@/context/LiteModeContext";
 import { useTier } from "@/components/providers/TierProvider";
@@ -36,6 +36,7 @@ import { Eyebrow } from "@/components/muttram/Eyebrow";
 import { EventJsonLd } from "@/components/seo/JsonLd";
 import { useTamilSpeech } from "@/lib/tamilSpeech";
 import { ThirukkuralAudioButton, PronounceableQuote } from "@/components/ui/PronounceableQuote";
+import { smoothScrollToTarget } from "@/lib/scrollTo";
 
 interface LivingPillar {
   id: string;
@@ -96,14 +97,15 @@ export function HomeClient() {
   const { playClick } = useAudio();
   const { isLiteMode } = useLiteMode();
   const tier = useTier();
-  const reducedMotion = useReducedMotion();
-  const staticHero = isLiteMode || tier === "C" || !!reducedMotion;
+  const reducedMotion = isLiteMode || tier === "C";
+  const staticHero = reducedMotion;
   const { isSpeaking, toggleSpeak } = useTamilSpeech();
   const kural81Tamil = "இருந்தோம்பி இல்வாழ்வ தெல்லாம் விருந்தோம்பி வேளாண்மை செய்தற் பொருட்டு.";
   const isSpeakingKural81 = isSpeaking(kural81Tamil);
 
   const pinnedWrapperRef = useRef<HTMLDivElement>(null);
   const pinnedViewportRef = useRef<HTMLDivElement>(null);
+  const stageContentRef = useRef<HTMLDivElement>(null);
   const actIIKuralRef = useRef<HTMLDivElement>(null);
   const kuralTamilRef = useRef<HTMLQuoteElement>(null);
   const kuralEnglishRef = useRef<HTMLParagraphElement>(null);
@@ -135,21 +137,13 @@ export function HomeClient() {
     return () => clearInterval(interval);
   }, []);
 
-  // Handle direct navigation to content (skipping 420vh hero when navbar brand is clicked)
+  // Handle direct navigation to content (skipping 260svh hero when navbar brand is clicked)
   useEffect(() => {
     if (typeof window === "undefined") return;
     const isSkip =
       window.location.hash === "#flagship-gathering" ||
       window.location.search.includes("skipHero") ||
       sessionStorage.getItem("ts_skip_hero") === "true";
-
-    if (!isSkip && !window.location.hash) {
-      window.scrollTo(0, 0);
-      const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number, opts?: unknown) => void } }).__lenis;
-      if (lenis) {
-        lenis.scrollTo(0, { immediate: true, force: true });
-      }
-    }
 
     if (isSkip) {
       try {
@@ -193,6 +187,7 @@ export function HomeClient() {
 
     const wrapper = pinnedWrapperRef.current;
     const viewport = pinnedViewportRef.current;
+    const stageContent = stageContentRef.current;
     const kural = actIIKuralRef.current;
     const tamil = kuralTamilRef.current;
     const english = kuralEnglishRef.current;
@@ -200,6 +195,11 @@ export function HomeClient() {
     const monolith = monolithRef.current;
 
     if (!wrapper || !viewport) return;
+
+    const isCoarsePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(pointer: coarse)").matches &&
+      !window.matchMedia?.("(pointer: fine)").matches;
 
     // SplitText word-by-word cascade for Tier 2: English Translation
     let split: SplitText | null = null;
@@ -209,17 +209,15 @@ export function HomeClient() {
 
 
     const ctx = gsap.context(() => {
-      // 1. Master Pinned Timeline: Pins the 100dvh viewport container while scrubbing Acts I & II (§MASTER DIRECTIVE)
+      // 1. Master Sticky Scroll Timeline: CSS sticky pins the 100svh viewport while ScrollTrigger scrubs Acts I & II
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrapper,
           start: "top top",
           end: "bottom bottom",
-          pin: viewport,
           invalidateOnRefresh: true,
-          anticipatePin: 0, // 0 eliminates 1px twitch at start of scroll
           fastScrollEnd: true,
-          scrub: true, // Direct 1:1 synchronization with Lenis
+          scrub: true, // Direct 1:1 synchronization with Lenis / native scroll
         },
       });
 
@@ -248,8 +246,8 @@ export function HomeClient() {
           if (kural) kural.removeAttribute("inert");
         }
 
-        // Seamless Recessive Stage Push for Act II -> Act III Threshold Handoff
-        if (viewport) {
+        // Seamless Recessive Stage Push for Act II -> Act III Threshold Handoff (applied to inner stage so sticky stays untouched)
+        if (stageContent) {
           if (scrubbedP > 0.84) {
             const raw = (scrubbedP - 0.84) / 0.16;
             const t = Math.min(1, Math.max(0, raw));
@@ -257,11 +255,11 @@ export function HomeClient() {
             const scale = 1 - 0.04 * e;
             const y = -4 * e;
             const opacity = 1 - 0.65 * e;
-            viewport.style.transform = `scale(${scale.toFixed(3)}) translateY(${y.toFixed(2)}vh)`;
-            viewport.style.opacity = opacity.toFixed(3);
+            stageContent.style.transform = `scale(${scale.toFixed(3)}) translateY(${y.toFixed(2)}svh)`;
+            stageContent.style.opacity = opacity.toFixed(3);
           } else {
-            viewport.style.transform = "";
-            viewport.style.opacity = "";
+            stageContent.style.transform = "";
+            stageContent.style.opacity = "";
           }
         }
       });
@@ -280,15 +278,15 @@ export function HomeClient() {
         );
       }
 
-      // Tier 1: Tamil Script (0.47 -> 0.55, slide up + blur 10px -> 0px)
+      // Tier 1: Tamil Script (0.47 -> 0.55, slide up; skip scrubbed blur on coarse touch for 60fps Safari)
       if (tamil) {
         tl.fromTo(
           tamil,
-          { opacity: 0, y: 35, filter: "blur(10px)" },
+          isCoarsePointer ? { opacity: 0, y: 28 } : { opacity: 0, y: 35, filter: "blur(10px)" },
           {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
+            ...(isCoarsePointer ? {} : { filter: "blur(0px)" }),
             duration: 0.08,
             ease: "power2.out",
             onStart: () => {
@@ -324,7 +322,9 @@ export function HomeClient() {
       if (kural) {
         tl.to(
           kural,
-          { opacity: 0, y: -20, filter: "blur(6px)", duration: 0.10, ease: "power1.in" },
+          isCoarsePointer
+            ? { opacity: 0, y: -20, duration: 0.10, ease: "power1.in" }
+            : { opacity: 0, y: -20, filter: "blur(6px)", duration: 0.10, ease: "power1.in" },
           0.88
         );
       }
@@ -342,7 +342,7 @@ export function HomeClient() {
                 gsap.to(monolithPrologueRef.current, {
                   duration: 0.8,
                   scrambleText: {
-                    text: monolithPrologueRef.current.innerText,
+                    text: monolithPrologueRef.current.textContent ?? "",
                     chars: SANGAM_CIPHER_CHARS,
                     speed: 1.2,
                     revealDelay: 0.1,
@@ -353,7 +353,7 @@ export function HomeClient() {
                 gsap.to(monolithTamilRef.current, {
                   duration: 0.8,
                   scrambleText: {
-                    text: monolithTamilRef.current.innerText,
+                    text: monolithTamilRef.current.textContent ?? "",
                     chars: SANGAM_CIPHER_CHARS,
                     speed: 1.2,
                     revealDelay: 0.1,
@@ -408,13 +408,14 @@ export function HomeClient() {
         ref={pinnedWrapperRef}
         data-hero-pinned="home"
         id="act-i-viewport-wrapper"
-        className={`relative w-full bg-hero-dusk-home ${staticHero ? "h-dvh" : "h-[260dvh]"}`}
+        className={`relative w-full bg-hero-dusk-home ${staticHero ? "h-[100svh]" : "h-[260svh]"}`}
       >
-        {/* Pinned 100dvh Viewport Container */}
+        {/* Sticky 100svh Viewport Container */}
         <div
           ref={pinnedViewportRef}
-          className="relative z-[2] w-full h-[100dvh] overflow-hidden bg-transparent text-white"
+          className="sticky top-0 z-[2] w-full h-[100svh] overflow-hidden bg-transparent text-white"
         >
+          <div ref={stageContentRef} className="relative w-full h-full">
           {/* Act I: WebGL Canvas Layer (Digital Kolam + 3D Emblem) */}
           <DigitalKolamHero />
 
@@ -486,6 +487,7 @@ export function HomeClient() {
               </div>
             </div>
           </div>
+          </div>
         </div>
       </div>
 
@@ -505,14 +507,14 @@ export function HomeClient() {
       >
         <div
           ref={monolithRef}
-          className="relative w-full min-h-[140vh] sm:min-h-[160vh] flex flex-col justify-between overflow-x-clip"
+          className="relative w-full min-h-[120svh] sm:min-h-[150svh] flex flex-col justify-between overflow-x-clip"
         >
           {/* Beat 1: The Atmospheric Manifesto (Top 45% of Section) */}
           <div className="relative z-10 w-full max-w-5xl mx-auto pt-36 sm:pt-40 md:pt-44 px-6 sm:px-10 lg:px-12 text-center">
                 {/* Architectural Backdrop: Oversized Centered Tamil Glyph (த) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-44 -translate-x-1/2 select-none font-noto-serif-tamil text-[clamp(16rem,36vw,44rem)] font-bold text-[#C79347] opacity-[0.05] leading-none drop-shadow-[0_0_60px_rgba(199,147,71,0.2)] transition-transform duration-700 ease-out"
+                  className="pointer-events-none absolute left-1/2 top-44 -translate-x-1/2 select-none font-noto-serif-tamil text-[clamp(16rem,36vw,44rem)] font-bold text-[#C79347] opacity-[0.05] leading-none md:drop-shadow-[0_0_60px_rgba(199,147,71,0.2)] transition-transform duration-700 ease-out"
                 >
                   த
                 </div>
@@ -520,7 +522,7 @@ export function HomeClient() {
                 {/* Subtle warm radial diya/amber vignette */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-48 -translate-x-1/2 h-[500px] w-[750px] max-w-full -translate-y-1/4 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(199,147,71,0.12),rgba(15,118,110,0.06)_45%,transparent_70%)] blur-2xl"
+                  className="pointer-events-none absolute left-1/2 top-48 -translate-x-1/2 h-[500px] w-[750px] max-w-full -translate-y-1/4 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(199,147,71,0.12),rgba(15,118,110,0.06)_45%,transparent_70%)] md:blur-2xl"
                 />
 
                 {/* Bilingual Eyebrow */}
@@ -632,10 +634,7 @@ export function HomeClient() {
                   onClick={(e) => {
                     e.preventDefault();
                     playClick();
-                    const el = document.getElementById("flagship-gathering");
-                    if (el) {
-                      el.scrollIntoView({ behavior: "smooth" });
-                    }
+                    smoothScrollToTarget("#flagship-gathering");
                   }}
                   className="group mt-4 inline-flex flex-col items-center gap-1.5 font-space-mono text-[11px] sm:text-xs text-[#C79347] hover:text-[#2BB5A8] tracking-[0.25em] uppercase font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2BB5A8] rounded-md px-4 py-2"
                 >

@@ -17,7 +17,7 @@ interface HeroKolamLoaderProps {
  */
 export function HeroKolamLoader({
   route,
-  minHeight = "100dvh",
+  minHeight = "100svh",
   className = "",
 }: HeroKolamLoaderProps) {
   return (

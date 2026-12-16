@@ -37,6 +37,9 @@ export function ClickSpark({
 
   useEffect(() => {
     if (shouldReduceMotion) return;
+    if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) {
+      return;
+    }
 
     const canvas = canvasRef.current;
     if (!canvas) return;

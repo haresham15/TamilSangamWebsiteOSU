@@ -32,6 +32,10 @@ const TOWER_BASE_SCALE = 1.4;
 export const TOWER_TIERS = 7;
 
 export const talaZ = (i: number) => -i * TALA_SPACING;
+
+export function visiblePortalCount(cameraZ: number) {
+  return Math.max(1, TALA_COUNT - Math.max(0, Math.floor(-cameraZ / TALA_SPACING)));
+}
 export const talaY = (i: number) => i * TALA_RISE;
 const TOWER_BASE_Y = talaY(TALA_COUNT - 1);
 
@@ -270,7 +274,8 @@ function pier(add: AddPart, s: 1 | -1) {
     // Devakoshta niche: framing pilasters, lintel, and a kudu above.
     for (const nx of [-0.5, 0.5]) add(chamferedBox(0.16, 4.2, 0.2, 0.02), [cx + nx, 4.9, 0.03]);
     add(chamferedBox(1.42, 0.18, 0.36, 0.03), [cx, 7.1, 0.08]);
-    add(chamferedBox(1.0, 0.12, 0.12, 0.02), [cx, 2.86, 0.0]);
+    add(chamferedBox(1.56, 0.07, 0.44, 0.015), [cx, 7.22, 0.08]);
+    add(chamferedBox(1.24, 0.12, 0.26, 0.02), [cx, 2.86, 0.04]);
     add(kudu(0.36, 0.1), [cx, 7.55, 0.16]);
     // Door jamb (dvara-shakha): stepped frame on the opening.
     add(chamferedBox(0.42, OPENING_HEIGHT, 0.36, 0.03), [s * (OPENING_HALF + 0.21), OPENING_HEIGHT / 2, 0.1]);

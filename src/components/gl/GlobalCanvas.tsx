@@ -84,12 +84,12 @@ export function GlobalCanvas() {
   }
 
   return (
-    <div id="gl-root" aria-hidden="true" className="fixed inset-0 w-full h-[100dvh] pointer-events-none z-[1] bg-transparent">
+    <div id="gl-root" aria-hidden="true" className="fixed top-0 left-0 w-full h-[100lvh] pointer-events-none z-[1] bg-transparent">
       <Canvas
         eventSource={source}
         eventPrefix="client"
         frameloop="never"
-        shadows
+        shadows="percentage"
         dpr={[1, tierCap]}
         gl={{
           antialias: true,

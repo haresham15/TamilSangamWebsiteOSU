@@ -172,7 +172,10 @@ export function buildGateLeaf({ quality = 0, lock = false }: LeafOptions = {}) {
 
   // Hinge knuckles (pintles into the pier).
   for (const y of [0.55, 3.75]) {
-    add(latheProfile([[0.046, 0], [0.05, 0.02], [0.05, 0.16], [0.046, 0.18]], { radialSegments: 14 }), [HINGE_X - 0.05, y, 0]);
+    add(latheProfile([
+      [0, 0], [0.05, 0], [0.058, 0.008], [0.058, 0.022], [0.048, 0.026],
+      [0.048, 0.154], [0.058, 0.158], [0.058, 0.172], [0.05, 0.18], [0, 0.18],
+    ], { radialSegments: 14 }), [HINGE_X - 0.05, y, 0]);
     add(bar(0.09, 0.05, 0.03, 0.006), [HINGE_X - 0.02, y + 0.09, 0]);
   }
 

@@ -502,7 +502,7 @@ const SKIRT_FRAG = /* glsl */ `
     vec2 off = vec2(pwHash(cell + 7.1), pwHash(cell + 3.3)) - 0.5;
     float r = length(fract(gp) - 0.5 - off * 0.5);
     float grainAA = clamp(1.0 - length(fwidth(gp)) * 0.55, 0.0, 1.0);
-    float speck = step(0.78, h) * (1.0 - smoothstep(0.18, 0.32, r)) * grainAA;
+    float speck = step(0.72, h) * (1.0 - smoothstep(0.16, 0.34, r)) * grainAA;
     speck *= 1.0 - smoothstep(0.25, 0.95, t);
     // A thin film of powder hugging the line.
     float film = (1.0 - smoothstep(0.15, 0.6, t)) * 0.34 * (0.5 + 0.9 * pwNoise(gp * 0.12));
@@ -688,13 +688,13 @@ export function createPowderConveyorMaterial(
           // Porosity: solid core, stippled fringe where stone shows between grains.
           float edge = abs(vPwSide);
           float porosity = smoothstep(0.2, 1.0, edge);
-          float threshold = porosity * 0.95 - 0.08 + (1.0 - clump) * 0.18;
+    float threshold = porosity * (0.98 - 0.24 * clump) - 0.05;
           if (vPwLift < 0.5 && grainV < threshold) discard;
-          diffuseColor.rgb *= (0.72 + 0.42 * grainV) * (0.86 + 0.2 * clump);
+    diffuseColor.rgb *= (0.72 + 0.42 * grainV) * (0.81 + 0.32 * clump);
           // The peel front warms to turmeric-gold as it lifts (glow is added in emissive below).
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.62, 0.22), vPwFront * vPwFront * 0.7);
           // Thinner powder toward the fringe.
-          diffuseColor.rgb *= mix(0.62, 1.0, smoothstep(0.95, 0.3, edge));
+    diffuseColor.rgb *= mix(1.0, 0.62, smoothstep(0.3, 0.95, edge));
         }`
       )
       .replace(

@@ -2,14 +2,14 @@ import { expect, test } from "@playwright/test";
 import { runFsmUnitTests } from "../src/components/guide-hero/board/fsm.test";
 import { runLayoutUnitTests } from "../src/components/guide-hero/board/layout.test";
 import { sampleGuideRail } from "../src/components/guide-hero/station/guideRail";
-import { runFaqEngagementUnitTests } from "../src/lib/faq-engagement/contracts.test";
+import { runFaqEngagementUnitTests } from "../src/lib/faq-engagement/contracts.checks";
 
 async function openGuideLab(page: import("@playwright/test").Page, progress: number) {
   await page.addInitScript(() => {
     window.localStorage.setItem("sangam_tier", "A");
     window.sessionStorage.setItem("sangam_boot_shown", "true");
   });
-  await page.goto(`/guide/lab?p=${progress}`);
+  await page.goto(`/guide/lab?p=${progress}`, { waitUntil: "domcontentloaded" });
   await expect(page.getByTestId("guide-lab-view")).toBeVisible();
   await expect(page.getByLabel("Station sequence progress")).toHaveValue(String(progress));
   await expect.poll(() => page.evaluate(() => Boolean(window.__guideBoard)), { timeout: 15_000 }).toBe(true);
@@ -32,14 +32,20 @@ async function sampleWindowLuminance(page: import("@playwright/test").Page) {
     const luminanceAt = (xFactor: number, yFactor: number) => {
       const x = Math.round(canvas.width * xFactor);
       const y = Math.round(canvas.height * yFactor);
-      const [red, green, blue] = context.getImageData(x, y, 1, 1).data;
-      return (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255;
+      // Ignore isolated rain streaks crossing a subject during capture.
+      const pixels = context.getImageData(x - 4, y - 4, 9, 9).data;
+      const samples = [];
+      for (let i = 0; i < pixels.length; i += 4) {
+        samples.push((0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2]) / 255);
+      }
+      return samples.sort((a, b) => a - b)[40];
     };
 
     return {
-      backdrop: luminanceAt(0.538, 0.254),
-      woman: luminanceAt(0.347, 0.333),
-      man: luminanceAt(0.651, 0.301),
+      // F1 at 1440×900. Sample between the bars, inside each silhouette.
+      backdrop: luminanceAt(0.50, 0.40),
+      woman: luminanceAt(0.60, 0.57),
+      man: luminanceAt(0.36, 0.47),
     };
   }, base64);
 }
@@ -64,8 +70,10 @@ test.describe("guide split-flap regression contracts", () => {
       window.sessionStorage.setItem("sangam_boot_shown", "true");
     });
     await page.goto("/guide", { waitUntil: "domcontentloaded", timeout: 20_000 });
-    await expect(page.locator("[data-guide-poster='station-window']")).toBeVisible();
-    await expect(page.locator("[data-guide-poster='station-window'] strong")).toContainText("DO I HAVE TO SPEAK TAMIL");
+    const poster = page.locator("[data-guide-poster='station-window'].guide-station-poster--fallback");
+    await expect(poster).toBeVisible();
+    await expect(poster.locator("strong")).toContainText("DO I HAVE TO SPEAK TAMIL");
+    await expect(page.locator("[data-guide-poster='station-window']")).toHaveCount(1);
     await expect.poll(() => page.locator("#gl-root canvas").count(), { timeout: 10_000 }).toBe(0);
     await page.screenshot({ path: "docs/screenshots/guide-v3/phase-5-tier-c-1440x900.png", fullPage: true });
   });
@@ -105,6 +113,12 @@ test.describe("guide split-flap regression contracts", () => {
 
   test("Phase 3 production scroll writes reversible station progress", async ({ page }) => {
     test.setTimeout(60_000);
+    const shaderErrors: string[] = [];
+    page.on("console", message => {
+      if (/GL_INVALID_VALUE: Program object expected|Shader Error/.test(message.text())) {
+        shaderErrors.push(message.text());
+      }
+    });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.addInitScript(() => {
       window.localStorage.setItem("sangam_tier", "A");
@@ -116,11 +130,16 @@ test.describe("guide split-flap regression contracts", () => {
     await page.goto("/guide", { waitUntil: "domcontentloaded", timeout: 20_000 });
     await expect.poll(() => page.evaluate(() => window.__guideStationCamera?.progress ?? -1), { timeout: 20_000 }).toBeGreaterThanOrEqual(0);
 
-    const heroTop = await page.locator("#guide-station-hero").evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
-    const scrollSpan = 3.4 * 900;
+    const { heroTop, scrollSpan } = await page.locator("#guide-station-hero").evaluate((element) => ({
+      heroTop: element.getBoundingClientRect().top + window.scrollY,
+      scrollSpan: element.getBoundingClientRect().height - window.innerHeight,
+    }));
     const scrub = async (progress: number) => {
-      await page.evaluate(({ top, span, value }) => window.scrollTo(0, top + span * value), { top: heroTop, span: scrollSpan, value: progress });
-      await page.waitForTimeout(450);
+      await page.evaluate((target) => {
+        if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true, force: true });
+        else window.scrollTo(0, target);
+      }, heroTop + scrollSpan * progress);
+      await expect.poll(() => page.evaluate(() => window.__guideStationCamera?.targetProgress)).toBeCloseTo(progress, 1);
       return page.evaluate(() => window.__guideStationCamera);
     };
 
@@ -130,6 +149,7 @@ test.describe("guide split-flap regression contracts", () => {
     const reverse = await scrub(0.14);
     expect(reverse?.targetProgress).toBeLessThan(0.2);
     expect(reverse?.targetProgress).toBeGreaterThan(0.08);
+    expect(shaderErrors).toEqual([]);
   });
 
   test("lab accepts the documented F6 progress", async ({ page }) => {

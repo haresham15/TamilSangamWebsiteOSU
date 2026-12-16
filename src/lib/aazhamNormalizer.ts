@@ -47,7 +47,7 @@ export function sanitizeInput(raw: string): string {
   // Latin / Tanglish sanitation
   return trimmed
     .toLowerCase()
-    .replace(/^(the|a|an)\s+/i, "")
+    .replace(/^(?:(?:the|a|an)\s+)+/i, "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "") // Strip Latin diacritics
     .replace(/['’"“”\-–—_.,;:!?()\[\]{}]/g, " ") // Replace punctuation with space
@@ -68,15 +68,18 @@ export function collapseTanglishPhonetics(input: string): string {
     .map((word) => {
       let w = word;
 
-      // 1. Unify diphthongs & vowels
+      // 0. Collapse geminate consonants early so "dhh" / "thh" / "ghh" don't leak "h" past digraphs
+      w = w.replace(/([bcdfghjklmnpqrstvwxyz])\1+/g, "$1");
+
+      // 1. Trailing vowels/glides first so "ay" -> "ai" -> "e" in a single pass
+      w = w.replace(/y$/g, "i");
+
+      // 2. Unify diphthongs & vowels
       w = w
         .replace(/oo/g, "u")
         .replace(/ee/g, "i")
         .replace(/aa/g, "a")
         .replace(/ai/g, "e");
-
-      // 2. Trailing vowels/glides
-      w = w.replace(/y$/g, "i");
 
       // 3. Retroflex & liquid consonants
       w = w
@@ -97,10 +100,10 @@ export function collapseTanglishPhonetics(input: string): string {
         .replace(/c(?=[eiy])/g, "s")
         .replace(/c/g, "k");
 
-      // 6. Velar stops
+      // 6. Velar stops (collapse g -> k before kh -> k so "gh" also collapses to "k")
       w = w
-        .replace(/kh/g, "k")
-        .replace(/g/g, "k");
+        .replace(/g/g, "k")
+        .replace(/kh/g, "k");
 
       // 7. Labial stops
       w = w

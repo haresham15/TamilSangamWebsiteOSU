@@ -13,6 +13,7 @@ void main() {
 /** 13-tap downsample (Jimenez 2014). First pass applies the soft-knee threshold and Karis average. */
 export const DOWNSAMPLE_FRAG = /* glsl */ `
 precision highp float;
+precision highp int;
 uniform sampler2D tSrc;
 uniform vec2 uTexel;
 uniform float uThreshold;
@@ -43,7 +44,9 @@ vec3 karis(vec3 a, vec3 b, vec3 c, vec3 d) {
 // canvas, the HalfFloat target keeps them and the blur spreads them into black blotches,
 // so the first bloom tap replaces non-finite samples with black.
 vec3 finite(vec3 c) {
-  return any(isnan(c)) || any(isinf(c)) ? vec3(0.0) : c;
+  // An all-ones exponent catches NaN and both infinities even under ANGLE fast math.
+  uvec3 exponent = floatBitsToUint(c) & 0x7f800000u;
+  return any(equal(exponent, uvec3(0x7f800000u))) ? vec3(0.0) : c;
 }
 
 void main() {
@@ -184,6 +187,7 @@ float hash12(vec2 p) {
  */
 export const COMPOSITE_FRAG = /* glsl */ `
 precision highp float;
+precision highp int;
 precision highp sampler3D;
 uniform sampler2D tScene;
 uniform sampler2D tBloom;
@@ -205,7 +209,8 @@ ${TONEMAP_GLSL}
 ${NOISE_GLSL}
 void main() {
   vec4 s = texture(tScene, vUv);
-  if (any(isnan(s)) || any(isinf(s))) s = vec4(0.0, 0.0, 0.0, 1.0);
+  uvec4 exponent = floatBitsToUint(s) & 0x7f800000u;
+  if (any(equal(exponent, uvec4(0x7f800000u)))) s = vec4(0.0, 0.0, 0.0, 1.0);
   vec3 bloom = uBloomOn ? texture(tBloom, vUv).rgb * uBloomIntensity : vec3(0.0);
   vec3 lin = s.rgb + bloom;
   float a = clamp(s.a + dot(bloom, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);

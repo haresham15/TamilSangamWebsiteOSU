@@ -10,7 +10,7 @@ const GopuramZScroll = dynamic(
   () => import("@/components/about/GopuramZScroll").then((m) => m.GopuramZScroll),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/about" minHeight="100dvh" />,
+    loading: () => <HeroKolamLoader route="/about" minHeight="100svh" />,
   }
 );
 import { CourtyardHeader } from "@/components/muttram/CourtyardHeader";

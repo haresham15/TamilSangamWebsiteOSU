@@ -102,8 +102,9 @@ export function createCellMaterial(atlasTexture: THREE.Texture): THREE.MeshStand
       base *= 0.94 + 0.06 * fract(sin(vSeed * 91.7) * 437.5);
 
       // Analytic split seam gap between halves
-      float seam = smoothstep(0.0, 0.04, 1.0 - vLocal.y);
-      base *= mix(0.30, 1.0, seam);
+      float hinge = mix(1.0 - vLocal.y, vLocal.y, vHalf);
+      float seam = smoothstep(0.0, 0.045, hinge);
+      base *= mix(0.26, 1.0, seam);
 
       // Static halves darken dynamically as moving flap passes over them
       if (vPart < 1.5) {
@@ -114,8 +115,8 @@ export function createCellMaterial(atlasTexture: THREE.Texture): THREE.MeshStand
         base = vec3(0.04);
       }
       // Highlight on flap free edge
-      if (vPart > 1.5 && vPart < 3.5 && vLocal.y > 0.96) {
-        base += vec3(0.08);
+      if (vPart > 1.5 && vPart < 3.5) {
+        base += vec3(0.07) * smoothstep(0.964, 0.994, hinge) * (1.0 - cov);
       }
 
       diffuseColor.rgb = base;

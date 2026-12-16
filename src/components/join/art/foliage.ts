@@ -179,7 +179,7 @@ const CARD_FRAG = /* glsl */ `
     // Sun through the leaves: thin-leaf translucency, strongest at the canopy rim.
     float rim = 1.0 - abs(dot(n, vToCam));
     float through = pow(clamp(dot(-vToCam, uSunDir), 0.0, 1.0), 4.0) * (0.35 + 0.65 * rim);
-    col += base * uSun * vec3(1.0, 0.92, 0.55) * through * 0.85;
+    col += base * uSun * vec3(1.0, 0.92, 0.55) * through * mix(0.36, 0.94, inner);
     col = mix(col, col * uShade, (1.0 - inner) * (1.0 - lit) * 0.6);
     gl_FragColor = vec4(col, alpha);
     #include <tonemapping_fragment>
@@ -197,10 +197,10 @@ export function createCanopyMaterial(map: THREE.Texture, sunDir: THREE.Vector3) 
       uMap: { value: map },
       uSunDir: { value: sunDir.clone().normalize() },
       uSun: { value: new THREE.Color("#ffd08a").multiplyScalar(1.2) },
-      uSky: { value: new THREE.Color("#b7aed0").multiplyScalar(0.62) },
+      uSky: { value: new THREE.Color("#a2c0e8").multiplyScalar(0.78) },
       uShade: { value: new THREE.Color("#9a8fb8") },
-      uGreen: { value: new THREE.Color("#5b7a2c") },
-      uGold: { value: new THREE.Color("#cf9a35") },
+      uGreen: { value: new THREE.Color("#477528") },
+      uGold: { value: new THREE.Color("#e39428") },
       uAlphaCut: { value: 0.42 },
     },
     fog: true,

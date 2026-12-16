@@ -127,9 +127,16 @@ export const compositeFragment = /* glsl */ `
       }
     }
     if (uLook > 0.5) bgUv = clamp(bgUv + heatOffset(bgUv), 0.0, 1.0);
-    float lensRaw = texture2D(uLensMask, uv).r * uForegroundOpacity;
     vec3 background = texture2D(uBackground, bgUv).rgb;
     if (uBackgroundLinear > 0.5) background = gamesAgX(background);
+    if (uLook > 0.5 && uBackgroundLinear > 0.5) {
+      // Keep the sunlit sand warm and recover blue in the hazy daylight sky.
+      float sky = smoothstep(0.0, 0.12, background.b - background.r);
+      background *= mix(vec3(1.06, 0.98, 0.88), vec3(0.68, 0.90, 1.06), sky);
+    }
+    if (uForegroundOpacity <= 0.0) return background;
+    float coverage = texture2D(uLensMask, uv).r;
+    float lensRaw = coverage * uForegroundOpacity;
     vec4 foreground = texture2D(uForeground, uv);
     if (uLook > 0.5 && uFgSoft > 0.0) {
       // A touch of optical softness on the in-focus layer so the hand sits in the same lens as the beach.
@@ -156,7 +163,9 @@ export const compositeFragment = /* glsl */ `
       // Coated glass: a faint reflection of the sky, brighter toward the top of the frame.
       // (Edge refraction from the quarter-resolution aperture mask stair-stepped the background; left out.)
       vec3 sky = mix(uSkyReflection * 0.82, uSkyReflection * 1.08, smoothstep(0.2, 0.95, uv.y));
-      float sheen = (0.08 + 0.07 * smoothstep(0.35, 1.0, uv.y)) * lensRaw;
+      // The filtered aperture gives a narrow polished edge without offsetting the plate.
+      float rim = 4.0 * coverage * (1.0 - coverage);
+      float sheen = (0.045 + 0.16 * smoothstep(0.35, 0.85, uv.y) + 0.13 * rim) * lensRaw;
       background = mix(background, sky, sheen);
     }
 

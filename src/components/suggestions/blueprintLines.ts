@@ -272,10 +272,10 @@ const LINE_FRAG = /* glsl */ `
 
     vec3 ink;
     float inkA;
-    if (kind < 0.5) { ink = uInkSoft; inkA = 0.4; }
-    else if (kind < 1.5) { ink = mix(uInkSoft, uInk, 0.5); inkA = 0.7; }
+    if (kind < 0.5) { ink = uInkSoft; inkA = 0.34; }
+    else if (kind < 1.5) { ink = mix(uInkSoft, uInk, 0.55); inkA = 0.68; }
     else if (kind < 2.5) { ink = uInk; inkA = 0.95; }
-    else if (kind < 3.5) { ink = uWater; inkA = 0.8; inked = 1.0; }
+    else if (kind < 3.5) { ink = uWater; inkA = 0.92; inked = 1.0; }
     else { ink = uMint; inkA = 0.95; inked = 1.0; }
     if (kind < 2.5) {
       if (tone < 0.5) ink = mix(ink, uField, 0.6);
@@ -309,7 +309,7 @@ const LINE_FRAG = /* glsl */ `
 
     // Light falls off away from the lamp; far lines recede into the paper.
     float pool = 1.0 - smoothstep(uLamp.z * 0.25, uLamp.z, distance(vWorld.xz, uLamp.xy));
-    col *= mix(0.38, 1.05, pool);
+    col *= mix(0.46, 1.05, pool);
     alpha *= mix(0.55, 1.0, pool);
     alpha *= 1.0 - 0.6 * smoothstep(uFocus - 4.0, uFocus + 16.0, vDepth);
 

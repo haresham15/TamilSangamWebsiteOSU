@@ -55,12 +55,12 @@ const PALETTE = {
   table: "#1d1310",
   fog: "#110b0b",
   haze: "#c98a3e",
-  sheet: "#2c3554",
-  grid: "#7fb8d0",
+  sheet: "#243e69",
+  grid: "#89cde3",
   vellum: "#b8d4e6",
   card: "#5a5566",
   // Light the card model carries from the room, so faces turned from the lamp stay a tone, not a hole.
-  cardGlow: "#17110f",
+  cardGlow: "#121a2b",
   ink: "#dff6f4",
   inkSoft: "#8ec9d6",
   pencil: "#6f86a3",
@@ -490,7 +490,7 @@ function WarRoom({
   const props = useMemo(() => buildProps(PROP_LAYOUT, full ? 0 : 1), [full]);
   const propMaterials = useMemo<Record<PropMaterialKey | "sheetEdge", THREE.Material>>(
     () => ({
-      brass: createSurfaceMaterial("agedBrass", { color: "#a47c3a", roughness: 0.26 }, { cavity: true, bump: 0, roughnessVariation: 0.1 }),
+      brass: createSurfaceMaterial("agedBrass", { color: "#a47c3a", roughness: 0.31 }, { cavity: true, bump: 0, roughnessVariation: 0.16, wearRoughness: -0.13, cavityStrength: 0.88 }),
       steel: createSurfaceMaterial("bronze", { color: "#6f7480", roughness: 0.32 }, { cavity: true, bump: 0, tintAmount: 0, wearColor: "#c9d2dc" }),
       paper: createSurfaceMaterial("plaster", { color: "#e8dcc4", roughness: 0.88, side: THREE.DoubleSide }, { cavity: true, scale: 9, grimeAmount: 0.15 }),
       lacquer: createSurfaceMaterial("lacquerWood", { color: "#d39a2c", roughness: 0.42 }, { cavity: true, tint: "#d9a441", tintAmount: 0.2, bump: 0 }),
@@ -591,7 +591,7 @@ function WarRoom({
         userData={{ gradeRole: "key" }}
       />
       <hemisphereLight args={[PALETTE.fill, PALETTE.table, 0.26]} userData={{ gradeRole: "fill" }} />
-      <directionalLight position={[10, 7, -16]} color={PALETTE.rim} intensity={0.35} userData={{ gradeRole: "rim" }} />
+      <directionalLight position={[10, 7, -16]} color={PALETTE.rim} intensity={0.48} userData={{ gradeRole: "rim" }} />
 
       <mesh geometry={planes.table} material={surfaces.table} position={[0, TABLE_Y, 0]} receiveShadow />
       <mesh geometry={planes.sheet} material={surfaces.sheet} position={[SHEET.center[0], 0, SHEET.center[1]]} receiveShadow />

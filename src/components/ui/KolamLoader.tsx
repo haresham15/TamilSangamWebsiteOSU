@@ -2,7 +2,6 @@
 "use client";
 
 import React from "react";
-import { useReducedMotion } from "framer-motion";
 
 export interface KolamLoaderProps {
   size?: number;
@@ -99,8 +98,6 @@ export const KolamLoader: React.FC<KolamLoaderProps> = ({
   className = "",
   isExpanding = false,
 }) => {
-  const reducedMotion = useReducedMotion();
-
   const cleanRoute = (route || "").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
   const meta = ROUTE_INFO_MAP[cleanRoute] || {
     titleEn: "Tamil Sangam",
@@ -181,7 +178,7 @@ export const KolamLoader: React.FC<KolamLoaderProps> = ({
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={reducedMotion ? undefined : "kolam-weave-flow"}
+            className="kolam-weave-flow"
           />
         </svg>
       </div>

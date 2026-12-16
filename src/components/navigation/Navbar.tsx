@@ -14,6 +14,7 @@ import { NAV_ROUTES, PRIMARY_NAV_ROUTES, NavRoute } from "./navRoutes";
 import { SikkuKolamToggle } from "./SikkuKolamToggle";
 import { NavBilingualItem } from "./NavBilingualItem";
 import { LiquidGlass } from "@/components/ui/LiquidGlass";
+import { smoothScrollToY } from "@/lib/scrollTo";
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
@@ -131,14 +132,23 @@ export const Navbar: React.FC = () => {
     };
   }, [pathname, isHeroRoute, isOpen]);
 
-  // Lock body scroll on mobile while navigation drawer is open and freeze Lenis
+  // Lock page scroll on mobile while navigation drawer is open (iOS-safe) and freeze Lenis
   useEffect(() => {
     if (isOpen && typeof window !== "undefined" && window.innerWidth < 1024) {
-      const originalOverflow = document.body.style.overflow;
+      const originalHtmlOverflow = document.documentElement.style.overflow;
+      const originalBodyOverflow = document.body.style.overflow;
+      const originalHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+      const originalBodyOverscroll = document.body.style.overscrollBehavior;
+      document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overscrollBehavior = "none";
+      document.body.style.overscrollBehavior = "none";
       window.__lenis?.stop();
       return () => {
-        document.body.style.overflow = originalOverflow;
+        document.documentElement.style.overflow = originalHtmlOverflow;
+        document.body.style.overflow = originalBodyOverflow;
+        document.documentElement.style.overscrollBehavior = originalHtmlOverscroll;
+        document.body.style.overscrollBehavior = originalBodyOverscroll;
         window.__lenis?.start();
       };
     }
@@ -179,11 +189,7 @@ export const Navbar: React.FC = () => {
 
     if (pathname === "/") {
       e.preventDefault();
-      if (window.__lenis) {
-        window.__lenis.scrollTo(0, { duration: 0.8 });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      smoothScrollToY(0);
     }
   };
 
@@ -206,7 +212,7 @@ export const Navbar: React.FC = () => {
               setIsOpen(false);
             }}
             aria-hidden="true"
-            className="fixed inset-0 z-[45] bg-[#0d0812]/80 pointer-events-auto cursor-pointer"
+            className="fixed inset-0 z-[45] bg-[#0d0812]/80 pointer-events-auto cursor-pointer touch-none overscroll-none"
           />
         )}
       </AnimatePresence>
@@ -219,7 +225,7 @@ export const Navbar: React.FC = () => {
       >
         <div ref={navRef} className="pointer-events-auto relative w-full">
           <LiquidGlass
-            enabled={isOpen || isScrolled || isPastHero}
+            enabled={!shouldHideNav && (isOpen || isScrolled || isPastHero)}
             variant="obsidian"
             intensity={isOpen ? "deep" : "subtle"}
             frost={isOpen ? "etched" : "light"}
@@ -441,7 +447,8 @@ export const Navbar: React.FC = () => {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden pt-4 mt-3 max-h-[75vh] overflow-y-auto"
+                  data-lenis-prevent
+                  className="pt-4 mt-3 max-h-[75dvh] overflow-y-auto overscroll-contain"
                 >
                   <div className="sangam-hairline mb-4" aria-hidden="true" />
                   <div className="grid grid-cols-2 gap-2.5">

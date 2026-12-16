@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { EVENTS } from "@/data/events";
@@ -121,25 +122,10 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
-  const [filterYear, setFilterYear] = useState<string>("all");
-
-  // Support keyboard and click filtering prior to client hydration completion
-  useEffect(() => {
-    const onYearEvent = (e: Event) => {
-      const yr = (e as CustomEvent).detail;
-      if (yr) setFilterYear(yr);
-    };
-    const globalWin = typeof window !== "undefined" ? (window as unknown as { __pendingEventYear?: string }) : undefined;
-    if (globalWin?.__pendingEventYear) {
-      const pendingYear = globalWin.__pendingEventYear;
-      delete globalWin.__pendingEventYear;
-      queueMicrotask(() => {
-        setFilterYear(pendingYear);
-      });
-    }
-    window.addEventListener("event-year-select", onYearEvent);
-    return () => window.removeEventListener("event-year-select", onYearEvent);
-  }, []);
+  const years = ["all", "2026-2027", "2025-2026"];
+  const [filterYear, setFilterYear] = useState(() =>
+    years.find(year => year === searchParams.get("year")) ?? "all"
+  );
 
   const [activeCarouselIndex, setActiveCarouselIndex] = useState(0);
   const carouselRef = useRef<FlexCarouselHandle>(null);
@@ -157,9 +143,18 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
     slug: evt.slug,
   }));
 
-  const centeredEvent = filteredEvents[activeCarouselIndex] ?? filteredEvents[0] ?? null;
+  const currentIndex = activeCarouselIndex < filteredEvents.length ? activeCarouselIndex : 0;
+  const centeredEvent = filteredEvents[currentIndex] ?? null;
+  const moveCarousel = (step: -1 | 1) => {
+    playClick();
+    if (staticHero) {
+      if (centeredEvent) setActiveCarouselIndex((currentIndex + step + filteredEvents.length) % filteredEvents.length);
+      return;
+    }
+    if (step === 1) carouselRef.current?.next();
+    else carouselRef.current?.prev();
+  };
 
-  const years = ["all", "2026-2027", "2025-2026"];
 
   return (
     <div className="w-full text-left bg-transparent">
@@ -247,23 +242,22 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
               </button>
             </div>
 
-            {/* Academic year filters (pre-hydration clicks are queued by this inline handler) */}
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `(function(){if(typeof window==='undefined')return;function handle(e){var b=e.target&&e.target.closest?e.target.closest('[data-event-year]'):null;if(b){var y=b.getAttribute('data-event-year');window.__pendingEventYear=y;window.dispatchEvent(new CustomEvent('event-year-select',{detail:y}));}}document.addEventListener('click',handle,true);document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){handle(e);}},true);})();`,
-              }}
-            />
+            {/* Native submission covers activation before hydration. */}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <div role="group" aria-label="Filter gatherings by academic year" className="flex flex-wrap items-center gap-x-6">
+              <form action="#gatherings-river" method="get" aria-label="Filter gatherings by academic year" className="flex flex-wrap items-center gap-x-6">
+                {currentView === "calendar" && <input type="hidden" name="view" value="calendar" />}
                 {years.map((yr) => {
                   const isSelected = filterYear === yr;
                   return (
                     <button
                       key={yr}
-                      type="button"
+                      type="submit"
+                      name="year"
+                      value={yr}
                       data-event-year={yr}
                       aria-pressed={isSelected}
-                      onClick={() => {
+                      onClick={(event) => {
+                        event.preventDefault();
                         playClick();
                         setFilterYear(yr);
                       }}
@@ -277,7 +271,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                     </button>
                   );
                 })}
-              </div>
+              </form>
               <a
                 href="/calendars/almanac.ics"
                 download="gatherings-almanac.ics"
@@ -328,19 +322,31 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
           ) : (
             <div className="relative">
               <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] h-[540px] w-screen sm:h-[600px]">
-                <FlexCarousel
-                  ref={carouselRef}
-                  items={carouselItems}
-                  preset="liquid"
-                  intro="rise"
-                  cardHeight={0.5}
-                  gap={12}
-                  squeeze={0.2}
-                  focusOnClick
-                  captions
-                  loop
-                  onChange={(index) => setActiveCarouselIndex(index)}
-                />
+                {staticHero ? (
+                  centeredEvent && (
+                    <Image
+                      fill
+                      className="object-contain"
+                      sizes="100vw"
+                      src={centeredEvent.posterImage}
+                      alt={locale === "ta" ? centeredEvent.titleTa : centeredEvent.titleEn}
+                    />
+                  )
+                ) : (
+                  <FlexCarousel
+                    ref={carouselRef}
+                    items={carouselItems}
+                    preset="liquid"
+                    intro="rise"
+                    cardHeight={0.5}
+                    gap={12}
+                    squeeze={0.2}
+                    focusOnClick
+                    captions
+                    loop
+                    onChange={setActiveCarouselIndex}
+                  />
+                )}
               </div>
 
               <div className="mt-4 flex flex-col items-center text-center">
@@ -348,10 +354,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                   <button
                     type="button"
                     aria-label="Previous gathering"
-                    onClick={() => {
-                      playClick();
-                      carouselRef.current?.prev();
-                    }}
+                    onClick={() => moveCarousel(-1)}
                     className="inline-flex size-10 items-center justify-center border border-border-warm text-ink-earth transition-colors hover:border-brand-purple hover:text-brand-purple cursor-pointer"
                   >
                     <ArrowLeft className="size-4" aria-hidden="true" />
@@ -359,10 +362,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                   <button
                     type="button"
                     aria-label="Next gathering"
-                    onClick={() => {
-                      playClick();
-                      carouselRef.current?.next();
-                    }}
+                    onClick={() => moveCarousel(1)}
                     className="inline-flex size-10 items-center justify-center border border-border-warm text-ink-earth transition-colors hover:border-brand-purple hover:text-brand-purple cursor-pointer"
                   >
                     <ArrowRight className="size-4" aria-hidden="true" />

@@ -23,6 +23,7 @@ export default defineConfig({
       "src/engine/**/*.test.ts",
     ],
     environment: "node",
+    isolate: false,
   },
   resolve: {
     alias: {

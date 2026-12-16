@@ -33,8 +33,8 @@ export function GamesClient() {
           id="games-hub-sheet"
           badge="THE SANGAM ARCADE"
           sublabel="BIWEEKLY TAMIL GAMES"
-          className="text-[#F4F0FA]"
-          overlapHero={true}
+          className="rounded-t-[28px] text-[#F4F0FA]"
+          overlapHero={false}
           seam="full"
           overflowClass="overflow-x-clip"
         >

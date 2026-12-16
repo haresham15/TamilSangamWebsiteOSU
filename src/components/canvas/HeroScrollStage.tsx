@@ -31,6 +31,7 @@ export function HeroScrollStage({ children, className = "", id, runway = 280, pr
 }) {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const innerStage = useRef<HTMLDivElement>(null);
   const key = useId();
   const governorKey = id || key;
   const [visible, setVisible] = useState(true);
@@ -51,7 +52,7 @@ export function HeroScrollStage({ children, className = "", id, runway = 280, pr
 
   useEffect(() => {
     const sectionEl = section.current;
-    const stageEl = stage.current;
+    const innerEl = innerStage.current;
     if (effectiveStatic || !sectionEl) return;
     gsap.registerPlugin(ScrollTrigger);
     const trigger = ScrollTrigger.create({
@@ -61,32 +62,34 @@ export function HeroScrollStage({ children, className = "", id, runway = 280, pr
       invalidateOnRefresh: true,
       onUpdate: ({ progress }) => {
         if (progressRef) progressRef.current = progress;
-        if (stageEl) {
-          // AWWWARDS Recessive Camera & Stage Push (p = 0.78 -> 1.00 smoothstep)
+        if (innerEl) {
+          // AWWWARDS Recessive Camera & Stage Push (p = 0.78 -> 1.00 smoothstep) on inner wrapper so sticky never transforms
           if (progress > STAGE_EXIT_START) {
             const { scale, y, opacity } = stageExit(progress);
-            stageEl.style.transform = `scale(${scale.toFixed(3)}) translateY(${y.toFixed(2)}vh)`;
-            stageEl.style.opacity = opacity.toFixed(3);
+            innerEl.style.transform = `scale(${scale.toFixed(3)}) translateY(${y.toFixed(2)}svh)`;
+            innerEl.style.opacity = opacity.toFixed(3);
           } else {
-            stageEl.style.transform = "";
-            stageEl.style.opacity = "";
+            innerEl.style.transform = "";
+            innerEl.style.opacity = "";
           }
         }
       },
     });
     return () => {
       trigger.kill();
-      if (stageEl) {
-        stageEl.style.transform = "";
-        stageEl.style.opacity = "";
+      if (innerEl) {
+        innerEl.style.transform = "";
+        innerEl.style.opacity = "";
       }
     };
   }, [effectiveStatic, progressRef]);
 
   return (
-    <section ref={section} id={id} data-hero-stage data-tone={tone} className={`hero-scroll-stage relative w-full overflow-visible ${className}`} style={{ minHeight: effectiveStatic ? "100dvh" : `${runway}dvh` }} suppressHydrationWarning>
-      <div ref={stage} data-hero-viewport className={effectiveStatic ? "relative z-10 min-h-dvh w-full overflow-hidden m-0 p-0" : "sticky top-0 z-10 h-dvh w-full overflow-hidden m-0 p-0"} suppressHydrationWarning>
-        <VisibilityContext.Provider value={!effectiveStatic && visible}>{children}</VisibilityContext.Provider>
+    <section ref={section} id={id} data-hero-stage data-tone={tone} className={`hero-scroll-stage relative w-full overflow-visible ${className}`} style={{ minHeight: effectiveStatic ? "100svh" : `${runway}svh` }} suppressHydrationWarning>
+      <div ref={stage} data-hero-viewport className={effectiveStatic ? "relative z-10 min-h-[100svh] w-full overflow-hidden m-0 p-0" : "sticky top-0 z-10 h-[100svh] w-full overflow-hidden m-0 p-0"} suppressHydrationWarning>
+        <div ref={innerStage} className={effectiveStatic ? "relative w-full min-h-[100svh]" : "relative w-full h-full"}>
+          <VisibilityContext.Provider value={!effectiveStatic && visible}>{children}</VisibilityContext.Provider>
+        </div>
       </div>
     </section>
   );

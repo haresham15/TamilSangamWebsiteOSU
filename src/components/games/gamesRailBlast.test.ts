@@ -1,6 +1,24 @@
 import { describe, it, expect } from "vitest";
 import * as THREE from "three";
-import { FIREBALLS, blastEnergy, blastWatts, fireballThermal } from "@/components/games-hero/gamesRail";
+import { FIREBALLS, blastEnergy, blastWatts, evaluateCameraRail, fireballThermal, heroProjection } from "@/components/games-hero/gamesRail";
+
+it.each([375 / 812, 1.299, 1.3, 16 / 9, 2, 2.39, 32 / 9])(
+  "locks the beach plate through focus, impact and reverse scroll at aspect %s",
+  (aspect) => {
+    const portrait = aspect < 1.3;
+    const x = portrait ? 6.7 : 0;
+    const fov = portrait ? 2 * Math.atan(Math.tan(22 * Math.PI / 180) / aspect) * 180 / Math.PI : 34;
+    expect(heroProjection(aspect).aspect).toBe(!portrait && aspect < 2 ? 2.39 : aspect);
+    for (const [time, progress] of [0, 0.25, 0.42, 0.52, 0.6, 0.75, 1, 0.52, 0].entries()) {
+      const shot = evaluateCameraRail(progress, time, aspect);
+      expect(shot.position.toArray()).toEqual([x, 1.65, 6]);
+      expect(shot.lookAt.toArray()).toEqual([x, 1.65, -31]);
+      expect(shot.fov).toBeCloseTo(fov, 10);
+      expect(shot.lensShift).toBe(portrait ? -0.12 : -0.35);
+      expect(shot.cameraShake).toBe(0);
+    }
+  },
+);
 
 /** The GamesFocusScene loop (pre-extraction) that blastEnergy must reproduce. */
 function reference(p: number, at: THREE.Vector3) {

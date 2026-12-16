@@ -1,10 +1,44 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
+import { PROP_LAYOUT } from "./blueprintProps";
 import { CINEMATIC_V2_FLAGS } from "@/config/heroCinematicFlags";
 import { createCinemaCameraDamper, smootherstep } from "@/lib/cinemaCameraDamper";
 import { proceduralPbrMaps } from "@/lib/proceduralPbrMaps";
 import * as THREE from "three";
 
 describe("SuggestionsHero Cinematic Elevation (Hero 7: Kaththi Blueprint War Room)", () => {
+  // These animation internals are protected and private to the R3F scene.
+  it("keeps the axonometric path, scan timing and pin activation thresholds", () => {
+    const scene = readFileSync(new URL("./BlueprintSceneGL.tsx", import.meta.url), "utf8")
+      .replace(/\s+/g, "");
+    for (const cue of [
+      "SCAN_START=-12.5;", "SCAN_REST=-3.0;", "SCAN_END=10.5;", "INTRO_SECONDS=2.6;",
+      "smoothstep(smoothP.current,0.02,0.66)",
+      "smoothstep(scanZ,front+0.2,front+1.6)",
+      "uPinReveal.value.getComponent(i)>0.5)onSelectPin?.(BLUEPRINT_PINS[i])",
+      "uPinReveal.value.getComponent(i)>0.5)setHover(i)",
+      "smoothstep(raw,0.6,1.0)",
+      "lerp(17.0,15.0,p)", "lerp(19.0,21.5,p)", "lerp(21.5,21.5,p)",
+      "camera.filmOffset=aspect>1.2?-6.5:0;",
+      "position={[14.5,17.5,17]}fov={30}",
+    ]) expect(scene).toContain(cue);
+  });
+
+  it("keeps the coin at the feeder junction and the plotted pipeline order", () => {
+    expect(PROP_LAYOUT.coin).toEqual({ position: [3.6, 0.014, 6.2], yaw: 0.42, scale: 1.5 });
+    const scene = readFileSync(new URL("./BlueprintSceneGL.tsx", import.meta.url), "utf8");
+    const pipes = scene.match(/const PIPE_RUNS:.*?= \[([\s\S]*?)\];/)?.[1];
+    expect(pipes?.match(/-?\d+(?:\.\d+)?/g)?.map(Number)).toEqual([
+      -4.9, -0.2, 4.9, -0.2,
+      0.4, -3.1, 0.4, 3.1,
+      -4.9, -2.2, -1.6, -2.2,
+      -1.6, -2.2, 0.4, -0.2,
+      2.6, -0.2, 2.6, 2.8,
+      2.6, 2.8, 4.9, 2.8,
+      -3.2, -0.2, -3.2, 3.1,
+    ]);
+  });
+
   it("exports 'suggestions' key in CINEMATIC_V2_FLAGS as enabled", () => {
     expect("suggestions" in CINEMATIC_V2_FLAGS).toBe(true);
     expect(CINEMATIC_V2_FLAGS.suggestions).toBe(true);

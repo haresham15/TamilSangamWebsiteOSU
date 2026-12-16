@@ -548,7 +548,7 @@ html.sangam-fallback #guide-station-hero section { min-height: 100dvh !important
     top: 0;
     left: 0;
     width: 100%;
-    height: 100dvh;
+    height: 100lvh;
     z-index: 1;
     pointer-events: none;
     background: transparent;
@@ -615,11 +615,8 @@ html.lenis body {
   height: auto;
 }
 
-html {
+html.lenis.lenis-smooth {
   overscroll-behavior-y: none;
-}
-
-.lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
@@ -643,7 +640,7 @@ body {
   background-color: var(--bg-base);
   color: var(--text-primary);
   overflow-x: clip;
-  min-height: 100vh;
+  min-height: 100svh;
   font-family: var(--font-body);
 }
 
@@ -930,11 +927,13 @@ body {
   }
 }
 
-.kolam-weave-flow {
-  stroke-dasharray: 45 55;
-  stroke-dashoffset: 0;
-  animation: kolamWeaveFlow 2.8s linear infinite;
-  will-change: stroke-dashoffset;
+@media (prefers-reduced-motion: no-preference) {
+  .kolam-weave-flow {
+    stroke-dasharray: 45 55;
+    stroke-dashoffset: 0;
+    animation: kolamWeaveFlow 2.8s linear infinite;
+    will-change: stroke-dashoffset;
+  }
 }
 
 .kolam-breathing-group {

@@ -47,7 +47,7 @@ export function EditorialSheetHandoff({
   const seamMode = resolveSeamVariant(seam, overlapHero);
   const hasSeam = seamMode !== "none";
   const overlapStyles = overlapHero
-    ? `-mt-[10vh] md:-mt-[12vh] rounded-t-[28px] shadow-[0_-8px_36px_rgba(0,0,0,0.35),0_-24px_60px_rgba(28,18,43,0.65)]${hasSeam ? "" : " border-t border-accent-zari/50"}`
+    ? `-mt-[10svh] md:-mt-[12svh] rounded-t-[28px] shadow-[0_-8px_36px_rgba(0,0,0,0.35),0_-24px_60px_rgba(28,18,43,0.65)]${hasSeam ? "" : " border-t border-accent-zari/50"}`
     : `mt-0 shadow-[0_-4px_24px_rgba(0,0,0,0.25)]${hasSeam ? "" : " border-t border-accent-zari/35"}`;
 
   const surfaceClasses = {

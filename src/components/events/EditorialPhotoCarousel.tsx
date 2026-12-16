@@ -203,15 +203,11 @@ export function EditorialPhotoCarousel() {
                   decoding="async"
                   className="object-cover group-hover:scale-105 motion-reduce:group-hover:scale-100"
                 />
-                <LiquidGlass
-                  variant="obsidian"
-                  intensity="deep"
-                  frost="dusted"
-                  chamfered
-                  className="pointer-events-none absolute top-3 left-3 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-alabaster overflow-hidden"
+                <span
+                  className="sangam-chamfer pointer-events-none absolute top-3 left-3 bg-bg-sangam-deep/90 border border-accent-zari/30 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-alabaster"
                 >
                   Plate {String(index + 1).padStart(2, "0")}
-                </LiquidGlass>
+                </span>
               </div>
               <div className="space-y-1 p-4">
                 <div className="flex items-center justify-between font-sans text-xs text-ink-sand">

@@ -187,13 +187,16 @@ const FLAME_FRAG = /* glsl */ `
     p.x += sin(uTime * 9.0 + vPhase * 5.0) * 0.006 * t * t + sin(uTime * 23.0 + vPhase) * 0.0015 * t;
     // Teardrop: round at the root, drawn to a point at the tip.
     float w = 0.026 * (1.0 - pow(t, 1.6) * 0.92) * smoothstep(-0.03, 0.02, p.y);
-    float across = exp(-pow(p.x / max(w, 0.002), 2.0));
+    float radius = p.x / max(w, 0.002);
+    float across = exp(-radius * radius);
     float along = smoothstep(-0.012, 0.012, p.y) * (1.0 - smoothstep(h * 0.7, h, p.y));
     float body = across * along;
-    float core = exp(-(p.x * p.x) / (0.009 * 0.009) - pow((p.y - 0.032) / 0.026, 2.0));
-    float root = exp(-(p.x * p.x) / (0.014 * 0.014) - pow((p.y + 0.002) / 0.008, 2.0));
+    vec2 wick = (p - vec2(0.0, 0.032)) / vec2(0.009, 0.026);
+    vec2 base = (p + vec2(0.0, 0.002)) / vec2(0.014, 0.008);
+    float core = exp(-dot(wick, wick));
+    float root = exp(-dot(base, base));
     float halo = exp(-length((p - vec2(0.0, 0.045)) * vec2(1.0, 0.8)) * 15.0);
-    vec3 col = vec3(1.0, 0.42, 0.1) * body * 1.6
+    vec3 col = mix(vec3(1.0, 0.56, 0.16), vec3(1.0, 0.27, 0.04), t) * body * 1.6
              + vec3(1.0, 0.86, 0.58) * core * 2.6
              + vec3(0.25, 0.35, 1.0) * root * 0.35 * (1.0 - core)
              + vec3(1.0, 0.5, 0.16) * halo * uHalo
@@ -384,8 +387,11 @@ const SLAB_FRAG = /* glsl */ `
     vec2 f = abs(fract(sp) - 0.5) * vec2(BOARD_SLAB_X, BOARD_SLAB_Z);
     vec2 half_ = 0.5 * vec2(BOARD_SLAB_X, BOARD_SLAB_Z);
     vec2 edge = half_ - f;
-    float joint = 1.0 - smoothstep(0.004, 0.012, min(edge.x, edge.y));
-    diffuseColor.rgb *= 1.0 - 0.75 * joint;
+    float d = min(edge.x, edge.y);
+    float aa = max(fwidth(d), 0.004);
+    float joint = (1.0 - smoothstep(0.003, 0.008 + aa, d)) * min(1.0, 0.012 / aa);
+    float lip = (1.0 - smoothstep(0.009, 0.028, d)) * (1.0 - joint);
+    diffuseColor.rgb *= 1.0 - 0.75 * joint + 0.12 * lip;
     boardJoint = joint;
   }
 `;

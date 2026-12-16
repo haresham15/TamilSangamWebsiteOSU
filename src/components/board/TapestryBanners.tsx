@@ -337,6 +337,7 @@ const CLOTH_VERT_PARS = /* glsl */ `
     float hem = smoothstep(0.82, 1.0, v);
     // Static drape: belly between the two cords, folds that open toward the hem.
     float folds = sin(x * 7.2 + 0.7) * 0.016 * smoothstep(0.0, 0.55, v) + sin(x * 15.0 + 2.1) * 0.004 * v;
+    folds += sin(x * 19.0 + aPhase) * 0.009 * smoothstep(0.64, 1.0, abs(x)) * v;
     float belly = (1.0 - x * x) * 0.035 * v;
     // Breeze ripple (PRD §3.1 wave), damped near the weighted hem, which swings as a unit.
     float ripple = sin(v * 4.5 - uClothTime * 2.1 + aPhase) * 0.045 + cos(x * 1.8 + uClothTime * 1.4) * 0.012;
@@ -439,7 +440,7 @@ export function TapestryBanners({ lampLight }: { lampLight: LampLightUniforms })
     const material = createSurfaceMaterial(
       "silk",
       { map: atlas.texture, color: "#ffffff", roughness: 0.5, sheen: 1, sheenRoughness: 0.38, sheenColor: "#ffbf80", alphaTest: 0.5 },
-      { space: "local", scale: 70, albedoVariation: 0.06, roughnessVariation: 0.1, bump: 0.0003 }
+      { space: "local", scale: 56, albedoVariation: 0.05, roughnessVariation: 0.16, bump: 0.00035 }
     );
     withClothPatch(material, clothUniforms);
     withLampLight(material, lampLight, { z0: segmentZ(0), step: UNIT_LENGTH });

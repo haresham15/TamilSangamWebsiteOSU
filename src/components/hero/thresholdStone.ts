@@ -62,7 +62,9 @@ const FRAG_COLOR = /* glsl */ `
     // Slight wander so joints read as laid by hand, not ruled.
     vec2 jw = wp + vec2(artNoise(vec3(wp * 0.7, 3.0)), artNoise(vec3(wp * 0.7, 9.0))) * 0.06;
     float jd = thJointDist(jw);
-    thJoint = 1.0 - smoothstep(0.004, 0.018, jd);
+    float wear = artNoise(vec3(wp * 5.0, 4.1));
+    float width = mix(0.011, 0.023, wear);
+    thJoint = 1.0 - smoothstep(0.003, width + 0.5 * fwidth(jd), jd);
     float lip = (1.0 - smoothstep(0.02, 0.06, jd)) * (1.0 - thJoint);
 
     float low = artFbm(vec3(wp * 0.22, 1.7));
@@ -75,12 +77,13 @@ const FRAG_COLOR = /* glsl */ `
     vec2 sid = thSlabId(jw);
     thSlab = artHash(vec3(sid, 21.0));
     float slabWarm = artHash(vec3(sid, 37.0));
-    c *= 0.82 + 0.36 * thSlab;
+    c *= 0.72 + 0.52 * thSlab;
     c = mix(c, c * vec3(1.1, 1.0, 0.88), slabWarm);
     c *= mix(1.0, 0.72, thDamp);           // damp darkening
     c = mix(c, c * 1.22 + 0.012, worn);    // swept, paler patches
     c *= 1.0 - 0.4 * thJoint;             // grit in the joints
-    c *= 1.0 + 0.10 * lip;                 // worn arris along each joint
+    c *= 1.0 + lip * (0.04 + 0.19 * wear);
+    c *= 1.0 + (mid - 0.5) * (0.46 + 0.16 * thSlab);
 
     // Rice-powder dust left on the stone: sparse round grains, mostly near the drawing.
     vec2 gp = wp * 110.0;
@@ -119,7 +122,10 @@ const FRAG_FINAL = /* glsl */ `
   {
     // Light pool around the view, falling into the background at the canvas edges.
     vec2 q = (vArtPos.xy - uViewCenter) / uViewHalf;
-    float fall = 1.0 - smoothstep(0.45, 1.08, length(q * vec2(0.92, 1.0)));
+    float fall = 1.0 - smoothstep(0.58, 1.22, length(q * vec2(0.92, 1.0)));
+    // A soft band of dawn light across the threshold, fixed to the slabs during the peel.
+    float sun = 1.0 - smoothstep(1.1, 3.4, abs(dot(vArtPos.xy, vec2(0.65, 0.76))));
+    outgoingLight *= mix(vec3(0.56, 0.65, 0.83), vec3(1.28, 1.13, 0.94), sun);
     // The tilted camera looks across the stone: let the far side (top of frame) sink into
     // darkness, a stand-in for depth of field. Deeper during the intro, under the page title.
     float introT = 1.0 - smoothstep(0.06, 0.14, uP);

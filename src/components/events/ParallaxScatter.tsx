@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FadeImage } from "@/components/ui/FadeImage";
 import { LayoutGroup, motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useLiteMode } from "@/context/LiteModeContext";
@@ -36,6 +36,18 @@ export function ParallaxScatter({ photos, eventTitle, googlePhotosUrl }: Paralla
   const { isLiteMode } = useLiteMode();
   const shouldReduceMotion = reducedMotion || isLiteMode;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const disableParallax = shouldReduceMotion || !isDesktop;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -43,9 +55,9 @@ export function ParallaxScatter({ photos, eventTitle, googlePhotosUrl }: Paralla
   });
 
   // Three differential parallax drift speeds (slow, counter-speed, fast)
-  const yCol1 = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0, -40]);
-  const yCol2 = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [20, -80]);
-  const yCol3 = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-10, -50]);
+  const yCol1 = useTransform(scrollYProgress, [0, 1], disableParallax ? [0, 0] : [0, -40]);
+  const yCol2 = useTransform(scrollYProgress, [0, 1], disableParallax ? [0, 0] : [20, -80]);
+  const yCol3 = useTransform(scrollYProgress, [0, 1], disableParallax ? [0, 0] : [-10, -50]);
 
   // Distribute photos into 3 columns for desktop, 2 for tablet
   const col1 = photos.filter((_, idx) => idx % 3 === 0);

@@ -275,20 +275,20 @@ function ArtCorridorLamps({ lampLight }: { lampLight: LampLightUniforms }) {
 
   const sconce = useMemo(() => {
     const geometry = createSconceGeometry();
-    const material = createSurfaceMaterial("agedBrass", {}, { cavity: true, space: "local" });
+    const material = createSurfaceMaterial("agedBrass", { roughness: 0.34 }, { cavity: true, space: "local", wearAmount: 0.72, wearRoughness: -0.12, roughnessVariation: 0.18 });
     const transforms = lamps.map((l, i) => ({ position: l, rotation: [0, sconceYaw(i), 0] as Vec3 }));
     return { geometry, material, transforms };
   }, [lamps]);
 
   const flame = useMemo(() => {
     const geometry = createFlameGeometry(lamps.map((_, i) => LAMP_PHASE(i)));
-    const material = createFlameMaterial({ halo: 0.42, glow: 0.2 });
+    const material = createFlameMaterial({ halo: 0.36, glow: 0.16 });
     const transforms = lamps.map((l, i) => ({ position: sconceFlamePosition(l, i) }));
     return { geometry, material, transforms };
   }, [lamps]);
   const pool = useMemo(() => {
     const geometry = createFloorPoolGeometry(lamps.map((_, i) => LAMP_PHASE(i)));
-    const material = createFloorPoolMaterial({ intensity: 0.11 });
+    const material = createFloorPoolMaterial({ intensity: 0.14 });
     // Centred under the flame, nudged into the aisle, longer along the colonnade.
     const transforms = lamps.map((l, i) => {
       const f = sconceFlamePosition(l, i);
@@ -346,10 +346,10 @@ function ArtCorridorLamps({ lampLight }: { lampLight: LampLightUniforms }) {
     lampLight.uLampTime.value = time;
 
     const pair = nearestLampPair(state.camera.position.z);
-    const lights = [lightA.current, lightB.current];
-    pair.forEach((lampIndex, k) => {
-      const light = lights[k];
-      if (!light || lampIndex < 0) return;
+    for (let k = 0; k < pair.length; k++) {
+      const lampIndex = pair[k];
+      const light = k === 0 ? lightA.current : lightB.current;
+      if (!light) continue;
       if (lastPair.current[k] !== lampIndex) {
         light.position.set(...sconceLightPosition(lamps[lampIndex], lampIndex));
         lastPair.current[k] = lampIndex;
@@ -357,7 +357,7 @@ function ArtCorridorLamps({ lampLight }: { lampLight: LampLightUniforms }) {
       const n = noise1D(time * 4.2 + LAMP_PHASE(lampIndex) * 17.3);
       light.intensity = (0.85 + 0.35 * n) * lampLight.uLampIntensity.value;
       light.color.setRGB(1.0, 0.56 + 0.06 * n, 0.24);
-    });
+    }
     lampLight.uLampSkip.value.set(pair[0], pair[1]);
   });
 
@@ -513,10 +513,10 @@ function createArchitecture(
       ? createSurfaceMaterial("stone", { color }, { cavity: true, grimeTo: 1.6, ...detail })
       : new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0.2 });
   const floor = cinematic
-    ? new THREE.MeshStandardMaterial({ color: "#5c4634", roughness: 0.2, metalness: 0.05, envMapIntensity: 0.3 })
+    ? new THREE.MeshStandardMaterial({ color: "#514449", roughness: 0.24, metalness: 0.05, envMapIntensity: 0.42 })
     : new THREE.MeshStandardMaterial({ color: "#120E0C", roughness: 0.18, metalness: 0.45 });
   const inlay = cinematic
-    ? new THREE.MeshStandardMaterial({ color: "#6a4f38", roughness: 0.16, metalness: 0.05, envMapIntensity: 0.3 })
+    ? new THREE.MeshStandardMaterial({ color: "#946538", roughness: 0.19, metalness: 0.22, envMapIntensity: 0.42 })
     : new THREE.MeshStandardMaterial({ color: "#1A1412", roughness: 0.15, metalness: 0.5 });
   if (cinematic) {
     // Polished granite floor: glossy, with the mirror broken into worn and dull patches.
@@ -530,7 +530,7 @@ function createArchitecture(
     darkGroove: new THREE.MeshBasicMaterial({ color: "#1a110a" }),
     plinth: stone("#5a4130"),
     shaft: cinematic
-      ? createSurfaceMaterial("stone", { color: "#7a583d", roughness: 0.66 }, { cavity: true, grimeTo: 1.6, scale: 7, wearAmount: 0.7 })
+      ? createSurfaceMaterial("stone", { color: "#7a583d", roughness: 0.62 }, { cavity: true, cavityStrength: 0.82, grimeTo: 1.6, scale: 7, wearAmount: 0.76, roughnessVariation: 0.2 })
       : stone("#6e4f38", { scale: 7 }),
     capital: stone("#7a573c"),
     corbel: stone("#604431"),
@@ -558,7 +558,7 @@ export function CorridorTreadmill() {
   const lampLight = useMemo(
     () =>
       cinematic
-        ? createLampLightUniforms(lampPositions().map((l, i) => sconceLightPosition(l, i)), { intensity: 2.4, range: 5.5 })
+    ? createLampLightUniforms(lampPositions().map((l, i) => sconceLightPosition(l, i)), { intensity: 3.6, range: 6.2 })
         : null,
     [cinematic]
   );

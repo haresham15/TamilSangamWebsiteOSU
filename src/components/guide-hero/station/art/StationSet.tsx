@@ -95,9 +95,9 @@ export function StationLights() {
 
   return (
     <>
-      <hemisphereLight args={["#e0b090", "#5a4a50", 1.5]} userData={{ gradeRole: "fill" }} />
+      <hemisphereLight args={["#79c3d9", "#574962", 1.55]} userData={{ gradeRole: "fill" }} />
       <directionalLight position={[-8, 20, -24]} intensity={1.4} color="#ffc8a0" userData={{ gradeRole: "rim" }} />
-      <directionalLight position={[6, 4, 14]} intensity={1.3} color="#ffbe8a" />
+      <directionalLight position={[6, 4, 14]} intensity={1.2} color="#91d6ef" />
       <directionalLight position={[-14, 6, -24]} intensity={1.6} color="#ffb070" userData={{ gradeRole: "key" }} />
       {SODIUM_LAMPS.filter((l) => l.lit).map((l) => (
         <pointLight
@@ -284,9 +284,8 @@ export interface StationArtSetProps {
 }
 
 /**
- * Compiles its children's shaders with renderer.compileAsync (KHR_parallel_shader_compile)
- * while they sit in a detached group, then attaches them. Without this, the first frame
- * compiled every set program synchronously: a 10 s+ main-thread stall on ANGLE/D3D.
+ * Submit the detached set's shaders before its first draw. Attaching on the next frame
+ * avoids compileAsync polling invalid program handles on ANGLE.
  * Children render through a portal, so anything that needs the real scene (environment,
  * lights) must stay outside.
  */
@@ -297,18 +296,11 @@ function DeferredCompile({ children }: { children: React.ReactNode }) {
   const holder = useMemo(() => new THREE.Group(), []);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    let live = true;
-    const id = requestAnimationFrame(() => {
-      gl.compileAsync(holder, camera, scene)
-        .catch(() => undefined)
-        .then(() => {
-          if (live) setReady(true);
-        });
+    let id = requestAnimationFrame(() => {
+      gl.compile(holder, camera, scene);
+      id = requestAnimationFrame(() => setReady(true));
     });
-    return () => {
-      live = false;
-      cancelAnimationFrame(id);
-    };
+    return () => cancelAnimationFrame(id);
   }, [gl, camera, scene, holder]);
   return (
     <>

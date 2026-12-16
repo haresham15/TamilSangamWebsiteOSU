@@ -23,13 +23,19 @@ describe("corridor instance layout", () => {
   });
 
   it("assigns the two real lights to the pair at the camera's unit", () => {
-    expect(nearestLampPair(30).sort()).toEqual([0, 1]);
-    expect(nearestLampPair(15.2).sort()).toEqual([6, 7]);
+    expect(nearestLampPair(30)).toEqual([0, 1]);
+    expect(nearestLampPair(15.2)).toEqual([6, 7]);
+  });
+
+  it("reuses the lamp pair until the camera passes the 1.5 m boundary", () => {
+    expect(nearestLampPair(18.5)).toBe(nearestLampPair(20));
+    expect(nearestLampPair(18.49)).toEqual([6, 7]);
+    expect(nearestLampPair(-10)).toEqual([12, 13]);
   });
 
   it("prefers lamps ahead of the camera over ones it has passed", () => {
     // Camera travels toward −z. At z=17.4, unit 2 (z=20) is 2.6 m behind (passed, penalised +6)
     // and unit 3 (z=15) is 2.4 m ahead, so unit 3's pair wins.
-    expect(nearestLampPair(17.4).sort()).toEqual([6, 7]);
+    expect(nearestLampPair(17.4)).toEqual([6, 7]);
   });
 });

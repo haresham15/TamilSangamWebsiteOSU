@@ -6,21 +6,21 @@ import { withSurfaceDetail } from "@/gl/art/surface";
 
 /** Blackened structural steel: oily dark body, rust blooming in creases, bright worn arrises. */
 export function createSteelMaterial() {
-  return withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#2b2622", roughness: 0.48, metalness: 0.7, envMapIntensity: 2.2 }), {
+  return withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#434957", roughness: 0.4, metalness: 0.76, envMapIntensity: 2.25 }), {
     scale: 4,
     albedoVariation: 0.26,
     tint: "#6b3418",
     tintAmount: 0.3,
-    roughnessVariation: 0.16,
+    roughnessVariation: 0.24,
     bump: 0,
     cavity: true,
     cavityStrength: 0.85,
     cavityColor: "#120a05",
-    wearColor: "#b3a796",
-    wearAmount: 0.6,
+    wearColor: "#adb6be",
+    wearAmount: 0.7,
     wearRoughness: -0.18,
-    grimeColor: "#2a170b",
-    grimeAmount: 0.5,
+    grimeColor: "#140e0b",
+    grimeAmount: 0.64,
     grimeFrom: 0,
     grimeTo: 1.4,
   });
@@ -169,7 +169,8 @@ export function createHotSeamMaterial() {
         vec3 dull = vec3(0.35, 0.05, 0.01);
         vec3 orange = vec3(1.6, 0.45, 0.06);
         vec3 white = vec3(3.2, 2.1, 0.9);
-        vec3 c = mix(dull, orange, smoothstep(0.1, 0.6, heat));
+      heat *= 1.0 - 0.32 * smoothstep(0.2, 0.5, abs(vUv.y - 0.5));
+      vec3 c = mix(dull, orange, smoothstep(0.1, 0.6, heat));
         c = mix(c, white, smoothstep(0.7, 1.0, heat));
         gl_FragColor = vec4(c, 1.0);
       }

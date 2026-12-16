@@ -18,7 +18,7 @@ import { masterTick, resetMasterClock } from "../src/engine/masterTick";
 import { registerRenderer, rendererAdvance, setSceneVisible, unregisterRenderer } from "../src/engine/renderer";
 import { runFsmUnitTests } from "../src/components/guide-hero/board/fsm.test";
 import { runLayoutUnitTests } from "../src/components/guide-hero/board/layout.test";
-import { runFaqEngagementUnitTests } from "../src/lib/faq-engagement/contracts.test";
+import { runFaqEngagementUnitTests } from "../src/lib/faq-engagement/contracts.checks";
 import { submitSuggestion } from "../src/app/actions/suggestion";
 
 test.describe("recovered code review regressions", () => {
@@ -307,11 +307,14 @@ test.describe("recovered code review regressions", () => {
       return {
         tier: () => states[0], probes: () => probes,
         motion: (reduced: boolean) => { media.matches = reduced; mediaChange(); },
-        loseContext: () => {
+        loseContext: (applicationCanvas: boolean) => {
           const event = new Event("webglcontextlost", { cancelable: true });
+          Object.defineProperty(event, "target", {
+            value: { closest: (selector: string) => selector === "#gl-root" && applicationCanvas },
+          });
           contextLoss(event);
           expect(capture).toBe(true);
-          expect(event.defaultPrevented).toBe(true);
+          expect(event.defaultPrevented).toBe(applicationCanvas);
         },
       };
     };
@@ -327,7 +330,9 @@ test.describe("recovered code review regressions", () => {
     active.motion(false);
     expect(active.tier()).toBe("A");
     expect(active.probes()).toBe(1);
-    active.loseContext();
+    active.loseContext(false);
+    expect(active.tier()).toBe("A");
+    active.loseContext(true);
     active.motion(false);
     expect(active.tier()).toBe("C");
   });
@@ -383,9 +388,52 @@ test("closing diagnostics cancels its latest animation callback", async ({ page 
   await expect.poll(pending).toBe(0);
 });
 
+test("Events remains navigable when WebGL is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("sangam_boot_shown", "true");
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value(this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+        return type.includes("webgl") ? null : Reflect.apply(getContext, this, [type, ...args]);
+      },
+    });
+  });
+  await page.goto("/events");
+  await expect(page.locator("#events-hero-trigger")).toBeVisible();
+  const details = page.locator('[aria-labelledby="river-heading"] a[href^="/events/"]');
+  await expect(details).toBeVisible();
+  const initial = await details.evaluate(link => (link as HTMLAnchorElement).pathname);
+  await page.getByRole("button", { name: "Next gathering", exact: true }).click();
+  await expect(details).not.toHaveAttribute("href", initial);
+  await page.getByRole("button", { name: "Previous gathering", exact: true }).click();
+  await expect(details).toHaveAttribute("href", initial);
+});
+
+test("touch keeps the Guide rail rendering through rotation without Lenis", async ({ browser, baseURL }) => {
+  test.setTimeout(60_000);
+  const page = await browser.newPage({ baseURL, viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+  try {
+    await page.addInitScript(() => {
+      sessionStorage.setItem("sangam_boot_shown", "true");
+      localStorage.setItem("sangam_tier", "B");
+    });
+    await page.goto("/guide", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#gl-root canvas")).toBeVisible({ timeout: 30_000 });
+    expect(await page.evaluate(() => Boolean(window.__lenis))).toBe(false);
+    const progress = () => page.evaluate(() => window.__guideStationCamera?.progress);
+    await page.evaluate(() => window.scrollTo(0, 500));
+    await expect.poll(progress).toBeGreaterThan(0.1);
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(progress).toBeLessThan(0.05);
+  } finally {
+    await page.close();
+  }
+});
+
 for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
   test(`reviewed routes render at ${viewport.width}px and release hidden heroes`, async ({ page }, testInfo) => {
-    test.setTimeout(120_000);
+    test.setTimeout(240_000);
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       localStorage.setItem("sangam_tier", "A");
@@ -393,9 +441,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
     });
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
-    for (const [route, key] of [["/", "home-hero"], ["/board", "board-corridor"],
-      ["/events", "events-arena"], ["/join", "join-hero"]]) {
-      await page.goto(route);
+    // SceneView allocates a React ID per mount. Check the active canvas and
+    // frame requests together instead of relying on retired scene names.
+    const frameLevel = () => page.evaluate(() =>
+      (window as unknown as { __governor: typeof governor }).__governor.level());
+    for (const route of ["/", "/board", "/events", "/join", "/about", "/guide", "/suggestions", "/games"]) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
       await expect(page.locator("main")).toBeVisible();
       await page.evaluate(async () => { await document.fonts.ready; });
       await expect.poll(() => page.evaluate(() => Boolean(
@@ -406,9 +457,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
         if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
         else window.scrollTo(0, 0);
       });
-      await expect.poll(() => page.evaluate(requestKey =>
-        (window as unknown as { __governor: { getAsks(): Record<string, number> } }).__governor.getAsks()[requestKey] ?? 0,
-      key), { timeout: 10_000, message: `${route}: visible hero should request frames` }).toBeGreaterThan(0);
+      await expect(page.locator("#gl-root canvas")).toBeVisible({ timeout: 30_000 });
+      await expect.poll(frameLevel, { message: `${route}: visible hero should request frames` }).toBeGreaterThan(0);
       await page.screenshot({ path: testInfo.outputPath(`${route.slice(1) || "home"}.png`) });
       const preloadCount = await page.locator('link[rel="preload"][as="font"]').count();
       expect(preloadCount).toBeLessThan(16);
@@ -418,10 +468,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
         if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true, force: true });
         else window.scrollTo(0, target);
       });
-      await expect.poll(() => page.evaluate(requestKey => {
-        const state = (window as unknown as { __governor: { getAsks(): Record<string, number> } }).__governor;
-        return state.getAsks()[requestKey] ?? 0;
-      }, key), { timeout: 15_000, message: `${route}: ${key} should release its render request` }).toBe(0);
+      await expect(page.locator("#gl-root canvas")).toBeHidden({ timeout: 15_000 });
+      await expect.poll(frameLevel, { message: `${route}: hidden hero should release its render request` }).toBe(0);
     }
     expect(errors).toEqual([]);
   });

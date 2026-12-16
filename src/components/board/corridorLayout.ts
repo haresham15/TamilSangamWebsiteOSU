@@ -83,25 +83,19 @@ export function lampPositions(): Vec3[] {
   return out;
 }
 
-/**
- * The two lamps that get real point lights: nearest to the camera, preferring lamps
- * ahead of it (same weighting as the previous per-lamp assignment).
- */
-export function nearestLampPair(camZ: number): [number, number] {
-  let best = [-1, -1];
-  let bestD = [Infinity, Infinity];
+// Both sconces on a unit have the same depth, so they always win together.
+const lampPairs = Array.from({ length: POOL_SIZE }, (_, i) => [2 * i, 2 * i + 1] as const);
+
+export function nearestLampPair(camZ: number) {
+  let best = 0;
+  let bestD = Infinity;
   for (let u = 0; u < POOL_SIZE; u++) {
     const zDiff = segmentZ(u) - camZ;
     const d = zDiff > 1.5 ? Math.abs(zDiff) + 6.0 : Math.abs(zDiff);
-    for (const idx of [u * 2, u * 2 + 1]) {
-      if (d < bestD[0]) {
-        bestD = [d, bestD[0]];
-        best = [idx, best[0]];
-      } else if (d < bestD[1]) {
-        bestD[1] = d;
-        best[1] = idx;
-      }
+    if (d < bestD) {
+      bestD = d;
+      best = u;
     }
   }
-  return [best[0], best[1]];
+  return lampPairs[best];
 }

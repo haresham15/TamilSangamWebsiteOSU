@@ -44,6 +44,12 @@ export function Magnet({
 
   useEffect(() => {
     if (disabled || shouldReduceMotion) return;
+    if (
+      typeof window !== "undefined" &&
+      !window.matchMedia("(pointer: fine) and (hover: hover)").matches
+    ) {
+      return;
+    }
 
     const el = ref.current;
     if (!el) return;

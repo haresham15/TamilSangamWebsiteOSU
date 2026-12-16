@@ -72,7 +72,7 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
     return () => useBoardHeroStore.getState().setDebugMode(false);
   }, [debugActive]);
 
-  // §6: GSAP ScrollTrigger Pinned Timeline (Pins sectionRef with +=1600 scroll distance)
+  // §6: GSAP ScrollTrigger Sticky Runway (260svh runway, CSS sticky pins the 100svh viewport cleanly on iOS)
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) {
       if (reducedMotion) localProgress.current = 1;
@@ -83,11 +83,9 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
       ScrollTrigger.create({
         trigger: sectionRef.current,
         start: "top top",
-        end: "+=1600",
-        pin: true,
+        end: "bottom bottom",
         scrub: true,
         invalidateOnRefresh: true,
-        anticipatePin: 1,
         fastScrollEnd: true,
         onUpdate: (self) => {
           const p = self.progress;
@@ -107,18 +105,10 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
           }
         },
       });
-
-      ScrollTrigger.refresh();
-      if (typeof window !== "undefined" && window.__lenis) {
-        window.__lenis.resize();
-      }
     }, sectionRef);
 
     return () => {
       ctx.revert();
-      if (typeof window !== "undefined" && window.__lenis) {
-        window.__lenis.resize();
-      }
     };
   }, [reducedMotion, debugActive]);
 
@@ -133,13 +123,15 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
     <div
       ref={sectionRef}
       className={`relative w-full ${
-        reducedMotion ? "h-[85dvh]" : "h-[100dvh]"
-      } overflow-hidden bg-transparent flex flex-col justify-between`}
-      style={{ minHeight: "100dvh" }}
+        reducedMotion ? "h-[85svh]" : "h-[260svh]"
+      } overflow-visible bg-transparent`}
+      style={{ minHeight: reducedMotion ? "85svh" : "100svh" }}
     >
       <div
         ref={canvasContainerRef}
-        className="relative w-full h-full flex flex-col justify-between"
+        className={`${
+          reducedMotion ? "relative h-full" : "sticky top-0 h-[100svh]"
+        } w-full overflow-hidden flex flex-col justify-between`}
       >
         {/* ========================================================================= */}
         {/* R3F 3D VIEWPORT WITH PHYSICAL CAMERA & ATMOSPHERE (Clean Cinematic Scene) */}
@@ -179,7 +171,7 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
                 {/* Light hierarchy: lamp pools (fake + two real lights, CorridorTreadmill) are the
                     key; a faint cool fill keeps the shadows from going flat black; one warm spot
                     from above picks out the crown; the crown adds its own rim at the reveal. */}
-                <hemisphereLight args={["#6a6496", "#4a2c18", 0.42]} userData={{ gradeRole: "fill" }} />
+                <hemisphereLight args={["#7677b2", "#4a2c18", 0.8]} userData={{ gradeRole: "fill" }} />
                 <spotLight
                   position={[0.5, 6.2, 25.4]}
                   target-position={[0, 0.55, 23.5]}

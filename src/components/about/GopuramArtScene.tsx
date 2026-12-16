@@ -21,6 +21,7 @@ import { createCinemaCameraDamper } from "@/lib/cinemaCameraDamper";
 import { createHeroKineticsTracker } from "@/lib/heroKinetics";
 import {
   TALA_COUNT,
+  visiblePortalCount,
   OPENING_HALF,
   buildCrown,
   buildKnot,
@@ -198,7 +199,7 @@ function TempleLight({ shadowSize, ready }: { shadowSize: number; ready: boolean
         shadow-normalBias={0.04}
         userData={{ gradeRole: "key" }}
       />
-      <hemisphereLight args={["#c9a0b0", "#5a4030", 0.85]} userData={{ gradeRole: "fill" }} />
+      <hemisphereLight args={["#a4b2ed", "#80573a", 1.48]} userData={{ gradeRole: "fill" }} />
       <directionalLight position={[-30, 30, -60]} color="#f0c0b0" intensity={0.7} userData={{ gradeRole: "rim" }} />
       {shadowSize > 0 && <ShadowRefresh onReady={onReady} />}
     </>
@@ -279,7 +280,11 @@ function Architecture({ shadows, lean, onReady }: { shadows: boolean; lean: bool
       // Weathered lime stucco over sandstone, dirt washed into every moulding.
       // `lean` (Tier B / phones) drops the micro-normal: the bump pass is the costliest part of
       // the detail shader and reads as noise at that pixel density anyway.
-      plaster: createSurfaceMaterial("plaster", { color: "#b59d7f" }, { cavity: true, cavityStrength: 0.8, scale: 2.5, albedoVariation: 0.24, tintAmount: 0.5, bump: lean ? 0 : 0.006, grimeAmount: 0.0 }),
+      plaster: createSurfaceMaterial("plaster", { color: "#b59d7f" }, {
+        cavity: true, cavityStrength: 0.92, wearAmount: 0.54, wearColor: "#d6bd98", wearRoughness: -0.1,
+        scale: 2.5, albedoVariation: 0.28, roughnessVariation: 0.18, tintAmount: 0.42,
+        bump: lean ? 0 : 0.005, grimeAmount: 0.18, grimeTo: 1.4,
+      }),
       stone: createSurfaceMaterial("stone", { color: "#6b6259" }, { grimeAmount: 0.0, scale: 3, bump: lean ? 0 : 0.006 }),
       // Separate material for the instanced slabs: sharing one material between a Mesh and an
       // InstancedMesh makes three re-resolve its program every frame.
@@ -291,10 +296,15 @@ function Architecture({ shadows, lean, onReady }: { shadows: boolean; lean: bool
   useDisposeOnUnmount(geometries, materials);
 
   const transforms = useMemo(
-    () => ({ modules: portalTransforms(), tower: towerTransforms().tiers, crowns: crownTransforms(), kalasams: kalasamTransforms(), slabs: pavingTransforms() }),
+    () => ({ modules: portalTransforms().reverse(), tower: towerTransforms().tiers, crowns: crownTransforms(), kalasams: kalasamTransforms(), slabs: pavingTransforms() }),
     []
   );
   useInstances(moduleRef, transforms.modules, talaModule);
+  // Far to near, so passed gateways drop off the end without uploading new matrices.
+  useFrame(({ camera }, delta) => {
+    const dt = Math.min(delta, 0.05);
+    if (dt > 0 && moduleRef.current) moduleRef.current.count = visiblePortalCount(camera.position.z);
+  });
   useInstances(towerRef, transforms.tower, talaModule);
   useInstances(slabRef, transforms.slabs);
   useInstances(crownRef, transforms.crowns);
@@ -346,9 +356,9 @@ function Medallions({ scrollProgressRef, tier, shadows }: { scrollProgressRef: R
   const materials = useMemo(
     () => ({
       // Cast bronze: green-brown patina in the recesses, rubbed bright on the beads and flames.
-      frame: createSurfaceMaterial("bronze", { color: "#6a4a28" }, { cavity: true, wearAmount: 0.85, tintAmount: 0.4, bump: 0 }),
+      frame: createSurfaceMaterial("bronze", { color: "#a3723a", roughness: 0.32 }, { cavity: true, cavityStrength: 0.92, wearAmount: 0.88, wearRoughness: -0.16, tintAmount: 0.3, roughnessVariation: 0.17, bump: 0 }),
       // The knot is handled more: smoother, warmer, less patina.
-      knot: createSurfaceMaterial("bronze", { color: "#a06a34", roughness: 0.26 }, { tintAmount: 0.18, bump: 0, roughnessVariation: 0.16 }),
+      knot: createSurfaceMaterial("bronze", { color: "#c68a42", roughness: 0.26 }, { tintAmount: 0.18, bump: 0, roughnessVariation: 0.16 }),
     }),
     []
   );

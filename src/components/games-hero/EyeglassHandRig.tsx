@@ -194,18 +194,18 @@ function upgradeHand(hand: THREE.Group): HandMaterialSwap[] {
       roughness: Math.max(0.55, source.roughness),
       metalness: 0,
       side: source.side,
-      sheen: 0.5,
-      sheenRoughness: 0.55,
+      sheen: 0.38,
+      sheenRoughness: 0.62,
       sheenColor: new THREE.Color("#c4644a"),
       specularIntensity: 0.6,
       envMapIntensity: 0.8,
     }), {
       scale: 260,
-      albedoVariation: 0.03,
-      roughnessVariation: 0.08,
+      albedoVariation: 0.045,
+      roughnessVariation: 0.115,
       bump: 0,
       cavity: true,
-      cavityStrength: 0.55,
+      cavityStrength: 0.64,
       cavityColor: "#2b130b",
       space: "local",
     }));
@@ -257,10 +257,10 @@ export function EyeglassHandRig({ progressRef, hand, cinematic = false }: { prog
         color: "#0b0b0d",
         roughness: 0.2,
         metalness: 0,
-        clearcoat: 0.45,
-        clearcoatRoughness: 0.04,
+        clearcoat: 0.52,
+        clearcoatRoughness: 0.085,
         envMapIntensity: 0.5,
-      }), { scale: 90, albedoVariation: 0.2, roughnessVariation: 0.12, bump: 0, space: "local" });
+      }), { scale: 90, albedoVariation: 0.13, roughnessVariation: 0.085, bump: 0, space: "local" });
       const chrome = withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#c9ced2", metalness: 1, roughness: 0.22, envMapIntensity: 1 }),
         { scale: 400, albedoVariation: 0.05, roughnessVariation: 0.08, bump: 0, space: "local" });
       return { frame: createCinematicFrame(), lens: flatLens, acetate, chrome, hardware, mask };

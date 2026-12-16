@@ -28,12 +28,16 @@ const VERT = /* glsl */ `
     float k = 0.9;
     float decay = (1.0 - exp(-k * t)) / k;
     vec3 p = aOrigin + aVel * decay + 0.5 * G * t * t;
-    vec3 vel = aVel * exp(-k * t) + G * t;
+    if (p.y < 0.02) {
+      gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+      return;
+    }
+    vec3 vel = aVel * (1.0 - k * decay) + G * t;
     // Streak in world space: from the spark back along its velocity, widened sideways
     // (perpendicular to both the streak and the view ray). Locals only: reading back a
     // written varying in the vertex stage broke the streak on ANGLE/D3D.
     float along = position.y + 0.5;
-    vec3 tailP = p - vel * uShutter;
+    vec3 tailP = p - vel * min(t, uShutter);
     vec3 axis = tailP - p;
     vec3 toCam = cameraPosition - p;
     vec3 side = cross(axis, toCam);
@@ -44,7 +48,7 @@ const VERT = /* glsl */ `
     vAcross = position.x * 2.0;
     vAge = age;
     // Hidden at respawn and once the spark reaches the floor.
-    vBright = aSeed.w * smoothstep(0.0, 0.04, age) * (1.0 - smoothstep(0.75, 1.0, age)) * step(0.02, p.y);
+    vBright = aSeed.w * smoothstep(0.0, 0.04, age) * (1.0 - smoothstep(0.75, 1.0, age));
     vec4 mv = viewMatrix * vec4(wp, 1.0);
     gl_Position = projectionMatrix * mv;
   }
@@ -63,8 +67,9 @@ const FRAG = /* glsl */ `
     vec3 white = vec3(3.0, 2.4, 1.5);
     vec3 orange = vec3(2.0, 0.7, 0.12);
     vec3 red = vec3(0.7, 0.12, 0.02);
-    vec3 c = mix(white, orange, smoothstep(0.05, 0.35, vAge));
-    c = mix(c, red, smoothstep(0.45, 0.95, vAge));
+    float cooling = vAge + vAlong * 0.16;
+    vec3 c = mix(white, orange, smoothstep(0.05, 0.35, cooling));
+    c = mix(c, red, smoothstep(0.45, 0.95, cooling));
     // Additive with alpha 1: the colour itself carries the energy (no a² falloff).
     gl_FragColor = vec4(c * a, 1.0);
   }

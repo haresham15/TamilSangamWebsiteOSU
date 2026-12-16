@@ -15,12 +15,12 @@ import { buildGatePier, buildPierPlaque, PIER_X } from "./masonry";
 
 /** Painted wrought iron: near-black semi-gloss paint, rust blooming low and in patches. */
 export function createIronMaterial(space: "world" | "local") {
-  return withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#1a1817", roughness: 0.46, metalness: 0.3 }), {
+  return withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#1a1817", roughness: 0.4, metalness: 0.38 }), {
     scale: 9,
     albedoVariation: 0.3,
     tint: "#7a3f1e",
     tintAmount: 0.32,
-    roughnessVariation: 0.16,
+    roughnessVariation: 0.22,
     bump: 0.0012,
     grimeColor: "#5a321a",
     grimeAmount: 0.6,
@@ -65,13 +65,14 @@ export function ArtGate({ gateProgressRef, quality = 0 }: { gateProgressRef: Rea
         {
           cavity: true,
           scale: 3.6,
-          albedoVariation: 0.16,
+          albedoVariation: 0.22,
+          roughnessVariation: 0.17,
           tint: "#f0dfb8",
           tintAmount: 0.3,
           wearColor: "#e9dec6",
-          wearAmount: 0.45,
+          wearAmount: 0.58,
           cavityColor: "#2a2318",
-          cavityStrength: 0.7,
+          cavityStrength: 0.82,
           // Rising damp: a green-grey stain fading up the plinth.
           grimeColor: "#3f4630",
           grimeAmount: 0.55,

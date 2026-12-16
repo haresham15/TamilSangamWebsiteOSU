@@ -177,7 +177,7 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
       key.shadow.camera.updateProjectionMatrix();
       foregroundScene.add(key, key.target, fire, fire.target);
     }
-    targets.compositeMaterial.uniforms.uSkyReflection.value.set("#c9d3de");
+    targets.compositeMaterial.uniforms.uSkyReflection.value.set("#99c8f2");
     const foregroundCamera = new THREE.PerspectiveCamera(34, 2.39, 0.01, 2);
     // The beach runs ~370 m out and its sky dome sits at the far plane.
     const backgroundCamera = new THREE.PerspectiveCamera(34, 2.39, 0.3, 600);

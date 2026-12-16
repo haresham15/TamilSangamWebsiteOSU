@@ -27,15 +27,18 @@ const WET_COLOR = /* glsl */ `
     // Puddles pool in low spots: low-frequency field, sharpened, more near the coping.
     float field = artFbm(vec3(q.x * 0.42, 3.1, q.y * 0.6));
     float nearEdge = 1.0 - smoothstep(0.9, 3.5, abs(q.y - 0.95));
-    stPuddle = smoothstep(0.5 - 0.06 * nearEdge, 0.58, field + 0.05 * nearEdge);
+    // A thin wet band surrounds each low spot, including the edges of the slab.
+    float film = 1.0 - smoothstep(0.0, 0.035, jEdge);
+    float wet = field + 0.05 * nearEdge + 0.06 * film;
+    stPuddle = smoothstep(0.48 - 0.06 * nearEdge, 0.59, wet);
     stPuddle *= 1.0 - stJoint;
-    diffuseColor.rgb *= mix(1.0, 0.45, stPuddle);
+    diffuseColor.rgb *= mix(1.0, 0.48, stPuddle) * (1.0 - 0.16 * film);
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.45, stJoint);
   }
 `;
 
 const WET_ROUGHNESS = /* glsl */ `
-  roughnessFactor = mix(roughnessFactor, uWet.y, stPuddle);
+    roughnessFactor = mix(roughnessFactor, uWet.y, stPuddle * stPuddle);
   roughnessFactor = mix(roughnessFactor, 0.85, stJoint * 0.7);
 `;
 

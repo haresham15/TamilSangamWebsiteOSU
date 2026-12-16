@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useTier } from "@/components/providers/TierProvider";
 
 export interface KorvaiDividerProps {
   className?: string;
@@ -18,7 +19,7 @@ export function KorvaiDivider({
   className = "",
   tone = "gold",
 }: KorvaiDividerProps) {
-  const reduced = useReducedMotion();
+  const reduced = useTier() === "C";
 
   const zariColor = tone === "bronze" ? "#9A6B3E" : "#C79347";
 
@@ -92,7 +93,7 @@ export function LotusDivider({
   className = "",
   tone = "sandstone",
 }: LotusDividerProps) {
-  const reduced = useReducedMotion();
+  const reduced = useTier() === "C";
 
   const strokeColor =
     tone === "dark"

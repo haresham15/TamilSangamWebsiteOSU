@@ -22,16 +22,8 @@ export const useTier = () => useContext(TierContext).tier;
 export const useTierContext = () => useContext(TierContext);
 
 export function TierProvider({ children }: { children: React.ReactNode }) {
-  const [tier, setTierState] = useState<Tier>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const saved = localStorage.getItem("sangam_tier");
-        if (saved === "A" || saved === "B") return saved;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "C";
-      } catch {}
-    }
-    return "A";
-  });
+  // Match the server during hydration. Select the device tier before the canvas mounts.
+  const [tier, setTierState] = useState<Tier>("A");
   const [isInAppBrowser, setIsInAppBrowser] = useState(false);
 
   useEffect(() => {
@@ -50,7 +42,8 @@ export function TierProvider({ children }: { children: React.ReactNode }) {
       const connection = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
       const saveData = connection?.saveData;
 
-      if (motionQuery.matches || saveData || contextLost) {
+      const saved = localStorage.getItem("sangam_tier");
+      if (motionQuery.matches || saveData || contextLost || saved === "C") {
         setTierState("C");
         return;
       }
@@ -71,13 +64,15 @@ export function TierProvider({ children }: { children: React.ReactNode }) {
       }
 
       // Check manual override
-      const saved = localStorage.getItem("sangam_tier");
       if (saved === "A" || saved === "B") {
         setTierState(saved);
         return;
       }
 
-      setTierState(inApp ? "B" : "A");
+      const isTouchMobile =
+        window.matchMedia("(pointer: coarse)").matches &&
+        !window.matchMedia("(pointer: fine)").matches;
+      setTierState(inApp || isTouchMobile ? "B" : "A");
     };
 
     selectTier();

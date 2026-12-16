@@ -102,11 +102,12 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
   return (
     <aside
       aria-label="Quick tools dock"
-      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 select-none transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-40 select-none transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         shouldHideDock ? "translate-y-24 opacity-0 pointer-events-none" : "translate-y-0 opacity-100 pointer-events-auto"
       }`}
     >
       <LiquidGlass
+        enabled={!shouldHideDock}
         variant="obsidian"
         intensity="subtle"
         frost="dusted"

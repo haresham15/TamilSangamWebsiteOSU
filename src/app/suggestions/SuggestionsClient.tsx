@@ -31,6 +31,7 @@ import { Magnet } from "@/components/ui/react-bits";
 import { PILLARS_DATA, PillarSlug } from "@/data/pillars";
 import { OsuTamilPlaylistGateway } from "@/components/gateways/OsuTamilPlaylistGateway";
 import { HeroKolamLoader } from "@/components/ui/HeroKolamLoader";
+import { smoothScrollToTarget } from "@/lib/scrollTo";
 
 function SuggestionsSearchParamsSync({
   onCategory,
@@ -183,8 +184,9 @@ export function SuggestionsClient() {
   }, [state.success, state.pin]);
 
   const scrollToForm = () => {
-    if (formSectionRef.current) {
-      formSectionRef.current.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    const target = document.getElementById("terminal-message") ?? formSectionRef.current;
+    if (target) {
+      smoothScrollToTarget(target, { offset: -96 });
     }
   };
 

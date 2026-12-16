@@ -18,13 +18,11 @@ import { SITE_CONFIG } from "@/data/siteConfig";
 import { GroupMePulseGateways } from "@/components/gateways/GroupMePulseGateways";
 import { TechFiresideGateway } from "@/components/gateways/TechFiresideGateway";
 import { HeroKolamLoader } from "@/components/ui/HeroKolamLoader";
+import { smoothScrollToTarget } from "@/lib/scrollTo";
 
 /** Scrolls an element into view, jumping instantly when the visitor prefers reduced motion. */
 function scrollToId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  smoothScrollToTarget(`#${id}`);
 }
 
 const FIELD_INPUT =
@@ -104,7 +102,7 @@ const JoinHeroCanvas = dynamic(
   () => import("@/components/join/JoinHeroCanvas").then((m) => m.JoinHeroCanvas),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/join" minHeight="100dvh" />,
+    loading: () => <HeroKolamLoader route="/join" minHeight="100svh" />,
   }
 );
 

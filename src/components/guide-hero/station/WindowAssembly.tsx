@@ -121,10 +121,10 @@ export function WindowAssembly({ progress = 0, getProgress }: WindowAssemblyProp
         void main() {
           vec2 p = (vUv - 0.5) * 2.0; // [-1, 1]
           float r = length(p * vec2(0.85, 1.15));
-          float mask = smoothstep(0.95, 0.0, r);
+          float mask = 1.0 - smoothstep(0.0, 0.95, r);
           float core = exp(-r * r * 4.5) * mask;
           float warmHaze = exp(-r * r * 1.8) * mask * 0.35;
-          float anamorphic = exp(-abs(p.y) * 18.0) * smoothstep(0.98, 0.0, abs(p.x)) * 0.22;
+          float anamorphic = exp(-abs(p.y) * 18.0) * (1.0 - smoothstep(0.0, 0.98, abs(p.x))) * 0.22;
 
           vec3 col = mix(vec3(1.0, 0.52, 0.16), vec3(1.0, 0.82, 0.48), core) * (core * 0.55 + warmHaze)
                    + vec3(0.45, 0.82, 0.88) * anamorphic;
@@ -161,7 +161,7 @@ export function WindowAssembly({ progress = 0, getProgress }: WindowAssemblyProp
 
         void main() {
           vec2 p = (vUv - 0.5) * 2.0;
-          float bounds = smoothstep(1.0, 0.78, abs(p.x)) * smoothstep(1.0, 0.72, abs(p.y));
+          float bounds = (1.0 - smoothstep(0.78, 1.0, abs(p.x))) * (1.0 - smoothstep(0.72, 1.0, abs(p.y)));
 
           // Concentric raindrop ripples on the puddle
           vec2 drop1 = vec2(0.12, -0.15);
@@ -219,7 +219,7 @@ export function WindowAssembly({ progress = 0, getProgress }: WindowAssemblyProp
 
     if (halationMatRef.current) {
       halationMatRef.current.uniforms.uTime.value = time;
-      halationMatRef.current.uniforms.uIntensity.value = intensity;
+      halationMatRef.current.uniforms.uIntensity.value = warm ? intensity * 0.12 : intensity;
     }
 
     if (puddleMatRef.current) {
@@ -322,7 +322,7 @@ export function WindowAssembly({ progress = 0, getProgress }: WindowAssemblyProp
         <meshBasicMaterial
           color={guideStationPalette.practicalCool}
           transparent
-          opacity={0.08}
+          opacity={warm ? 0.012 : 0.08}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />

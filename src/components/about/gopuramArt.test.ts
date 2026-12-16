@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   TALA_COUNT,
+  visiblePortalCount,
   buildKnot,
   buildRingFrame,
   buildTalaModule,
@@ -19,6 +20,14 @@ import {
 const MB = 1024 * 1024;
 
 describe("gopuram art geometry", () => {
+  it("retains one full portal spacing behind the camera for shadows and reverse travel", () => {
+    expect(visiblePortalCount(14)).toBe(5);
+    expect(visiblePortalCount(-19)).toBe(5);
+    expect(visiblePortalCount(-21)).toBe(4);
+    expect(visiblePortalCount(-66)).toBe(2);
+    expect(visiblePortalCount(-19)).toBe(5);
+  });
+
   it("keeps the shared Brahma Mudi ring geometry under the PRD 4 MB budget", () => {
     const frame = buildRingFrame();
     const knotA = buildKnot(720, 32);

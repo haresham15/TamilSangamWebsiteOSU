@@ -158,7 +158,7 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
         </mesh>
         <mesh position={[0, 14, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <planeGeometry args={[30, 30]} />
-          <meshBasicMaterial color={[0.05, 0.065, 0.09]} toneMapped={false} side={THREE.DoubleSide} />
+          <meshBasicMaterial color={[0.09, 0.16, 0.26]} toneMapped={false} side={THREE.DoubleSide} />
         </mesh>
         <mesh position={[0, 1.5, 12]}>
           <planeGeometry args={[20, 3]} />
@@ -172,7 +172,7 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       </BakedEnvironment>
 
       {/* Light hierarchy */}
-      <hemisphereLight args={["#2f3c55", "#140a05", 0.16]} userData={{ gradeRole: "fill" }} />
+      <hemisphereLight args={["#88abc7", "#30160c", 1.2]} userData={{ gradeRole: "fill" }} />
       <Backlight shadowMapSize={shadowMapSize} />
       <spotLight
         position={[0, TRUSS_Y - 0.6, TRUSS_Z + 0.3]}
@@ -212,10 +212,10 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       {/* Air: haze holding the backlight, smoke under the roof, a low layer over the crowd. */}
       {/* Kit layers output colour·a with alpha a (≈ intensity² on screen), so values look high. */}
       <HazeLayer position={[BACKLIGHT[0], BACKLIGHT[1], BACKLIGHT[2] + 0.9]} size={[12, 8]} color="#ff9a44" intensity={0.34} />
-      <HazeLayer position={[0, 8.6, -6.5]} size={[28, 9]} color="#b8662c" intensity={0.3} />
+        <HazeLayer position={[0, 8.6, -6.5]} size={[28, 9]} color="#607da2" intensity={0.38} />
       {/* Lit air over the stage and crowd: fills the mid frame the beams cut through. */}
       <HazeLayer position={[0, 4.8, -1.2]} size={[24, 8]} color="#a85c28" intensity={0.26} />
-      <HazeLayer position={[0, 2.6, 3.0]} size={[22, 4.5]} color="#a05a26" intensity={0.16} />
+      <HazeLayer position={[0, 2.6, 3.0]} size={[22, 4.5]} color="#a05a26" intensity={0.12} />
       <DustMotes position={[0, 3.2, -1]} size={[8, 5.5, 7]} count={quality === 0 ? 380 : 180} color="#ffcf96" intensity={0.55} pointSize={22} drift={[0.015, 0.03, 0]} />
       {TRUSS_LAMPS.filter((_, i) => quality === 0 || i === 1 || i === 2).map(([x, y, z], i) => (
         <LightShaft key={i} from={[x, y - 0.05, z]} to={[x * 0.3, DECK_Y, -0.3]} width={0.42} spread={3.6} color="#ffc27a" intensity={0.3} />

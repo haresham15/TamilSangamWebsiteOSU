@@ -1,5 +1,12 @@
 # Project Aintinai (ஐந்திணை) — Master Architecture & Implementation Plan
 
+## Project Thirai
+
+1. Profile the current production build, including uncommitted work. Use each hero's own scroll runway and the existing frame probe.
+2. Refine the eight live scenes in order, preserving camera tracks, Tamil copy, Lite mode and individual cinematic switches. Gallery continues to redirect to Events.
+3. Compare matched frames and five scroll runs per live profile, then check calibration, navigation, fallback behavior and the production build. See [Thirai evidence](docs/heroes/thirai.md).
+4. Reproduce the reported local console diagnostics through Home → Events, check reduced motion and keyboard filtering, and compare opening frames with the original captures.
+
 This document tracks the phased milestones, architectural specifications, and implementation roadmap for the OSU Tamil Sangam digital platform (`tamil-sangam-website-osu`).
 
 ---

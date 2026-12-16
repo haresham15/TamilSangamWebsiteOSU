@@ -163,7 +163,8 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     lutOpacity: 0.20,
-    bloom: { luminanceThreshold: 0.74, intensity: 0.62, mipmapBlur: true },
+    // The compartment already has a local halo. Keep the light off the seated silhouette.
+    bloom: { luminanceThreshold: 0.84, intensity: 0.18, mipmapBlur: true },
     vignette: { offset: 0.42, darkness: 0.26 },
     grain: { opacity: 0.038 },
     tierBFallback: {

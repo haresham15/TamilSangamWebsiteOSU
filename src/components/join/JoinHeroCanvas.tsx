@@ -30,6 +30,7 @@ import { MorningAir } from "./art/MorningAir";
 import { ForegroundLeaves } from "./art/ForegroundLeaves";
 import { LightRig } from "@/gl/art/LightRig";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
+import { smoothScrollToTarget } from "@/lib/scrollTo";
 
 import { JoinMaterialsManager, type IronVariant } from "./JoinMaterialsManager";
 import { MorningCampusVignette } from "./vignette/MorningCampusVignette";
@@ -210,7 +211,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
 
   // Frame requests and offscreen culling are owned by SceneView (governor + IntersectionObserver).
 
-  // GSAP ScrollTrigger Pinned Timeline: Scrolls smoothly into and through the gates
+  // GSAP ScrollTrigger Sticky Runway: Scrolls smoothly into and through the gates without fixed-pin jitter
   useEffect(() => {
     if (reducedMotion || !pinWrapperRef.current) {
       if (reducedMotion) {
@@ -224,12 +225,9 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
       ScrollTrigger.create({
         trigger: pinWrapperRef.current,
         start: "top top",
-        end: "+=130%",
-        pin: true,
-        pinSpacing: true,
-        scrub: true, // Direct 1:1 read of Lenis
+        end: "bottom bottom",
+        scrub: true, // Direct 1:1 read of scroll
         invalidateOnRefresh: true,
-        anticipatePin: 1,
         fastScrollEnd: true,
         onUpdate: (self) => {
           const p = self.progress;
@@ -272,11 +270,6 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
           }
         },
       });
-
-      ScrollTrigger.refresh();
-      if (typeof window !== "undefined" && window.__lenis) {
-        window.__lenis.resize();
-      }
     }, pinWrapperRef);
 
     return () => {
@@ -288,7 +281,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
     e.preventDefault();
     const target = document.getElementById("membership-form");
     if (target) {
-      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      smoothScrollToTarget(target, { immediate: reducedMotion });
       target.focus({ preventScroll: true });
     }
   };
@@ -297,10 +290,11 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
     <div
       ref={pinWrapperRef}
       className={`relative w-full ${
-        reducedMotion ? "h-[85dvh]" : "h-[100dvh]"
-      } overflow-hidden bg-transparent`}
-      style={{ minHeight: "100dvh" }}
+        reducedMotion ? "h-[85svh]" : "h-[230svh]"
+      } overflow-visible bg-transparent`}
+      style={{ minHeight: reducedMotion ? "85svh" : "100svh" }}
     >
+      <div className={`${reducedMotion ? "relative h-full" : "sticky top-0 h-[100svh]"} w-full overflow-hidden`}>
       {/* ================================================================= */}
       {/* 1. PERSISTENT SKIP LINK & RUNNING HEADER CONSOLE (p=0 to p=1)      */}
       {/* ================================================================= */}
@@ -359,16 +353,16 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
             // below it, warm grazing rim from the sun side.
             <LightRig
               keyColor="#ffc877"
-              keyIntensity={4.5}
+              keyIntensity={5.4}
               keyPosition={ART_KEY_POS}
               keyTarget={ART_KEY_TARGET}
               shadowMapSize={tier === "A" ? 2048 : 1024}
               shadowExtent={9}
-              skyColor="#b9acd9"
+              skyColor="#a1c2ed"
               groundColor="#8a6a48"
-              fillIntensity={0.45}
+              fillIntensity={0.78}
               rimColor="#ffb86e"
-              rimIntensity={0.7}
+              rimIntensity={1.15}
               rimPosition={[12, 3, -1]}
             />
           ) : (
@@ -433,6 +427,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
           ref={vignetteRef}
           className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(20,10,5,0.45)_100%)] transition-opacity will-change-[opacity]"
         />
+      </div>
       </div>
     </div>
   );

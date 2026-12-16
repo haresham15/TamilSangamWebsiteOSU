@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { getGamesCaptionWeights, getGamesExitOpacity, mapGamesScrollProgress } from "../games-hero/gamesScroll";
 
 describe("Games slow-motion scroll pacing", () => {
-  it.each([[0, 0], [0.12, 0.22], [0.38, 0.52], [0.54, 0.64], [0.86, 0.85], [1, 1]])(
-    "maps scroll %s to the existing shot progress %s", (scroll, scene) => {
+  it.each([[0, 0], [0.2, 0.25], [0.5, 0.55], [0.8, 0.85], [1, 1]])(
+    "maps scroll %s to the calibrated shot progress %s", (scroll, scene) => {
       expect(mapGamesScrollProgress(scroll)).toBeCloseTo(scene, 8);
     },
   );
@@ -25,7 +25,7 @@ describe("Games slow-motion scroll pacing", () => {
 
   it("joins phases at matching, positive speed instead of stopping or snapping", () => {
     const epsilon = 0.00001;
-    for (const boundary of [0.12, 0.38, 0.54, 0.86]) {
+    for (const boundary of [0.2, 0.5, 0.8]) {
       const center = mapGamesScrollProgress(boundary);
       const before = (center - mapGamesScrollProgress(boundary - epsilon)) / epsilon;
       const after = (mapGamesScrollProgress(boundary + epsilon) - center) / epsilon;
@@ -35,9 +35,9 @@ describe("Games slow-motion scroll pacing", () => {
     }
   });
 
-  it("gives the blast a slower scroll rate than the establishing shot", () => {
+  it("settles into the exit slower than the establishing shot", () => {
     const rate = (scroll: number) => (mapGamesScrollProgress(scroll + 0.001) - mapGamesScrollProgress(scroll - 0.001)) / 0.002;
-    expect(rate(0.7)).toBeLessThan(rate(0.06) / 2);
+    expect(rate(0.9)).toBeLessThan(rate(0.06));
   });
 });
 
