@@ -16,9 +16,7 @@ import {
   Sparkles,
   Flame,
 } from "lucide-react";
-import { SolluWordle } from "./SolluWordle";
-import { ThodarpuConnections } from "./ThodarpuConnections";
-import { AazhamGame } from "./aazham/AazhamGame";
+import dynamic from "next/dynamic";
 import { SolluThumbnail } from "./SolluThumbnail";
 import { ThodarpuThumbnail } from "./ThodarpuThumbnail";
 import { AazhamThumbnail } from "./AazhamThumbnail";
@@ -28,6 +26,31 @@ import { ArcadeGameCard } from "./ArcadeGameCard";
 import { FlagshipGameCard } from "./FlagshipGameCard";
 import { ARCADE_GAMES_CATALOG } from "@/lib/games/storage";
 import { useModalScrollLock } from "@/hooks/useModalScrollLock";
+
+/** Arena-sized placeholder while a flagship game's chunk loads (no layout jump on swap). */
+function GameArenaSkeleton() {
+  return (
+    <div role="status" aria-label="Loading game" className="w-full max-w-md mx-auto flex flex-col items-center gap-3 animate-pulse motion-reduce:animate-none">
+      <div className="h-6 w-40 rounded bg-[#25173B]" />
+      <div className="w-full aspect-square max-w-[20rem] rounded-xl bg-[#1E142E] border border-[rgba(125,96,166,0.3)]" />
+      <div className="h-24 w-full rounded-xl bg-[#1E142E]" />
+    </div>
+  );
+}
+
+// Flagship games render only after a player opens one, so they stay out of the hub bundle.
+const SolluWordle = dynamic(() => import("./SolluWordle").then((m) => m.SolluWordle), {
+  ssr: false,
+  loading: () => <GameArenaSkeleton />,
+});
+const ThodarpuConnections = dynamic(() => import("./ThodarpuConnections").then((m) => m.ThodarpuConnections), {
+  ssr: false,
+  loading: () => <GameArenaSkeleton />,
+});
+const AazhamGame = dynamic(() => import("./aazham/AazhamGame").then((m) => m.AazhamGame), {
+  ssr: false,
+  loading: () => <GameArenaSkeleton />,
+});
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 import {
   SOLLU_BIWEEKLY_EDITIONS,
@@ -542,10 +565,16 @@ export function GamesHub() {
             <div className="flex items-center justify-between pb-6 mb-8 border-b border-[rgba(125,96,166,0.25)] select-none">
               <button
                 onClick={() => selectGame(null)}
-                className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#F4F0FA]/75 hover:text-[#A6F0CF] transition-colors py-2 px-3.5 rounded-lg hover:bg-[#25173B] border border-transparent hover:border-[rgba(125,96,166,0.25)]"
+                className="inline-flex min-h-11 items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#F4F0FA]/75 hover:text-[#A6F0CF] active:scale-95 transition py-2 px-3.5 -ml-3.5 rounded-lg hover:bg-[#25173B] border border-transparent hover:border-[rgba(125,96,166,0.25)]"
               >
-                <ArrowLeft className="size-4" />
-                <span>All Games · அனைத்து புதிர்கள்</span>
+                <ArrowLeft className="size-4 shrink-0" />
+                <span>
+                  All Games
+                  <span className="hidden sm:inline">
+                    {" · "}
+                    <span lang="ta" className="normal-case tracking-normal font-tamil">அனைத்து புதிர்கள்</span>
+                  </span>
+                </span>
               </button>
 
               <div className="flex items-center gap-4 text-xs font-mono">
@@ -568,9 +597,12 @@ export function GamesHub() {
                         : "sollu"
                     )
                   }
-                  className="hidden sm:inline-flex items-center gap-1 text-[#F4F0FA]/65 hover:text-[#A6F0CF] font-semibold transition-colors"
+                  aria-label={`Next game: ${
+                    activeGame === "sollu" ? "Thodarpu" : activeGame === "thodarpu" ? "Aazham" : "Sollu"
+                  }`}
+                  className="tap-target inline-flex items-center justify-center gap-1 min-w-11 min-h-11 sm:min-w-0 sm:min-h-0 -my-2 sm:my-0 rounded-lg text-[#F4F0FA]/65 hover:text-[#A6F0CF] active:scale-95 font-semibold transition"
                 >
-                  <span>
+                  <span className="hidden sm:inline">
                     Next:{" "}
                     {activeGame === "sollu"
                       ? "02 Thodarpu"
