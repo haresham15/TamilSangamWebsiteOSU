@@ -11,6 +11,20 @@ import { waitForSceneReady } from "@/engine/bootStore";
 // Global in-memory boot tracker to prevent re-curtaining on soft client route hops
 let hasClientBootCompleted = false;
 
+// Heroes that paint their poster over the stage until their scene has compiled. For these the
+// curtain does not need to hide shader compilation, so phones get a short wait instead of a
+// multi-second scroll lock. Other heroes keep the full wait so their stage is never shown empty.
+const SCENES_WITH_COMPILE_COVER = new Set(["home-kolam", "guide-station"]);
+const DESKTOP_SCENE_WAIT_MS = 3500;
+const DESKTOP_CEILING_MS = 4500;
+const TOUCH_SCENE_WAIT_MS = 1200;
+const TOUCH_CEILING_MS = 2500;
+
+function isCoarsePointerOnly(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(pointer: fine)").matches;
+}
+
 async function waitForAboveFoldImages(): Promise<void> {
   if (typeof document === "undefined") return;
   const imgs = Array.from(
@@ -112,14 +126,20 @@ export function CinematicBootCurtain() {
     // 3. Above-the-fold hero images decoded
     const heroImagesReady = waitForAboveFoldImages();
 
-    // 4. Scene readiness wait: waits up to 3.5s for above-the-fold 3D shaders/models + 2 frames
-    const sceneReady = sceneId ? waitForSceneReady(sceneId, 3500) : Promise.resolve(true);
+    // 4. Scene readiness wait for above-the-fold 3D shaders/models + 2 frames
+    // (3.5s; 1.2s on touch devices when the hero covers its own compile with a poster)
+    const shortWait = Boolean(sceneId && SCENES_WITH_COMPILE_COVER.has(sceneId) && isCoarsePointerOnly());
+    const sceneReady = sceneId
+      ? waitForSceneReady(sceneId, shortWait ? TOUCH_SCENE_WAIT_MS : DESKTOP_SCENE_WAIT_MS)
+      : Promise.resolve(true);
 
     // 5. Combined readiness barrier
     const pageReady = Promise.all([minDwell, fontsReady, heroImagesReady, sceneReady]);
 
-    // 6. Hard safety timeout (4500ms ceiling) so slow networks never trap a visitor
-    const safetyTimeout = new Promise((resolve) => setTimeout(resolve, 4500));
+    // 6. Hard safety timeout so slow networks never trap a visitor
+    const safetyTimeout = new Promise((resolve) =>
+      setTimeout(resolve, shortWait ? TOUCH_CEILING_MS : DESKTOP_CEILING_MS)
+    );
 
     Promise.race([pageReady, safetyTimeout]).then(() => {
       if (!isMounted || hasUnveiledRef.current) return;

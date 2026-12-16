@@ -7,13 +7,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useAudio } from "@/context/AudioContext";
 import dynamic from "next/dynamic";
-import { HeroKolamLoader } from "@/components/ui/HeroKolamLoader";
+import { HomeHeroPoster } from "@/components/hero/HomeHeroPoster";
 
 const DigitalKolamHero = dynamic(
   () => import("@/components/hero/DigitalKolamHero").then((mod) => mod.DigitalKolamHero),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/" minHeight="100svh" />,
+    // The hero's own still while the three.js chunk downloads (a second kolam loader after the
+    // boot curtain read as "the hero never starts" on slow phones). Does not mark the scene ready.
+    loading: () => <HomeHeroPoster signalReady={false} />,
   }
 );
 import { SilkHoverPillars } from "@/components/home/SilkHoverPillars";

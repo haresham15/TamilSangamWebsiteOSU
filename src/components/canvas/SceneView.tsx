@@ -11,6 +11,7 @@ import { HERO_GRADE_PROFILES, type HeroGradeProfileName } from "@/gl/grade/grade
 import { GradePass, type GradeMode } from "@/gl/grade/GradePass";
 import { supportsHdrTargets } from "@/gl/grade/gradeTargets";
 import { useGradeLut } from "@/gl/grade/useGradeLut";
+import { SceneErrorBoundary } from "@/components/gl/SceneErrorBoundary";
 
 export interface SceneGrade {
   hero: HeroCinematicKey;
@@ -20,6 +21,8 @@ export interface SceneGrade {
 type SceneViewProps = ComponentProps<typeof View> & {
   /** Cinematic grade (LUT, bloom, vignette, grain). Off with ?grade=0 or ?cinematic_<hero>=0. */
   grade?: SceneGrade;
+  /** Called once if the scene throws; the hero should swap to its static poster. */
+  onSceneError?: () => void;
 };
 
 function gradeDisabledByUrl(): boolean {
@@ -37,7 +40,7 @@ const hdrSnapshot = () => {
 };
 const hdrServer = () => false;
 
-export function SceneView({ children, index = 2, visible = true, grade, ...props }: SceneViewProps) {
+export function SceneView({ children, index = 2, visible = true, grade, onSceneError, ...props }: SceneViewProps) {
   const [element, setElement] = useState<HTMLElement | null>(null);
   const [intersecting, setIntersecting] = useState(true);
   const key = useId();
@@ -90,10 +93,12 @@ export function SceneView({ children, index = 2, visible = true, grade, ...props
       visible={active && gradeMode !== "full"}
     >
       <SceneRegistrar />
-      {children}
-      {grade && gradeMode && (
-        <GradePass element={element} active={active} mode={gradeMode} profile={grade.profile} lut={lut} index={index} />
-      )}
+      <SceneErrorBoundary label={grade?.hero ?? "SceneView"} onError={onSceneError}>
+        {children}
+        {grade && gradeMode && (
+          <GradePass element={element} active={active} mode={gradeMode} profile={grade.profile} lut={lut} index={index} />
+        )}
+      </SceneErrorBoundary>
     </View>
   );
 }

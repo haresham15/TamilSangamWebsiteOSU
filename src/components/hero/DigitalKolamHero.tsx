@@ -2,7 +2,6 @@
 
 import React, { useRef, useEffect, useMemo, useState, useSyncExternalStore, Suspense } from "react";
 import * as THREE from "three";
-import Image from "next/image";
 import { useFrame, type RootState } from "@react-three/fiber";
 import { PerspectiveCamera, Text3D, Center, Lightformer } from "@react-three/drei";
 import { BakedEnvironment } from "@/gl/BakedEnvironment";
@@ -13,6 +12,7 @@ import { governor } from "@/engine/governor";
 import { registerSystem } from "@/engine/masterTick";
 import { useBootStore } from "@/engine/bootStore";
 import { useWarmup } from "@/components/gl/useWarmup";
+import { HomeHeroPoster } from "./HomeHeroPoster";
 import { evalCamera, STRAND_COUNT, WREATH_CY, WREATH_R_IN } from "./flowMath";
 import {
   generatePulliLattice,
@@ -1216,7 +1216,13 @@ export function DigitalKolamHero() {
   const viewportRef = useRef<HTMLDivElement>(null);
   // static = Tier C, Lite or reduced motion: the SVG fallback, no 3D assets.
   const { mode } = useRenderMode();
-  const isWebglEnabled = mode !== "static";
+  // A scene that throws (caught inside the View) drops this hero to the static poster.
+  const [sceneFailed, setSceneFailed] = useState(false);
+  const isWebglEnabled = mode !== "static" && !sceneFailed;
+  // Until the scene has compiled and drawn (useWarmup marks "home-kolam"), the poster covers
+  // the stage, so a slow mobile GPU never shows an empty hero. It fades out once, then unmounts.
+  const sceneReady = useBootStore((s) => s.readyScenes.has("home-kolam"));
+  const [coverDone, setCoverDone] = useState(false);
   const tier = mode === "A" ? "A" : "B";
   // URL flag parsed once per mount: ?cinematic_home=0 shows the previous tube look.
   const [cinematic] = useState(() => isHeroCinematicEnabled("home"));
@@ -1259,7 +1265,12 @@ export function DigitalKolamHero() {
   return (
     <div ref={viewportRef} className="absolute inset-0 z-0 pointer-events-none w-full h-full overflow-hidden">
       {mounted && isWebglEnabled && (
-        <View className="w-full h-full pointer-events-auto" index={2} grade={{ hero: "home", profile: "kolam-hearth" }}>
+        <View
+          className="w-full h-full pointer-events-auto"
+          index={2}
+          grade={{ hero: "home", profile: "kolam-hearth" }}
+          onSceneError={() => setSceneFailed(true)}
+        >
           <color attach="background" args={[cinematic ? HERO_SCENE_BG : "#050201"]} />
           <fogExp2 attach="fog" args={[cinematic ? HERO_SCENE_BG : "#050201", 0.03]} />
           <HeroTruckCamera />
@@ -1326,63 +1337,31 @@ export function DigitalKolamHero() {
         </View>
       )}
 
+      {/* Poster cover while the WebGL scene compiles (same still as the static fallback) */}
+      {mounted && isWebglEnabled && !coverDone && (
+        <div
+          aria-hidden="true"
+          data-hero-poster-cover={sceneReady ? "fading" : "on"}
+          className={`absolute inset-0 pointer-events-none transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+            sceneReady ? "opacity-0" : "opacity-100"
+          }`}
+          onTransitionEnd={() => {
+            if (sceneReady) setCoverDone(true);
+          }}
+        >
+          <HomeHeroPoster signalReady={false} />
+        </div>
+      )}
+
       {/* React Bits ScrollExpand Title & Hint DOM Overlay */}
       {mounted && <ScrollExpandIntroOverlay cinematic={cinematic} />}
 
       {/* Tier C / Lite Mode / reduced-motion SVG Fallback (§PRD 10) */}
       {mounted && !isWebglEnabled && (
-        <StaticKolamFallback isMobile={isMobile} />
+        <HomeHeroPoster />
       )}
     </div>
   );
 }
 
-/**
- * Static Kolam Fallback Component (§PRD 10)
- * Shown when WebGL is unavailable, Lite Mode is on, or the user prefers reduced motion:
- * a rendered still of the cinematic scene (rice-powder kolam and the brass "அ" on the
- * threshold stone), so the static page keeps the same look without loading any 3D.
- */
-function StaticKolamFallback({ isMobile: _isMobile }: { isMobile: boolean }) {
-  const posterRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    if (posterRef.current && posterRef.current.complete && posterRef.current.naturalWidth > 0) {
-      useBootStore.getState().markReady("home-kolam");
-    }
-  }, []);
-
-  return (
-    <div className="absolute inset-0 z-0 overflow-hidden select-none pointer-events-none" style={{ backgroundColor: HERO_SCENE_BG }}>
-      {/* Full-bleed in landscape; a 16:9 band in portrait. The mask feathers the band's own
-          edges so the still never reads as a card. */}
-      <div
-        className="absolute inset-0 portrait:inset-x-0 portrait:inset-y-auto portrait:top-1/2 portrait:-translate-y-1/2 portrait:aspect-video"
-        style={{
-          maskImage: "radial-gradient(ellipse 60% 50% at 50% 50%, #000 45%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(ellipse 60% 50% at 50% 50%, #000 45%, transparent 100%)",
-        }}
-      >
-        <Image
-          ref={posterRef}
-          src="/home/home-hero-poster.webp"
-          alt=""
-          aria-hidden="true"
-          fill
-          sizes="100vw"
-          priority
-          // Already a 77 KB WebP; served as-is so a re-rendered poster is never shadowed by a cached resize.
-          unoptimized
-          onLoad={() => useBootStore.getState().markReady("home-kolam")}
-          onError={() => useBootStore.getState().markReady("home-kolam")}
-          className="object-cover object-center"
-        />
-      </div>
-      {/* The letter in the still is decorative; keep it in the accessibility tree as text. */}
-      <span className="sr-only" lang="ta">
-        அ
-      </span>
-    </div>
-  );
-}
 export default DigitalKolamHero;
