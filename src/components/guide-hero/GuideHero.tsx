@@ -46,8 +46,11 @@ export function GuideHero({
   // poster is chosen until hydration; the server and first client render stay identical.
   const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
   // Static mode (Tier C, Lite, reduced motion): poster only, the 3D chunk is never requested.
-  const isFallback = hydrated && mode === "static";
-  const show3d = hydrated && mode !== "static";
+  // A scene that throws (e.g. a model that will not load) lands on the same poster.
+  const [sceneFailed, setSceneFailed] = React.useState(false);
+  const isStatic = mode === "static" || sceneFailed;
+  const isFallback = hydrated && isStatic;
+  const show3d = hydrated && !isStatic;
 
   useEffect(() => {
     let active = true;
@@ -165,7 +168,7 @@ export function GuideHero({
         />
 
         {/* Tracked 3D View scene */}
-        {show3d && <BoardView sequenceElement={runwayRef} {...board} />}
+        {show3d && <BoardView sequenceElement={runwayRef} onSceneError={() => setSceneFailed(true)} {...board} />}
 
         {/* Accessible Skip Intro Control (48x48px min target, visible on focus & dwell, clears mobile dock) */}
         <div className="pointer-events-none absolute inset-x-0 bottom-20 sm:bottom-8 z-20 flex justify-between items-end px-6 sm:px-8">

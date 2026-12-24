@@ -15,6 +15,7 @@ import {
 } from "./palette";
 import { RainStreaks } from "./RainStreaks";
 import { WindowAssembly } from "./WindowAssembly";
+import { StationFigure } from "./art/StationFigure";
 import { SdfSilhouette } from "./SdfSilhouette";
 import { useGuideStore } from "../store/guideStore";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
@@ -671,7 +672,7 @@ function PlatformFigures({ art }: { art: boolean }) {
   if (art) {
     return (
       <group name="StationPlatformFigures">
-        <SdfSilhouette kind="man" position={[-0.52, 1.52, 0.62]} scale={1.05} fog={true} />
+        <StationFigure kind="man" position={[-0.52, 1.32, 0.62]} scale={1.08} />
       </group>
     );
   }

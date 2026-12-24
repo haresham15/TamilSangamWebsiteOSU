@@ -4,6 +4,8 @@ import React, { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { guideStationPalette } from "./palette";
+import { useHeroAsset } from "@/gl/art/heroAsset";
+import { StationFigure } from "./art/StationFigure";
 import { SdfSilhouette } from "./SdfSilhouette";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
 
@@ -39,6 +41,12 @@ function createVignetteBackdropTexture(warm: boolean) {
   texture.magFilter = THREE.LinearFilter;
   texture.needsUpdate = true;
   return texture;
+}
+
+/** Pressed-steel surround with gasket, rivets, louvres and sill (scripts/blender/guide_window.py). */
+function CoachWindow() {
+  const { window: frame } = useHeroAsset("/models/guide/window.glb", ["window"]);
+  return <mesh geometry={frame.geometry} material={frame.material} position={[0, 1.65, 0.215]} name="CoachWindow" />;
 }
 
 interface WindowAssemblyProps {
@@ -208,9 +216,12 @@ export function WindowAssembly({ progress = 0, getProgress }: WindowAssemblyProp
         const u = geom.attributes.uv.getX(i);
         const v = geom.attributes.uv.getY(i);
         const wave = Math.sin(time * 3.0 + v * 5.0) * (1.0 - u) * 0.015;
-        posAttr.setZ(i, wave);
+        // Gathered cloth: pleats, looser toward the hem.
+        const pleat = warm ? Math.sin(u * 44 + Math.sin(v * 4 + u * 9) * 0.9) * (0.010 + 0.006 * (1 - v)) : 0;
+        posAttr.setZ(i, wave + pleat);
       }
       posAttr.needsUpdate = true;
+      if (warm) geom.computeVertexNormals();
     }
 
     const p = readProgress();
@@ -289,12 +300,11 @@ export function WindowAssembly({ progress = 0, getProgress }: WindowAssemblyProp
           LAYER 3 (z = -0.35): Seated Woman SDF plane inside the window
           At x = +0.18, y = 1.63, facing -x (left towards window), scale = 1.02
           ========================================================================= */}
-      <SdfSilhouette
-        kind="woman"
-        position={[0.18, 1.63, -0.35]}
-        scale={1.02}
-        fog={false}
-      />
+      {warm ? (
+        <StationFigure kind="woman" position={[0.18, 1.63, -0.35]} scale={1.02} />
+      ) : (
+        <SdfSilhouette kind="woman" position={[0.18, 1.63, -0.35]} scale={1.02} fog={false} />
+      )}
 
       {/* =========================================================================
           LAYER 4 (z = -0.15): Softly pleated cloth window curtain
@@ -305,11 +315,11 @@ export function WindowAssembly({ progress = 0, getProgress }: WindowAssemblyProp
         position={[0.55, 1.68, -0.15]}
         renderOrder={3}
       >
-        <planeGeometry args={[0.28, 0.90, 8, 12]} />
+        <planeGeometry args={[0.28, 0.90, warm ? 48 : 8, 12]} />
         <meshStandardMaterial
-          color="#9E6038"
-          roughness={0.7}
-          metalness={0.1}
+          color={warm ? "#7d4526" : "#9E6038"}
+          roughness={warm ? 0.9 : 0.7}
+          metalness={warm ? 0 : 0.1}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -350,33 +360,37 @@ export function WindowAssembly({ progress = 0, getProgress }: WindowAssemblyProp
           LAYER 7 (z = +0.06): Beveled metal window frame, rivets & rain-shutter
           Surrounds the 1.38m × 0.94m opening
           ========================================================================= */}
-      <group position={[0, 1.65, 0.06]} name="WindowFrameAssembly">
-        {/* Top frame bar */}
-        <mesh position={[0, 0.48, 0]}>
-          <boxGeometry args={[1.46, 0.06, 0.05]} />
-          <meshStandardMaterial color={guideStationPalette.coachEdge} metalness={0.75} roughness={warm ? 0.55 : 0.32} />
-        </mesh>
-        {/* Bottom frame sill */}
-        <mesh position={[0, -0.48, 0]}>
-          <boxGeometry args={[1.50, 0.07, 0.08]} />
-          <meshStandardMaterial color={guideStationPalette.coachEdge} metalness={0.75} roughness={warm ? 0.55 : 0.30} />
-        </mesh>
-        {/* Left frame upright */}
-        <mesh position={[-0.70, 0, 0]}>
-          <boxGeometry args={[0.06, 0.98, 0.05]} />
-          <meshStandardMaterial color={guideStationPalette.coachEdge} metalness={0.75} roughness={warm ? 0.55 : 0.32} />
-        </mesh>
-        {/* Right frame upright */}
-        <mesh position={[0.70, 0, 0]}>
-          <boxGeometry args={[0.06, 0.98, 0.05]} />
-          <meshStandardMaterial color={guideStationPalette.coachEdge} metalness={0.75} roughness={warm ? 0.55 : 0.32} />
-        </mesh>
-        {/* Upper louvered rain-shutter overhang */}
-        <mesh position={[0, 0.41, -0.015]}>
-          <boxGeometry args={[1.36, 0.14, 0.02]} />
-          <meshStandardMaterial color="#101720" metalness={0.8} roughness={0.3} />
-        </mesh>
-      </group>
+      {warm ? (
+        <CoachWindow />
+      ) : (
+        <group position={[0, 1.65, 0.06]} name="WindowFrameAssembly">
+          {/* Top frame bar */}
+          <mesh position={[0, 0.48, 0]}>
+            <boxGeometry args={[1.46, 0.06, 0.05]} />
+            <meshStandardMaterial color={guideStationPalette.coachEdge} metalness={0.75} roughness={0.32} />
+          </mesh>
+          {/* Bottom frame sill */}
+          <mesh position={[0, -0.48, 0]}>
+            <boxGeometry args={[1.50, 0.07, 0.08]} />
+            <meshStandardMaterial color={guideStationPalette.coachEdge} metalness={0.75} roughness={0.30} />
+          </mesh>
+          {/* Left frame upright */}
+          <mesh position={[-0.70, 0, 0]}>
+            <boxGeometry args={[0.06, 0.98, 0.05]} />
+            <meshStandardMaterial color={guideStationPalette.coachEdge} metalness={0.75} roughness={0.32} />
+          </mesh>
+          {/* Right frame upright */}
+          <mesh position={[0.70, 0, 0]}>
+            <boxGeometry args={[0.06, 0.98, 0.05]} />
+            <meshStandardMaterial color={guideStationPalette.coachEdge} metalness={0.75} roughness={0.32} />
+          </mesh>
+          {/* Upper louvered rain-shutter overhang */}
+          <mesh position={[0, 0.41, -0.015]}>
+            <boxGeometry args={[1.36, 0.14, 0.02]} />
+            <meshStandardMaterial color="#101720" metalness={0.8} roughness={0.3} />
+          </mesh>
+        </group>
+      )}
 
       {/* =========================================================================
           LAYER 8 (z = +0.12): Zero-Edge Gaussian & Anamorphic Halation Shader Quad
