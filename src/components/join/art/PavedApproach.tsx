@@ -5,6 +5,8 @@
 // fallen leaves gathered along the kerbs and pier bases (one instanced draw).
 import React, { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { NO_REFLECT, PlanarReflectionPass } from "@/gl/art/PlanarReflectionPass";
+import { createPlanarReflection, withPlanarReflection } from "@/gl/art/planarReflection";
 import { chamferedBox, mergeParts, seeded } from "@/gl/art/geometry";
 import { createSurfaceMaterial, withSurfaceDetail } from "@/gl/art/surface";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
@@ -142,6 +144,7 @@ export function PavedApproach({ tier = "A" }: { tier?: "A" | "B" | "C" }) {
   const atlas = useMemo(() => createLeafAtlasTexture({ blossom: true }), []);
   const grassTex = useMemo(() => createGrassTexture(), []);
 
+  const reflection = useMemo(() => createPlanarReflection(), []);
   const materials = useMemo(
     () => ({
       lawn: withGrass(
@@ -154,7 +157,8 @@ export function PavedApproach({ tier = "A" }: { tier?: "A" | "B" | "C" }) {
           bump: 0.006,
         })
       ),
-      path: withFlagstones(
+      // Dew still lying in the worn slabs.
+      path: withPlanarReflection(withFlagstones(
         withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#d2c19f", roughness: 0.86 }), {
           scale: 2.2,
           albedoVariation: 0.14,
@@ -164,12 +168,16 @@ export function PavedApproach({ tier = "A" }: { tier?: "A" | "B" | "C" }) {
           bump: 0.002,
         }),
         { pathHalf: PATH.half }
-      ),
+      ), reflection, {
+        mask: "smoothstep(0.46, 0.66, artFbm(vec3(vArtPos.xz * vec2(0.55, 0.4), 6.0))) * (1.0 - jnPaveJoint)",
+        damp: { roughness: 0.2, darken: 0.28 },
+        f0: 0.05,
+      }),
       kerb: createSurfaceMaterial("stone", { color: "#b3a78f" }, { scale: 3, grimeColor: "#3b4128", grimeAmount: 0.5, grimeFrom: 0, grimeTo: 0.2, tintAmount: 0.2 }),
       leaf: new THREE.MeshStandardMaterial({ map: atlas, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85 }),
       tuft: new THREE.MeshStandardMaterial({ map: grassTex, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.95 }),
     }),
-    [atlas, grassTex]
+    [atlas, grassTex, reflection]
   );
   useDisposeOnUnmount(geometries, materials, atlas, grassTex);
 
@@ -220,7 +228,8 @@ export function PavedApproach({ tier = "A" }: { tier?: "A" | "B" | "C" }) {
   }, [leaves]);
 
   return (
-    <group name="PavedApproach">
+    <group name="PavedApproach" userData={NO_REFLECT}>
+      <PlanarReflectionPass reflection={reflection} height={0.004} strength={0.8} fade={0.04} />
       <mesh geometry={geometries.lawn} material={materials.lawn} position={[0, -0.02, -12]} receiveShadow />
       <mesh geometry={geometries.path} material={materials.path} position={[0, 0.004, PATH_MID]} receiveShadow />
       {[-1, 1].map((s) => (

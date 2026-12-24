@@ -2,6 +2,7 @@
 // and dispose (useDisposeOnUnmount). Nothing here allocates at module scope.
 import * as THREE from "three";
 import { seeded } from "@/gl/art/geometry";
+import { withPlanarReflection, type PlanarReflection } from "@/gl/art/planarReflection";
 import { withSurfaceDetail } from "@/gl/art/surface";
 
 /** Blackened structural steel: oily dark body, rust blooming in creases, bright worn arrises. */
@@ -23,19 +24,27 @@ export function createSteelMaterial() {
     grimeAmount: 0.64,
     grimeFrom: 0,
     grimeTo: 1.4,
+    rimColor: "#7fa8dc",
+    rimStrength: 0.16,
+    rimFrom: [-0.4, 0.8, -0.8],
   });
 }
 
 /** Poured concrete floor, scuffed and damp in patches so the backlight streaks across it. */
-export function createFloorMaterial() {
+export function createFloorMaterial(reflection: PlanarReflection) {
   // Mostly matte, with large damp patches (low roughness) that pick up the lamp array.
-  return withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#090807", roughness: 0.6, metalness: 0.0 }), {
+  const material = withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#090807", roughness: 0.6, metalness: 0.0 }), {
     scale: 0.55,
     albedoVariation: 0.06,
     tint: "#2a1d12",
     tintAmount: 0.2,
     roughnessVariation: 0.4,
     bump: 0.0008,
+  });
+  return withPlanarReflection(material, reflection, {
+    mask: "smoothstep(0.44, 0.62, artFbm(vec3(vArtPos.xz * 0.5, 4.0)))",
+    damp: { roughness: 0.16, darken: 0.35 },
+    f0: 0.08,
   });
 }
 

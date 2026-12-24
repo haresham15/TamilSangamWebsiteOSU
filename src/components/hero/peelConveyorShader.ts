@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { withEdgeLight } from "@/gl/art/surface";
 import { PathTextureBundle, TUBE_RADIUS_BASE } from "./pathBuilder";
 import { WORLD_HV } from "./flowMath";
 
@@ -732,6 +733,7 @@ export function createPowderConveyorMaterial(
         #include <opaque_fragment>`);
   };
   material.customProgramCacheKey = () => "home-powder-ridge-v2";
+  withEdgeLight(material, { wrapColor: "#ffc9a0", wrapStrength: 0.35 });
 
   // Shadow depth with the same displacement
   const depthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });

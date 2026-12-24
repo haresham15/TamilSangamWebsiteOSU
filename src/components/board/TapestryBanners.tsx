@@ -440,7 +440,7 @@ export function TapestryBanners({ lampLight }: { lampLight: LampLightUniforms })
     const material = createSurfaceMaterial(
       "silk",
       { map: atlas.texture, color: "#ffffff", roughness: 0.5, sheen: 1, sheenRoughness: 0.38, sheenColor: "#ffbf80", alphaTest: 0.5 },
-      { space: "local", scale: 56, albedoVariation: 0.05, roughnessVariation: 0.16, bump: 0.00035 }
+      { space: "local", scale: 56, albedoVariation: 0.05, roughnessVariation: 0.16, bump: 0.00035, wrapColor: "#ff8a4c", wrapStrength: 0.5 }
     );
     withClothPatch(material, clothUniforms);
     withLampLight(material, lampLight, { z0: segmentZ(0), step: UNIT_LENGTH });

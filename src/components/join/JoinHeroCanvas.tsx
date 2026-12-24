@@ -29,6 +29,7 @@ import { PavedApproach } from "./art/PavedApproach";
 import { CampusBackdrop } from "./art/CampusBackdrop";
 import { MorningAir } from "./art/MorningAir";
 import { ForegroundLeaves } from "./art/ForegroundLeaves";
+import { NO_REFLECT } from "@/gl/art/PlanarReflectionPass";
 import { LightRig } from "@/gl/art/LightRig";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
 import { smoothScrollToTarget } from "@/lib/scrollTo";
@@ -386,7 +387,10 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
               <>
                 <PavedApproach tier={tier} />
                 <ArtGate gateProgressRef={gateProgressRef} />
-                <CampusBackdrop tier={tier} quality={tier === "A" ? 0 : 1} />
+                {/* Heavy and low on the horizon: the damp paving mirrors the gate and sky only. */}
+                <group userData={NO_REFLECT}>
+                  <CampusBackdrop tier={tier} quality={tier === "A" ? 0 : 1} />
+                </group>
                 <CastLettering />
                 <MorningAir tier={tier} gateProgressRef={gateProgressRef} />
                 {tier === "A" && <ForegroundLeaves scrollProgressRef={scrollProgressRef} />}
@@ -414,10 +418,14 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
             )}
 
             {/* Phase 5 Vignette: Chai Bench, Blackboard, Tin Trunk, Mortarboard & Campus Props (§5) */}
-            <MorningCampusVignette tier={tier} />
+            <group userData={NO_REFLECT}>
+              <MorningCampusVignette tier={tier} />
+            </group>
 
             {/* Ohio Buckeye Leaves & Jasmine Petals with Backlight Translucency (§0 Items 7 & 8) */}
-            <LeafDrift tier={tier} reducedMotion={reducedMotion} />
+            <group userData={NO_REFLECT}>
+              <LeafDrift tier={tier} reducedMotion={reducedMotion} />
+            </group>
 
             {/* Finale Sunrise Bloom */}
             <WhiteoutFinale scrollProgressRef={scrollProgressRef} gateProgressRef={gateProgressRef} portalStrength={artPass ? 0.2 : 1} sunrise={artPass} />

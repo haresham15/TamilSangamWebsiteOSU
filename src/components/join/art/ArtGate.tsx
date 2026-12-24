@@ -55,6 +55,7 @@ export function ArtGate({ gateProgressRef }: { gateProgressRef: React.RefObject<
       scale: 2.2, albedoVariation: 0.2, tint: "#f0dcae", tintAmount: 0.35, roughnessVariation: 0.1, bump: 0,
       // Rising damp: a green-grey stain fading up the plinth.
       grimeColor: "#3f4630", grimeAmount: 0.4, grimeFrom: 0, grimeTo: 1.3,
+      wrapColor: "#ffb27a", wrapStrength: 0.35,
     });
     limestone.normalScale.set(1.2, 1.2);
     limestone.color.setScalar(1.55); // the front faces stand in the gate's own shade

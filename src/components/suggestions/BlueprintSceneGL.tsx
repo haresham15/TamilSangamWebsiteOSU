@@ -20,6 +20,7 @@ import { StudioRig, useStudioReflections, type StudioStrip } from "@/gl/art/Stud
 import { preloadHeroAsset, useHeroAsset } from "@/gl/art/heroAsset";
 import { useShadowUpdates } from "@/gl/shadows";
 import { useDisposeOnUnmount } from "@/gl/dispose";
+import { withEdgeLight } from "@/gl/art/surface";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
 import { DustMotes, HazeLayer } from "@/gl/art/Atmosphere";
 import { latheProfile } from "@/gl/art/geometry";
@@ -494,7 +495,10 @@ function WarRoom({
         opacity: 0.07,
         sheet: { center: VELLUM.center, half: VELLUM.half, yaw: VELLUM.yaw },
       }),
-      card: createPaperMaterial("card", paperUniforms, { color: PALETTE.card, roughness: 0.9, emissive: PALETTE.cardGlow }),
+      card: withEdgeLight(
+        createPaperMaterial("card", paperUniforms, { color: PALETTE.card, roughness: 0.9, emissive: PALETTE.cardGlow }),
+        { wrapColor: "#ffb888", wrapStrength: 0.4 }
+      ),
     }),
     [paperUniforms]
   );
@@ -513,7 +517,7 @@ function WarRoom({
   const desk = useHeroAsset(DESK_URL, DESK_MESHES);
   const deskMaterials = useMemo(
     () => ({
-      props: desk.coin.material.clone(),
+      props: withEdgeLight(desk.coin.material.clone(), { rimColor: "#9db8ec", rimStrength: 0.22, rimFrom: [-0.6, 0.4, -0.7] }),
       // Inside of the shade and the bulb: light sources, so they pass the bloom threshold.
       inner: new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 0.42, 0.13), toneMapped: false }),
       bulb: new THREE.MeshBasicMaterial({ color: new THREE.Color(7, 4.8, 2.6), toneMapped: false }),

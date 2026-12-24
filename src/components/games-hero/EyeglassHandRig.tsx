@@ -169,10 +169,10 @@ function withSkinWrap(material: THREE.MeshPhysicalMaterial) {
     shader.fragmentShader = shader.fragmentShader.replace("#include <lights_physical_pars_fragment>", chunk.replace(DIFFUSE_LINE, `
       float skinNL = dot( geometryNormal, directLight.direction );
       float skinWrap = saturate( ( skinNL + 0.55 ) / 1.55 );
-      vec3 skinScatter = directLight.color * max( skinWrap - saturate( skinNL ), 0.0 ) * vec3( 0.9, 0.34, 0.2 );
+      vec3 skinScatter = directLight.color * max( skinWrap - saturate( skinNL ), 0.0 ) * vec3( 0.6, 0.32, 0.24 );
       reflectedLight.directDiffuse += ( irradiance * ( 1.0 - F ) + skinScatter ) * BRDF_Lambert( material.diffuseContribution );`));
   };
-  material.customProgramCacheKey = () => "art-surface-v1-skin-wrap";
+  material.customProgramCacheKey = () => "art-surface-v2-skin-wrap";
   material.needsUpdate = true;
   return material;
 }
@@ -187,6 +187,8 @@ function upgradeHand(hand: THREE.Group): HandMaterialSwap[] {
     const source = object.material;
     if (!object.geometry.getAttribute("aCavity")) bakeVertexAO(object.geometry, { cavity: 1.4, edges: 0.6, smooth: 2 });
     const skin = withSkinWrap(withSurfaceDetail(new THREE.MeshPhysicalMaterial({
+      // ACES pushes warm skin toward orange; a cool multiplier holds it at brown.
+      color: "#a9c6d4",
       map: source.map,
       normalMap: source.normalMap,
       normalScale: source.normalScale.clone(),
@@ -260,7 +262,7 @@ export function EyeglassHandRig({ progressRef, hand, cinematic = false }: { prog
         clearcoat: 0.9,
         clearcoatRoughness: 0.085,
         envMapIntensity: 1.1,
-      }), { scale: 90, albedoVariation: 0.13, roughnessVariation: 0.085, bump: 0, space: "local" });
+      }), { scale: 90, albedoVariation: 0.13, roughnessVariation: 0.085, bump: 0, space: "local", rimColor: "#c4d6f4", rimStrength: 0.12, rimPower: 4 });
       const chrome = withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#c9ced2", metalness: 1, roughness: 0.22, envMapIntensity: 1 }),
         { scale: 400, albedoVariation: 0.05, roughnessVariation: 0.08, bump: 0, space: "local" });
       return { frame: createCinematicFrame(), lens: flatLens, acetate, chrome, hardware, mask };

@@ -4,6 +4,7 @@ import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { useHeroAsset } from "@/gl/art/heroAsset";
+import { withEdgeLight } from "@/gl/art/surface";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { createHeroKineticsTracker } from "@/lib/heroKinetics";
 import type { Vec3 } from "@/gl/art/geometry";
@@ -24,7 +25,7 @@ export function StruckCoin({ position, radius }: { position: Vec3; radius: numbe
     m.emissive.set("#ffc970");
     m.emissiveMap = m.map;
     m.emissiveIntensity = 1.1;
-    return m;
+    return withEdgeLight(m, { rimColor: "#ffdf9c", rimStrength: 0.6, rimPower: 3 });
   }, [coin]);
   useDisposeOnUnmount(material);
 

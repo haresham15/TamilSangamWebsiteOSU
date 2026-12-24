@@ -11,7 +11,7 @@ import { PerspectiveCamera } from "@react-three/drei";
 import { useShadowUpdates } from "@/gl/shadows";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { applyInstanceTransforms, type Transform } from "@/gl/art/geometry";
-import { createSurfaceMaterial, withSurfaceDetail } from "@/gl/art/surface";
+import { createSurfaceMaterial, withEdgeLight, withSurfaceDetail } from "@/gl/art/surface";
 import { StudioRig, useStudioReflections, type StudioStrip } from "@/gl/art/StudioRig";
 import { preloadHeroAsset, useHeroAsset } from "@/gl/art/heroAsset";
 import { DustMotes, HazeLayer } from "@/gl/art/Atmosphere";
@@ -258,6 +258,7 @@ function useStucco(source: THREE.MeshStandardMaterial) {
     const m = withSurfaceDetail(source.clone(), {
       scale: 1.6, albedoVariation: 0.22, tint: "#8d6f55", tintAmount: 0.5, roughnessVariation: 0.08, bump: 0,
       grimeColor: "#2a1d16", grimeAmount: 0.35, grimeTo: 1.6,
+      wrapColor: "#ff9a66", wrapStrength: 0.4,
     });
     m.normalScale.set(1.35, 1.35);
     return m;
@@ -359,7 +360,7 @@ function Medallions({ scrollProgressRef, shadows }: { scrollProgressRef: React.R
     const make = (mesh: typeof frame) => {
       const m = mesh.material.clone();
       m.normalScale.set(1.4, 1.4);
-      return m;
+      return withEdgeLight(m, { rimColor: "#a596ff", rimStrength: 0.5, rimPower: 3, rimFrom: [-0.4, 0.5, -0.8] });
     };
     return { frame: make(frame), knot: make(knot) };
   }, [frame, knot]);

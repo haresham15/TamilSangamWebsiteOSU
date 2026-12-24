@@ -34,7 +34,9 @@ import { createThresholdStoneMaterial, HERO_SCENE_BG } from "./thresholdStone";
 import { StudioRig, useStudioReflections, type StudioStrip } from "@/gl/art/StudioRig";
 import { useHeroAsset } from "@/gl/art/heroAsset";
 import { createDabGeometry, createDabMaterial } from "./powderDabs";
-import { createSurfaceMaterial } from "@/gl/art/surface";
+import { NO_REFLECT, PlanarReflectionPass } from "@/gl/art/PlanarReflectionPass";
+import { createPlanarReflection } from "@/gl/art/planarReflection";
+import { withEdgeLight } from "@/gl/art/surface";
 import { seeded } from "@/gl/art/geometry";
 import { DustMotes as ArtDustMotes } from "@/gl/art/Atmosphere";
 import { ContactShadows } from "@/gl/art/ContactShadow";
@@ -957,7 +959,10 @@ function GoldenTamilEmblem({ isMobile, tier }: { isMobile: boolean; tier: string
  */
 function CastEmblem({ isMobile }: { isMobile: boolean }) {
   const { letter } = useHeroAsset("/models/home/letter.glb", ["letter"]);
-  const material = useMemo(() => letter.material.clone(), [letter]);
+  const material = useMemo(
+    () => withEdgeLight(letter.material.clone(), { rimColor: "#a9c1ff", rimStrength: 0.4, rimPower: 3, rimFrom: [0.7, -0.6, 0.2] }),
+    [letter]
+  );
   useDisposeOnUnmount(material);
   useStudioReflections(material, 2.3);
   // Mobile frames the scene from much further back; 1.4x keeps the letter the subject.
@@ -998,6 +1003,7 @@ const THRESHOLD_STRIPS: StudioStrip[] = [
   { position: [0, 0, 8], size: [10, 10], color: "#d8b98f", intensity: 0.55 },
 ];
 
+const FLOOR_NORMAL = [0, 0, 1] as const;
 const KEY_OFFSET = new THREE.Vector3(-7.0, 6.0, 4.4); // low raking dawn sun, upper left (~25° above the stone)
 const RIM_OFFSET = new THREE.Vector3(6.0, -5.0, 1.6); // cool grazing rim from lower right
 
@@ -1012,7 +1018,9 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
   const keyRef = useRef<THREE.DirectionalLight>(null);
   const rimRef = useRef<THREE.DirectionalLight>(null);
   const [keyTarget] = useState(() => new THREE.Object3D());
-  const stone = useMemo(() => createThresholdStoneMaterial(), []);
+  const [reflection] = useState(createPlanarReflection);
+  const [waterTime] = useState(() => ({ value: 0 }));
+  const stone = useMemo(() => createThresholdStoneMaterial(reflection, waterTime), [reflection, waterTime]);
   const floorGeometry = useMemo(() => new THREE.PlaneGeometry(70, 70, 1, 1), []);
   useDisposeOnUnmount(floorGeometry, stone.material);
   const invalidateShadows = useShadowUpdates({ mode: "onChange" });
@@ -1041,6 +1049,7 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
     stone.uniforms.uViewCenter.value.set(cam.position.x, (yNear + yFar) * 0.5);
     stone.uniforms.uViewHalf.value.set(aimDist * Math.tan(halfFov) * aspect * 1.15, (yFar - yNear) * 0.5);
     stone.uniforms.uP.value = p;
+    waterTime.value += dt;
 
     const key = keyRef.current;
     if (key) {
@@ -1129,7 +1138,8 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
       {/* Golden-hour pool: warm glow centred on the glyph, falling off toward the frame edges. */}
       <pointLight position={[0, 0.4, 3.2]} color="#ffb060" intensity={12} distance={9} decay={2} />
 
-      <mesh geometry={floorGeometry} material={stone.material} position={[0, -6, THRESHOLD_FLOOR_Z]} receiveShadow />
+      <mesh geometry={floorGeometry} material={stone.material} position={[0, -6, THRESHOLD_FLOOR_Z]} receiveShadow userData={NO_REFLECT} />
+      <PlanarReflectionPass reflection={reflection} normal={FLOOR_NORMAL} height={THRESHOLD_FLOOR_Z} fade={0} />
     </>
   );
 }
@@ -1258,7 +1268,10 @@ export function DigitalKolamHero() {
           {cinematic ? (
             <>
               <ThresholdStage mode={tier} />
-              <PeelAndFlowKolamMesh isMobile={isMobile} tier={tier} look="powder" />
+              {/* Only the letter mirrors in the damp stone: the powder lies flat on it. */}
+              <group userData={NO_REFLECT}>
+                <PeelAndFlowKolamMesh isMobile={isMobile} tier={tier} look="powder" />
+              </group>
               <Suspense fallback={null}>
                 <CastEmblem isMobile={isMobile} />
                 <HomeSceneWarmup />

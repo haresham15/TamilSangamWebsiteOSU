@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { withCaustics } from "@/gl/art/caustics";
+import { withPlanarReflection, type PlanarReflection } from "@/gl/art/planarReflection";
 import { createSurfaceMaterial } from "@/gl/art/surface";
 import { WREATH_CY, WREATH_R_IN } from "./flowMath";
 
@@ -139,7 +141,7 @@ const FRAG_FINAL = /* glsl */ `
     float along = dot(vArtPos.xy, vec2(0.65, 0.76));
     float band = abs(mod(along + 3.3, 6.6) - 3.3);
     float sun = 1.0 - smoothstep(1.25, 1.95, band + 0.10 * artNoise(vec3(vArtPos.xy * 0.8, 6.0)));
-    outgoingLight *= mix(vec3(0.27, 0.35, 0.50), vec3(1.42, 1.20, 0.94), sun);
+    outgoingLight *= mix(vec3(0.27, 0.35, 0.50), vec3(1.38, 1.25, 0.94), sun);
     // The tilted camera looks across the stone: let the far side (top of frame) sink into
     // darkness, a stand-in for depth of field. Deeper during the intro, under the page title.
     float introT = 1.0 - smoothstep(0.06, 0.14, uP);
@@ -155,7 +157,7 @@ const FRAG_FINAL = /* glsl */ `
   }
 `;
 
-export function createThresholdStoneMaterial(): { material: THREE.MeshStandardMaterial; uniforms: ThresholdStoneUniforms } {
+export function createThresholdStoneMaterial(reflection: PlanarReflection, time: { value: number }): { material: THREE.MeshStandardMaterial; uniforms: ThresholdStoneUniforms } {
   const material = createSurfaceMaterial(
     "stone",
     { color: "#59544c", roughness: 0.78, envMapIntensity: 0.3 },
@@ -195,5 +197,15 @@ export function createThresholdStoneMaterial(): { material: THREE.MeshStandardMa
   material.customProgramCacheKey = () => "home-threshold-stone-v2";
   material.needsUpdate = true;
 
+  const inView = "(1.0 - smoothstep(0.58, 1.22, length((vArtPos.xy - uViewCenter) / uViewHalf * vec2(0.92, 1.0))))";
+  withCaustics(material, {
+    time,
+    color: "#ffc890",
+    strength: 0.05,
+    scale: 0.7,
+    plane: "xy",
+    mask: `thDamp * (1.0 - thJoint) * ${inView} * (1.0 - smoothstep(0.4, 0.55, uP))`,
+  });
+  withPlanarReflection(material, reflection, { mask: "mix(0.35, 1.0, thDamp) * (1.0 - thJoint)", f0: 0.09, stretch: 1.4 });
   return { material, uniforms };
 }

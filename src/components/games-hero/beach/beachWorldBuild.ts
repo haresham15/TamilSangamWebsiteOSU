@@ -2,6 +2,8 @@
 // Geometry and materials for the real-time beach compound (BeachWorld.tsx). Everything here is
 // plain three.js the caller owns: build once (useMemo), dispose on unmount.
 import * as THREE from "three";
+import { heroFxEnabled } from "@/config/heroCinematicFlags";
+import { withCaustics } from "@/gl/art/caustics";
 import { chamferedBox, latheProfile, mergeParts, roundedBox, seeded, type Part, type Vec3 } from "@/gl/art/geometry";
 import { bakeVertexAO } from "@/gl/art/vertexAO";
 import { createSurfaceMaterial, withSurfaceDetail } from "@/gl/art/surface";
@@ -549,6 +551,8 @@ export function buildOcean() {
 export type TimeUniform = { value: number };
 
 const SAND_PARS = /* glsl */ `
+  uniform vec3 uSandShore;
+  float sandWet;
   varying vec3 vSandPos;
   uniform vec3 uSandSun;      // world direction toward the sun
   uniform vec3 uSandSunColor; // glint radiance
@@ -604,6 +608,9 @@ const SAND_COLOR = /* glsl */ `
     sandRut *= smoothstep(-31.5, -30.0, sp.y) * (0.55 + 0.45 * smoothstep(0.35, 0.6, sandFbm(sp * 0.4 + 23.0)));
     float tread = 0.5 + 0.5 * sin((sp.y + abs(fract(sp.x * 2.4) - 0.5) * 0.5) * 34.0);
     diffuseColor.rgb *= 1.0 - sandRut * (0.34 + 0.22 * tread * sandGrainFade);
+    // Wave-wet band along the waterline: dark, smooth, and allowed to mirror the sky.
+    sandWet = uSandShore.z * (1.0 - smoothstep(1.5, 9.0, length(max(sp - uSandShore.xy, 0.0)) + (mid - 0.5) * 5.0));
+    diffuseColor.rgb *= 1.0 - 0.45 * sandWet;
   }
 `;
 
@@ -642,13 +649,15 @@ const SAND_GLINT = /* glsl */ `
   }
 `;
 
-export function createSandMaterial(detail: boolean) {
+export function createSandMaterial(detail: boolean, time: TimeUniform) {
   const material = new THREE.MeshStandardMaterial({ name: "BeachSand", color: new THREE.Color().setRGB(0.136, 0.112, 0.08), roughness: 0.94 });
   const uniforms = {
     uSandSun: { value: SUN_DIRECTION.clone() },
     uSandSunColor: { value: new THREE.Color(SUN_COLOR).multiplyScalar(3) },
     uSandSunScale: { value: (SUN_INTENSITY * SUN_DIRECTION.y) / Math.PI },
     uSandDetail: { value: detail ? 1 : 0 },
+    // Seaward corner of the beach: the sea lies beyond it in −x and −z. z: on/off.
+    uSandShore: { value: new THREE.Vector3(OCEAN.center[0] + OCEAN.size[0] / 2, OCEAN.center[2] + OCEAN.size[2] / 2, heroFxEnabled() ? 1 : 0) },
     uSandTracks: { value: [...SUV_XS] },
   };
   material.onBeforeCompile = (shader) => {
@@ -659,14 +668,16 @@ export function createSandMaterial(detail: boolean) {
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>\n${SAND_PARS}`)
       .replace("#include <color_fragment>", `#include <color_fragment>\n${SAND_COLOR}`)
+      .replace("#include <metalnessmap_fragment>", "roughnessFactor = mix(roughnessFactor, 0.2, sandWet);\n#include <metalnessmap_fragment>")
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${SAND_NORMAL}`)
       // Matte grains: at grazing angles the GGX Fresnel lobe mirrors the bright horizon, which dry
       // sand does not do (the offline sand stays flat all the way to the horizon).
-      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\nreflectedLight.indirectSpecular *= 0.12;")
+      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\nreflectedLight.indirectSpecular *= mix(0.12, 1.0, sandWet);")
       .replace("#include <opaque_fragment>", `${SAND_GLINT}\n#include <opaque_fragment>`);
   };
-  material.customProgramCacheKey = () => "beach-sand-v4";
-  return material;
+  material.customProgramCacheKey = () => "beach-sand-v5";
+  // Sunlight focused by the last thin sheet of each wave.
+  return withCaustics(material, { time, color: SUN_COLOR, strength: 0.35, scale: 0.12, position: "vSandPos", mask: "sandWet" });
 }
 
 export function createOceanMaterial(time: TimeUniform) {
@@ -816,7 +827,7 @@ export function createBeachMaterials(time: TimeUniform, sway: { value: number },
       sway
     ),
     canvas: new THREE.MeshStandardMaterial({ name: "ParasolCanvas", color: linear(pal.canvas.color), roughness: pal.canvas.roughness, side: THREE.DoubleSide }),
-    sand: createSandMaterial(detail),
+    sand: createSandMaterial(detail, time),
     ocean: createOceanMaterial(time),
     sky: createSkyMaterial(false),
   };

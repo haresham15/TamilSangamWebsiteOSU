@@ -6,7 +6,8 @@
 // against a luminous sky and throws a warm pool onto the wet far platform.
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { createPortal, useThree } from "@react-three/fiber";
+import { createPortal, useFrame, useThree } from "@react-three/fiber";
+import { useShadowUpdates } from "@/gl/shadows";
 import { applyInstanceTransforms, jitterTransforms, type Transform } from "@/gl/art/geometry";
 import { createSurfaceMaterial } from "@/gl/art/surface";
 import { HazeLayer } from "@/gl/art/Atmosphere";
@@ -98,7 +99,6 @@ export function StationLights() {
       <hemisphereLight args={["#79c3d9", "#574962", 1.55]} userData={{ gradeRole: "fill" }} />
       <directionalLight position={[-8, 20, -24]} intensity={1.4} color="#ffc8a0" userData={{ gradeRole: "rim" }} />
       <directionalLight position={[6, 4, 14]} intensity={1.2} color="#91d6ef" />
-      <directionalLight position={[-14, 6, -24]} intensity={1.6} color="#ffb070" userData={{ gradeRole: "key" }} />
       {SODIUM_LAMPS.filter((l) => l.lit).map((l) => (
         <pointLight
           key={l.x}
@@ -154,11 +154,58 @@ export function ArtCoaches() {
 
   return (
     <group name="ArtCoaches">
-      <mesh geometry={res.hero.body} material={res.body} name="HeroCoachBody" />
+      <mesh geometry={res.hero.body} material={res.body} castShadow receiveShadow name="HeroCoachBody" />
       <mesh geometry={res.hero.glass} material={res.glass} name="HeroCoachGlass" />
-      <instancedMesh ref={bodyRef} args={[res.neighbour.body, res.body, 2]} name="NeighbourCoachBody" />
+      <instancedMesh ref={bodyRef} args={[res.neighbour.body, res.body, 2]} castShadow receiveShadow name="NeighbourCoachBody" />
       <instancedMesh ref={glassRef} args={[res.neighbour.glass, res.glass, 2]} name="NeighbourCoachGlass" />
     </group>
+  );
+}
+
+/**
+ * The low sun-side key throws the shadow of the canopy and its columns across the coach roofs.
+ * Only the train moves, so the map is redrawn just while it pulls out.
+ */
+function StationKey({ getWindowX }: { getWindowX: () => number }) {
+  const key = useRef<THREE.DirectionalLight>(null);
+  const lastX = useRef(0);
+  const invalidate = useShadowUpdates({ mode: "onChange" });
+  const target = useMemo(() => {
+    const o = new THREE.Object3D();
+    o.position.set(0, 0, 2);
+    return o;
+  }, []);
+  useEffect(() => {
+    if (key.current) key.current.target = target;
+  }, [target]);
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    const x = getWindowX();
+    if (dt <= 0 || Math.abs(x - lastX.current) < 0.02) return;
+    lastX.current = x;
+    invalidate();
+  });
+  return (
+    <>
+      <primitive object={target} />
+      <directionalLight
+        ref={key}
+        position={[-14, 9, -20]}
+        intensity={1.9}
+        color="#ffb070"
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+        shadow-camera-left={-14}
+        shadow-camera-right={14}
+        shadow-camera-top={12}
+        shadow-camera-bottom={-8}
+        shadow-camera-near={4}
+        shadow-camera-far={48}
+        shadow-bias={-0.0005}
+        shadow-normalBias={0.04}
+        userData={{ gradeRole: "key" }}
+      />
+    </>
   );
 }
 
@@ -179,7 +226,7 @@ function PlatformSet() {
 
   return (
     <group name="StationPlatforms">
-      <mesh geometry={res.slabs} material={res.wet} name="WetPlatformSlabs" />
+      <mesh receiveShadow geometry={res.slabs} material={res.wet} name="WetPlatformSlabs" />
       <mesh geometry={res.edges} material={res.edgeMat} name="PlatformEdges" />
       <mesh geometry={res.track} material={res.ballast} name="TrackBed" />
       <mesh geometry={res.tactile} material={res.tactileMat} name="TactileStrip" />
@@ -212,8 +259,8 @@ function CanopySet() {
 
   return (
     <group name="StationCanopy">
-      <mesh geometry={res.canopy} material={res.ironwork} name="CanopyIronwork" />
-      <instancedMesh ref={colRef} args={[res.column, res.castIron, columns.length]} name="CanopyColumns" />
+      <mesh geometry={res.canopy} material={res.ironwork} castShadow name="CanopyIronwork" />
+      <instancedMesh ref={colRef} args={[res.column, res.castIron, columns.length]} castShadow name="CanopyColumns" />
       <mesh geometry={res.bulbs} material={res.bulbMat} name="SodiumBulbs" />
     </group>
   );
@@ -316,6 +363,7 @@ export function StationArtSet({ rainCount, crowdCount, animate, getWindowX, getD
     <>
       <StationEnvironment />
       <StationLights />
+      <StationKey getWindowX={getWindowX} />
       <DeferredCompile>
       <PlatformSet />
       <CanopySet />

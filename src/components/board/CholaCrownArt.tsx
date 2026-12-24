@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { mergeParts, type Vec3 } from "@/gl/art/geometry";
 import { useStudioReflections } from "@/gl/art/StudioRig";
+import { withEdgeLight } from "@/gl/art/surface";
 import { useHeroAsset } from "@/gl/art/heroAsset";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
@@ -50,7 +51,7 @@ export function CholaCrownArt({ position = [0, 0.65, 23.5] as Vec3, scale = 0.88
   );
 
   const assets = useMemo(() => {
-    const metal = kit.crown.material.clone();
+    const metal = withEdgeLight(kit.crown.material.clone(), { rimColor: "#ffc78a", rimStrength: 0.7, rimPower: 3.2, rimFrom: [0, 0.5, -1] });
     const gem = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
       roughness: 0.05,

@@ -10,6 +10,8 @@
 import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
+import { NO_REFLECT, PlanarReflectionPass } from "@/gl/art/PlanarReflectionPass";
+import { createPlanarReflection } from "@/gl/art/planarReflection";
 import { StudioRig, type StudioStrip } from "@/gl/art/StudioRig";
 import { useShadowUpdates } from "@/gl/shadows";
 import { useDisposeOnUnmount } from "@/gl/dispose";
@@ -107,15 +109,16 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
     [quality]
   );
   const wallTexture = useMemo(() => createWallTexture(quality === 0 ? 1024 : 512), [quality]);
+  const reflection = useMemo(() => createPlanarReflection(), []);
   const materials = useMemo(
     () => ({
       steel: createSteelMaterial(),
-      floor: createFloorMaterial(),
+      floor: createFloorMaterial(reflection),
       wall: createWallMaterial(wallTexture, quality === 0 ? 8 : 4),
       seam: createHotSeamMaterial(),
       lens: createLensMaterial(),
     }),
-    [wallTexture, quality]
+    [wallTexture, quality, reflection]
   );
   useDisposeOnUnmount(geometries, materials, wallTexture);
 
@@ -183,7 +186,8 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       {quality < 2 && <SweepingBeam source={[4.9, TRUSS_Y - 0.3, TRUSS_Z]} phase={1.7} />}
 
       {/* Hall */}
-      <mesh geometry={geometries.floor} material={materials.floor} receiveShadow />
+      <mesh geometry={geometries.floor} material={materials.floor} receiveShadow userData={NO_REFLECT} />
+      <PlanarReflectionPass reflection={reflection} fade={0.03} />
       <mesh geometry={geometries.walls} material={materials.wall} />
       {/* The hall steel only receives: its shadows fell off-frame and cost a full pass. */}
       <mesh geometry={geometries.steel} material={materials.steel} receiveShadow />
