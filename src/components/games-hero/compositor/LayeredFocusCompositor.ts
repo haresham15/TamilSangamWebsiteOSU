@@ -131,9 +131,9 @@ export const compositeFragment = /* glsl */ `
     vec3 background = texture2D(uBackground, bgUv).rgb;
     if (uBackgroundLinear > 0.5) background = gamesAgX(background);
     if (uLook > 0.5 && uBackgroundLinear > 0.5) {
-      // Keep the sunlit sand warm and recover blue in the hazy daylight sky.
+      // Hold the split between amber land and blue air that AgX pulls together.
       float sky = smoothstep(0.0, 0.12, background.b - background.r);
-      background *= mix(vec3(1.06, 0.98, 0.88), vec3(0.68, 0.90, 1.06), sky);
+      background *= mix(vec3(1.05, 0.97, 0.90), vec3(0.86, 0.96, 1.05), sky);
     }
     if (uForegroundOpacity <= 0.0) return background;
     float coverage = texture2D(uLensMask, uv).r;

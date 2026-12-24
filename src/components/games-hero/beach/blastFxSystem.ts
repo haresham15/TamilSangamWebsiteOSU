@@ -42,8 +42,8 @@ import {
   trailVisible,
   trailWidthScale,
 } from "./missilePath";
-import { SUN_POSITION, SUN_STRENGTH } from "./beachLayout";
-import { SUN_COLOR } from "./beachWorldBuild";
+import { SUN_STRENGTH } from "./beachLayout";
+import { SUN_COLOR, SUN_DIRECTION } from "./beachWorldBuild";
 import {
   puffFragment,
   puffVertex,
@@ -65,12 +65,12 @@ export const BLAST_FX_COUNTS = {
   puffs: [140, 70, 0],
 } as const;
 
-/** BeachWorld's sun (the offline SUN at (12, 24, 14), strength 2.5): same direction, colour and radiance on white. */
-export const FX_SUN_DIRECTION = new THREE.Vector3(...SUN_POSITION).normalize();
+/** BeachWorld's sun: same direction and colour. */
+export const FX_SUN_DIRECTION = SUN_DIRECTION.clone();
 const sunLinear = new THREE.Color(SUN_COLOR);
 export const FX_SUN_RADIANCE: readonly [number, number, number] = [sunLinear.r * SUN_STRENGTH, sunLinear.g * SUN_STRENGTH, sunLinear.b * SUN_STRENGTH];
 /** Sky fill reaching the volumes (linear radiance on white). */
-export const FX_SKY_AMBIENT: readonly [number, number, number] = [0.62, 0.7, 0.82];
+export const FX_SKY_AMBIENT: readonly [number, number, number] = [0.3, 0.3, 0.38];
 
 /** Smoke optical depth per metre of lobe radius (py density 5); fire 8; dust .9. */
 const SMOKE_DENSITY = 5;

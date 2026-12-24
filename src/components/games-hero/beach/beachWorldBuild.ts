@@ -21,8 +21,6 @@ import {
   PALM_TRUNK,
   PARASOL,
   RETAINING_WALL,
-  SKY_SUN,
-  SUN_POSITION,
   SUN_STRENGTH,
   SUV_XS,
   SUV_Z,
@@ -35,35 +33,32 @@ const lerp = THREE.MathUtils.lerp;
 const linear = (c: RGB) => new THREE.Color().setRGB(c[0], c[1], c[2]);
 
 // ---------------------------------------------------------------------------------------------
-// Light and air. Scene-linear values fitted to the offline poster (inverse of the plate's AgX
-// −0.7 EV view transform), so the live render lands where the baked plates did.
+// Light and air: the last hour of sun. Layout and camera still match the offline scene; its
+// midday sun (SUN_POSITION in beachLayout) does not.
 // ---------------------------------------------------------------------------------------------
 
-export const SUN_DIRECTION = new THREE.Vector3(...SUN_POSITION).normalize();
-/** three.js DirectionalLight intensity boosted with warm golden-yellow sunlight. */
-export const SUN_INTENSITY = SUN_STRENGTH * 1.28 * Math.PI;
-export const SUN_COLOR = "#ffe9b8";
+export const SUN_DIRECTION = new THREE.Vector3(-30, 12.5, 11).normalize();
+export const SUN_INTENSITY = SUN_STRENGTH * 1.9 * Math.PI;
+export const SUN_COLOR = "#ffb163";
 
-/** Direction of the sky's glow (the Nishita sun, up and to the left of the view). */
+/** Direction of the sky's glow: low, just outside the left edge of the frame. */
 export function skyGlowDirection(target = new THREE.Vector3()) {
-  const az = -SKY_SUN.rotation;
-  return target.set(-Math.cos(SKY_SUN.elevation) * Math.sin(az), Math.sin(SKY_SUN.elevation), -Math.cos(SKY_SUN.elevation) * Math.cos(az));
+  return target.set(-0.66, 0.1, -0.74).normalize();
 }
 
-/** Least-squares fit of the poster sky (rms error 3.4% over 150 samples). */
 const SKY = {
-  horizon: [1.52, 1.98, 1.91] as RGB,
-  zenith: [0.2, 0.27, 0.0] as RGB,
-  falloff: [0.145, 0.197, 0.64] as RGB,
-  glowAmount: 12.6,
-  glowWidth: 0.4,
-  glowTint: [1, 0.657, 0.45] as RGB,
+  horizon: [1.5, 0.74, 0.38] as RGB,
+  zenith: [0.028, 0.105, 0.23] as RGB,
+  falloff: [0.105, 0.15, 0.24] as RGB,
+  glowAmount: 5.5,
+  glowWidth: 0.34,
+  glowTint: [1, 0.62, 0.3] as RGB,
 };
-/** Aerial haze, kept light: the offline render has no volume, so the sand stays sand to the horizon. */
-export const FOG_COLOR = new THREE.Color().setRGB(1.62, 1.7, 1.5);
-export const FOG_DENSITY = 0.0022;
+/** Sea haze, lit by the low sun. */
+export const FOG_COLOR = new THREE.Color().setRGB(1.25, 0.66, 0.4);
+export const FOG_DENSITY = 0.0042;
 /** Lower hemisphere of the baked environment: sunlit sand radiance. */
-const ENV_GROUND = [0.42, 0.36, 0.28] as RGB;
+const ENV_GROUND = [0.16, 0.1, 0.065] as RGB;
 
 const SKY_VERT = /* glsl */ `
   varying vec3 vSkyDir;
@@ -84,12 +79,39 @@ const SKY_FRAG = /* glsl */ `
   uniform vec2 uGlow;     // amount, angular width (radians)
   uniform vec4 uGround;   // rgb, weight (1 for the environment bake, 0 for the visible dome)
   varying vec3 vSkyDir;
+  float skyHash(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+  }
+  float skyNoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(skyHash(i), skyHash(i + vec2(1.0, 0.0)), f.x), mix(skyHash(i + vec2(0.0, 1.0)), skyHash(i + vec2(1.0, 1.0)), f.x), f.y);
+  }
+  float skyFbm(vec2 p) {
+    float s = 0.0, a = 0.5;
+    for (int i = 0; i < 5; i++) { s += a * skyNoise(p); p = mat2(0.8, 0.6, -0.6, 0.8) * p * 2.05 + 9.7; a *= 0.5; }
+    return s;
+  }
   void main() {
     vec3 d = normalize(vSkyDir);
     float e = max(d.y, 0.0);
     vec3 base = uZenith + (uHorizon - uZenith) * exp(-e / uFalloff);
     float g = acos(clamp(dot(d, uGlowDir), -1.0, 1.0));
     vec3 col = base * (1.0 + uGlow.x * exp(-g / uGlow.y) * uGlowTint);
+    // Broken cloud on a flat deck, drawn out along the wind and lit from below by the low sun:
+    // thin edges burn, thick bellies stay slate.
+    vec2 deck = d.xz / (e + 0.10);
+    vec2 cp = vec2(deck.x * 0.55 + deck.y * 0.18, deck.y * 1.05) + 4.0;
+    float warp = skyFbm(cp * 0.9);
+    float cloud = skyFbm(cp + warp * 1.1);
+    float toSun = skyFbm(cp + warp * 1.1 + vec2(-0.16, -0.05));
+    float cover = smoothstep(0.52, 0.76, cloud) * smoothstep(0.02, 0.13, e) * (1.0 - 0.55 * smoothstep(0.45, 0.9, e));
+    float edge = clamp(0.5 + (cloud - toSun) * 5.0, 0.0, 1.0) * (1.0 - 0.65 * smoothstep(0.55, 0.8, cloud));
+    vec3 cloudCol = mix(vec3(0.11, 0.115, 0.17), vec3(1.7, 0.66, 0.27) * (0.4 + 1.6 * exp(-g / 0.9)), edge);
+    cloudCol = mix(col, cloudCol, smoothstep(0.02, 0.2, e));
+    col = mix(col, cloudCol, cover * 0.9);
     // Below the horizon the visible dome continues the horizon haze; the bake sees sand.
     col = mix(col, uGround.rgb, uGround.a * smoothstep(0.0, 0.06, -d.y));
     gl_FragColor = vec4(col, 1.0);
@@ -546,11 +568,13 @@ const SAND_PARS = /* glsl */ `
   float sandFbm(vec2 p) {
     float s = 0.0;
     float a = 0.5;
-    for (int i = 0; i < 4; i++) { s += a * sandNoise(p); p = p * 2.07 + 13.1; a *= 0.5; }
+    for (int i = 0; i < 4; i++) { s += a * sandNoise(p); p = mat2(0.8, 0.6, -0.6, 0.8) * p * 2.07 + 13.1; a *= 0.5; }
     return s / 0.9375;
   }
   float sandPx;
   float sandGrainFade;
+  float sandRut;
+  uniform float uSandTracks[3];
 `;
 
 const SAND_COLOR = /* glsl */ `
@@ -569,7 +593,17 @@ const SAND_COLOR = /* glsl */ `
     float gritFade = 1.0 - smoothstep(0.05, 0.16, sandPx);
     float dark = smoothstep(0.6, 0.76, sandNoise(sp * 7.0 + 41.0)) * smoothstep(0.35, 0.6, sandNoise(sp * 3.1 + 5.0));
     float pale = smoothstep(0.68, 0.84, sandNoise(sp * 11.0 + 9.0));
-    diffuseColor.rgb *= 1.0 + gritFade * (0.2 * pale - 0.3 * dark);
+    diffuseColor.rgb *= 1.0 + gritFade * (0.16 * pale - 0.14 * dark);
+    // Ruts where the three trucks drove in: pressed, darker, with a broken lip on each side.
+    sandRut = 0.0;
+    for (int i = 0; i < 3; i++) {
+      float bend = (sandNoise(vec2(sp.y * 0.09, float(i) * 9.0)) - 0.5) * 2.4 * smoothstep(-31.0, -8.0, sp.y);
+      float track = abs(abs(sp.x - uSandTracks[i] - bend) - 1.03);
+      sandRut = max(sandRut, 1.0 - smoothstep(0.10, 0.19, track + (mid - 0.5) * 0.10));
+    }
+    sandRut *= smoothstep(-31.5, -30.0, sp.y) * (0.55 + 0.45 * smoothstep(0.35, 0.6, sandFbm(sp * 0.4 + 23.0)));
+    float tread = 0.5 + 0.5 * sin((sp.y + abs(fract(sp.x * 2.4) - 0.5) * 0.5) * 34.0);
+    diffuseColor.rgb *= 1.0 - sandRut * (0.34 + 0.22 * tread * sandGrainFade);
   }
 `;
 
@@ -577,13 +611,18 @@ const SAND_NORMAL = /* glsl */ `
   if (uSandDetail > 0.5) {
     vec2 sp = vSandPos.xz;
     vec2 rd = vec2(0.96, 0.28);
-    float phase = dot(sp, rd) * 17.95 + sandNoise(sp * 0.45) * 4.0;
+    float phase = dot(sp, rd) * 17.95 + sandNoise(sp * 0.45) * 7.0 + sandNoise(sp * 1.3 + 31.0) * 3.0;
     // Fade by phase change per pixel, so foreshortened ripples never alias into moiré.
     float rippleFade = 1.0 - smoothstep(0.3, 0.9, fwidth(phase));
     // Wind ripples (0.35 m): long gentle stoss, short steep lee.
     float slope = cos(phase) * 0.6 + 0.4 * cos(2.0 * phase);
-    vec2 grad = rd * slope * 0.2 * rippleFade
+    vec2 grad = rd * slope * 0.13 * rippleFade * smoothstep(0.38, 0.68, sandFbm(sp * 0.3 + 51.0))
       + (vec2(sandNoise(sp * 3.3), sandNoise(sp * 3.3 + 19.0)) - 0.5) * 0.16 * sandGrainFade;
+    // Soft dunes a few metres long, so the low sun models the ground instead of skating over it.
+    vec2 dp = mat2(0.88, 0.47, -0.47, 0.88) * sp * vec2(0.2, 0.34);
+    float d0 = sandFbm(dp);
+    grad += vec2(sandFbm(dp + vec2(0.3, 0.0)) - d0, sandFbm(dp + vec2(0.0, 0.3)) - d0) * 0.55;
+    grad *= 1.0 - 0.7 * sandRut;
     vec3 sandN = normalize(vec3(-grad.x, 1.0, -grad.y));
     normal = normalize((viewMatrix * vec4(sandN, 0.0)).xyz);
   }
@@ -610,6 +649,7 @@ export function createSandMaterial(detail: boolean) {
     uSandSunColor: { value: new THREE.Color(SUN_COLOR).multiplyScalar(3) },
     uSandSunScale: { value: (SUN_INTENSITY * SUN_DIRECTION.y) / Math.PI },
     uSandDetail: { value: detail ? 1 : 0 },
+    uSandTracks: { value: [...SUV_XS] },
   };
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
@@ -625,7 +665,7 @@ export function createSandMaterial(detail: boolean) {
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\nreflectedLight.indirectSpecular *= 0.12;")
       .replace("#include <opaque_fragment>", `${SAND_GLINT}\n#include <opaque_fragment>`);
   };
-  material.customProgramCacheKey = () => "beach-sand-v1";
+  material.customProgramCacheKey = () => "beach-sand-v4";
   return material;
 }
 

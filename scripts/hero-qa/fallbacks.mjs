@@ -8,6 +8,7 @@ const HEROES = {
   guide: { route: "/guide", poster: "guide-hero-poster", model: "guide/window.glb" },
   home: { route: "/", poster: "home-hero-poster", model: "home/letter.glb" },
   join: { route: "/join", poster: "join-hero-poster", model: "join/gate.glb" },
+  games: { route: "/games", poster: "establishing", model: "games/hand-grip.glb" },
   suggestions: { route: "/suggestions", selector: 'svg[viewBox="0 0 1000 700"]', model: "suggestions/desk.glb" },
   about: { route: "/about", poster: "about-hero-poster", model: "about/gateway.glb" },
 };

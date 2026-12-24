@@ -147,7 +147,7 @@ export function BeachWorld({ quality, frozen = false }: BeachWorldProps) {
       <ContactShadows spots={CONTACT_SPOTS} />
       <primitive object={sun} />
       <primitive object={sun.target} />
-      <hemisphereLight args={["#c9d3de", "#b7a389", 0.3]} />
+      <hemisphereLight args={["#8fa3cc", "#a8764c", 0.55]} />
     </group>
   );
 }

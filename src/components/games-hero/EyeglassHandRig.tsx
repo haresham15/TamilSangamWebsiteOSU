@@ -146,9 +146,9 @@ function createHardware() {
       parts.push({ geometry: new THREE.CylinderGeometry(0.0016, 0.0016, 0.0035, 14), position: [side * 0.0705, 0.015 + (b - 1) * 0.004, 0.0068] });
     }
     parts.push({ geometry: new THREE.CylinderGeometry(0.0008, 0.0008, 0.0012, 10), position: [side * 0.0705, 0.0215, 0.0068] });
-    // Rivet heads face the camera (+z).
-    for (const y of [0.011, 0.015, 0.019]) {
-      parts.push({ geometry: new THREE.SphereGeometry(0.00075, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), position: [side * 0.0655, y, 0.0058], rotation: [Math.PI / 2, 0, 0] });
+    // Rivet heads face the camera (+z), on the rim below the hinge.
+    for (const y of [0.0045, 0.001, -0.0025]) {
+      parts.push({ geometry: new THREE.SphereGeometry(0.00075, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), position: [side * 0.0716, y, 0.0058], rotation: [Math.PI / 2, 0, 0] });
     }
   }
   return mergeArtParts(parts);
@@ -257,9 +257,9 @@ export function EyeglassHandRig({ progressRef, hand, cinematic = false }: { prog
         color: "#0b0b0d",
         roughness: 0.2,
         metalness: 0,
-        clearcoat: 0.52,
+        clearcoat: 0.9,
         clearcoatRoughness: 0.085,
-        envMapIntensity: 0.5,
+        envMapIntensity: 1.1,
       }), { scale: 90, albedoVariation: 0.13, roughnessVariation: 0.085, bump: 0, space: "local" });
       const chrome = withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#c9ced2", metalness: 1, roughness: 0.22, envMapIntensity: 1 }),
         { scale: 400, albedoVariation: 0.05, roughnessVariation: 0.08, bump: 0, space: "local" });

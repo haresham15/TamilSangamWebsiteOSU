@@ -9,6 +9,7 @@ import { qualityGovernor, renderScaleFor } from "@/engine/qualityGovernor";
 import { EyeglassHandRig } from "./EyeglassHandRig";
 import { BeachWorld, type BeachQuality } from "./beach/BeachWorld";
 import { BlastFX } from "./beach/BlastFX";
+import { SUN_COLOR, SUN_DIRECTION, SUN_INTENSITY } from "./beach/beachWorldBuild";
 import { DESIGN_ASPECT, FIREBALLS, blastEnergy, evaluateCameraRail, evaluateFireball, evaluateForegroundRig, heroProjection } from "./gamesRail";
 import { gamesDiagnosticsEnabled, GamesGpuTimer, GamesRenderDiagnostics, type GamesStage } from "./compositor/GamesRenderDiagnostics";
 
@@ -17,14 +18,11 @@ import {
   disposeLayeredFocusTargets,
 } from "./compositor/LayeredFocusCompositor";
 
-/** View transform: Bright golden-hour AgX look matched to the warm yellow palette of other heroes. */
+/** View transform: AgX for the last hour of sun. */
 const LOOK_EXPOSURE = 2 ** -0.25;
 const LOOK_POWER = 1.1;
 /** Display-referred grain peak shared by both layers. */
 const LOOK_GRAIN = 2 / 255;
-/** The offline sun (scripts/render-games-hybrid.py): position (12, 24, 14), boosted for bright warm daylight. */
-const SUN_DIRECTION = new THREE.Vector3(12, 24, 14).normalize();
-const SUN_INTENSITY = 3.2 * Math.PI;
 /** Offline blast lights: colour (1, .22, .025); the hand receives their full (unscaled) energy. */
 const BLAST_COLOR = new THREE.Color().setRGB(1, 0.22, 0.025);
 /** Desktop cover-crop: the poster's CSS object-position (75%) and both cameras share this crop anchor. */
@@ -46,18 +44,25 @@ function createDaylightProbe() {
   const width = 128;
   const height = 64;
   const data = new Float32Array(width * height * 4);
-  // Scene-linear radiance warmed to bright golden-yellow sunlight.
-  const zenith = new THREE.Color("#d8e2f0").multiplyScalar(2.1);
-  const horizon = new THREE.Color("#fff1d6").multiplyScalar(2.5);
-  const shore = new THREE.Color("#ebd6b3").multiplyScalar(1.15);
-  const sand = new THREE.Color("#d8be94").multiplyScalar(0.95);
+  // Scene-linear radiance of the dusk around the hand: blue overhead, a burning horizon to the left.
+  const zenith = new THREE.Color("#7f9cd0").multiplyScalar(0.62);
+  const horizon = new THREE.Color("#ffc48c").multiplyScalar(0.95);
+  const shore = new THREE.Color("#c98f5c").multiplyScalar(0.42);
+  const sand = new THREE.Color("#8a5f3e").multiplyScalar(0.34);
+  const sun = new THREE.Color("#ffb266");
   const color = new THREE.Color();
   for (let row = 0; row < height; row++) {
     // Row 0 is the bottom of the sphere (flipY false): elevation runs -90° .. +90°.
     const y = Math.sin(((row + 0.5) / height - 0.5) * Math.PI);
     if (y >= 0) color.copy(horizon).lerp(zenith, Math.pow(y, 0.42));
     else color.copy(shore).lerp(sand, THREE.MathUtils.smoothstep(-y, 0, 0.2));
-    for (let column = 0; column < width; column++) data.set([color.r, color.g, color.b, 1], (row * width + column) * 4);
+    for (let column = 0; column < width; column++) {
+      // Equirect columns run -180° .. +180° around +x; the sunward side is -x with a little +z.
+      const azimuth = ((column + 0.5) / width - 0.5) * Math.PI * 2;
+      const facing = Math.max(0, Math.cos(azimuth - Math.atan2(SUN_DIRECTION.z, SUN_DIRECTION.x)));
+      const glow = 5.5 * Math.pow(facing, 14) * Math.exp(-(((y - 0.3) / 0.28) ** 2));
+      data.set([color.r + sun.r * glow, color.g + sun.g * glow, color.b + sun.b * glow, 1], (row * width + column) * 4);
+    }
   }
   const texture = new THREE.DataTexture(data, width, height, THREE.RGBAFormat, THREE.FloatType);
   texture.mapping = THREE.EquirectangularReflectionMapping;
@@ -166,18 +171,19 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
     foregroundScene.environment = probe ?? environment!.texture;
     foregroundScene.environmentIntensity = 1;
     // One shadow caster per layer: here the sun, framed tightly on the rig so fingers shade the temple they pinch.
-    const key = new THREE.DirectionalLight(new THREE.Color("#fff3e6"), SUN_INTENSITY);
+    const key = new THREE.DirectionalLight(new THREE.Color(SUN_COLOR), SUN_INTENSITY * 0.8);
     const fire = new THREE.DirectionalLight(BLAST_COLOR, 0);
     if (cinematic) {
       key.castShadow = true;
-      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.mapSize.setScalar(tier === "A" ? 2048 : 1024);
+      key.shadow.radius = 3;
       key.shadow.bias = -0.0002;
-      key.shadow.normalBias = 0.0003;
+      key.shadow.normalBias = 0.0009;
       Object.assign(key.shadow.camera, { left: -0.15, right: 0.15, top: 0.15, bottom: -0.15, near: 0.05, far: 1.4 });
       key.shadow.camera.updateProjectionMatrix();
       foregroundScene.add(key, key.target, fire, fire.target);
     }
-    targets.compositeMaterial.uniforms.uSkyReflection.value.set("#99c8f2");
+    targets.compositeMaterial.uniforms.uSkyReflection.value.set("#8fa6cf");
     const foregroundCamera = new THREE.PerspectiveCamera(34, 2.39, 0.01, 2);
     // The beach runs ~370 m out and its sky dome sits at the far plane.
     const backgroundCamera = new THREE.PerspectiveCamera(34, 2.39, 0.3, 600);
