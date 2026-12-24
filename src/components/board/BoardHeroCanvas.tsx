@@ -4,6 +4,8 @@ import React, { Suspense, useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PerspectiveCamera, Environment } from "@react-three/drei";
+import { createBespokeEnvironmentTexture } from "@/components/shared/createCustomEnvironment";
+import { StudioRig, type StudioStrip } from "@/gl/art/StudioRig";
 import { SceneView as View } from "@/components/canvas/SceneView";
 import { CraneCameraRig } from "./CraneCameraRig";
 import { CorridorTreadmill } from "./CorridorTreadmill";
@@ -13,7 +15,6 @@ import { CholaCrown3D } from "./CholaCrown3D";
 import { CholaCrownArt } from "./CholaCrownArt";
 import { DustMotes, HazeLayer } from "@/gl/art/Atmosphere";
 import { Terminal } from "lucide-react";
-import { createBespokeEnvironmentTexture } from "@/components/shared/createCustomEnvironment";
 import { useWarmup } from "@/components/gl/useWarmup";
 import { useBootStore } from "@/engine/bootStore";
 
@@ -22,6 +23,27 @@ import { useRenderMode } from "@/components/providers/useRenderMode";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
+}
+
+/**
+ * What the gold mirrors: two tall lamp-warm strips toward the camera, an overhead softbox, a
+ * violet pair behind for the kicker edge, and the lit floor below.
+ */
+const DARBAR_STRIPS: StudioStrip[] = [
+  { position: [-7, 3, 5], size: [2.6, 11], color: "#ffc27a", intensity: 10 },
+  { position: [8, 2.5, 3], size: [1.6, 10], color: "#ffd9a8", intensity: 8 },
+  { position: [0, 9, 1], size: [9, 4], color: "#ffd6a0", intensity: 5 },
+  { position: [0, 4, 9], size: [6, 3], color: "#ffcf94", intensity: 4 },
+  { position: [-6, 2, -8], size: [0.8, 8], color: "#7d68ff", intensity: 1.2 },
+  { position: [6, 3, -8], size: [0.6, 8], color: "#a07cff", intensity: 1 },
+  { position: [0, -7, 5], size: [14, 7], color: "#d98a48", intensity: 3 },
+];
+
+/** Painted reflections of the ?cinematic=0 rollback scene. */
+function LegacyEnvironment() {
+  const map = React.useMemo(() => createBespokeEnvironmentTexture("chola-darbar"), []);
+  useEffect(() => () => map?.dispose(), [map]);
+  return map && <Environment map={map} background={false} />;
 }
 
 function BoardSceneWarmup() {
@@ -42,7 +64,8 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
   const [isCinematic] = useState(() => isHeroCinematicEnabled("board"));
   // One quality source; Tier C / Lite / reduced motion render the static poster (no canvas).
   const { mode, qualityLevel } = useRenderMode();
-  const reducedMotion = mode === "static";
+  const [sceneFailed, setSceneFailed] = useState(false);
+  const reducedMotion = mode === "static" || sceneFailed;
 
   useEffect(() => {
     if (reducedMotion && staticPosterRef.current && staticPosterRef.current.complete && staticPosterRef.current.naturalWidth > 0) {
@@ -50,13 +73,6 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
     }
   }, [reducedMotion]);
 
-  // Bespoke scene-matched environment reflections (§1.1b PRD Mandate)
-  const bespokeEnv = React.useMemo(() => createBespokeEnvironmentTexture("chola-darbar"), []);
-  useEffect(() => {
-    return () => {
-      bespokeEnv?.dispose();
-    };
-  }, [bespokeEnv]);
   const [debugActive] = useState(() => {
     if (typeof window !== "undefined") {
       return new URLSearchParams(window.location.search).get("debug") === "1";
@@ -156,22 +172,21 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
             className="w-full h-full pointer-events-auto"
             index={2}
             grade={{ hero: "board", profile: "darbar-torch" }}
+            onSceneError={() => setSceneFailed(true)}
           >
-            <BoardSceneWarmup />
             <PerspectiveCamera makeDefault position={[0, 2.22, 30]} fov={32} near={0.05} far={100} />
             <color attach="background" args={["#120A06"]} />
             {/* World-Space FogExp2 per §2 & §5 Table */}
             <fogExp2 attach="fog" args={["#1C120A", 0.045]} />
 
-            {/* Bespoke Scene-Matched Chola Darbar Environment Map */}
-            {bespokeEnv && <Environment map={bespokeEnv} background={false} />}
+            {isCinematic ? <StudioRig strips={DARBAR_STRIPS} ambient="#1d1009" intensity={0.5} /> : <LegacyEnvironment />}
 
             {isCinematic ? (
               <>
                 {/* Light hierarchy: lamp pools (fake + two real lights, CorridorTreadmill) are the
                     key; a faint cool fill keeps the shadows from going flat black; one warm spot
-                    from above picks out the crown; the crown adds its own rim at the reveal. */}
-                <hemisphereLight args={["#7677b2", "#4a2c18", 0.8]} userData={{ gradeRole: "fill" }} />
+                    from above picks out the crown. */}
+                <hemisphereLight args={["#7677b2", "#5a3820", 0.28]} userData={{ gradeRole: "fill" }} />
                 <spotLight
                   position={[0.5, 6.2, 25.4]}
                   target-position={[0, 0.55, 23.5]}
@@ -236,6 +251,9 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
             <CraneCameraRig scrollProgress={localProgress} reducedMotion={reducedMotion} />
 
             {/* Floating Imperial Chola Crown placed lower near stone floor so camera glides above it (z = 23.5) */}
+            {/* One boundary: the hall, crown and finale appear together, and only then is the
+                scene warmed up and marked ready. */}
+            <Suspense fallback={null}>
             {isCinematic ? (
               <CholaCrownArt position={[0, 0.65, 23.5]} scale={0.88} />
             ) : (
@@ -243,15 +261,15 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
             )}
 
             {/* 3D Modular Corridor Treadmill (§3) */}
-            <Suspense fallback={null}>
-              <CorridorTreadmill />
-            </Suspense>
+            <CorridorTreadmill />
 
             {/* Chola Imperial Tiger Emblem Finale at z = 0 (§7) */}
             <EmblemFinale
               scrollProgress={localProgress}
               onFinaleTriggered={handleFinaleTriggered}
             />
+            <BoardSceneWarmup />
+            </Suspense>
           </View>
           )}
 

@@ -44,61 +44,6 @@ function spouts(count: number, radius: number, y: number, z: number, size: Vec3)
   });
 }
 
-/** Turned brass kuthuvilakku sconce: oval wall plate with crest, S-arm, knopped stem, dish with five lips. */
-export function createSconceGeometry() {
-  const plate = latheProfile(
-    [[0, 0], [0.1, 0], [0.112, 0.006], [0.108, 0.016], [0.09, 0.024], [0.05, 0.03], [0, 0.034]],
-    { radialSegments: 28 }
-  );
-  plate.rotateX(Math.PI / 2);
-  const ring = latheProfile([[0.078, 0], [0.086, 0.004], [0.084, 0.012], [0.075, 0.014]], { radialSegments: 28, capped: false });
-  ring.rotateX(Math.PI / 2);
-  const crest = latheProfile(
-    [[0, 0], [0.026, 0.008], [0.034, 0.03], [0.018, 0.052], [0.024, 0.066], [0.012, 0.09], [0, 0.11]],
-    { radialSegments: 16, smooth: true, samples: 18 }
-  );
-  const arm = new THREE.TubeGeometry(
-    new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, -0.09, -0.14),
-      new THREE.Vector3(0, -0.15, -0.1),
-      new THREE.Vector3(0, -0.18, -0.02),
-      new THREE.Vector3(0, -0.175, 0.06),
-    ]),
-    18,
-    0.012,
-    7
-  );
-  const scroll = new THREE.TubeGeometry(
-    new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0.05, -0.135),
-      new THREE.Vector3(0, 0.0, -0.08),
-      new THREE.Vector3(0, -0.045, -0.04),
-      new THREE.Vector3(0, -0.03, 0.0),
-    ]),
-    14,
-    0.007,
-    6
-  );
-  const body = latheProfile(
-    [
-      [0, -0.2], [0.022, -0.198], [0.032, -0.184], [0.024, -0.168], [0.014, -0.156], [0.013, -0.12],
-      [0.026, -0.104], [0.015, -0.088], [0.014, -0.064], [0.032, -0.044], [0.075, -0.024], [0.122, -0.006],
-      [0.146, 0.012], [0.152, 0.026], [0.144, 0.031], [0.13, 0.017], [0.085, -0.002], [0.03, -0.01], [0, -0.012],
-    ],
-    { radialSegments: 28 }
-  );
-  const geometry = mergeParts([
-    { geometry: plate, position: [0, 0, -0.17], scale: [1, 1.75, 1] },
-    { geometry: ring, position: [0, 0, -0.152], scale: [1, 1.75, 1] },
-    { geometry: crest, position: [0, 0.19, -0.152] },
-    { geometry: arm },
-    { geometry: scroll },
-    { geometry: body, position: [0, 0, 0.06] },
-    ...spouts(5, 0.15, 0.024, 0.06, [0.032, 0.011, 0.052]),
-  ]);
-  return bakeVertexAO(geometry, { cavity: 1.2, edges: 1, smooth: 1 });
-}
-
 /** Floor-standing kuthuvilakku (finale altar): stepped foot, knopped stem, five-lipped dish, bud finial. */
 export function createStandingLampGeometry() {
   const body = latheProfile(

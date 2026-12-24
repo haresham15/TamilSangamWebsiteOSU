@@ -14,6 +14,7 @@ import { bakeVertexAO } from "@/gl/art/vertexAO";
 import { createSurfaceMaterial, withSurfaceDetail, type SurfaceDetailOptions } from "@/gl/art/surface";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
 import { useDisposeOnUnmount } from "@/gl/dispose";
+import { useHeroAsset } from "@/gl/art/heroAsset";
 import {
   LAMP_PHASE,
   createFlameGeometry,
@@ -22,7 +23,6 @@ import {
   createFloorPoolMaterial,
   createFloorReflection,
   createLampLightUniforms,
-  createSconceGeometry,
   sconceFlamePosition,
   sconceLightPosition,
   sconceYaw,
@@ -271,14 +271,15 @@ function LegacyCorridorLamps({ cinematic }: { cinematic: boolean }) {
  * real ones so nothing is lit twice.
  */
 function ArtCorridorLamps({ lampLight }: { lampLight: LampLightUniforms }) {
+  const brass = useHeroAsset("/models/board/sanctum.glb", ["sconce"]);
   const lamps = useMemo(() => lampPositions(), []);
 
   const sconce = useMemo(() => {
-    const geometry = createSconceGeometry();
-    const material = createSurfaceMaterial("agedBrass", { roughness: 0.34 }, { cavity: true, space: "local", wearAmount: 0.72, wearRoughness: -0.12, roughnessVariation: 0.18 });
     const transforms = lamps.map((l, i) => ({ position: l, rotation: [0, sconceYaw(i), 0] as Vec3 }));
-    return { geometry, material, transforms };
-  }, [lamps]);
+    // The dish sits right under its own flame, so its brass takes the lamp light too.
+    const material = withLampLight(brass.sconce.material.clone(), lampLight, LAMP_GRID);
+    return { geometry: brass.sconce.geometry, material, transforms };
+  }, [lamps, brass, lampLight]);
 
   const flame = useMemo(() => {
     const geometry = createFlameGeometry(lamps.map((_, i) => LAMP_PHASE(i)));
@@ -318,7 +319,6 @@ function ArtCorridorLamps({ lampLight }: { lampLight: LampLightUniforms }) {
     [lamps]
   );
   useDisposeOnUnmount(
-    sconce.geometry,
     sconce.material,
     flame.geometry,
     flame.material,
@@ -374,34 +374,25 @@ function ArtCorridorLamps({ lampLight }: { lampLight: LampLightUniforms }) {
   );
 }
 
-/**
- * Outer wall of the side aisle (art pass): moulded base, cornice and a framed niche
- * (devakoshta) under a torana arch, centred between two pillars. Built for the left wall
- * (aisle face toward +x) and instanced with a half-turn for the right.
- */
-function createOuterWall() {
-  const arch = new THREE.TorusGeometry(0.42, 0.045, 8, 28, Math.PI);
-  arch.rotateY(Math.PI / 2);
-  return bakeVertexAO(
-    mergeParts([
-      { geometry: chamferedBox(0.3, 4.4, UNIT_LENGTH, 0.02), position: [-0.15, 0.2, 0] },
-      { geometry: chamferedBox(0.2, 0.36, UNIT_LENGTH, 0.03), position: [0.06, -1.82, 0] },
-      { geometry: chamferedBox(0.12, 0.12, UNIT_LENGTH, 0.025), position: [0.04, -1.58, 0] },
-      { geometry: chamferedBox(0.3, 0.18, UNIT_LENGTH, 0.035), position: [0.12, 2.0, 0] },
-      { geometry: chamferedBox(0.18, 0.1, UNIT_LENGTH, 0.025), position: [0.07, 1.86, 0] },
-      { geometry: chamferedBox(0.14, 3.3, 0.36, 0.025), position: [0.06, 0.15, 1.75] },
-      { geometry: chamferedBox(0.14, 3.3, 0.36, 0.025), position: [0.06, 0.15, -1.75] },
-      { geometry: chamferedBox(0.1, 1.9, 0.14, 0.02), position: [0.05, 0.1, 0.56] },
-      { geometry: chamferedBox(0.1, 1.9, 0.14, 0.02), position: [0.05, 0.1, -0.56] },
-      { geometry: chamferedBox(0.17, 0.14, 1.36, 0.025), position: [0.08, 1.12, 0] },
-      { geometry: chamferedBox(0.2, 0.12, 1.36, 0.025), position: [0.09, -0.92, 0] },
-      { geometry: arch, position: [0.08, 1.2, 0] },
-    ]),
-    {
-      ground: { y: -2.0, height: 0.55, strength: 0.75 },
-      bands: [{ y: -1.64, width: 0.06, strength: 0.6 }, { y: 1.8, width: 0.08, strength: 0.7 }],
-      smooth: 2,
-    }
+/** Carved granite pillars and side-aisle walls (scripts/blender/board_hall.py), instanced. */
+function CarvedHall({ lampLight }: { lampLight: LampLightUniforms }) {
+  const kit = useHeroAsset("/models/board/hall.glb", ["pillar", "wall"]);
+  const material = useMemo(() => withLampLight(kit.pillar.material.clone(), lampLight, LAMP_GRID), [kit, lampLight]);
+  useDisposeOnUnmount(material);
+  const [pillars, walls] = useMemo(() => {
+    // Both are modelled facing +x (the aisle) from the floor up; the right-hand copies turn round.
+    const place = (key: ArchGeometryKey) =>
+      partPositions(ARCH_PARTS.find((p) => p.geometry === key)!).map(([x, , z]) => ({
+        position: [x, 0, z] as Vec3,
+        rotation: x > 0 ? ([0, Math.PI, 0] as Vec3) : undefined,
+      }));
+    return [place("plinth"), place("opening")];
+  }, []);
+  return (
+    <>
+      <InstancedPart geometry={kit.pillar.geometry} material={material} transforms={pillars} receiveShadow />
+      <InstancedPart geometry={kit.wall.geometry} material={material} transforms={walls} />
+    </>
   );
 }
 
@@ -412,13 +403,11 @@ const LAMP_GRID = { z0: segmentZ(0), step: UNIT_LENGTH };
 // Architecture
 // ---------------------------------------------------------------------------
 
-type Geometries = Record<ArchGeometryKey, THREE.BufferGeometry>;
+type Geometries = Partial<Record<ArchGeometryKey, THREE.BufferGeometry>>;
 type Materials = Record<ArchMaterialKey, THREE.Material>;
 
-function createArchitecture(
-  cinematic: boolean,
-  lampLight: LampLightUniforms | null
-): { geometries: Geometries; materials: Materials } {
+/** Pillar parts for the ?cinematic=0 rollback scene; the live hero uses the hall kit. */
+function createLegacyPillar(): Geometries {
   // Carved-stone silhouettes instead of raw primitives: stepped chamfered plinth, fluted
   // shaft with turned base and necking, cushion capital under a chamfered abacus, stepped
   // corbel. Each pillar part is still ONE merged geometry → one instanced draw, and carries
@@ -492,18 +481,21 @@ function createArchitecture(
   bracketGeo.translate(0, 0, -0.25);
   bracketGeo.computeVertexNormals();
   const bracket = bakeVertexAO(bracketGeo, { cavity: 1.4, bands: [{ y: 0.02, width: 0.03, strength: 0.6 }, { y: -0.04, width: 0.03, strength: 0.6 }] });
+  return { plinth, shaft, capital, bracket };
+}
+
+function createArchitecture(
+  cinematic: boolean,
+  lampLight: LampLightUniforms | null
+): { geometries: Geometries; materials: Materials } {
   const geometries: Geometries = {
     floor: new THREE.BoxGeometry(AISLE_WIDTH + 2.4, 0.3, UNIT_LENGTH),
     inlay: new THREE.BoxGeometry(AISLE_WIDTH - 0.8, 0.01, UNIT_LENGTH - 0.1),
     groove: new THREE.BoxGeometry(AISLE_WIDTH - 0.7, 0.005, 0.03),
-    plinth,
-    shaft,
-    capital,
-    bracket,
+    ...(cinematic ? {} : { ...createLegacyPillar(), opening: new THREE.BoxGeometry(0.1, 3.2, UNIT_LENGTH - 0.4) }),
     crossBeam: bakeVertexAO(chamferedBox(AISLE_WIDTH + 0.8, 0.45, 0.7, 0.035)),
     ceiling: new THREE.BoxGeometry(AISLE_WIDTH + 2.0, 0.3, UNIT_LENGTH),
     joist: bakeVertexAO(chamferedBox(0.5, 0.35, UNIT_LENGTH, 0.03)),
-    opening: cinematic ? createOuterWall() : new THREE.BoxGeometry(0.1, 3.2, UNIT_LENGTH - 0.4),
   };
 
   // Stone: mottled, grime gathering toward the floor and in the carving, pale worn arrises.
@@ -516,22 +508,20 @@ function createArchitecture(
     ? new THREE.MeshStandardMaterial({ color: "#514449", roughness: 0.24, metalness: 0.05, envMapIntensity: 0.42 })
     : new THREE.MeshStandardMaterial({ color: "#120E0C", roughness: 0.18, metalness: 0.45 });
   const inlay = cinematic
-    ? new THREE.MeshStandardMaterial({ color: "#946538", roughness: 0.19, metalness: 0.22, envMapIntensity: 0.42 })
+    ? new THREE.MeshStandardMaterial({ color: "#6a4028", roughness: 0.2, metalness: 0.12, envMapIntensity: 0.42 })
     : new THREE.MeshStandardMaterial({ color: "#1A1412", roughness: 0.15, metalness: 0.5 });
   if (cinematic) {
     // Polished granite floor: glossy, with the mirror broken into worn and dull patches.
     // (No tiled normal map: at this gloss it aliased into gold glitter.)
     withSurfaceDetail(floor, { scale: 0.9, albedoVariation: 0.22, roughnessVariation: 0.1, bump: 0 });
-    withSurfaceDetail(inlay, { scale: 1.3, albedoVariation: 0.2, roughnessVariation: 0.08, bump: 0 });
+    withSurfaceDetail(inlay, { scale: 1.3, albedoVariation: 0.45, tint: "#b9705a", tintAmount: 0.5, roughnessVariation: 0.16, bump: 0 });
   }
   const materials: Materials = {
     floor,
     inlay,
     darkGroove: new THREE.MeshBasicMaterial({ color: "#1a110a" }),
     plinth: stone("#5a4130"),
-    shaft: cinematic
-      ? createSurfaceMaterial("stone", { color: "#7a583d", roughness: 0.62 }, { cavity: true, cavityStrength: 0.82, grimeTo: 1.6, scale: 7, wearAmount: 0.76, roughnessVariation: 0.2 })
-      : stone("#6e4f38", { scale: 7 }),
+    shaft: stone("#6e4f38"),
     capital: stone("#7a573c"),
     corbel: stone("#604431"),
     crossBeam: stone(cinematic ? "#6e4e36" : "#553b28", { scale: 3.5, grimeAmount: 0 }),
@@ -539,7 +529,7 @@ function createArchitecture(
       ? createSurfaceMaterial("stone", { color: "#6a5040" }, { scale: 2.5, grimeAmount: 0, wearAmount: 0.3 })
       : new THREE.MeshStandardMaterial({ color: "#2d1d12", roughness: 0.92, metalness: 0.1 }),
     joist: stone(cinematic ? "#6a4c36" : "#44301f", { scale: 3.5, grimeAmount: 0 }),
-    opening: cinematic ? stone("#4a3628", { scale: 4, grimeTo: 1.0 }) : new THREE.MeshBasicMaterial({ color: "#1a110a" }),
+    opening: new THREE.MeshBasicMaterial({ color: "#1a110a" }),
   };
   // Every lamp pools light on the stone, floor and ceiling near it (see boardArt.withLampLight).
   if (lampLight) {
@@ -558,7 +548,7 @@ export function CorridorTreadmill() {
   const lampLight = useMemo(
     () =>
       cinematic
-    ? createLampLightUniforms(lampPositions().map((l, i) => sconceLightPosition(l, i)), { intensity: 3.6, range: 6.2 })
+    ? createLampLightUniforms(lampPositions().map((l, i) => sconceLightPosition(l, i)), { intensity: 3.1, range: 6.2 })
         : null,
     [cinematic]
   );
@@ -568,8 +558,6 @@ export function CorridorTreadmill() {
       ARCH_PARTS.map((part) =>
         partPositions(part).map((position) => ({
           position,
-          // The outer wall is built facing +x; the right-hand copy turns to face the aisle.
-          rotation: part.geometry === "opening" && position[0] > 0 ? ([0, Math.PI, 0] as Vec3) : undefined,
         }))
       ),
     []
@@ -610,10 +598,13 @@ export function CorridorTreadmill() {
 
   return (
     <group>
-      {ARCH_PARTS.map((part, i) => (
+      {lampLight && <CarvedHall lampLight={lampLight} />}
+      {ARCH_PARTS.map((part, i) => {
+        const geometry = arch.geometries[part.geometry];
+        return geometry && (
         <InstancedPart
           key={part.geometry}
-          geometry={arch.geometries[part.geometry]}
+          geometry={geometry}
           material={arch.materials[part.material]}
           transforms={placements[i]}
           // Art pass: the only shadow light is the narrow crown spot, whose cone holds just the
@@ -621,7 +612,8 @@ export function CorridorTreadmill() {
           castShadow={part.castShadow && !cinematic}
           receiveShadow={part.receiveShadow}
         />
-      ))}
+        );
+      })}
 
       {cinematic && <ContactShadows spots={plinthShadows} softness={0.8} />}
 

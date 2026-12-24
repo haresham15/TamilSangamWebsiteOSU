@@ -7,9 +7,10 @@ import gsap from "gsap";
 import { useBoardHeroStore } from "@/store/boardHeroStore";
 import { FinaleLamps, OilLamp } from "./OilLamp";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
-import { chamferedBox, latheProfile, mergeParts, type Part, type Vec3 } from "@/gl/art/geometry";
+import { chamferedBox, mergeParts, type Part, type Vec3 } from "@/gl/art/geometry";
 import { bakeVertexAO } from "@/gl/art/vertexAO";
 import { createSurfaceMaterial } from "@/gl/art/surface";
+import { useHeroAsset } from "@/gl/art/heroAsset";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { createLampLightUniforms, withLampLight } from "./boardArt";
 
@@ -39,26 +40,19 @@ const artHaloUniforms = { uColor: { value: new THREE.Color("#ffc47a") }, uOpacit
 /** Group-local origin of the finale (world y offset 1.8). */
 const FINALE_Y = 1.8;
 const ALTAR_TOP = -1.05;
+/** Resting glow of the medallion and its ring, and what the finale raises them and the light to. */
+const GLOW = { emblem: 0.25, ring: 0.2, flare: 0.45, light: 4.6 };
+/** The ?cinematic=0 rollback scene. */
+const LEGACY_GLOW = { emblem: 0.25, ring: 0.35, flare: 0.95, light: 6.5 };
 const ALTAR_LAMPS: [number, number, number][] = [
   [-1.72, ALTAR_TOP, 0.62],
   [1.72, ALTAR_TOP, 0.62],
 ];
 
-function petal(size: number, thickness = 0.3) {
-  const g = latheProfile(
-    [[0, 0], [0.022, 0.012], [0.03, 0.04], [0.023, 0.07], [0.009, 0.094], [0, 0.106]].map(
-      ([r, y]) => [r * size, y * size] as [number, number]
-    ),
-    { radialSegments: 10, smooth: true, samples: 12 }
-  );
-  g.scale(1, 1, thickness);
-  return g;
-}
-
 /** Sanctum masonry: back wall, niche pilasters, lintel and cornice, three-step altar. One draw. */
 function createSanctumStone() {
   const parts: Part[] = [
-    { geometry: chamferedBox(5.6, 5.4, 0.5, 0.03), position: [0, 0.6, -0.78] },
+    { geometry: chamferedBox(7.6, 5.4, 0.5, 0.03), position: [0, 0.6, -0.78] },
     { geometry: chamferedBox(0.36, 3.5, 0.32, 0.03), position: [-2.0, 0.05, -0.42] },
     { geometry: chamferedBox(0.36, 3.5, 0.32, 0.03), position: [2.0, 0.05, -0.42] },
     { geometry: chamferedBox(0.52, 0.16, 0.42, 0.025), position: [-2.0, 1.86, -0.4] },
@@ -81,60 +75,9 @@ function createSanctumStone() {
   });
 }
 
-/** Prabha (flame-fringed aureole) standing on a lotus base: the frame of the emblem. One draw. */
-function createAureole() {
-  const parts: Part[] = [
-    { geometry: new THREE.TorusGeometry(1.3, 0.07, 14, 120), position: [0, 0.3, 0] },
-    { geometry: new THREE.TorusGeometry(1.19, 0.028, 8, 120), position: [0, 0.3, 0.02] },
-    { geometry: new THREE.TorusGeometry(1.41, 0.022, 8, 120), position: [0, 0.3, -0.02] },
-  ];
-  for (let i = 0; i < 36; i++) {
-    const a = (i / 36) * Math.PI * 2;
-    if (Math.abs(Math.cos(a) + 1) < 0.12) continue; // base stays open where it meets the lotus
-    parts.push({
-      geometry: petal(2.2 + (i % 2) * 0.8, 0.35),
-      position: [Math.sin(a) * 1.4, 0.3 + Math.cos(a) * 1.4, -0.01],
-      rotation: [0, 0, -a],
-    });
-  }
-  const lotus = latheProfile([[0, 0], [0.32, 0], [0.36, 0.04], [0.3, 0.09], [0.16, 0.12], [0, 0.12]], { radialSegments: 32 });
-  parts.push({ geometry: lotus, position: [0, ALTAR_TOP, 0] });
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    const g = petal(2.4, 0.3);
-    g.rotateX(0.9);
-    parts.push({ geometry: g, position: [Math.sin(a) * 0.3, ALTAR_TOP + 0.06, Math.cos(a) * 0.3], rotation: [0, a, 0] });
-  }
-  return bakeVertexAO(mergeParts(parts), { cavity: 1.3, edges: 1.1 });
-}
-
-/** The emblem: turned gold medallion with stepped rings, a lotus in relief and a beaded rim. */
-function createMedallion() {
-  const disc = latheProfile(
-    [
-      [0, 0], [1.12, 0], [1.15, 0.03], [1.12, 0.07], [1.0, 0.08], [0.98, 0.05], [0.8, 0.05], [0.78, 0.09],
-      [0.74, 0.1], [0.7, 0.07], [0.45, 0.07], [0.42, 0.12], [0.3, 0.16], [0.18, 0.19], [0.08, 0.2], [0, 0.21],
-    ],
-    { radialSegments: 96 }
-  );
-  disc.rotateX(Math.PI / 2);
-  const parts: Part[] = [{ geometry: disc }];
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    parts.push({ geometry: petal(2.6, 0.45), position: [Math.sin(a) * 0.44, Math.cos(a) * 0.44, 0.07], rotation: [0, 0, -a] });
-    const b = a + Math.PI / 8;
-    parts.push({ geometry: petal(1.8, 0.45), position: [Math.sin(b) * 0.45, Math.cos(b) * 0.45, 0.065], rotation: [0, 0, -b] });
-  }
-  for (let i = 0; i < 40; i++) {
-    const a = (i / 40) * Math.PI * 2;
-    parts.push({ geometry: new THREE.SphereGeometry(0.026, 8, 6), position: [Math.sin(a) * 1.07, Math.cos(a) * 1.07, 0.075] });
-  }
-  return bakeVertexAO(mergeParts(parts), { cavity: 1.4, edges: 1.2 });
-}
-
 /**
  * Art-pass sanctum: a lit sacred object rather than a disc. Draws: stone 1, aureole 1,
- * medallion 1, halo 1, lamp bodies 1, lamp flames 1.
+ * medallion 1 (both from scripts/blender/board_sanctum.py), halo 1, lamp bodies 1, lamp flames 1.
  */
 function SanctumArt({
   emblemMeshRef,
@@ -145,6 +88,7 @@ function SanctumArt({
   ringMeshRef: RefObject<THREE.Mesh | null>;
   backLightRef: RefObject<THREE.PointLight | null>;
 }) {
+  const kit = useHeroAsset("/models/board/sanctum.glb", ["medallion", "aureole"]);
   const assets = useMemo(() => {
     // The altar lamps light the stone and metal around them (fake light, world space).
     const lampLight = createLampLightUniforms(
@@ -152,33 +96,26 @@ function SanctumArt({
       { intensity: 2.2, range: 5 }
     );
     const stone = withLampLight(createSurfaceMaterial("stone", { color: "#5a4030" }, { cavity: true, grimeTo: 1.4 }), lampLight);
-    const bronze = withLampLight(
-      createSurfaceMaterial(
-        "bronze",
-        { color: "#6a4a26", emissive: "#5a3a10", emissiveIntensity: 0.35, envMapIntensity: 1.2 },
-        { cavity: true, space: "local", scale: 9 }
-      ),
-      lampLight
-    );
-    const gold = withLampLight(
-      createSurfaceMaterial(
-        "bronze",
-        { color: "#c8913a", roughness: 0.28, emissive: "#7a4a12", emissiveIntensity: 0.25, envMapIntensity: 1.5 },
-        { cavity: true, space: "local", scale: 12, tintAmount: 0.15, wearColor: "#f6d488", wearAmount: 0.8, wearRoughness: -0.15 }
-      ),
-      lampLight
-    );
+    // Struck gold: the baked colour map also drives the glow, so the finale flare lifts the
+    // relief instead of washing it flat.
+    const metal = (emissiveIntensity: number) => {
+      const m = kit.medallion.material.clone();
+      m.emissive.set("#ffb75a");
+      m.emissiveMap = m.map;
+      m.emissiveIntensity = emissiveIntensity;
+      return withLampLight(m, lampLight);
+    };
+    const bronze = metal(GLOW.ring);
+    const gold = metal(GLOW.emblem);
     return {
       lampLight,
       stone,
       bronze,
       gold,
       stoneGeo: createSanctumStone(),
-      aureoleGeo: createAureole(),
-      medallionGeo: createMedallion(),
     };
-  }, []);
-  useDisposeOnUnmount(assets.stone, assets.bronze, assets.gold, assets.stoneGeo, assets.aureoleGeo, assets.medallionGeo);
+  }, [kit]);
+  useDisposeOnUnmount(assets.stone, assets.bronze, assets.gold, assets.stoneGeo);
 
   useFrame(({ clock }, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -189,8 +126,8 @@ function SanctumArt({
   return (
     <group position={[0, FINALE_Y, 0]}>
       <mesh geometry={assets.stoneGeo} material={assets.stone} receiveShadow />
-      <mesh ref={ringMeshRef} geometry={assets.aureoleGeo} material={assets.bronze} />
-      <mesh ref={emblemMeshRef} geometry={assets.medallionGeo} material={assets.gold} position={[0, 0.3, -0.06]} />
+      <mesh ref={ringMeshRef} geometry={kit.aureole.geometry} material={assets.bronze} position={[0, 0.3, 0]} />
+      <mesh ref={emblemMeshRef} geometry={kit.medallion.geometry} material={assets.gold} position={[0, 0.3, -0.06]} />
       <mesh position={[0, 0.3, -0.45]}>
         <planeGeometry args={[4.6, 4.6]} />
         <shaderMaterial
@@ -225,6 +162,7 @@ export function EmblemFinale({ scrollProgress, onFinaleTriggered }: EmblemFinale
   const backLightRef = useRef<THREE.PointLight>(null);
   const hasFiredRef = useRef(false);
   const [cinematic] = useState(() => isHeroCinematicEnabled("board"));
+  const glow = cinematic ? GLOW : LEGACY_GLOW;
 
   useEffect(() => {
     if (emblemMeshRef.current) {
@@ -252,17 +190,17 @@ export function EmblemFinale({ scrollProgress, onFinaleTriggered }: EmblemFinale
 
         // Refined warm golden bloom: emissive gently elevates from 0.4 -> 0.95
         gsap.to(mat, {
-          emissiveIntensity: 0.95,
+          emissiveIntensity: glow.flare,
           duration: 0.35,
           ease: "power2.out",
         });
         gsap.to(ringMat, {
-          emissiveIntensity: 0.95,
+          emissiveIntensity: glow.flare,
           duration: 0.35,
           ease: "power2.out",
         });
         gsap.to(light, {
-          intensity: 6.5,
+          intensity: glow.light,
           duration: 0.35,
           ease: "power2.out",
           onComplete: () => {
@@ -283,8 +221,8 @@ export function EmblemFinale({ scrollProgress, onFinaleTriggered }: EmblemFinale
         const mat = emblemMeshRef.current.material as THREE.MeshStandardMaterial;
         const ringMat = ringMeshRef.current.material as THREE.MeshStandardMaterial;
         gsap.killTweensOf([mat, ringMat, backLightRef.current]);
-        mat.emissiveIntensity = 0.25;
-        ringMat.emissiveIntensity = 0.35;
+        mat.emissiveIntensity = glow.emblem;
+        ringMat.emissiveIntensity = glow.ring;
         backLightRef.current.intensity = 3.5;
       }
     }

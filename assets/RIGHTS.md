@@ -42,6 +42,12 @@
 - **Origin / Source**: Still frames of the site's own WebGL scenes, rendered headless at 1600×900 with the page UI hidden and encoded to WebP. Shown in place of the canvas for reduced motion, Lite and Tier C.
 - **License / Attribution**: Repository-authored procedural geometry, materials and lighting (`src/gl/art/`, `src/components/hero/`, `src/components/board/`). No third-party imagery, textures or models.
 
+## 1c. Board Hero Models (`public/models/board/`)
+
+- **Files**: `crown.glb` (Chola karanda makuta, lotus pedestal, dais), `hall.glb` (granite pillar, side-aisle wall bay), `sanctum.glb` (tiger medallion, flame aureole, lamp sconce).
+- **Origin / Source**: Modelled, painted and baked by the repository's own Blender 5.3 scripts in `scripts/blender/`. Each file can be rebuilt with `blender -b --factory-startup --python scripts/blender/board_<name>.py`. No downloaded meshes, textures, scans or generated imagery.
+- **License / Attribution**: Repository-authored. The seated tiger (`tiger_relief.py`) is an original drawing after the Chola tiger emblem, not a copy of a specific seal or coin. It is awaiting cultural review.
+
 ## 2. Sensory Layer — Color Grading & Audio Synthesis
 
 ### Color Grade LUT (`public/luts/heritage-33.png`, `public/luts/identity-33.cube`)
