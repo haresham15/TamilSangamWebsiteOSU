@@ -9,6 +9,11 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { stripTypeScriptTypes } from "node:module";
+
+// filmLook.ts has no imports, so its CPU twin of the shader can be loaded as plain JavaScript.
+const filmSource = stripTypeScriptTypes(fs.readFileSync(path.resolve(process.cwd(), "src/gl/grade/filmLook.ts"), "utf-8"), { mode: "transform" });
+const { filmLook } = await import(`data:text/javascript;base64,${Buffer.from(filmSource).toString("base64")}`);
 
 // CIE2000 Color Difference Implementation
 function rgb2lab([r, g, b]) {
@@ -168,7 +173,7 @@ function sangamAgx(v) {
   return clamp01(m.map((x) => Math.pow(Math.max(0, x), LOOK.power)));
 }
 
-// Neutral ramp through the look: greys stay grey, brightness never reverses, highlights keep detail.
+// Neutral ramp through AgX and the correction, before the film grade tints it: greys stay grey, brightness never reverses, highlights keep detail.
 function testNeutralRamp() {
   let previous = -1;
   let chroma = 0;
@@ -238,7 +243,8 @@ function testBrandSwatches() {
       const lin = rgb.map((c) => srgbEotf(c / 255));
       const ungraded = srgbOetf(acesFilmic(lin.map((x) => x * 1.05)));
       const c = srgbOetf(tm(lin.map((x) => x * p.exposure)));
-      const mixWith = (lut) => c.map((v, k) => v + (sampleCube(lut, c)[k] - v) * p.lutOpacity);
+      const film = p.toneMapping === "agx" ? filmLook : (v) => v;
+      const mixWith = (lut) => film(c.map((v, k) => v + (sampleCube(lut, c)[k] - v) * p.lutOpacity));
       const deltaE = deltaE2000(to255(ungraded), to255(mixWith(heritage)));
       if (p.toneMapping === "aces") identityMax = Math.max(identityMax, deltaE2000(to255(ungraded), to255(mixWith(identity))));
       rows.push({ profile: p.name, swatch: label, deltaE });

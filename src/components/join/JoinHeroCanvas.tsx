@@ -8,6 +8,7 @@ import { useFrame } from "@react-three/fiber";
 import type * as THREE from "three";
 import { SceneView as View } from "@/components/canvas/SceneView";
 import { useWarmup } from "@/components/gl/useWarmup";
+import { RendererLook } from "@/gl/grade/RendererLook";
 import { useBootStore } from "@/engine/bootStore";
 import { useLocale } from "@/context/LocaleContext";
 import { CampusGate } from "./CampusGate";
@@ -331,6 +332,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
         // nanban-morning): still veiled the hall into haze and drew the shafts as dashed
         // dark streaks, so the hero stays ungraded.
         <View className="w-full h-full pointer-events-auto" index={2}>
+          {artPass && <RendererLook />}
           <JoinSceneWarmup />
           <PerspectiveCamera makeDefault position={[0, 2.4, 12.2]} fov={44} near={0.05} far={100} />
 

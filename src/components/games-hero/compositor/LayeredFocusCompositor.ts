@@ -1,5 +1,6 @@
 // src/components/games-hero/compositor/LayeredFocusCompositor.ts
 import * as THREE from "three";
+import { FILM_LOOK_GLSL } from "@/gl/grade/filmLook";
 
 export const fullscreenVertex = /* glsl */ `
   varying vec2 vUv;
@@ -173,6 +174,8 @@ export const compositeFragment = /* glsl */ `
     return foreground.rgb + background * (1.0 - foreground.a);
   }
 
+  ${FILM_LOOK_GLSL}
+
   void main() {
     vec3 color = compositeAt(vUv);
     if (uFxaa > 0.5) {
@@ -195,6 +198,7 @@ export const compositeFragment = /* glsl */ `
     gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
     if (uLook > 0.5) {
+      gl_FragColor.rgb = filmLook(gl_FragColor.rgb);
       // One shared, display-referred grain over both layers: peak ±uGrain, densest in midtones.
       // Reseeded from scroll progress, so a paused frame stays still.
       vec2 cell = floor(gl_FragCoord.xy / 1.3) + uGrainSeed * 37.0;

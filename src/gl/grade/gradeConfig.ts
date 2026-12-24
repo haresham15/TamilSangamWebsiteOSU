@@ -16,8 +16,8 @@ export type GradeToneMapping = "aces" | "agx";
 export interface HeroGradeProfile {
   /**
    * Tone operator applied in GradePass (scene renders linear HDR into the grade target).
-   * "agx" is AgX plus the shared correction in sangamLook.ts; plain AgX moves the brand swatches
-   * up to ΔE2000 8.5 and fails the gate. A profile switches to it when its hero has been relit.
+   * "agx" is AgX plus the correction in sangamLook.ts and the film grade in filmLook.ts: the look
+   * of every live hero. Gallery keeps "aces".
    */
   toneMapping: GradeToneMapping;
   /**
@@ -76,14 +76,14 @@ export interface GradeConfig {
 
 export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile> = {
   "kolam-hearth": {
-    toneMapping: "aces",
+    toneMapping: "agx",
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     lutOpacity: 0.20,
-    bloom: { luminanceThreshold: 0.78, intensity: 0.60, mipmapBlur: true },
+    bloom: { luminanceThreshold: 1.0, intensity: 0.50, mipmapBlur: true },
     vignette: { offset: 0.45, darkness: 0.22 },
-    grain: { opacity: 0.030 },
+    grain: { opacity: 0.020 },
     tierBFallback: {
       keyLightTint: "#FFD9B0",
       fillLightTint: "#8A5A48",
@@ -92,14 +92,14 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "leo-forge": {
-    toneMapping: "aces",
+    toneMapping: "agx",
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     lutOpacity: 0.33,
-    bloom: { luminanceThreshold: 0.75, intensity: 0.68, mipmapBlur: true },
+    bloom: { luminanceThreshold: 1.0, intensity: 0.62, mipmapBlur: true },
     vignette: { offset: 0.32, darkness: 0.48 },
-    grain: { opacity: 0.045 },
+    grain: { opacity: 0.020 },
     tierBFallback: {
       keyLightTint: "#7AE7B5",
       fillLightTint: "#25173B",
@@ -108,14 +108,14 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "chola-gopuram": {
-    toneMapping: "aces",
+    toneMapping: "agx",
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     lutOpacity: 0.20,
-    bloom: { luminanceThreshold: 0.76, intensity: 0.58, mipmapBlur: true },
+    bloom: { luminanceThreshold: 1.0, intensity: 0.50, mipmapBlur: true },
     vignette: { offset: 0.45, darkness: 0.24 },
-    grain: { opacity: 0.032 },
+    grain: { opacity: 0.020 },
     tierBFallback: {
       keyLightTint: "#FFC890",
       fillLightTint: "#8A6070",
@@ -158,15 +158,15 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "alaipayuthey-bluehour": {
-    toneMapping: "aces",
+    toneMapping: "agx",
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     lutOpacity: 0.20,
     // The compartment already has a local halo. Keep the light off the seated silhouette.
-    bloom: { luminanceThreshold: 0.84, intensity: 0.18, mipmapBlur: true },
+    bloom: { luminanceThreshold: 1.0, intensity: 0.20, mipmapBlur: true },
     vignette: { offset: 0.42, darkness: 0.26 },
-    grain: { opacity: 0.038 },
+    grain: { opacity: 0.020 },
     tierBFallback: {
       keyLightTint: "#FFB870",
       fillLightTint: "#6A5A70",
@@ -175,14 +175,14 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "kaththi-blueprint": {
-    toneMapping: "aces",
+    toneMapping: "agx",
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     lutOpacity: 0.30,
-    bloom: { luminanceThreshold: 0.70, intensity: 0.58, mipmapBlur: true },
+    bloom: { luminanceThreshold: 1.0, intensity: 0.55, mipmapBlur: true },
     vignette: { offset: 0.38, darkness: 0.48 },
-    grain: { opacity: 0.038 },
+    grain: { opacity: 0.020 },
     tierBFallback: {
       keyLightTint: "#A6F0CF",
       fillLightTint: "#352254",

@@ -5,6 +5,7 @@
 //
 // Each matrix row sums to 1, so greys stay grey. Order: exposure → AgX → matrix → power.
 import * as THREE from "three";
+import { FILM_LOOK_GLSL } from "./filmLook";
 
 /** Extra exposure on top of the renderer/profile exposure (1.05), to match ACES midtones. */
 export const LOOK_EXPOSURE = 1.72;
@@ -26,8 +27,16 @@ vec3 sangamLook(vec3 c) {
 }`;
 
 const STUB = "vec3 CustomToneMapping( vec3 color ) { return color; }";
+// Tone mapping works in linear light and three applies the sRGB curve after it, so the film
+// grade is wrapped in the curve and its inverse.
 const CHUNK = `${SANGAM_LOOK_GLSL}
-vec3 CustomToneMapping( vec3 color ) { return sangamLook( AgXToneMapping( color * ${f(LOOK_EXPOSURE)} ) ); }`;
+${FILM_LOOK_GLSL}
+vec3 CustomToneMapping( vec3 color ) {
+  vec3 c = sangamLook( AgXToneMapping( color * ${f(LOOK_EXPOSURE)} ) );
+  c = mix( c * 12.92, pow( c, vec3( 0.41666 ) ) * 1.055 - 0.055, step( 0.0031308, c ) );
+  c = filmLook( c );
+  return mix( c / 12.92, pow( ( c + 0.055 ) / 1.055, vec3( 2.4 ) ), step( 0.04045, c ) );
+}`;
 
 /**
  * Gives views that draw straight to the canvas (Tier B, no GradeRig) the same look, through
