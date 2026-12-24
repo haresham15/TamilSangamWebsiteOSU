@@ -68,7 +68,8 @@ const FLARE_FRAG = /* glsl */ `
     // Thin anamorphic streak through the source.
     float streak = exp(-abs(c.y) * 90.0) * exp(-abs(c.x) * 2.2) * 0.45;
     float a = (glow + streak) * smoothstep(1.0, 0.7, r) * uIntensity;
-    gl_FragColor = vec4(vec3(1.0, 0.62, 0.3) * a, 1.0);
+    // Bright light burns toward cream, as film does; plain amber would clip to yellow.
+    gl_FragColor = vec4(mix(vec3(1.0, 0.62, 0.3), vec3(1.0, 0.86, 0.68), clamp(a, 0.0, 1.0)) * a, 1.0);
   }
 `;
 

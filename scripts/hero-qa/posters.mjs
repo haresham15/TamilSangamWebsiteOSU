@@ -15,7 +15,7 @@ const BASE = process.env.BASE || "http://localhost:3000";
 const HEROES = {
   home: { route: "/", mode: "scroll", targets: [{ out: "public/home/home-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   // HIDE_CSS blanks this page, so the UI is hidden by visibility only and the layout stays put.
-  board: { route: "/board", mode: "scroll", css: "*{visibility:hidden!important} canvas{visibility:visible!important}", targets: [{ out: "public/board/board-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
+  board: { route: "/board", mode: "scroll", targets: [{ out: "public/board/board-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   guide: { route: "/guide", mode: "scroll", targets: [{ out: "public/guide/guide-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   events: { route: "/events", mode: "events", targets: [{ out: "public/events/events-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   games: {
@@ -31,8 +31,7 @@ if (!cfg) { console.error("hero must be one of:", Object.keys(HEROES).join(", ")
 const pOverride = opt("p") !== undefined ? Number(opt("p")) : null;
 const outDir = opt("out");
 
-const HIDE_CSS = `*{visibility:hidden!important} canvas,canvas *{visibility:visible!important}
-nav,header,footer,[role=dialog],[class*=cursor i],[class*=chat i],[class*=caption i],[data-cursor],[data-chat]{display:none!important}`;
+const HIDE_CSS = "*{visibility:hidden!important} canvas{visibility:visible!important}";
 
 const browser = await chromium.launch({ args: ["--enable-webgl", "--ignore-gpu-blocklist", "--use-angle=d3d11"] });
 for (const t of cfg.targets) {
@@ -47,7 +46,7 @@ for (const t of cfg.targets) {
   await page.goto(`${BASE}${cfg.route}${cfg.mode === "debug" ? `?debug=${p}` : ""}`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("canvas", { timeout: 30000 });
   await page.waitForTimeout(12000);
-  await page.addStyleTag({ content: cfg.css ?? HIDE_CSS });
+  await page.addStyleTag({ content: HIDE_CSS });
   if (cfg.mode === "events") await page.evaluate((v) => window.__eventsHero?.setProgress(v), p);
   else if (cfg.mode === "scroll" && p > 0) {
     await page.evaluate((v) => window.scrollTo(0, v * (document.documentElement.scrollHeight - innerHeight)), p);

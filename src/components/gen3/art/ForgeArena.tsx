@@ -10,15 +10,15 @@
 import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { BakedEnvironment } from "@/gl/BakedEnvironment";
+import { StudioRig, type StudioStrip } from "@/gl/art/StudioRig";
 import { useShadowUpdates } from "@/gl/shadows";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
 import { DustMotes, HazeLayer, LightShaft } from "@/gl/art/Atmosphere";
 import type { Vec3 } from "@/gl/art/geometry";
-import { SangamLogo3D } from "../SangamLogo3D";
 import { PhoneTorches, type TorchSpot } from "../PhoneTorches";
 import { Backlight } from "./Backlight";
+import { StruckCoin } from "./StruckCoin";
 import { ArenaCrowd } from "./ArenaCrowd";
 import { SparkFountains } from "./SparkFountains";
 import {
@@ -49,6 +49,15 @@ import {
 } from "./forgeMaterials";
 
 export type ForgeQuality = 0 | 1 | 2;
+
+/** What the metal reflects: the hot array behind, two tall front strips, a cold roof. */
+const ARENA_STRIPS: StudioStrip[] = [
+  { position: [0, 3, -8], size: [4.5, 4.5], color: "#ff9a48", intensity: 5 },
+  { position: [-7, 3, 6], size: [1.4, 9], color: "#ffd9a0", intensity: 5 },
+  { position: [6, 2, 8], size: [2.4, 8], color: "#ffc274", intensity: 3.2 },
+  { position: [0, 6, 9], size: [9, 2], color: "#ffe6bd", intensity: 2.4 },
+  { position: [0, 10, -2], size: [16, 5], color: "#6f9fd0", intensity: 1.1 },
+];
 
 // Back corners of the deck: the fountains rise beside the coin, above the crowd's heads.
 const GERBS: Vec3[] = [
@@ -150,29 +159,13 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       <color attach="background" args={["#090605"]} />
       <fogExp2 attach="fog" args={["#140c07", 0.028]} />
 
-      {/* Environment: what the metal reflects. The hot array behind, a dim cool roof. */}
-      <BakedEnvironment resolution={64}>
-        <mesh position={[0, 3, -8]}>
-          <circleGeometry args={[2.4, 24]} />
-          <meshBasicMaterial color={[5, 2.4, 0.9]} toneMapped={false} side={THREE.DoubleSide} />
-        </mesh>
-        <mesh position={[0, 14, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[30, 30]} />
-          <meshBasicMaterial color={[0.09, 0.16, 0.26]} toneMapped={false} side={THREE.DoubleSide} />
-        </mesh>
-        <mesh position={[0, 1.5, 12]}>
-          <planeGeometry args={[20, 3]} />
-          <meshBasicMaterial color={[0.12, 0.06, 0.03]} toneMapped={false} side={THREE.DoubleSide} />
-        </mesh>
-        {/* Warm wash so the polished gold reflects warmth, not the cold roof. */}
-        <mesh position={[0, 4, 10]}>
-          <planeGeometry args={[8, 3]} />
-          <meshBasicMaterial color={[0.6, 0.5, 0.22]} toneMapped={false} side={THREE.DoubleSide} />
-        </mesh>
-      </BakedEnvironment>
+      <StudioRig strips={ARENA_STRIPS} ambient="#0b0d12" />
 
       {/* Light hierarchy */}
-      <hemisphereLight args={["#88abc7", "#30160c", 1.2]} userData={{ gradeRole: "fill" }} />
+      <hemisphereLight args={["#7fa3c8", "#1c120c", 0.7]} userData={{ gradeRole: "fill" }} />
+      {/* Moonlight through the roof: a cold edge on the trusses and columns behind the warm stage. */}
+      <directionalLight position={[-6, 14, -12]} color="#8fb8e8" intensity={2.6} />
+      <directionalLight position={[9, 9, 10]} color="#5f86b8" intensity={0.5} />
       <Backlight shadowMapSize={shadowMapSize} />
       <spotLight
         position={[0, TRUSS_Y - 0.6, TRUSS_Z + 0.3]}
@@ -185,7 +178,7 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
         userData={{ gradeRole: "rim" }}
       />
       {/* Front key on the coin face (untagged: the grade's tier-B tint leaves it alone). */}
-      <spotLight position={[0, 5.2, 7.5]} target-position={COIN_POS} color="#fff0c4" intensity={55} angle={0.16} penumbra={0.6} decay={2} />
+      <spotLight position={[0, 5.2, 7.5]} target-position={COIN_POS} color="#fff0c4" intensity={120} angle={0.16} penumbra={0.6} decay={2} />
       {quality < 2 && <SweepingBeam source={[-4.9, TRUSS_Y - 0.3, TRUSS_Z]} phase={0} />}
       {quality < 2 && <SweepingBeam source={[4.9, TRUSS_Y - 0.3, TRUSS_Z]} phase={1.7} />}
 
@@ -202,7 +195,7 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       {TRUSS_LAMPS.map((p, i) => (
         <mesh key={i} geometry={geometries.lens} material={materials.lens} position={p} rotation={[LAMP_TILT, 0, 0]} />
       ))}
-      <SangamLogo3D variant="stage" position={COIN_POS} radius={COIN_RADIUS} />
+      <StruckCoin position={COIN_POS} radius={COIN_RADIUS} />
 
       {/* Audience */}
       <ArenaCrowd slots={crowd} />
@@ -212,7 +205,7 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       {/* Air: haze holding the backlight, smoke under the roof, a low layer over the crowd. */}
       {/* Kit layers output colour·a with alpha a (≈ intensity² on screen), so values look high. */}
       <HazeLayer position={[BACKLIGHT[0], BACKLIGHT[1], BACKLIGHT[2] + 0.9]} size={[12, 8]} color="#ff9a44" intensity={0.34} />
-        <HazeLayer position={[0, 8.6, -6.5]} size={[28, 9]} color="#607da2" intensity={0.38} />
+      <HazeLayer position={[0, 8.6, -6.5]} size={[28, 9]} color="#607da2" intensity={0.38} />
       {/* Lit air over the stage and crowd: fills the mid frame the beams cut through. */}
       <HazeLayer position={[0, 4.8, -1.2]} size={[24, 8]} color="#a85c28" intensity={0.26} />
       <HazeLayer position={[0, 2.6, 3.0]} size={[22, 4.5]} color="#a05a26" intensity={0.12} />

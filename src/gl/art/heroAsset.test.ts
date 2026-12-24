@@ -8,6 +8,7 @@ const MODELS = path.resolve(import.meta.dirname, "../../../public/models");
 /** Routes whose hero uses Blender-built assets, with the size in metres each file must fit in. */
 const ROUTES: Record<string, Record<string, number>> = {
   board: { "crown.glb": 3, "hall.glb": 6, "sanctum.glb": 4 },
+  events: { "coin.glb": 2.1 },
 };
 
 interface GltfJson {

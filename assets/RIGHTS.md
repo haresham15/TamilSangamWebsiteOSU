@@ -48,6 +48,11 @@
 - **Origin / Source**: Modelled, painted and baked by the repository's own Blender 5.3 scripts in `scripts/blender/`. Each file can be rebuilt with `blender -b --factory-startup --python scripts/blender/board_<name>.py`. No downloaded meshes, textures, scans or generated imagery.
 - **License / Attribution**: Repository-authored. The seated tiger (`tiger_relief.py`) is an original drawing after the Chola tiger emblem, not a copy of a specific seal or coin. It is awaiting cultural review.
 
+## 1d. Events Hero Assets (`public/models/events/coin.glb`, `public/events/crowd-atlas.webp`)
+
+- **Origin / Source**: Built by `scripts/blender/events_coin.py` and `scripts/blender/events_crowd.py`. The coin's lettering comes from the site's own `public/coin-face.svg`. The crowd is eight figures modelled from scratch; no scans, photographs or likenesses.
+- **License / Attribution**: Repository-authored.
+
 ## 2. Sensory Layer — Color Grading & Audio Synthesis
 
 ### Color Grade LUT (`public/luts/heritage-33.png`, `public/luts/identity-33.cube`)
