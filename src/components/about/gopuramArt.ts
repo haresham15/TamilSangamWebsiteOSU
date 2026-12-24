@@ -4,8 +4,6 @@
 // returns a BufferGeometry the caller owns, memoises and disposes.
 import * as THREE from "three";
 import { chamferedBox, roundedBox, latheProfile, mergeParts, seeded, type Part, type Vec3, type Transform } from "@/gl/art/geometry";
-import { bakeVertexAO } from "@/gl/art/vertexAO";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 // ---------------------------------------------------------------------------------------
 // Layout
@@ -93,7 +91,7 @@ export function towerTransforms(tiers = TOWER_TIERS) {
   for (let k = 0; k < tiers; k++) {
     out.push({ position: [0, y, z], scale: [s, s * (k === 0 ? 1 : 0.82), s] });
     y += (k === 0 ? 12.95 : 12.95 * 0.82) * s;
-    z -= 1.9 * s;
+    z -= 0.9 * s;
     s *= 0.85;
   }
   return { tiers: out, crown: { position: [0, y, z] as Vec3, scale: s * 1.08 } };
@@ -114,75 +112,6 @@ export function crownTransforms(tiers = TOWER_TIERS): Transform[] {
 // Profiles and ornaments
 // ---------------------------------------------------------------------------------------
 
-/** Kapota: the heavy rolled Dravidian cornice. Profile in (forward, up), 1 m tall. */
-function kapotaShape() {
-  const s = new THREE.Shape();
-  s.moveTo(0, 0);
-  s.lineTo(0, 1.0);
-  s.lineTo(0.26, 1.0);
-  s.quadraticCurveTo(0.96, 0.98, 0.88, 0.3);
-  s.lineTo(0.8, 0.12);
-  s.quadraticCurveTo(0.52, 0.02, 0.16, 0.06);
-  s.lineTo(0, 0);
-  return s;
-}
-
-/** Cornice run along x, front face of the profile at z = 0 growing toward +z. */
-function kapotaFront(length: number, scale = 1) {
-  const g = new THREE.ExtrudeGeometry(kapotaShape(), { depth: length, bevelEnabled: false, curveSegments: 7 });
-  g.rotateY(-Math.PI / 2);
-  g.translate(length / 2, 0, 0);
-  if (scale !== 1) g.scale(1, scale, scale);
-  return g;
-}
-
-/** Cornice return along a side face (s = ±1 faces ±x), spanning z ∈ [−depth, 0]. */
-function kapotaSide(depth: number, side: 1 | -1, scale = 1) {
-  const g = new THREE.ExtrudeGeometry(kapotaShape(), { depth, bevelEnabled: false, curveSegments: 7 });
-  if (scale !== 1) g.scale(scale, scale, 1);
-  if (side === 1) g.translate(0, 0, -depth);
-  else g.rotateY(Math.PI);
-  return g;
-}
-
-/** Kudu: horseshoe arch ornament with a finial, facing +z, centred on its arch. */
-function kudu(radius = 0.34, thickness = 0.1) {
-  const a = (25 * Math.PI) / 180;
-  const ro = radius;
-  const ri = radius - thickness;
-  const leg = radius * 0.9;
-  const xo = ro * Math.cos(a);
-  const xi = ri * Math.cos(a);
-  const s = new THREE.Shape();
-  s.moveTo(xo, -leg);
-  s.lineTo(xo, -ro * Math.sin(a));
-  s.absarc(0, 0, ro, -a, Math.PI + a, false);
-  s.lineTo(-xo, -leg);
-  s.lineTo(-xi, -leg);
-  s.lineTo(-xi, -ri * Math.sin(a));
-  s.absarc(0, 0, ri, Math.PI + a, -a, true);
-  s.lineTo(xi, -leg);
-  s.closePath();
-  const ring = new THREE.ExtrudeGeometry(s, {
-    depth: thickness * 0.9,
-    bevelEnabled: true,
-    bevelThickness: thickness * 0.22,
-    bevelSize: thickness * 0.18,
-    bevelSegments: 1,
-    curveSegments: 9,
-  });
-  ring.translate(0, 0, -thickness * 0.45);
-  // Shikha: the flame finial on the arch crown.
-  const finial = latheProfile(
-    [[0.0, 0], [0.42, 0.05], [0.36, 0.35], [0.12, 0.7], [0.0, 1.0]].map(([r, y]) => [r * radius * 0.42, y * radius * 0.8]) as [number, number][],
-    { radialSegments: 8, smooth: true, samples: 8 }
-  );
-  return mergeParts([
-    { geometry: ring },
-    { geometry: finial, position: [0, ro + radius * 0.02, 0] },
-  ]);
-}
-
 /** Kalasam: the gilt pot finial. Base at y = 0, 1 m tall. */
 export function kalasamGeometry(radialSegments = 16) {
   return latheProfile(
@@ -194,179 +123,12 @@ export function kalasamGeometry(radialSegments = 16) {
   );
 }
 
-/** Kuta: square miniature shrine with an octagonal dome, base at y = 0. */
-function kuta(add: (g: THREE.BufferGeometry, p: Vec3, r?: Vec3) => void, x: number, y: number, z: number, w = 1.3) {
-  add(chamferedBox(w, 0.95, w, 0.04), [x, y + 0.475, z]);
-  add(chamferedBox(w * 0.78, 0.5, w * 0.78, 0.03), [x, y + 1.2, z]);
-  add(chamferedBox(w * 1.2, 0.16, w * 1.2, 0.04), [x, y + 1.0, z]);
-  add(
-    latheProfile([[0.0, 0], [0.62, 0], [0.66, 0.08], [0.6, 0.38], [0.36, 0.66], [0.12, 0.8], [0.0, 0.84]], { radialSegments: 8, smooth: true, samples: 14 })
-      .rotateY(Math.PI / 8)
-      .scale(w * 0.75, w * 0.7, w * 0.75),
-    [x, y + 1.45, z]
-  );
-}
-
-/** Shala: oblong miniature shrine with a barrel (wagon) roof and a kudu gable facing +z. */
-function shala(add: (g: THREE.BufferGeometry, p: Vec3, r?: Vec3) => void, x: number, y: number, z: number, len = 2.4) {
-  const d = 1.2;
-  add(chamferedBox(len, 0.95, d, 0.04), [x, y + 0.475, z]);
-  add(chamferedBox(len * 1.08, 0.16, d * 1.22, 0.04), [x, y + 1.0, z]);
-  add(chamferedBox(len * 0.92, 0.18, d * 0.9, 0.03), [x, y + 1.17, z]);
-  const r = d * 0.46;
-  const roof = new THREE.CylinderGeometry(r, r, len * 0.96, 12, 1, false, 0, Math.PI);
-  roof.rotateZ(Math.PI / 2);
-  add(roof, [x, y + 1.26, z]);
-  add(kudu(r * 0.62, 0.08), [x, y + 1.3, z + r + 0.02]);
-}
-
-// ---------------------------------------------------------------------------------------
-// Tala gateway module (stucco), base centre at the origin, front face at z = 0.
-// ---------------------------------------------------------------------------------------
-type AddPart = (geometry: THREE.BufferGeometry, position: Vec3, rotation?: Vec3) => void;
-const ZC = -MODULE_DEPTH / 2;
-const PIER_W = MODULE_HALF - OPENING_HALF;
-const HARA_Y = OPENING_HEIGHT + 2.05;
-const TALA_AO = {
-  ground: { y: 0, height: 1.6, strength: 0.55 },
-  bands: [
-    { y: 1.58, width: 0.12, strength: 0.5 },
-    { y: OPENING_HEIGHT, width: 0.2, strength: 0.6 },
-    { y: OPENING_HEIGHT + 1.05, width: 0.2, strength: 0.65 },
-    { y: HARA_Y + 0.28, width: 0.25, strength: 0.6 },
-  ],
-};
-
-function bakeChunk(fill: (add: AddPart) => void) {
-  const parts: Part[] = [];
-  fill((geometry, position, rotation) => parts.push({ geometry, position, rotation }));
-  // Parts never share vertices, so baking in chunks gives the same AO as one bake.
-  return bakeVertexAO(mergeParts(parts), TALA_AO);
-}
-
-function pier(add: AddPart, s: 1 | -1) {
-  const zc = ZC;
-  const pierW = PIER_W;
-  {
-    const cx = s * (OPENING_HALF + pierW / 2);
-    // Adhisthana: upana, jagati, rounded kumuda, recessed kantha, pattika.
-    add(chamferedBox(pierW + 0.3, 0.34, MODULE_DEPTH + 0.3, 0.04), [cx, 0.17, zc]);
-    add(chamferedBox(pierW + 0.18, 0.4, MODULE_DEPTH + 0.18, 0.04), [cx, 0.54, zc]);
-    add(roundedBox(pierW + 0.12, 0.42, MODULE_DEPTH + 0.12, 0.19, 3), [cx, 0.95, zc]);
-    add(chamferedBox(pierW - 0.12, 0.18, MODULE_DEPTH - 0.12, 0.02), [cx, 1.25, zc]);
-    add(chamferedBox(pierW + 0.16, 0.24, MODULE_DEPTH + 0.16, 0.04), [cx, 1.46, zc]);
-    // Wall (bhitti).
-    const wallH = OPENING_HEIGHT - 1.58;
-    add(chamferedBox(pierW - 0.1, wallH, MODULE_DEPTH - 0.1, 0.04), [cx, 1.58 + wallH / 2, zc]);
-    // Corner pilasters with bracket capitals.
-    for (const px of [cx - s * (pierW / 2 - 0.32), cx + s * (pierW / 2 - 0.32)]) {
-      add(chamferedBox(0.46, wallH - 0.5, 0.26, 0.03), [px, 1.58 + (wallH - 0.5) / 2, 0.08]);
-      add(chamferedBox(0.62, 0.16, 0.42, 0.03), [px, OPENING_HEIGHT - 0.42, 0.06]);
-      add(chamferedBox(0.86, 0.22, 0.5, 0.04), [px, OPENING_HEIGHT - 0.22, 0.04]);
-    }
-    // String courses dividing the wall into registers.
-    for (const by of [4.1, 8.55]) add(chamferedBox(pierW - 0.02, 0.14, MODULE_DEPTH - 0.02, 0.03), [cx, by, zc]);
-    // Slim inner pilasters flanking the niche, each with a small kudu over its capital.
-    for (const nx of [-0.95, 0.95]) {
-      add(chamferedBox(0.22, wallH - 0.9, 0.16, 0.02), [cx + nx, 1.58 + (wallH - 0.9) / 2 + 0.2, 0.02]);
-      add(kudu(0.16, 0.06), [cx + nx, OPENING_HEIGHT - 0.85, 0.12]);
-    }
-    // Devakoshta niche: framing pilasters, lintel, and a kudu above.
-    for (const nx of [-0.5, 0.5]) add(chamferedBox(0.16, 4.2, 0.2, 0.02), [cx + nx, 4.9, 0.03]);
-    add(chamferedBox(1.42, 0.18, 0.36, 0.03), [cx, 7.1, 0.08]);
-    add(chamferedBox(1.56, 0.07, 0.44, 0.015), [cx, 7.22, 0.08]);
-    add(chamferedBox(1.24, 0.12, 0.26, 0.02), [cx, 2.86, 0.04]);
-    add(kudu(0.36, 0.1), [cx, 7.55, 0.16]);
-    // Door jamb (dvara-shakha): stepped frame on the opening.
-    add(chamferedBox(0.42, OPENING_HEIGHT, 0.36, 0.03), [s * (OPENING_HALF + 0.21), OPENING_HEIGHT / 2, 0.1]);
-    add(chamferedBox(0.22, OPENING_HEIGHT, 0.2, 0.02), [s * (OPENING_HALF + 0.56), OPENING_HEIGHT / 2, 0.16]);
-    // Cornice returns on the outer side faces.
-    add(kapotaSide(MODULE_DEPTH + 0.1, s), [s * (MODULE_HALF + 0.05), OPENING_HEIGHT + 1.05, 0.05]);
-  }
-}
-
-function entablature(add: AddPart) {
-  const zc = ZC;
-  // Entablature: beam (uttira), frieze (valabhi) with a bhuta-block row, kapota.
-  const W = MODULE_HALF * 2;
-  add(chamferedBox(W + 0.1, 0.6, MODULE_DEPTH + 0.1, 0.04), [0, OPENING_HEIGHT + 0.3, zc]);
-  add(chamferedBox(W - 0.3, 0.45, MODULE_DEPTH - 0.2, 0.03), [0, OPENING_HEIGHT + 0.82, zc]);
-  const blocks = 26;
-  for (let b = 0; b < blocks; b++) {
-    const x = -W / 2 + 0.5 + (b * (W - 1)) / (blocks - 1);
-    add(chamferedBox(0.34, 0.24, 0.14, 0.03), [x, OPENING_HEIGHT + 0.82, 0.0]);
-  }
-  add(kapotaFront(W + 0.2), [0, OPENING_HEIGHT + 1.05, 0.05]);
-  // Kudu row on the roll of the kapota.
-  const kudus = 9;
-  for (let k = 0; k < kudus; k++) {
-    const x = -W / 2 + 1.1 + (k * (W - 2.2)) / (kudus - 1);
-    add(kudu(0.3, 0.09), [x, OPENING_HEIGHT + 1.55, 0.86], [-0.32, 0, 0]);
-  }
-}
-
-function hara(add: AddPart) {
-  const zc = ZC;
-  const W = MODULE_HALF * 2;
-  // Hara: parapet band of miniature shrines on the roof of the tier.
-  const haraY = HARA_Y;
-  add(chamferedBox(W - 0.4, 0.28, MODULE_DEPTH - 0.3, 0.04), [0, haraY + 0.14, zc]);
-  add(chamferedBox(W - 1.2, 0.5, MODULE_DEPTH - 1.2, 0.04), [0, haraY + 0.53, zc - 0.2]);
-  const hz = -0.85;
-  kuta(add, -(MODULE_HALF - 0.85), haraY + 0.28, hz);
-  kuta(add, MODULE_HALF - 0.85, haraY + 0.28, hz);
-  shala(add, -3.9, haraY + 0.28, hz, 2.4);
-  shala(add, 3.9, haraY + 0.28, hz, 2.4);
-  shala(add, 0, haraY + 0.28, hz, 3.2);
-  // Panjara nasikas between the shrines.
-  for (const x of [-5.85, -1.95, 1.95, 5.85]) add(kudu(0.24, 0.08), [x, haraY + 0.75, hz + 0.4]);
-}
-
-/**
- * The tala module as four bake steps (each ~30–50 ms) so a caller can spread the work over
- * idle frames; `mergeTalaChunks` joins the results into one geometry.
- */
-export const TALA_STEPS: (() => THREE.BufferGeometry)[] = [
-  () => bakeChunk((add) => pier(add, -1)),
-  () => bakeChunk((add) => pier(add, 1)),
-  () => bakeChunk(entablature),
-  () => bakeChunk(hara),
-];
-
-export function mergeTalaChunks(chunks: THREE.BufferGeometry[]) {
-  const merged = mergeGeometries(chunks, false);
-  chunks.forEach((g) => g.dispose());
-  if (!merged) throw new Error("mergeTalaChunks: chunks could not be merged");
-  return merged;
-}
-
-export function buildTalaModule() {
-  return mergeTalaChunks(TALA_STEPS.map((step) => step()));
-}
-
-/** Gopuram crown: griva band, barrel-vault shala roof with kudu gables, ridge sockets. */
+// The gateway module, crown and medallion are modelled in Blender: scripts/blender/about_*.py.
+// These are the crown's ridge sockets, which the kalasams stand in.
 export const CROWN_KALASAMS = 7;
 const CROWN_LEN = 12.4;
 const CROWN_R = 2.3;
 const CROWN_RIDGE_Y = 1.6 + CROWN_R;
-
-export function buildCrown() {
-  const parts: Part[] = [];
-  const add = (geometry: THREE.BufferGeometry, position: Vec3, rotation?: Vec3) => parts.push({ geometry, position, rotation });
-  add(chamferedBox(CROWN_LEN + 1.2, 0.5, 4.6, 0.05), [0, 0.25, 0]);
-  add(chamferedBox(CROWN_LEN + 0.4, 0.7, 3.8, 0.05), [0, 0.85, 0]);
-  add(kapotaFront(CROWN_LEN + 1.0, 0.7), [0, 1.2, 1.9]);
-  const roof = new THREE.CylinderGeometry(CROWN_R, CROWN_R, CROWN_LEN, 22, 1, false, 0, Math.PI);
-  roof.rotateZ(Math.PI / 2);
-  add(roof, [0, 1.6, 0]);
-  // Ridge cap.
-  add(chamferedBox(CROWN_LEN + 0.2, 0.22, 0.5, 0.05), [0, CROWN_RIDGE_Y + 0.05, 0]);
-  // Gable kudus at both ends, and a large front nasika window.
-  for (const s of [-1, 1]) add(kudu(CROWN_R * 0.95, 0.32), [s * (CROWN_LEN / 2 + 0.1), 1.95, 0], [0, (s * Math.PI) / 2, 0]);
-  add(kudu(1.15, 0.22), [0, 2.2, CROWN_R - 0.2], [-0.25, 0, 0]);
-  for (const x of [-3.6, 3.6]) add(kudu(0.62, 0.14), [x, 2.0, CROWN_R - 0.45], [-0.35, 0, 0]);
-  return bakeVertexAO(mergeParts(parts), { bands: [{ y: 1.6, width: 0.3, strength: 0.6 }, { y: 0.5, width: 0.15, strength: 0.5 }] });
-}
 
 /** Kalasam placements in crown space (local units, base on the ridge). */
 export function crownKalasamOffsets(): Vec3[] {
@@ -451,7 +213,7 @@ export function buildStoneworks(tiers = TOWER_TIERS) {
   const { tiers: t } = towerTransforms(tiers);
   add(chamferedBox(40, 3.0, 20, 0.08), [0, TOWER_BASE_Y + 1.5 - 3.0, TOWER_Z - 3.0]);
   const top = t[t.length - 1];
-  const topY = top.position[1] + 10;
+  const topY = top.position[1] + 5; // stays inside the top tier, under the crown
   const h = topY - TOWER_BASE_Y;
   const core = new THREE.CylinderGeometry(4.6, 15.5, h, 4, 1, false, Math.PI / 4);
   core.scale(1, 1, 0.45);
@@ -477,53 +239,13 @@ export class KolamKnotCurve extends THREE.Curve<THREE.Vector3> {
   }
 }
 
-/** Knot tube: PRD 720×32 on Tier A, 360×16 on Tier B. */
-export function buildKnot(tubular = 720, radial = 32) {
-  return new THREE.TubeGeometry(new KolamKnotCurve(), tubular, 0.075, radial, true);
-}
-
-function flameTongue() {
-  // Three-lobed jwala tongue, base on y = 0, tip curling to the right.
-  const s = new THREE.Shape();
-  s.moveTo(-0.17, 0);
-  s.quadraticCurveTo(-0.24, 0.3, -0.06, 0.46);
-  s.quadraticCurveTo(-0.02, 0.6, 0.06, 0.78);
-  s.quadraticCurveTo(0.1, 0.56, 0.12, 0.44);
-  s.quadraticCurveTo(0.26, 0.26, 0.17, 0);
-  s.closePath();
-  return new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.022, bevelSegments: 1, curveSegments: 6 });
-}
-
-/** Static frame of the medallion in the XY plane (faces +z), with its hanging rod. */
-export function buildRingFrame({ flames = 20, radial = 128 } = {}) {
-  const parts: Part[] = [];
-  const toXY = (g: THREE.BufferGeometry) => g.rotateX(Math.PI / 2);
-  // Prabha band: flat lathe band between two beads.
-  parts.push({ geometry: toXY(latheProfile([[3.74, -0.06], [4.06, -0.06], [4.06, 0.06], [3.74, 0.06], [3.74, -0.06]], { radialSegments: radial, capped: false })) });
-  parts.push({ geometry: new THREE.TorusGeometry(4.1, 0.1, 10, radial) });
-  parts.push({ geometry: new THREE.TorusGeometry(3.72, 0.075, 8, radial) });
-  // Flame tongues around the rim (Chola prabha), pointing outward.
-  for (let f = 0; f < flames; f++) {
-    const a = (f / flames) * Math.PI * 2 + Math.PI / flames;
-    const s = 0.66 + 0.14 * Math.abs(Math.cos(a * 2));
-    parts.push({ geometry: flameTongue(), position: [Math.cos(a) * 4.14, Math.sin(a) * 4.14, -0.04], rotation: [0, 0, a - Math.PI / 2], scale: s });
-  }
-  // Inner halo and the lotus boss (pulli) at the centre.
-  parts.push({ geometry: new THREE.TorusGeometry(1.85, 0.06, 8, 72) });
-  parts.push({ geometry: toXY(latheProfile([[0, -0.16], [0.52, -0.14], [0.58, 0], [0.42, 0.14], [0.2, 0.3], [0.08, 0.36], [0, 0.38]], { radialSegments: 24, smooth: true, samples: 14 })) });
-  for (let k = 0; k < 8; k++) {
-    const a = (k / 8) * Math.PI * 2;
-    parts.push({ geometry: new THREE.SphereGeometry(0.11, 10, 8), position: [Math.cos(a) * 0.82, Math.sin(a) * 0.82, 0.02] });
-  }
-  // Four spokes tie the halo to the prabha, and a rod hangs the medallion from the lintel.
-  for (let k = 0; k < 4; k++) {
-    const a = (k / 4) * Math.PI * 2 + Math.PI / 4;
-    const mid = (1.85 + 3.72) / 2;
-    parts.push({ geometry: new THREE.CylinderGeometry(0.045, 0.045, 3.72 - 1.85, 8), position: [Math.cos(a) * mid, Math.sin(a) * mid, -0.25], rotation: [0, 0, a - Math.PI / 2] });
-  }
-  parts.push({ geometry: new THREE.CylinderGeometry(0.06, 0.06, 2.4, 8), position: [0, 4.95 + 1.2, 0] });
-  parts.push({ geometry: latheProfile([[0.0, 0], [0.16, 0.05], [0.2, 0.18], [0.1, 0.3], [0, 0.34]], { radialSegments: 12, smooth: true, samples: 8 }), position: [0, 4.82, 0] });
-  return bakeVertexAO(mergeParts(parts), { cavity: 1.2, edges: 1.2 });
+/** Lamp-lit doorways up the distant tower, one just inside each tier. */
+export function towerLampTransforms(tiers = TOWER_TIERS): Transform[] {
+  return towerTransforms(tiers).tiers.map((t) => {
+    const [x, y, z] = t.position;
+    const [sx, sy, sz] = t.scale as Vec3;
+    return { position: [x, y + 3.6 * sy, z - 0.9 * sz] as Vec3, scale: [OPENING_HALF * 2 * sx, 7.2 * sy, 1] as Vec3 };
+  });
 }
 
 /** Ring placements in world space (frame is static; the knot spins inside it). */

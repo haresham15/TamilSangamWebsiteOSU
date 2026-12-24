@@ -10,12 +10,13 @@ import type { RenderMode } from "@/components/providers/useRenderMode";
 import { GopuramArtScene } from "./GopuramArtScene";
 import { LegacyGopuramScene } from "./LegacyGopuramScene";
 
-export default function GopuramCanvas({ scrollProgressRef, isMobile, visible, mode, qualityLevel }: {
+export default function GopuramCanvas({ scrollProgressRef, isMobile, visible, mode, qualityLevel, onSceneError }: {
   scrollProgressRef: React.RefObject<number>;
   isMobile: boolean;
   visible: boolean;
   mode: Exclude<RenderMode, "static">;
   qualityLevel: number;
+  onSceneError: () => void;
 }) {
   const [cinematic] = React.useState(() => isHeroCinematicEnabled("about"));
   return (
@@ -23,6 +24,7 @@ export default function GopuramCanvas({ scrollProgressRef, isMobile, visible, mo
       className="absolute inset-0 h-full w-full pointer-events-none"
       index={2}
       visible={visible}
+      onSceneError={onSceneError}
       grade={cinematic ? { hero: "about", profile: "chola-gopuram" } : undefined}
     >
       {cinematic ? (

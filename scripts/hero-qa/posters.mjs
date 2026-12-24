@@ -14,6 +14,7 @@ const BASE = process.env.BASE || "http://localhost:3000";
 // mode: how progress is applied. "events" = window.__eventsHero, "debug" = ?debug=p, "scroll" = fraction of page scroll.
 const HEROES = {
   home: { route: "/", mode: "scroll", targets: [{ out: "public/home/home-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
+  about: { route: "/about", mode: "scroll", targets: [{ out: "public/about/about-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   // HIDE_CSS blanks this page, so the UI is hidden by visibility only and the layout stays put.
   board: { route: "/board", mode: "scroll", targets: [{ out: "public/board/board-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   guide: { route: "/guide", mode: "scroll", targets: [{ out: "public/guide/guide-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
@@ -46,6 +47,8 @@ for (const t of cfg.targets) {
   await page.goto(`${BASE}${cfg.route}${cfg.mode === "debug" ? `?debug=${p}` : ""}`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("canvas", { timeout: 30000 });
   await page.waitForTimeout(12000);
+  // A hero that hides its loading behind a cover is judged only once the cover lifts.
+  await page.waitForFunction(() => !document.querySelector('[data-hero-poster-cover="on"]'), null, { timeout: 40000 });
   await page.addStyleTag({ content: HIDE_CSS });
   if (cfg.mode === "events") await page.evaluate((v) => window.__eventsHero?.setProgress(v), p);
   else if (cfg.mode === "scroll" && p > 0) {

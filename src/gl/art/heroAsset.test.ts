@@ -9,6 +9,9 @@ const MODELS = path.resolve(import.meta.dirname, "../../../public/models");
 const ROUTES: Record<string, Record<string, number>> = {
   board: { "crown.glb": 3, "hall.glb": 6, "sanctum.glb": 4 },
   events: { "coin.glb": 2.1 },
+  guide: { "window.glb": 2 },
+  home: { "letter.glb": 1.1 },
+  about: { "gateway.glb": 18.5, "medallion.glb": 12.5 },
 };
 
 interface GltfJson {

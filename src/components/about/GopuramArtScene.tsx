@@ -1,18 +1,19 @@
 "use client";
 
 // Cinematic About hero: a dusk ascent through five tala gateways toward a gopuram in the
-// haze. Stucco gateways and the distant tower share one instanced module; the five bronze
-// Brahma Mudi medallions are two instanced draws (static frame + spinning knot).
+// haze. The stucco gateways and the distant tower are one instanced Blender
+// module; the five cast-bronze Brahma Mudi medallions are two instanced draws.
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { PerspectiveCamera, Lightformer } from "@react-three/drei";
-import { BakedEnvironment } from "@/gl/BakedEnvironment";
+import { PerspectiveCamera } from "@react-three/drei";
 import { useShadowUpdates } from "@/gl/shadows";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { applyInstanceTransforms, type Transform } from "@/gl/art/geometry";
-import { createSurfaceMaterial } from "@/gl/art/surface";
+import { createSurfaceMaterial, withSurfaceDetail } from "@/gl/art/surface";
+import { StudioRig, useStudioReflections, type StudioStrip } from "@/gl/art/StudioRig";
+import { preloadHeroAsset, useHeroAsset } from "@/gl/art/heroAsset";
 import { DustMotes, HazeLayer } from "@/gl/art/Atmosphere";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
 import { useWarmup } from "@/components/gl/useWarmup";
@@ -23,11 +24,7 @@ import {
   TALA_COUNT,
   visiblePortalCount,
   OPENING_HALF,
-  buildCrown,
-  buildKnot,
-  buildRingFrame,
   buildStoneworks,
-  buildTalaModule,
   cameraBeat,
   crownTransforms,
   kalasamGeometry,
@@ -38,18 +35,21 @@ import {
   talaZ,
   terraceHeight,
   towerTransforms,
+  towerLampTransforms,
   cachedGeometry,
-  hasCachedGeometry,
-  mergeTalaChunks,
-  TALA_STEPS,
   pavingTransforms,
   slabGeometry,
 } from "./gopuramArt";
 
 /** Low sun from the right, a little in front of the facades: it rakes across every moulding. */
 const SUN_DIR = new THREE.Vector3(1, 0.45, 0.32).normalize().toArray() as [number, number, number];
-const SKY = { zenith: "#3d3358", mid: "#9a6a84", horizon: "#f0a070", sun: "#ffc890" };
+const SKY = { zenith: "#262447", mid: "#83567c", horizon: "#f09a62", sun: "#ffc890" };
 const FOG = "#8a6a72";
+
+const GATEWAY_URL = "/models/about/gateway.glb";
+const MEDALLION_URL = "/models/about/medallion.glb";
+preloadHeroAsset(GATEWAY_URL);
+preloadHeroAsset(MEDALLION_URL);
 
 interface SceneProps {
   scrollProgressRef: React.RefObject<number>;
@@ -75,14 +75,58 @@ const SKY_VERT = /* glsl */ `
 const SKY_FRAG = /* glsl */ `
   varying vec3 vDir;
   uniform vec3 uZenith, uMid, uHorizon, uSun, uSunDir;
+  uniform float uDrift;
+  float hash(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+  float vnoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+  }
+  float cloud(vec2 p) {
+    float s = 0.0, a = 0.5;
+    for (int i = 0; i < 5; i++) { s += a * vnoise(p); p = mat2(0.8, 0.6, -0.6, 0.8) * p * 2.03; a *= 0.5; }
+    return s;
+  }
   void main() {
     vec3 d = normalize(vDir);
     float h = d.y;
     vec3 col = mix(uHorizon, uMid, smoothstep(-0.02, 0.2, h));
-    col = mix(col, uZenith, smoothstep(0.18, 0.75, h));
+    col = mix(col, uZenith, smoothstep(0.18, 0.62, h));
     float s = max(dot(d, uSunDir), 0.0);
+    // Two decks of long dusk cloud on a flat ceiling: shadowed bellies, edges lit toward the sun.
+    float up = max(h, 0.0) + 0.09;
+    vec2 q = d.xz / up;
+    float low = cloud(q * vec2(0.34, 1.05) + vec2(uDrift, 3.0));
+    float lit = cloud(q * vec2(0.34, 1.05) + vec2(uDrift, 3.0) + normalize(uSunDir.xz) * 0.22);
+    float body = smoothstep(0.50, 0.74, low) * smoothstep(0.02, 0.12, h) * smoothstep(0.85, 0.35, h);
+    float edge = clamp((low - lit) * 3.2 + 0.28, 0.0, 1.0);
+    vec3 belly = mix(uHorizon * vec3(0.62, 0.42, 0.46), uZenith * 0.95, smoothstep(0.05, 0.40, h));
+    vec3 rim = mix(uSun * 1.15, uHorizon, 0.35) * (0.55 + 0.9 * pow(s, 2.0));
+    col = mix(col, mix(belly, rim, edge), body * 0.86);
+    float veil = smoothstep(0.45, 0.85, cloud(q * vec2(0.9, 3.4) + 9.0)) * smoothstep(0.10, 0.30, h);
+    col += uHorizon * veil * 0.16;
     col += uSun * (pow(s, 5.0) * 0.32 + pow(s, 48.0) * 0.5) * smoothstep(-0.2, 0.1, h);
     col = mix(col, uHorizon * 0.45, smoothstep(0.0, -0.3, h));
+    gl_FragColor = vec4(col, 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }
+`;
+
+/** A tower doorway seen from far off: dark passage, oil lamps glowing low in the middle. */
+const LAMP_VERT = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+  }
+`;
+const LAMP_FRAG = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vec2 q = (vUv - vec2(0.5, 0.16)) * vec2(1.5, 1.0);
+    float d = length(q);
+    vec3 col = vec3(0.10, 0.045, 0.05) + vec3(0.95, 0.30, 0.06) * exp(-d * 3.6) + vec3(3.2, 1.7, 0.6) * exp(-d * d * 260.0);
     gl_FragColor = vec4(col, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -103,6 +147,7 @@ function DuskSky() {
         uHorizon: { value: new THREE.Color(SKY.horizon) },
         uSun: { value: new THREE.Color(SKY.sun) },
         uSunDir: { value: new THREE.Vector3(...SUN_DIR) },
+        uDrift: { value: 0 },
       },
       side: THREE.BackSide,
       depthWrite: false,
@@ -115,21 +160,19 @@ function DuskSky() {
     const dt = Math.min(delta, 0.05);
     if (dt <= 0 || !ref.current) return;
     ref.current.position.copy(camera.position);
+    material.uniforms.uDrift.value += dt * 0.006;
   });
   return <mesh ref={ref} geometry={geometry} material={material} renderOrder={-10} frustumCulled={false} />;
 }
 
-/** Reflections for the bronze: warm sun-side glow, indigo sky, dark ground. Baked once. */
-function DuskEnvironment() {
-  return (
-    <BakedEnvironment resolution={128}>
-      <Lightformer form="rect" intensity={6} color="#ffc890" scale={[10, 3, 1]} position={[9, 1.5, 1]} target={[0, 0, 0]} />
-      <Lightformer form="rect" intensity={1.6} color="#b090b8" scale={[16, 16, 1]} position={[0, 9, 0]} target={[0, 0, 0]} />
-      <Lightformer form="rect" intensity={0.4} color="#e8c0a0" scale={[8, 4, 1]} position={[-8, 3, -4]} target={[0, 0, 0]} />
-      <Lightformer form="rect" intensity={0.5} color="#7a5238" scale={[16, 6, 1]} position={[0, -7, 0]} target={[0, 0, 0]} />
-    </BakedEnvironment>
-  );
-}
+/** What the bronze mirrors: a long low sun, a thin bright cloud line, violet sky, dark ground. */
+const DUSK_STRIPS: StudioStrip[] = [
+  { position: [9, 1.5, 2], size: [10, 1.6], color: "#ffb468", intensity: 11 },
+  { position: [4, 6, 6], size: [12, 0.7], color: "#ffe0b8", intensity: 7 },
+  { position: [0, 9, 0], size: [16, 16], color: "#8a78b8", intensity: 0.9 },
+  { position: [-9, 2, 3], size: [1.2, 9], color: "#a99be0", intensity: 2.4 },
+  { position: [0, -7, 0], size: [16, 6], color: "#7a5238", intensity: 0.35 },
+];
 
 // ---------------------------------------------------------------------------------------
 
@@ -145,7 +188,7 @@ function ShadowRefresh({ onReady }: { onReady: (invalidate: () => void) => void 
  * Light hierarchy: the sun key (sole shadow caster, its frustum stepping along with the
  * camera), a dim indigo sky fill and a cool mint rim from behind the tower.
  */
-function TempleLight({ shadowSize, ready }: { shadowSize: number; ready: boolean }) {
+function TempleLight({ shadowSize }: { shadowSize: number }) {
   const key = useRef<THREE.DirectionalLight>(null);
   const lastStep = useRef(Number.NaN);
   const invalidateRef = useRef<() => void>(() => {});
@@ -165,11 +208,6 @@ function TempleLight({ shadowSize, ready }: { shadowSize: number; ready: boolean
     cam.far = 140;
     cam.updateProjectionMatrix();
   }, []);
-
-  // Re-render the shadow map once the stucco bake lands.
-  useEffect(() => {
-    if (ready) invalidateRef.current();
-  }, [ready]);
 
   useFrame(({ camera }, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -191,16 +229,16 @@ function TempleLight({ shadowSize, ready }: { shadowSize: number; ready: boolean
     <>
       <directionalLight
         ref={key}
-        color="#ffbf7a"
-        intensity={8.5}
+        color="#ffb066"
+        intensity={10}
         castShadow={shadowSize > 0}
         shadow-mapSize={[shadowSize || 1, shadowSize || 1]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.04}
         userData={{ gradeRole: "key" }}
       />
-      <hemisphereLight args={["#a4b2ed", "#80573a", 1.48]} userData={{ gradeRole: "fill" }} />
-      <directionalLight position={[-30, 30, -60]} color="#f0c0b0" intensity={0.7} userData={{ gradeRole: "rim" }} />
+      <hemisphereLight args={["#7f8ed6", "#6b4530", 0.95]} userData={{ gradeRole: "fill" }} />
+      <directionalLight position={[-30, 26, -60]} color="#8f7fe0" intensity={1.6} userData={{ gradeRole: "rim" }} />
       {shadowSize > 0 && <ShadowRefresh onReady={onReady} />}
     </>
   );
@@ -214,52 +252,25 @@ function useInstances(ref: React.RefObject<THREE.InstancedMesh | null>, transfor
   }, [ref, transforms, ready]);
 }
 
-const scheduleIdle = (fn: () => void) => {
-  if (typeof window.requestIdleCallback === "function") {
-    const id = window.requestIdleCallback(fn, { timeout: 120 });
-    return () => window.cancelIdleCallback(id);
-  }
-  const id = window.setTimeout(fn, 0);
-  return () => window.clearTimeout(id);
-};
-
-/**
- * The stucco module is the one expensive bake (~150 ms). On a page's first mount it is built
- * in four chunks across idle callbacks instead of one long task; later mounts reuse the
- * cached arrays synchronously.
- */
-function useTalaModule() {
-  const [geometry, setGeometry] = useState<THREE.BufferGeometry | null>(() =>
-    hasCachedGeometry("tala") ? cachedGeometry("tala", buildTalaModule) : null
-  );
-  useEffect(() => {
-    if (geometry) return () => geometry.dispose();
-    const chunks: THREE.BufferGeometry[] = [];
-    let cancel = () => {};
-    let done = false;
-    const step = () => {
-      if (chunks.length < TALA_STEPS.length) {
-        chunks.push(TALA_STEPS[chunks.length]());
-        cancel = scheduleIdle(step);
-        return;
-      }
-      done = true;
-      const merged = mergeTalaChunks(chunks);
-      setGeometry(cachedGeometry("tala", () => merged));
-    };
-    cancel = scheduleIdle(step);
-    return () => {
-      cancel();
-      if (!done) chunks.forEach((g) => g.dispose());
-    };
-  }, [geometry]);
-  return geometry;
+/** Baked stucco: relief and dirt come from the GLB, large-scale staining from the detail layer. */
+function useStucco(source: THREE.MeshStandardMaterial) {
+  const material = useMemo(() => {
+    const m = withSurfaceDetail(source.clone(), {
+      scale: 1.6, albedoVariation: 0.22, tint: "#8d6f55", tintAmount: 0.5, roughnessVariation: 0.08, bump: 0,
+      grimeColor: "#2a1d16", grimeAmount: 0.35, grimeTo: 1.6,
+    });
+    m.normalScale.set(1.35, 1.35);
+    return m;
+  }, [source]);
+  useDisposeOnUnmount(material);
+  return material;
 }
 
 /** Gateways, tower tiers, crowns, kalasams and the granite terraces. */
-function Architecture({ shadows, lean, onReady }: { shadows: boolean; lean: boolean; onReady: (ready: boolean) => void }) {
-  const talaModule = useTalaModule();
-  useEffect(() => onReady(Boolean(talaModule)), [talaModule, onReady]);
+function Architecture({ shadows, lean }: { shadows: boolean; lean: boolean }) {
+  const { gateway, crown } = useHeroAsset(GATEWAY_URL, ["gateway", "crown"]);
+  const plaster = useStucco(gateway.material);
+  const lampRef = useRef<THREE.InstancedMesh>(null);
   const moduleRef = useRef<THREE.InstancedMesh>(null);
   const towerRef = useRef<THREE.InstancedMesh>(null);
   const crownRef = useRef<THREE.InstancedMesh>(null);
@@ -268,44 +279,40 @@ function Architecture({ shadows, lean, onReady }: { shadows: boolean; lean: bool
 
   const geometries = useMemo(
     () => ({
-      crown: cachedGeometry("crown", buildCrown),
       kalasam: kalasamGeometry(),
       stone: cachedGeometry("stone", () => buildStoneworks()),
       slab: slabGeometry(),
+      lamp: new THREE.PlaneGeometry(1, 1),
     }),
     []
   );
   const materials = useMemo(
     () => ({
-      // Weathered lime stucco over sandstone, dirt washed into every moulding.
       // `lean` (Tier B / phones) drops the micro-normal: the bump pass is the costliest part of
       // the detail shader and reads as noise at that pixel density anyway.
-      plaster: createSurfaceMaterial("plaster", { color: "#b59d7f" }, {
-        cavity: true, cavityStrength: 0.92, wearAmount: 0.54, wearColor: "#d6bd98", wearRoughness: -0.1,
-        scale: 2.5, albedoVariation: 0.28, roughnessVariation: 0.18, tintAmount: 0.42,
-        bump: lean ? 0 : 0.005, grimeAmount: 0.18, grimeTo: 1.4,
-      }),
       stone: createSurfaceMaterial("stone", { color: "#6b6259" }, { grimeAmount: 0.0, scale: 3, bump: lean ? 0 : 0.006 }),
       // Separate material for the instanced slabs: sharing one material between a Mesh and an
       // InstancedMesh makes three re-resolve its program every frame.
       paving: createSurfaceMaterial("stone", { color: "#6b6259" }, { grimeAmount: 0.0, scale: 3, bump: lean ? 0 : 0.006 }),
-      gilt: createSurfaceMaterial("agedBrass", { color: "#a07a36", roughness: 0.4 }, { tintAmount: 0.1 }),
+      gilt: createSurfaceMaterial("agedBrass", { color: "#d09a45", roughness: 0.27 }, { tintAmount: 0.1 }),
+      lamp: new THREE.ShaderMaterial({ vertexShader: LAMP_VERT, fragmentShader: LAMP_FRAG }),
     }),
     [lean]
   );
   useDisposeOnUnmount(geometries, materials);
 
   const transforms = useMemo(
-    () => ({ modules: portalTransforms().reverse(), tower: towerTransforms().tiers, crowns: crownTransforms(), kalasams: kalasamTransforms(), slabs: pavingTransforms() }),
+    () => ({ modules: portalTransforms().reverse(), tower: towerTransforms().tiers, crowns: crownTransforms(), kalasams: kalasamTransforms(), slabs: pavingTransforms(), lamps: towerLampTransforms() }),
     []
   );
-  useInstances(moduleRef, transforms.modules, talaModule);
+  useInstances(moduleRef, transforms.modules);
+  useInstances(lampRef, transforms.lamps);
   // Far to near, so passed gateways drop off the end without uploading new matrices.
   useFrame(({ camera }, delta) => {
     const dt = Math.min(delta, 0.05);
     if (dt > 0 && moduleRef.current) moduleRef.current.count = visiblePortalCount(camera.position.z);
   });
-  useInstances(towerRef, transforms.tower, talaModule);
+  useInstances(towerRef, transforms.tower);
   useInstances(slabRef, transforms.slabs);
   useInstances(crownRef, transforms.crowns);
   useInstances(kalasamRef, transforms.kalasams);
@@ -321,20 +328,17 @@ function Architecture({ shadows, lean, onReady }: { shadows: boolean; lean: bool
 
   return (
     <>
-      {talaModule && (
-        <>
-          <instancedMesh
-            ref={moduleRef}
-            args={[talaModule, materials.plaster, transforms.modules.length]}
-            castShadow={shadows}
-            receiveShadow={shadows}
-            matrixAutoUpdate={false}
-          />
-          {/* The tower stands far outside the shadow frustum: kept out of the shadow pass. */}
-          <instancedMesh ref={towerRef} args={[talaModule, materials.plaster, transforms.tower.length]} matrixAutoUpdate={false} />
-        </>
-      )}
-      <instancedMesh ref={crownRef} args={[geometries.crown, materials.plaster, transforms.crowns.length]} castShadow={shadows} receiveShadow={shadows} matrixAutoUpdate={false} />
+      <instancedMesh
+        ref={moduleRef}
+        args={[gateway.geometry, plaster, transforms.modules.length]}
+        castShadow={shadows}
+        receiveShadow={shadows}
+        matrixAutoUpdate={false}
+      />
+      {/* The tower stands far outside the shadow frustum: kept out of the shadow pass. */}
+      <instancedMesh ref={towerRef} args={[gateway.geometry, plaster, transforms.tower.length]} matrixAutoUpdate={false} />
+      <instancedMesh ref={lampRef} args={[geometries.lamp, materials.lamp, transforms.lamps.length]} matrixAutoUpdate={false} />
+      <instancedMesh ref={crownRef} args={[crown.geometry, plaster, transforms.crowns.length]} castShadow={shadows} receiveShadow={shadows} matrixAutoUpdate={false} />
       <instancedMesh ref={kalasamRef} args={[geometries.kalasam, materials.gilt, transforms.kalasams.length]} castShadow={shadows} matrixAutoUpdate={false} />
       <mesh geometry={geometries.stone} material={materials.stone} castShadow={shadows} receiveShadow={shadows} matrixAutoUpdate={false} />
       <instancedMesh ref={slabRef} args={[geometries.slab, materials.paving, transforms.slabs.length]} receiveShadow={shadows} matrixAutoUpdate={false} />
@@ -346,23 +350,22 @@ function Architecture({ shadows, lean, onReady }: { shadows: boolean; lean: bool
 // ---------------------------------------------------------------------------------------
 
 /** Five Brahma Mudi medallions: static prabha frames, knots turning with the scroll. */
-function Medallions({ scrollProgressRef, tier, shadows }: { scrollProgressRef: React.RefObject<number>; tier: "A" | "B"; shadows: boolean }) {
+function Medallions({ scrollProgressRef, shadows }: { scrollProgressRef: React.RefObject<number>; shadows: boolean }) {
   const frameRef = useRef<THREE.InstancedMesh>(null);
   const knotRef = useRef<THREE.InstancedMesh>(null);
-  const geometries = useMemo(
-    () => ({ frame: cachedGeometry("ring-frame", () => buildRingFrame()), knot: tier === "A" ? buildKnot(720, 32) : buildKnot(360, 16) }),
-    [tier]
-  );
-  const materials = useMemo(
-    () => ({
-      // Cast bronze: green-brown patina in the recesses, rubbed bright on the beads and flames.
-      frame: createSurfaceMaterial("bronze", { color: "#a3723a", roughness: 0.32 }, { cavity: true, cavityStrength: 0.92, wearAmount: 0.88, wearRoughness: -0.16, tintAmount: 0.3, roughnessVariation: 0.17, bump: 0 }),
-      // The knot is handled more: smoother, warmer, less patina.
-      knot: createSurfaceMaterial("bronze", { color: "#c68a42", roughness: 0.26 }, { tintAmount: 0.18, bump: 0, roughnessVariation: 0.16 }),
-    }),
-    []
-  );
-  useDisposeOnUnmount(geometries, materials);
+  const { frame, knot } = useHeroAsset(MEDALLION_URL, ["frame", "knot"]);
+  // One skin, two materials: only the frame carries baked vertex occlusion.
+  const materials = useMemo(() => {
+    const make = (mesh: typeof frame) => {
+      const m = mesh.material.clone();
+      m.normalScale.set(1.4, 1.4);
+      return m;
+    };
+    return { frame: make(frame), knot: make(knot) };
+  }, [frame, knot]);
+  useDisposeOnUnmount(materials);
+  useStudioReflections(materials.frame, 1.9);
+  useStudioReflections(materials.knot, 2.3);
 
   const rings = useMemo(() => ringTransforms(), []);
   useInstances(frameRef, rings);
@@ -391,8 +394,8 @@ function Medallions({ scrollProgressRef, tier, shadows }: { scrollProgressRef: R
 
   return (
     <>
-      <instancedMesh ref={frameRef} args={[geometries.frame, materials.frame, TALA_COUNT]} castShadow={shadows} matrixAutoUpdate={false} />
-      <instancedMesh ref={knotRef} args={[geometries.knot, materials.knot, TALA_COUNT]} frustumCulled={false} matrixAutoUpdate={false} />
+      <instancedMesh ref={frameRef} args={[frame.geometry, materials.frame, TALA_COUNT]} castShadow={shadows} matrixAutoUpdate={false} />
+      <instancedMesh ref={knotRef} args={[knot.geometry, materials.knot, TALA_COUNT]} frustumCulled={false} matrixAutoUpdate={false} />
     </>
   );
 }
@@ -457,23 +460,23 @@ function IncenseAir({ full }: { full: boolean }) {
 
 export function GopuramArtScene({ scrollProgressRef, isMobile, mode, qualityLevel }: SceneProps) {
   const tierA = mode === "A";
-  const [ready, setReady] = useState(false);
   const shadowSize = tierA ? (qualityLevel === 0 && !isMobile ? 2048 : 1024) : 0;
   return (
     <>
-      <GopuramWarmup />
       <AscentCamera scrollProgressRef={scrollProgressRef} isMobile={isMobile} fov={isMobile ? 62 : 48} />
       <color attach="background" args={[SKY.zenith]} />
       <fogExp2 attach="fog" args={[FOG, 0.008]} />
       <DuskSky />
-      <DuskEnvironment />
-      <TempleLight shadowSize={shadowSize} ready={ready} />
-      {/* Held invisible until the stucco bake lands, so the set never appears half-built. */}
-      <group visible={ready}>
-        <Architecture shadows={shadowSize > 0} lean={!tierA || isMobile} onReady={setReady} />
-        <Medallions scrollProgressRef={scrollProgressRef} tier={tierA && !isMobile ? "A" : "B"} shadows={shadowSize > 0} />
+      <StudioRig strips={DUSK_STRIPS} ambient="#1a1220" drift={0.35} intensity={0.5} />
+      {/* One boundary: the set, its shadows and the warm-up all wait for the models, so nothing
+          appears half-built. */}
+      <Suspense fallback={null}>
+        <TempleLight shadowSize={shadowSize} />
+        <Architecture shadows={shadowSize > 0} lean={!tierA || isMobile} />
+        <Medallions scrollProgressRef={scrollProgressRef} shadows={shadowSize > 0} />
         <IncenseAir full={tierA} />
-      </group>
+        <GopuramWarmup />
+      </Suspense>
       {qualityLevel < 2 && !(isMobile && !tierA) && (
         <DustMotes
           position={[0, 6, -40]}

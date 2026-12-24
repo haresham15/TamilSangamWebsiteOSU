@@ -5,6 +5,9 @@ const BASE = process.env.BASE || "http://127.0.0.1:3319";
 const HEROES = {
   board: { route: "/board", poster: "board-hero-poster", model: "board/crown.glb" },
   events: { route: "/events", poster: "events-hero-poster", model: "events/coin.glb" },
+  guide: { route: "/guide", poster: "guide-hero-poster", model: "guide/window.glb" },
+  home: { route: "/", poster: "home-hero-poster", model: "home/letter.glb" },
+  about: { route: "/about", poster: "about-hero-poster", model: "about/gateway.glb" },
 };
 const hero = HEROES[process.argv[2]];
 const server = await chromium.launchServer({ args: ["--enable-webgl", "--ignore-gpu-blocklist", "--use-angle=d3d11"] });
@@ -26,9 +29,14 @@ await Promise.all(Object.entries(CASES).map(async ([name, c]) => {
   const page = await ctx.newPage();
   const models = [];
   page.on("request", (r) => r.url().includes("/models/") && models.push(r.url().split("/").pop()));
+  // Cases that draw the scene are judged only once its model has been asked for.
+  const asked = c.tier !== "C" && !c.context?.reducedMotion ? page.waitForRequest((r) => r.url().includes(hero.model), { timeout: 40000 }) : null;
   if (c.block) await page.route(c.block, (r) => r.abort());
   await page.goto(BASE + hero.route, { waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(6000);
+  if (asked) await asked;
+  // Heroes that load behind a poster cover get time to lift it.
+  if (!c.poster) await page.waitForFunction((p) => performance.now() > 4000 && ![...document.images].some((i) => i.currentSrc.includes(p) && i.checkVisibility({ opacityProperty: true })), hero.poster, { timeout: 40000 }).catch(() => {});
+  await page.waitForTimeout(5000);
   const seen = await page.evaluate((poster) => {
     const visible = [...document.querySelectorAll("img, [style*='background-image']")].some((el) => {
       const src = `${el.currentSrc || el.src || ""}${el.style.backgroundImage}`;

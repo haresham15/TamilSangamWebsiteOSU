@@ -216,6 +216,48 @@ def to_object(name, geo, material=None, smooth_angle=38, weld=1e-5, color=None):
     return ob
 
 
+def vertex_ao(geo, distance, rays=40, floor=0.35, ground=None):
+    """Large-scale occlusion per vertex (grey, for `color`): what shared atlas texels cannot hold."""
+    from mathutils.bvhtree import BVHTree
+
+    v, f = list(geo.v), list(geo.f)
+    if ground is not None:
+        n = len(v)
+        v += [Vector((x, y, ground)) for x, y in ((-99, -99), (99, -99), (99, 99), (-99, 99))]
+        f = f + [[n, n + 1, n + 2, n + 3]]
+    tree = BVHTree.FromPolygons(v, f)
+    nor, mid, cnt = [Vector() for _ in geo.v], [Vector() for _ in geo.v], [0] * len(geo.v)
+    for face in geo.f:
+        p = [geo.v[i] for i in face]
+        fn = sum(((p[k] - p[0]).cross(p[k + 1] - p[0]) for k in range(1, len(p) - 1)), Vector()).normalized()
+        c = sum(p, Vector()) / len(p)
+        for i in face:
+            nor[i] += fn
+            mid[i] += c
+            cnt[i] += 1
+    golden = math.pi * (3 - math.sqrt(5))
+    dirs = [Vector((math.cos(k * golden) * math.sqrt(1 - z * z), math.sin(k * golden) * math.sqrt(1 - z * z), z)) for k in range(rays * 2) for z in [1 - (k + 0.5) / rays]]
+    out = []
+    for p, n, m, k in zip(geo.v, nor, mid, cnt):
+        if not k or n.length < 1e-6:
+            out.append((1.0, 1.0, 1.0))
+            continue
+        n = n.normalized()
+        # Step off the surface and a little into the face, away from the seams parts meet at.
+        o = p + n * distance * 0.012 + (m / k - p) * 0.04
+        got = tot = 0.0
+        for d in dirs:
+            w = d.dot(n)
+            if w <= 0.05:
+                continue
+            tot += w
+            hit = tree.ray_cast(o, d, distance)
+            got += w * (1 if hit[0] is None else hit[3] / distance)
+        a = floor + (1 - floor) * got / tot
+        out.append((a, a, a))
+    return out
+
+
 def select(*obs):
     bpy.ops.object.select_all(action="DESELECT")
     for o in obs:

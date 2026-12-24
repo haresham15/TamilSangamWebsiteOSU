@@ -37,6 +37,11 @@ export function useHeroAsset<K extends string>(url: string, names: readonly K[])
   return meshes;
 }
 
+/** Starts a download early, so a scene's assets load side by side instead of one per suspend. */
+export function preloadHeroAsset(url: string) {
+  useGLTF.preload(url, DRACO_PATH, false);
+}
+
 /** Frees the GPU buffers and textures behind a set of hero meshes. */
 export function releaseHeroMeshes(meshes: Record<string, THREE.Mesh>) {
   for (const mesh of Object.values(meshes)) {

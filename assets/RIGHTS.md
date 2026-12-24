@@ -53,6 +53,21 @@
 - **Origin / Source**: Built by `scripts/blender/events_coin.py` and `scripts/blender/events_crowd.py`. The coin's lettering comes from the site's own `public/coin-face.svg`. The crowd is eight figures modelled from scratch; no scans, photographs or likenesses.
 - **License / Attribution**: Repository-authored.
 
+## 1e. Guide Hero Assets (`public/models/guide/window.glb`, `public/guide/figure-man.webp`, `public/guide/figure-woman.webp`)
+
+- **Origin / Source**: Built by `scripts/blender/guide_window.py` and `scripts/blender/guide_figures.py`. Both figures are modelled from scratch and seen only as backlit silhouettes; no scans, photographs or likenesses.
+- **License / Attribution**: Repository-authored.
+
+## 1f. Home Hero Letter (`public/models/home/letter.glb`)
+
+- **Origin / Source**: Built by `scripts/blender/home_letter.py` from the அ outline in the site's own `public/fonts/mukta-malar-tamil.json` (Mukta Malar, SIL Open Font License).
+- **License / Attribution**: Model repository-authored; letterform under the font's licence.
+
+## 1g. About Hero Models (`public/models/about/`)
+
+- **Origin / Source**: Built by `scripts/blender/about_gateway.py` and `scripts/blender/about_medallion.py`. Ornament is generic Dravidian vocabulary already used on the page (kapota, kudu, lotus, full pot, shrine parapet); no deity figures and no copy of a specific temple.
+- **License / Attribution**: Repository-authored.
+
 ## 2. Sensory Layer — Color Grading & Audio Synthesis
 
 ### Color Grade LUT (`public/luts/heritage-33.png`, `public/luts/identity-33.cube`)

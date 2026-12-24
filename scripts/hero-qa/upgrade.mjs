@@ -44,7 +44,7 @@ async function open(hero, view) {
   await page.goto(`${BASE}/${route}?perf=1${process.env.QUERY || ""}`, { waitUntil: "domcontentloaded" });
   if (tier !== "C") await page.waitForFunction(() => window.__heroPerf?.summary()?.callsPeak > 0, null, { timeout: 40000, polling: 100 });
   const loadMs = Date.now() - t0;
-  await page.waitForTimeout(2500);
+  await page.waitForTimeout(Number(process.env.SETTLE || 2500)); // the poster has to clear first
   const distance = await page.evaluate((s) => (document.querySelector(s)?.offsetHeight ?? innerHeight) - innerHeight, STAGE);
   const gpu = await page.evaluate(() => {
     const gl = window.__r3fRenderer?.getContext();

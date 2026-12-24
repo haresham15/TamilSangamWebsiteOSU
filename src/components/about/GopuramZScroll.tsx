@@ -235,7 +235,8 @@ export function GopuramZScroll() {
   }
   const mode = liveMode === "static" ? "static" : (latched?.mode ?? liveMode);
   const qualityLevel = latched?.qualityLevel ?? liveLevel;
-  const isStatic = mode === "static";
+  const [sceneFailed, setSceneFailed] = useState(false);
+  const isStatic = mode === "static" || sceneFailed;
   const scrollProgressRef = useRef(0);
 
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
@@ -263,6 +264,7 @@ export function GopuramZScroll() {
           locale={locale}
           mode={mode}
           qualityLevel={qualityLevel}
+          onSceneError={() => setSceneFailed(true)}
         />
       ) : (
         <StaticSpread locale={locale} active={mounted && isStatic} />
@@ -277,12 +279,14 @@ function GopuramScene({
   locale,
   mode,
   qualityLevel,
+  onSceneError,
 }: {
   scrollProgressRef: React.RefObject<number>;
   isMobile: boolean;
   locale: string;
   mode: "A" | "B";
   qualityLevel: number;
+  onSceneError: () => void;
 }) {
   const visible = useHeroStageVisibility();
 
@@ -294,6 +298,7 @@ function GopuramScene({
         visible={visible}
         mode={mode}
         qualityLevel={qualityLevel}
+        onSceneError={onSceneError}
       />
 
       {/* Reading scrim: copy sits over the left pier on desktop and the terrace on mobile. */}
@@ -339,7 +344,15 @@ function StaticSpread({ locale, active }: { locale: string; active: boolean }) {
   );
   const [first, ...rest] = TIERS;
   return (
-    <div className="bg-gradient-to-b from-hero-dusk-about to-hero-dusk-scrim">
+    <div className="relative bg-gradient-to-b from-hero-dusk-about to-hero-dusk-scrim">
+    {/* Still of the 3D scene; requested only by visitors who get this layout. */}
+    {active && (
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/about/about-hero-poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-hero-dusk-scrim/85" />
+      </>
+    )}
     <div className="relative z-10 mx-auto grid min-h-dvh max-w-6xl content-center gap-10 px-6 pb-10 pt-28 sm:px-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pb-8 lg:pt-24">
       <div className="space-y-4 self-center">
         {label(0, first)}

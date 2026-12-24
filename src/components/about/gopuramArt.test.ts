@@ -2,13 +2,11 @@ import { describe, it, expect } from "vitest";
 import {
   TALA_COUNT,
   visiblePortalCount,
-  buildKnot,
-  buildRingFrame,
-  buildTalaModule,
-  buildCrown,
   buildStoneworks,
   cameraBeat,
-  geometryBytes,
+  TOWER_Z,
+  towerTransforms,
+  towerLampTransforms,
   kalasamTransforms,
   crownKalasamOffsets,
   crownTransforms,
@@ -16,8 +14,6 @@ import {
   talaY,
   talaZ,
 } from "./gopuramArt";
-
-const MB = 1024 * 1024;
 
 describe("gopuram art geometry", () => {
   it("retains one full portal spacing behind the camera for shadows and reverse travel", () => {
@@ -28,29 +24,23 @@ describe("gopuram art geometry", () => {
     expect(visiblePortalCount(-19)).toBe(5);
   });
 
-  it("keeps the shared Brahma Mudi ring geometry under the PRD 4 MB budget", () => {
-    const frame = buildRingFrame();
-    const knotA = buildKnot(720, 32);
-    const knotB = buildKnot(360, 16);
-    const tierA = geometryBytes(frame) + geometryBytes(knotA);
-    expect(tierA / MB).toBeLessThan(4);
-    expect(geometryBytes(knotB)).toBeLessThan(geometryBytes(knotA) / 3);
-    // Tier B tube: 360 × 16 segments (2 triangles per quad).
-    expect(knotB.index!.count / 3).toBe(360 * 16 * 2);
-    [frame, knotA, knotB].forEach((g) => g.dispose());
-  });
-
-  it("builds stucco, crown and stonework with baked cavity where the material expects it", () => {
-    const tala = buildTalaModule();
-    const crown = buildCrown();
+  it("keeps the tower's filler core behind every tier and below the crown", () => {
     const stone = buildStoneworks();
-    expect(tala.getAttribute("aCavity")).toBeDefined();
-    expect(crown.getAttribute("aCavity")).toBeDefined();
-    for (const g of [tala, crown, stone]) {
-      const pos = g.getAttribute("position").array as Float32Array;
-      expect(pos.every(Number.isFinite)).toBe(true);
-      g.dispose();
+    const pos = stone.getAttribute("position");
+    const { tiers, crown } = towerTransforms();
+    let top = -Infinity;
+    for (let i = 0; i < pos.count; i++) {
+      if (pos.getZ(i) > TOWER_Z + 8) continue;
+      top = Math.max(top, pos.getY(i));
+      for (const t of tiers) {
+        const h = 12.95 * (t.scale as number[])[1];
+        const y = pos.getY(i) - t.position[1];
+        if (y > 1 && y < h) expect(pos.getZ(i)).toBeLessThan(t.position[2]);
+      }
     }
+    expect(top).toBeLessThan(crown.position[1]);
+    expect(towerLampTransforms().length).toBe(tiers.length);
+    stone.dispose();
   });
 
   it("walks the terraces continuously from tala 0 to tala 4", () => {
@@ -89,13 +79,13 @@ describe("gopuram art geometry", () => {
 
 describe("bake cache and paving", () => {
   it("reuses baked arrays across mounts without rebuilding", async () => {
-    const { cachedGeometry, pavingTransforms } = await import("./gopuramArt");
+    const { cachedGeometry, kalasamGeometry, pavingTransforms } = await import("./gopuramArt");
     let builds = 0;
-    const build = () => { builds++; return buildCrown(); };
+    const build = () => { builds++; return kalasamGeometry(); };
     const a = cachedGeometry("test-crown", build);
     const b = cachedGeometry("test-crown", build);
     expect(builds).toBe(1);
-    expect(b.getAttribute("aCavity").array).toBe(a.getAttribute("aCavity").array);
+    expect(b.getAttribute("position").array).toBe(a.getAttribute("position").array);
     a.dispose();
     b.dispose();
     expect(pavingTransforms().length).toBeGreaterThan(100);
