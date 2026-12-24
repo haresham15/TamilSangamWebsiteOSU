@@ -426,13 +426,13 @@ const POWDER_VERT_PARS = /* glsl */ `
     float pinch = smoothstep(0.8, 1.0, sin(aA * 1.9 + seed * 1.7));
     float swell = smoothstep(0.75, 1.0, sin(aA * 1.9 + seed * 1.7 - 0.9));
     float wHalf = rho * mix((1.7 + 0.42 * wn) * (1.0 - 0.5 * pinch + 0.22 * swell), 1.0, lift);
-    float hTop = rho * mix((0.72 + 0.22 * hn) * (1.0 - 0.35 * pinch + 0.2 * swell), 0.9, lift);
+    float hTop = rho * mix((0.46 + 0.16 * hn) * (1.0 - 0.35 * pinch + 0.2 * swell), 0.9, lift);
     float hBot = rho * mix(0.20, 0.9, lift);
     float c = cos(aOmega);
     float s = sin(aOmega);
     float hz = c >= 0.0 ? hTop : hBot;
     // Flattened shading: a low pile of powder, not a rounded rope.
-    nrm = normalize(mix(normalize((s / wHalf) * B + (c / hz) * N), N, 0.15 * (1.0 - lift)));
+    nrm = normalize(mix(normalize((s / wHalf) * B + (c / hz) * N), N, 0.30 * (1.0 - lift)));
     side = s;
     return P + s * wHalf * B + c * hz * N;
   }
@@ -494,7 +494,7 @@ const SKIRT_FRAG = /* glsl */ `
     // Contact shadow: dark core beside the ridge, pushed to the side away from the key.
     float d = abs(vSkV - 0.32 * vSkShadow);
     float dark = 1.0 - smoothstep(0.08, 0.62, d);
-    dark = dark * dark * 0.8;
+    dark = dark * dark * 0.42;
     // Loose grains knocked off the line.
     vec2 gp = vSkGrain * 150.0;
     vec2 cell = floor(gp);
@@ -502,7 +502,7 @@ const SKIRT_FRAG = /* glsl */ `
     vec2 off = vec2(pwHash(cell + 7.1), pwHash(cell + 3.3)) - 0.5;
     float r = length(fract(gp) - 0.5 - off * 0.5);
     float grainAA = clamp(1.0 - length(fwidth(gp)) * 0.55, 0.0, 1.0);
-    float speck = step(0.72, h) * (1.0 - smoothstep(0.16, 0.34, r)) * grainAA;
+    float speck = step(0.58, h) * (1.0 - smoothstep(0.16, 0.34, r)) * grainAA;
     speck *= 1.0 - smoothstep(0.25, 0.95, t);
     // A thin film of powder hugging the line.
     float film = (1.0 - smoothstep(0.15, 0.6, t)) * 0.34 * (0.5 + 0.9 * pwNoise(gp * 0.12));
@@ -687,14 +687,14 @@ export function createPowderConveyorMaterial(
           float clump = pwNoise(vec2(vPwGrain.x * 9.0, vPwSide * 0.7) + 5.1) * 0.65 + pwNoise(vec2(vPwGrain.x * 23.0, 2.0)) * 0.35;
           // Porosity: solid core, stippled fringe where stone shows between grains.
           float edge = abs(vPwSide);
-          float porosity = smoothstep(0.2, 1.0, edge);
+          float porosity = smoothstep(0.05, 0.95, edge);
     float threshold = porosity * (0.98 - 0.24 * clump) - 0.05;
           if (vPwLift < 0.5 && grainV < threshold) discard;
     diffuseColor.rgb *= (0.72 + 0.42 * grainV) * (0.81 + 0.32 * clump);
           // The peel front warms to turmeric-gold as it lifts (glow is added in emissive below).
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.62, 0.22), vPwFront * vPwFront * 0.7);
           // Thinner powder toward the fringe.
-    diffuseColor.rgb *= mix(1.0, 0.62, smoothstep(0.3, 0.95, edge));
+    diffuseColor.rgb *= mix(1.0, 0.78, smoothstep(0.3, 0.95, edge));
         }`
       )
       .replace(
@@ -731,7 +731,7 @@ export function createPowderConveyorMaterial(
         outgoingLight *= 1.0 - uDepthDim.z * smoothstep(uDepthDim.x, uDepthDim.y, length(vViewPosition));
         #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey = () => "home-powder-ridge-v1";
+  material.customProgramCacheKey = () => "home-powder-ridge-v2";
 
   // Shadow depth with the same displacement
   const depthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });

@@ -31,6 +31,8 @@ import {
   THRESHOLD_FLOOR_Z,
 } from "./peelConveyorShader";
 import { createThresholdStoneMaterial, HERO_SCENE_BG } from "./thresholdStone";
+import { StudioRig, useStudioReflections, type StudioStrip } from "@/gl/art/StudioRig";
+import { useHeroAsset } from "@/gl/art/heroAsset";
 import { createDabGeometry, createDabMaterial } from "./powderDabs";
 import { createSurfaceMaterial } from "@/gl/art/surface";
 import { seeded } from "@/gl/art/geometry";
@@ -949,31 +951,20 @@ function GoldenTamilEmblem({ isMobile, tier }: { isMobile: boolean; tier: string
 }
 
 /**
- * Cinematic "அ": cast aged brass resting on the threshold stone. Bevelled so the rim light
- * has an edge to catch; roughness breakup from the kit; grounded by the key's shadow.
- * Static (PRD §5.1): the camera's parallax supplies the motion.
+ * Cinematic "அ": cast brass resting on the threshold stone, built in Blender from the same font
+ * outline (scripts/blender/home_letter.py). Static (PRD §5.1): the camera's parallax and the
+ * reflections turning under the pointer supply the motion.
  */
-function CastEmblem({ isMobile, tier }: { isMobile: boolean; tier: string }) {
-  const material = useMemo(
-    () =>
-      createSurfaceMaterial(
-        "agedBrass",
-        // Lower roughness than the preset so the key draws a hot line along the bevel.
-        { color: "#ad8f62", roughness: 0.33, envMapIntensity: 1.5 },
-        { space: "local", scale: 11, bump: 0.0009, roughnessVariation: 0.22, albedoVariation: 0.08, tintAmount: 0.12 }
-      ),
-    []
-  );
+function CastEmblem({ isMobile }: { isMobile: boolean }) {
+  const { letter } = useHeroAsset("/models/home/letter.glb", ["letter"]);
+  const material = useMemo(() => letter.material.clone(), [letter]);
   useDisposeOnUnmount(material);
+  useStudioReflections(material, 2.3);
   // Mobile frames the scene from much further back; 1.4x keeps the letter the subject.
-  const letterSize = isMobile ? 1.96 : 1.85;
-  const scale = 1.35;
-  const depth = 0.105;
-  const bevelThickness = 0.029;
-  const restZ = THRESHOLD_FLOOR_Z + ((depth + 2 * bevelThickness) / 2) * scale - 0.01;
-  const footprint = letterSize * scale;
+  const footprint = (isMobile ? 1.96 : 1.85) * 1.35;
+  const depth = (0.163 / 1.85) * footprint; // the model's own thickness
   const contact = useMemo(
-    () => [{ position: [0, 0, 0] as [number, number, number], size: [footprint * 1.22, footprint * 0.98] as [number, number], opacity: 0.5 }],
+    () => [{ position: [0, 0, 0] as [number, number, number], size: [footprint * 1.22, footprint * 0.98] as [number, number], opacity: 0.6 }],
     [footprint]
   );
 
@@ -984,28 +975,28 @@ function CastEmblem({ isMobile, tier }: { isMobile: boolean; tier: string }) {
       <group position={[0, 0, THRESHOLD_FLOOR_Z]} rotation={[Math.PI / 2, 0, 0]}>
         <ContactShadows spots={contact} softness={0.55} lift={0.002} />
       </group>
-      <group position={[0, 0, restZ]} scale={scale}>
-        <Center>
-          <Text3D
-            font={muktaFont as unknown as Parameters<typeof Text3D>[0]["font"]}
-            size={letterSize}
-            height={depth}
-            curveSegments={tier === "A" ? 24 : 16}
-            bevelEnabled
-            bevelSize={0.016}
-            bevelThickness={bevelThickness}
-            bevelSegments={tier === "A" ? 6 : 3}
-            castShadow
-            receiveShadow
-          >
-            அ
-            <primitive object={material} attach="material" />
-          </Text3D>
-        </Center>
-      </group>
+      <mesh
+        geometry={letter.geometry}
+        material={material}
+        position={[0, 0, THRESHOLD_FLOOR_Z + depth / 2 - 0.01]}
+        scale={footprint}
+        castShadow
+        receiveShadow
+      />
     </>
   );
 }
+
+/** What the brass mirrors: dawn through the doorway, open sky, and lit stone at low angles. */
+const THRESHOLD_STRIPS: StudioStrip[] = [
+  { position: [-6, 5, 4], size: [7, 4], color: "#ffc58a", intensity: 4.2 },
+  { position: [-1, 7, 5], size: [9, 0.9], color: "#fff0d8", intensity: 5 },
+  { position: [5, 4, 6], size: [8, 6], color: "#b9cdea", intensity: 0.7 },
+  { position: [-8, 0, 1], size: [3, 14], color: "#c9b49a", intensity: 0.8 },
+  { position: [0, -8, 1], size: [14, 3], color: "#8fa3c4", intensity: 0.6 },
+  { position: [8, 2, 1], size: [3, 14], color: "#8fa3c4", intensity: 0.5 },
+  { position: [0, 0, 8], size: [10, 10], color: "#d8b98f", intensity: 0.55 },
+];
 
 const KEY_OFFSET = new THREE.Vector3(-7.0, 6.0, 4.4); // low raking dawn sun, upper left (~25° above the stone)
 const RIM_OFFSET = new THREE.Vector3(6.0, -5.0, 1.6); // cool grazing rim from lower right
@@ -1095,18 +1086,7 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
 
   return (
     <>
-      <BakedEnvironment resolution={128}>
-        {/* Dawn sky through the doorway (matches the key), a cool open sky, dark ground bounce */}
-        <Lightformer form="rect" intensity={3.4} color="#ffc58a" position={[-6, 5, 4]} scale={[7, 4, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={0.82} color="#c8d7eb" position={[5, 4, 6]} scale={[8, 6, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={0.5} color="#7a5236" position={[0, -6, 2]} scale={[12, 4, 1]} target={[0, 0, 0]} />
-        {/* Lit stone all around at low angle: what the bevels mirror (else they read as black outlines) */}
-        <Lightformer form="rect" intensity={0.9} color="#c9b49a" position={[-8, 0, 1]} scale={[3, 14, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={0.75} color="#c9b49a" position={[0, -8, 1]} scale={[14, 3, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={0.4} color="#e6b8a0" position={[8, 2, 1]} scale={[3, 14, 1]} target={[0, 0, 0]} />
-        {/* Open sky over the threshold: what a face lying on the stone mirrors */}
-        <Lightformer form="rect" intensity={1.1} color="#f0d2b0" position={[0, 0, 8]} scale={[10, 10, 1]} target={[0, 0, 0]} />
-      </BakedEnvironment>
+      <StudioRig strips={THRESHOLD_STRIPS} ambient="#0a0807" drift={0.5} />
 
       <group ref={rigRef}>
         <primitive object={keyTarget} position={[0, 0, THRESHOLD_FLOOR_Z]} />
@@ -1114,8 +1094,8 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
           ref={keyRef}
           position={[KEY_OFFSET.x, KEY_OFFSET.y, KEY_OFFSET.z]}
           target={keyTarget}
-          color="#ffb877"
-          intensity={5.2}
+          color="#ffb46e"
+          intensity={7}
           castShadow
           shadow-mapSize={[shadowSize, shadowSize]}
           shadow-bias={-0.0003}
@@ -1145,9 +1125,9 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
       {/* Dim warm-sand fill from the open side (sky = +Z, toward the camera).
           Key and fill are not tagged gradeRole: the kolam-hearth Tier-B fallback lerps the key
           toward mint and the fill toward purple, which turns this stone olive. */}
-      <hemisphereLight args={["#e8b48a", "#5a3a28", 1.1]} position={[0, 0, 1]} />
+      <hemisphereLight args={["#8fa0bd", "#4a3528", 0.75]} position={[0, 0, 1]} />
       {/* Golden-hour pool: warm glow centred on the glyph, falling off toward the frame edges. */}
-      <pointLight position={[0, 0.4, 3.2]} color="#ffb060" intensity={26} distance={11} decay={2} />
+      <pointLight position={[0, 0.4, 3.2]} color="#ffb060" intensity={12} distance={9} decay={2} />
 
       <mesh geometry={floorGeometry} material={stone.material} position={[0, -6, THRESHOLD_FLOOR_Z]} receiveShadow />
     </>
@@ -1280,7 +1260,7 @@ export function DigitalKolamHero() {
               <ThresholdStage mode={tier} />
               <PeelAndFlowKolamMesh isMobile={isMobile} tier={tier} look="powder" />
               <Suspense fallback={null}>
-                <CastEmblem isMobile={isMobile} tier={tier} />
+                <CastEmblem isMobile={isMobile} />
                 <HomeSceneWarmup />
               </Suspense>
             </>

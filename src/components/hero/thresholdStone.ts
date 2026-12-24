@@ -102,7 +102,7 @@ const FRAG_COLOR = /* glsl */ `
 
 const FRAG_ROUGHNESS = /* glsl */ `
   // Per-slab polish so the key leaves a soft sheen on some slabs and not others.
-  roughnessFactor = clamp(roughnessFactor - 0.38 * thDamp + 0.08 * thJoint + (thSlab - 0.5) * 0.26, 0.3, 1.0);
+  roughnessFactor = clamp(roughnessFactor - 0.55 * thDamp * (1.0 - thJoint) + 0.08 * thJoint + (thSlab - 0.5) * 0.26, 0.16, 1.0);
 `;
 
 const FRAG_NORMAL = /* glsl */ `
@@ -113,7 +113,17 @@ const FRAG_NORMAL = /* glsl */ `
     float h0 = smoothstep(0.004, 0.055, thJointDist(wp));
     float hx = smoothstep(0.004, 0.055, thJointDist(wp + vec2(e, 0.0)));
     float hy = smoothstep(0.004, 0.055, thJointDist(wp + vec2(0.0, e)));
-    vec3 jn = normalize(vec3(-(hx - h0) / e * 0.035, -(hy - h0) / e * 0.035, 1.0));
+    // Rows of chisel strokes, slanted differently on every slab and worn away where feet pass.
+    vec2 sid = thSlabId(wp);
+    float ca = (artHash(vec3(sid, 51.0)) - 0.5) * 1.5;
+    vec2 cp = mat2(cos(ca), -sin(ca), sin(ca), cos(ca)) * wp;
+    float row = cp.y * 9.0 + 0.5 * artNoise(vec3(cp * vec2(1.4, 3.0), 2.0));
+    float stroke = fract(row);
+    float bite = artNoise(vec3(cp.x * 6.0, floor(row) * 3.7, 8.0));
+    float keep = smoothstep(0.35, 0.7, artNoise(vec3(wp * 0.55, 12.0))) * (1.0 - 0.8 * thDamp);
+    float cut = (stroke - 0.5) * bite * keep * (1.0 - smoothstep(0.25, 0.7, fwidth(row)));
+    vec2 slope = vec2(sin(ca), cos(ca)) * cut * 0.42;
+    vec3 jn = normalize(vec3(-(hx - h0) / e * 0.035 - slope.x, -(hy - h0) / e * 0.035 - slope.y, 1.0));
     normal = normalize(normal + (viewMatrix * vec4(jn - vec3(0.0, 0.0, 1.0), 0.0)).xyz);
   }
 `;
@@ -124,8 +134,12 @@ const FRAG_FINAL = /* glsl */ `
     vec2 q = (vArtPos.xy - uViewCenter) / uViewHalf;
     float fall = 1.0 - smoothstep(0.58, 1.22, length(q * vec2(0.92, 1.0)));
     // A soft band of dawn light across the threshold, fixed to the slabs during the peel.
-    float sun = 1.0 - smoothstep(1.1, 3.4, abs(dot(vArtPos.xy, vec2(0.65, 0.76))));
-    outgoingLight *= mix(vec3(0.56, 0.65, 0.83), vec3(1.28, 1.13, 0.94), sun);
+    // Dawn falls between the pillars of the entrance: slashes of light with cool stone between
+    // them, repeating down the threshold so the peel always crosses from dark into light.
+    float along = dot(vArtPos.xy, vec2(0.65, 0.76));
+    float band = abs(mod(along + 3.3, 6.6) - 3.3);
+    float sun = 1.0 - smoothstep(1.25, 1.95, band + 0.10 * artNoise(vec3(vArtPos.xy * 0.8, 6.0)));
+    outgoingLight *= mix(vec3(0.27, 0.35, 0.50), vec3(1.42, 1.20, 0.94), sun);
     // The tilted camera looks across the stone: let the far side (top of frame) sink into
     // darkness, a stand-in for depth of field. Deeper during the intro, under the page title.
     float introT = 1.0 - smoothstep(0.06, 0.14, uP);
@@ -178,7 +192,7 @@ export function createThresholdStoneMaterial(): { material: THREE.MeshStandardMa
       .replace("#include <clearcoat_normal_fragment_begin>", `${FRAG_NORMAL}\n#include <clearcoat_normal_fragment_begin>`)
       .replace("#include <opaque_fragment>", `${FRAG_FINAL}\n#include <opaque_fragment>`);
   };
-  material.customProgramCacheKey = () => "home-threshold-stone-v1";
+  material.customProgramCacheKey = () => "home-threshold-stone-v2";
   material.needsUpdate = true;
 
   return { material, uniforms };
