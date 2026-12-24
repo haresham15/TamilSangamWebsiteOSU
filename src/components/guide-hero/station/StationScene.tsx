@@ -197,6 +197,7 @@ function StationBoard({
 }) {
   const revealRef = useRef<THREE.Group>(null);
   const mostAskedRevealed = useRef(false);
+  const wasShown = useRef(false);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -205,8 +206,21 @@ function StationBoard({
     if (!group) return;
 
     const p = getProgress();
-    // Board enters frame at p >= 0.50
-    group.visible = p >= 0.48;
+    // Board enters frame at p >= 0.50. Its meshes leave the camera's layer and its lights go to
+    // zero, but nothing leaves the scene: hiding the group changed the light count, which made
+    // three recompile every shader mid-scroll (seconds of freeze).
+    const shown = p >= 0.48;
+    if (!shown || !wasShown.current) {
+      group.traverse((o) => {
+        if (o instanceof THREE.Light) {
+          o.userData.shownIntensity ??= o.intensity;
+          o.intensity = shown ? o.userData.shownIntensity : 0;
+        } else if (o instanceof THREE.Mesh) {
+          o.layers.mask = shown ? 1 : 0;
+        }
+      });
+      wasShown.current = shown;
+    }
 
     // Board cascade triggers once at p >= 0.82 (idempotent, PRD §7.6)
     if (p >= 0.82 && !mostAskedRevealed.current) {

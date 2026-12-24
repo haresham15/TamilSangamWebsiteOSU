@@ -346,7 +346,7 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
       // The blasts light the hand with their full offline energy (the beach's point light is scaled separately).
       fireIntensity = blastEnergy(scrollP, rig.position, r.fireDirection);
       r.fire.intensity = fireIntensity;
-      r.fire.visible = fireIntensity > 0.002;
+      // Never hidden: a changing light count would recompile the hand and glasses mid-scroll.
       if (fireIntensity > 0) {
         r.fire.target.position.copy(rig.position);
         r.fire.position.copy(rig.position).add(r.fireDirection);
@@ -443,6 +443,19 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
       if (foregroundStale && (foregroundOpacity > 0 || !fg.valid)) {
         // The rig's shadow map renders once, with the colour pass; never again for the mask pass.
         gl.shadowMap.needsUpdate = cinematic;
+        if (!fg.valid && foregroundOpacity <= 0) {
+          // First frame: draw the hidden rig once, so its shaders compile at load and not on entrance.
+          const hidden: THREE.Object3D[] = [];
+          const culled: THREE.Object3D[] = [];
+          r.foregroundScene.traverse(o => {
+            if (!o.visible) { hidden.push(o); o.visible = true; }
+            if (o.frustumCulled) { culled.push(o); o.frustumCulled = false; }
+          });
+          passes.draw(r.foreground, r.foregroundScene, r.foregroundCamera, "foreground");
+          for (const o of hidden) o.visible = false;
+          for (const o of culled) o.frustumCulled = true;
+          gl.shadowMap.needsUpdate = cinematic;
+        }
         passes.draw(r.foreground, r.foregroundScene, r.foregroundCamera, "foreground");
         gl.shadowMap.needsUpdate = false;
         r.foregroundCamera.layers.set(2);
