@@ -145,7 +145,8 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
   // One quality source (TierProvider + Lite + reduced motion + adaptive governor).
   const { mode } = useRenderMode();
   const [artPass] = useState(() => isHeroCinematicEnabled("join"));
-  const isStatic = mode === "static";
+  const [sceneFailed, setSceneFailed] = useState(false);
+  const isStatic = mode === "static" || sceneFailed;
   const reducedMotion = isStatic;
 
   // Narrow screens keep the lighter Tier B scene (mobile GPUs), as before.
@@ -331,9 +332,8 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
         // Re-tested after the art pass (kit LightShaft/HazeLayer/DustMotes at low intensity,
         // nanban-morning): still veiled the hall into haze and drew the shafts as dashed
         // dark streaks, so the hero stays ungraded.
-        <View className="w-full h-full pointer-events-auto" index={2}>
+        <View className="w-full h-full pointer-events-auto" index={2} onSceneError={() => setSceneFailed(true)}>
           {artPass && <RendererLook />}
-          <JoinSceneWarmup />
           <PerspectiveCamera makeDefault position={[0, 2.4, 12.2]} fov={44} near={0.05} far={100} />
 
           {/* Seamless matching canvas background & fog (§3.2) */}
@@ -342,7 +342,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
 
           {/* Morning sky: art pass uses the warm gradient dome with a glow around the sun. */}
           {artPass ? (
-            <MorningSkyDome horizon={ART_HAZE} mid="#f2d7a8" zenith="#8db4e2" radius={80} glow={0.32} />
+            <MorningSkyDome horizon={ART_HAZE} mid="#eebf86" zenith="#5f86bd" radius={80} glow={0.55} />
           ) : (
             <MorningSky />
           )}
@@ -354,17 +354,17 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
             // Low sun behind the gate as the one shadow-casting key, cool sky fill well
             // below it, warm grazing rim from the sun side.
             <LightRig
-              keyColor="#ffc877"
-              keyIntensity={5.4}
+              keyColor="#ffbd68"
+              keyIntensity={7.2}
               keyPosition={ART_KEY_POS}
               keyTarget={ART_KEY_TARGET}
               shadowMapSize={tier === "A" ? 2048 : 1024}
               shadowExtent={9}
               skyColor="#a1c2ed"
               groundColor="#8a6a48"
-              fillIntensity={0.78}
+              fillIntensity={0.55}
               rimColor="#ffb86e"
-              rimIntensity={1.15}
+              rimIntensity={2.2}
               rimPosition={[12, 3, -1]}
             />
           ) : (
@@ -380,11 +380,12 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
           <CraneCameraRig scrollProgressRef={scrollProgressRef} lookLift={artPass ? ART_LOOK_LIFT : 0} fitWidth={artPass} />
 
           <Suspense fallback={null}>
+            <JoinSceneWarmup />
             <GateShadowUpdates gateProgressRef={gateProgressRef} />
             {artPass ? (
               <>
                 <PavedApproach tier={tier} />
-                <ArtGate gateProgressRef={gateProgressRef} quality={tier === "A" ? 0 : 1} />
+                <ArtGate gateProgressRef={gateProgressRef} />
                 <CampusBackdrop tier={tier} quality={tier === "A" ? 0 : 1} />
                 <CastLettering />
                 <MorningAir tier={tier} gateProgressRef={gateProgressRef} />
@@ -419,7 +420,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
             <LeafDrift tier={tier} reducedMotion={reducedMotion} />
 
             {/* Finale Sunrise Bloom */}
-            <WhiteoutFinale scrollProgressRef={scrollProgressRef} gateProgressRef={gateProgressRef} portalStrength={artPass ? 0.45 : 1} />
+            <WhiteoutFinale scrollProgressRef={scrollProgressRef} gateProgressRef={gateProgressRef} portalStrength={artPass ? 0.2 : 1} sunrise={artPass} />
           </Suspense>
         </View>
         )}

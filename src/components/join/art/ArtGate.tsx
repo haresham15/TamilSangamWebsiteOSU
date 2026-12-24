@@ -1,7 +1,7 @@
 "use client";
 
-// Art-pass gate: dressed limestone piers, forged iron leaves (one merged draw each) on the
-// same hinge timing as the legacy CampusGate, the fixed overthrow, threshold stone and the
+// Art-pass gate: limestone piers and forged-iron leaves from one Blender model, on the same
+// hinge timing as the legacy CampusGate, the fixed overthrow, threshold stone and the
 // pier's bronze plate.
 import React, { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -10,10 +10,12 @@ import { chamferedBox } from "@/gl/art/geometry";
 import { applyInstanceTransforms } from "@/gl/art/geometry";
 import { createSurfaceMaterial, withSurfaceDetail } from "@/gl/art/surface";
 import { useDisposeOnUnmount } from "@/gl/dispose";
-import { buildGateLeaf, buildOverthrow, mirrorX, LEAF_BASE_Y, LEAF_WIDTH } from "./ironwork";
-import { buildGatePier, buildPierPlaque, PIER_X } from "./masonry";
+import { useHeroAsset } from "@/gl/art/heroAsset";
+import { useStudioReflections } from "@/gl/art/StudioRig";
+import { LEAF_BASE_Y, LEAF_WIDTH } from "./ironwork";
+import { PIER_X } from "./masonry";
 
-/** Painted wrought iron: near-black semi-gloss paint, rust blooming low and in patches. */
+/** Painted iron for the perimeter railings: semi-gloss paint, rust blooming low and in patches. */
 export function createIronMaterial(space: "world" | "local") {
   return withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#1a1817", roughness: 0.4, metalness: 0.38 }), {
     scale: 9,
@@ -38,54 +40,34 @@ const easeDoor = (t: number) => {
   return s + bounce;
 };
 
-export function ArtGate({ gateProgressRef, quality = 0 }: { gateProgressRef: React.RefObject<number>; quality?: number }) {
+export function ArtGate({ gateProgressRef }: { gateProgressRef: React.RefObject<number> }) {
   const leftHinge = useRef<THREE.Group>(null);
   const rightHinge = useRef<THREE.Group>(null);
   const piersRef = useRef<THREE.InstancedMesh>(null);
 
-  const geometries = useMemo(
-    () => ({
-      leftLeaf: buildGateLeaf({ quality, lock: true }),
-      rightLeaf: mirrorX(buildGateLeaf({ quality })),
-      overthrow: buildOverthrow({ quality }),
-      pier: buildGatePier(5),
-      plaque: buildPierPlaque(),
-      threshold: chamferedBox(6.72, 0.08, 0.6, 0.02),
-    }),
-    [quality]
-  );
-
-  const materials = useMemo(
-    () => ({
-      ironLeaf: createIronMaterial("local"),
-      ironFixed: createIronMaterial("world"),
-      limestone: createSurfaceMaterial(
-        "stone",
-        { color: "#d8c8a4", roughness: 0.84 },
-        {
-          cavity: true,
-          scale: 3.6,
-          albedoVariation: 0.22,
-          roughnessVariation: 0.17,
-          tint: "#f0dfb8",
-          tintAmount: 0.3,
-          wearColor: "#e9dec6",
-          wearAmount: 0.58,
-          cavityColor: "#2a2318",
-          cavityStrength: 0.82,
-          // Rising damp: a green-grey stain fading up the plinth.
-          grimeColor: "#3f4630",
-          grimeAmount: 0.55,
-          grimeFrom: 0,
-          grimeTo: 1.5,
-        }
-      ),
-      bronze: createSurfaceMaterial("bronze", { color: "#6a4b28" }),
+  const parts = useHeroAsset("/models/join/gate.glb", ["leaf", "lock", "overthrow", "plate", "pier"]);
+  const geometries = useMemo(() => ({ threshold: chamferedBox(6.72, 0.08, 0.6, 0.02) }), []);
+  const materials = useMemo(() => {
+    const iron = parts.leaf.material.clone();
+    iron.normalScale.set(1.3, 1.3);
+    // World-space weathering over the baked tooling, so the two piers do not match.
+    const limestone = withSurfaceDetail(parts.pier.material.clone(), {
+      scale: 2.2, albedoVariation: 0.2, tint: "#f0dcae", tintAmount: 0.35, roughnessVariation: 0.1, bump: 0,
+      // Rising damp: a green-grey stain fading up the plinth.
+      grimeColor: "#3f4630", grimeAmount: 0.4, grimeFrom: 0, grimeTo: 1.3,
+    });
+    limestone.normalScale.set(1.2, 1.2);
+    limestone.color.setScalar(1.55); // the front faces stand in the gate's own shade
+    limestone.aoMapIntensity = 0.6;
+    return {
+      iron,
+      limestone,
       granite: createSurfaceMaterial("stone", { color: "#7d776d", roughness: 0.7 }, { scale: 6, albedoVariation: 0.22, tintAmount: 0.1, grimeAmount: 0.3, grimeTo: 0.1 }),
-    }),
-    []
-  );
+    };
+  }, [parts]);
   useDisposeOnUnmount(geometries, materials);
+  // Paint and gilding live on what they mirror: well above the scene's own ambient level.
+  useStudioReflections(materials.iron, 2.6);
 
   useEffect(() => {
     const mesh = piersRef.current;
@@ -94,7 +76,7 @@ export function ArtGate({ gateProgressRef, quality = 0 }: { gateProgressRef: Rea
       { position: [-PIER_X, 0, 0] },
       { position: [PIER_X, 0, 0], rotation: [0, Math.PI, 0] },
     ]);
-  }, [geometries.pier]);
+  }, [parts.pier]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -111,16 +93,18 @@ export function ArtGate({ gateProgressRef, quality = 0 }: { gateProgressRef: Rea
 
   return (
     <group name="ArtGate">
-      <instancedMesh ref={piersRef} args={[geometries.pier, materials.limestone, 2]} castShadow receiveShadow />
-      <mesh geometry={geometries.plaque} material={materials.bronze} position={[-PIER_X, 2.35, 0.565]} castShadow />
-      <mesh geometry={geometries.overthrow} material={materials.ironFixed} castShadow />
+      <instancedMesh ref={piersRef} args={[parts.pier.geometry, materials.limestone, 2]} castShadow receiveShadow />
+      <mesh geometry={parts.plate.geometry} material={materials.iron} position={[-PIER_X, 2.35, 0.565]} castShadow />
+      <mesh geometry={parts.overthrow.geometry} material={materials.iron} castShadow />
       <mesh geometry={geometries.threshold} material={materials.granite} position={[0, 0.04, 0]} receiveShadow />
 
       <group ref={leftHinge} position={[-LEAF_WIDTH, LEAF_BASE_Y, 0]}>
-        <mesh geometry={geometries.leftLeaf} material={materials.ironLeaf} castShadow receiveShadow />
+        <mesh geometry={parts.leaf.geometry} material={materials.iron} castShadow receiveShadow />
+        <mesh geometry={parts.lock.geometry} material={materials.iron} castShadow />
       </group>
       <group ref={rightHinge} position={[LEAF_WIDTH, LEAF_BASE_Y, 0]}>
-        <mesh geometry={geometries.rightLeaf} material={materials.ironLeaf} castShadow receiveShadow />
+        {/* The same leaf mirrored: three flips the winding for a negative scale. */}
+        <mesh geometry={parts.leaf.geometry} material={materials.iron} scale={[-1, 1, 1]} castShadow receiveShadow />
       </group>
     </group>
   );

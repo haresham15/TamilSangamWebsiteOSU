@@ -7,6 +7,7 @@ const HEROES = {
   events: { route: "/events", poster: "events-hero-poster", model: "events/coin.glb" },
   guide: { route: "/guide", poster: "guide-hero-poster", model: "guide/window.glb" },
   home: { route: "/", poster: "home-hero-poster", model: "home/letter.glb" },
+  join: { route: "/join", poster: "join-hero-poster", model: "join/gate.glb" },
   about: { route: "/about", poster: "about-hero-poster", model: "about/gateway.glb" },
 };
 const hero = HEROES[process.argv[2]];

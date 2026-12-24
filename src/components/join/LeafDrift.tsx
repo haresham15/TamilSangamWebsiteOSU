@@ -34,6 +34,15 @@ const JASMINE_COLORS = [
   new THREE.Color("#FFF8E7"),
 ];
 
+/** Art pass: the same leaves a few weeks later, in keeping with the avenue behind the gate. */
+const AUTUMN_COLORS = [
+  new THREE.Color("#8a8f34"),
+  new THREE.Color("#d9a032"),
+  new THREE.Color("#e0842a"),
+  new THREE.Color("#c4582a"),
+  new THREE.Color("#8e3a22"),
+];
+
 const TMP_COLOR = new THREE.Color();
 
 const leafVertexShader = /* glsl */ `
@@ -229,7 +238,7 @@ export function LeafDrift({
       const isJasmine = pseudoRandom(i * 5 + 9) < 0.10;
       types[i] = isJasmine ? 1.0 : 0.0;
 
-      const palette = isJasmine ? JASMINE_COLORS : BUCKEYE_COLORS;
+      const palette = isJasmine ? JASMINE_COLORS : artPass ? AUTUMN_COLORS : BUCKEYE_COLORS;
       const pick = pseudoRandom(i * 5 + 10) * palette.length;
       const col = palette[Math.floor(pick)];
       if (artPass && !isJasmine) {

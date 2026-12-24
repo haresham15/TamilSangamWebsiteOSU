@@ -9,9 +9,31 @@ interface WhiteoutFinaleProps {
   gateProgressRef?: React.RefObject<number>;
   /** Scales the additive sun-bloom behind the gate (the art pass has its own shafts/haze). */
   portalStrength?: number;
+  /** Art pass: end in a warm sunrise flare instead of a flat white sheet. */
+  sunrise?: boolean;
 }
 
 const FORWARD_OFFSET = new THREE.Vector3(0, 0, -0.6);
+
+/** Glare filling the lens: burnt out around the sun, the hall still ghosting at the edges. */
+const FLARE_VERT = /* glsl */ `
+  varying vec2 vP;
+  void main() {
+    vP = position.xy;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+const FLARE_FRAG = /* glsl */ `
+  varying vec2 vP;
+  uniform float uAmount;
+  void main() {
+    float d = length((vP - vec2(0.0, 0.05)) * vec2(0.8, 1.0));
+    float burn = exp(-d * d * 13.0);
+    vec3 col = mix(vec3(0.957, 0.800, 0.560), vec3(1.0, 0.965, 0.880), burn);
+    float a = mix(0.68, 1.0, burn);
+    gl_FragColor = vec4(col, clamp(a * uAmount * (1.0 + 0.4 * burn), 0.0, 1.0));
+  }
+`;
 
 const sunBloomShader = {
   vertexShader: /* glsl */ `
@@ -58,12 +80,14 @@ const sunBloomShader = {
   `,
 };
 
-export function WhiteoutFinale({ scrollProgressRef, gateProgressRef, portalStrength = 1 }: WhiteoutFinaleProps) {
+export function WhiteoutFinale({ scrollProgressRef, gateProgressRef, portalStrength = 1, sunrise = false }: WhiteoutFinaleProps) {
   const portalMeshRef = useRef<THREE.Mesh>(null);
   const portalMatRef = useRef<THREE.ShaderMaterial>(null);
 
   const cameraMeshRef = useRef<THREE.Mesh>(null);
   const cameraMatRef = useRef<THREE.MeshBasicMaterial>(null);
+  const flareMatRef = useRef<THREE.ShaderMaterial>(null);
+  const flare = useMemo(() => ({ uAmount: { value: 0 } }), []);
   const forwardVec = useRef(new THREE.Vector3());
 
   const uniforms = useMemo(
@@ -83,9 +107,13 @@ export function WhiteoutFinale({ scrollProgressRef, gateProgressRef, portalStren
     const gateP = gateProgressRef?.current ?? 0;
     const camera = state.camera;
 
-    uniforms.uTime.value = state.clock.getElapsedTime();
-    uniforms.uGateProgress.value = gateP;
-    uniforms.uScrollProgress.value = p;
+    // Fiber copies the `uniforms` prop, so animate the material's own set.
+    const portal = portalMatRef.current?.uniforms;
+    if (portal) {
+      portal.uTime.value = state.clock.getElapsedTime();
+      portal.uGateProgress.value = gateP;
+      portal.uScrollProgress.value = p;
+    }
 
     // Camera billboard for the final clean dissolve into Guestbook (p = 0.82 to 0.98)
     if (cameraMeshRef.current) {
@@ -100,6 +128,7 @@ export function WhiteoutFinale({ scrollProgressRef, gateProgressRef, portalStren
       opacity = Math.min((p - 0.80) / 0.18, 1.0);
     }
 
+    if (flareMatRef.current) flareMatRef.current.uniforms.uAmount.value = opacity * opacity * (3 - 2 * opacity);
     if (cameraMatRef.current) {
       cameraMatRef.current.opacity = opacity;
     }
@@ -123,16 +152,20 @@ export function WhiteoutFinale({ scrollProgressRef, gateProgressRef, portalStren
       </mesh>
 
       {/* 2. Soft Parchment Camera Finale Transition */}
-      <mesh ref={cameraMeshRef}>
+      <mesh ref={cameraMeshRef} renderOrder={1000}>
         <planeGeometry args={[4, 4]} />
-        <meshBasicMaterial
-          ref={cameraMatRef}
-          color="#F4F0FA"
-          transparent
-          opacity={0}
-          depthTest={false}
-          depthWrite={false}
-        />
+        {sunrise ? (
+          <shaderMaterial ref={flareMatRef} vertexShader={FLARE_VERT} fragmentShader={FLARE_FRAG} uniforms={flare} transparent depthTest={false} depthWrite={false} />
+        ) : (
+          <meshBasicMaterial
+            ref={cameraMatRef}
+            color="#F4F0FA"
+            transparent
+            opacity={0}
+            depthTest={false}
+            depthWrite={false}
+          />
+        )}
       </mesh>
     </>
   );

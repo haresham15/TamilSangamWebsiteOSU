@@ -186,6 +186,38 @@ def catmull(points, n):
     return out
 
 
+def block(profile, w, d, rect, u=(1, 1), cap=True, sides=(0, 1, 2, 3), plain=None):
+    """Profile of (outset, z) swept round a w x d plan. u repeats the patch along front and side."""
+    v = arc_v(profile)
+    g = Geo()
+
+    def corner(k, o, z):
+        sx, sy = ((-1, -1), (1, -1), (1, 1), (-1, 1))[k % 4]
+        return Vector((sx * (w / 2 + o), sy * (d / 2 + o), z))
+
+    for k in sides:
+        n = u[k % 2]
+        cells = max(1, int(math.ceil(n)))
+        for i in range(cells):
+            f0, f1 = i / cells, (i + 1) / cells
+            span = n / cells  # below 1: a centred crop of the patch
+            u0, u1 = 0.5 - span / 2, 0.5 + span / 2
+            for j in range(len(profile) - 1):
+                q = []
+                for f, jj in ((f0, j), (f1, j), (f1, j + 1), (f0, j + 1)):
+                    q.append(corner(k, *profile[jj]).lerp(corner(k + 1, *profile[jj]), f))
+                b = len(g.v)
+                g.v += q
+                g.f.append([b, b + 1, b + 2, b + 3])
+                g.uv.append([(u0, v[j]), (u1, v[j]), (u1, v[j + 1]), (u0, v[j + 1])])
+    g.place(rect)
+    if cap:
+        for (o, z), order in ((profile[-1], (0, 1, 2, 3)), (profile[0], (3, 2, 1, 0))):
+            c = Geo([corner(k, o, z) for k in order], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]])
+            g = g + c.place(plain or rect)
+    return g
+
+
 def to_object(name, geo, material=None, smooth_angle=38, weld=1e-5, color=None):
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(p) for p in geo.v], [], geo.f)
@@ -307,6 +339,35 @@ def stroke(X, Y, pts, r):
 
 def spiral(cx, cy, r0, turns, a0, hand=1, n=30):
     return [(cx + r0 * (1 - k / n) ** 0.8 * math.cos(a0 + hand * TAU * turns * k / n), cy + r0 * (1 - k / n) ** 0.8 * math.sin(a0 + hand * TAU * turns * k / n)) for k in range(n + 1)]
+
+
+def flower(X, Y, cx, cy, r, n=8, h=0.03):
+    d, a = np.hypot(X - cx, Y - cy), np.arctan2(Y - cy, X - cx)
+    edge = r * (0.62 + 0.38 * np.abs(np.cos(a * n / 2)) ** 0.7)
+    petal = smooth(0, r * 0.18, edge - d) * (0.55 + 0.45 * smooth(0, r, d))
+    return h * np.maximum(petal * (1 - 0.35 * np.exp(-((np.abs(np.sin(a * n / 2)) / 0.12) ** 2))), dome(d, r * 0.24) * 1.15)
+
+
+def band(Y, y, r):
+    return dome(np.abs(Y - y), r)
+
+
+def beads(X, Y, y, pitch, r):
+    return dome(np.hypot(((X / pitch) % 1 - 0.5) * pitch, Y - y), r)
+
+
+def petals(X, Y, y0, y1, pitch, down=False):
+    """A row of lotus petals between two heights."""
+    t = np.clip((Y - y0) / (y1 - y0), 0, 1)
+    t = 1 - t if down else t
+    c = np.abs((X / pitch) % 1 - 0.5)
+    w = 0.47 * np.sqrt(np.clip(1 - t**2.4, 0, 1))
+    inside = (Y > y0) & (Y < y1)
+    return inside * smooth(0, 0.12, w - c) * (1 - 0.4 * np.exp(-((c / 0.05) ** 2)))
+
+
+def frame(X, Y, cx, cy, hw, hh, r):
+    return dome(np.abs(np.maximum(np.abs(X - cx) - hw, np.abs(Y - cy) - hh)), r)
 
 
 # ---------------------------------------------------------------- baking

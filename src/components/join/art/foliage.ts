@@ -5,51 +5,8 @@
 import * as THREE from "three";
 import { mergeParts, seeded, type Part } from "@/gl/art/geometry";
 
-/** Leaf-cluster alpha texture: grey-level variation in RGB, leaf silhouettes in alpha. */
-export function createLeafClusterTexture(seed = 3): THREE.CanvasTexture | null {
-  if (typeof document === "undefined") return null;
-  const size = 256;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-  const rand = seeded(seed);
-  ctx.clearRect(0, 0, size, size);
-  // Slight blur softens every leaf edge so alpha-to-coverage gives graded, not jagged, edges.
-  ctx.filter = "blur(0.7px)";
-  for (let i = 0; i < 230; i++) {
-    // Denser toward the middle so the card edge breaks into single leaves.
-    const r = Math.sqrt(rand()) * size * 0.45;
-    const a = rand() * Math.PI * 2;
-    const x = size / 2 + Math.cos(a) * r;
-    const y = size / 2 + Math.sin(a) * r;
-    const len = 10 + rand() * 14;
-    const wid = len * (0.38 + rand() * 0.18);
-    // Leaves deeper in the clump (toward the bottom of the card) are darker.
-    const g = Math.round(130 + rand() * 110 - (y / size) * 50);
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rand() * Math.PI * 2);
-    // Each leaf carries its own light-to-shade split across the midrib.
-    const grad = ctx.createLinearGradient(-wid, 0, wid, 0);
-    grad.addColorStop(0, `rgb(${g + 15},${g + 15},${g + 15})`);
-    grad.addColorStop(0.5, `rgb(${g},${g},${g})`);
-    grad.addColorStop(1, `rgb(${g - 35},${g - 35},${g - 35})`);
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(0, -len / 2);
-    ctx.quadraticCurveTo(wid, 0, 0, len / 2);
-    ctx.quadraticCurveTo(-wid, 0, 0, -len / 2);
-    ctx.fill();
-    ctx.restore();
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.generateMipmaps = true;
-  tex.minFilter = THREE.LinearMipmapLinearFilter;
-  tex.magFilter = THREE.LinearFilter;
-  return tex;
-}
+/** Buckeye leaf cluster: light in RGB, leaf shapes in alpha (scripts/blender/join_leaves.py). */
+export const LEAF_CLUSTER_URL = "/join/leaf-cluster.webp";
 
 export interface Canopy {
   center: [number, number, number];
@@ -168,7 +125,7 @@ const CARD_FRAG = /* glsl */ `
     // Soft alpha: with alphaToCoverage on an MSAA target this resolves to graded edges.
     float alpha = smoothstep(0.18, 0.55, t.a);
     if (alpha < 0.04) discard;
-    vec3 base = mix(uGreen, uGold, vParams.w) * (0.45 + 0.75 * t.r);
+    vec3 base = mix(uGreen, uGold, vParams.w) * (0.22 + 1.15 * t.r);
     // Per-pixel normal: canopy direction bent by the position across the card.
     vec3 n = normalize(vDir * 1.1 + vSide * 0.9 + vec3(0.0, 0.2, 0.0));
     float ndl = dot(n, uSunDir);

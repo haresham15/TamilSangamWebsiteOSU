@@ -15,6 +15,7 @@ const BASE = process.env.BASE || "http://localhost:3000";
 const HEROES = {
   home: { route: "/", mode: "scroll", targets: [{ out: "public/home/home-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   about: { route: "/about", mode: "scroll", targets: [{ out: "public/about/about-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
+  join: { route: "/join", mode: "scroll", targets: [{ out: "public/join/join-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   // HIDE_CSS blanks this page, so the UI is hidden by visibility only and the layout stays put.
   board: { route: "/board", mode: "scroll", targets: [{ out: "public/board/board-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   guide: { route: "/guide", mode: "scroll", targets: [{ out: "public/guide/guide-hero-poster.webp", w: 1600, h: 900, p: 0 }] },

@@ -5,12 +5,13 @@
 // foreground branch for depth, and the heritage hall softened by morning haze.
 import React, { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { useTexture } from "@react-three/drei";
 import { applyInstanceTransforms, chamferedBox, latheProfile, mergeParts, type Part } from "@/gl/art/geometry";
 import { createSurfaceMaterial, withSurfaceDetail } from "@/gl/art/surface";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { SUN_DIR } from "../env/sun";
 import { createIronMaterial } from "./ArtGate";
-import { buildCanopyCards, buildTrunks, createCanopyDepthMaterial, createCanopyMaterial, createLeafClusterTexture, taperedTube } from "./foliage";
+import { buildCanopyCards, buildTrunks, createCanopyDepthMaterial, createCanopyMaterial, LEAF_CLUSTER_URL, taperedTube } from "./foliage";
 import { buildHall } from "./hall";
 import { buildBrickPierBody, buildPierTrim, withBrickCourses } from "./masonry";
 import { canopiesFor, FOREGROUND_BRANCH, foregroundCanopies, PERIMETER_PIERS, TREES, WALL_SEGMENTS } from "./layout";
@@ -76,7 +77,7 @@ export function CampusBackdrop({ tier = "A", quality = 0 }: { tier?: "A" | "B" |
     };
   }, [quality, cardsPerTree, tier]);
 
-  const clusterTex = useMemo(() => createLeafClusterTexture(), []);
+  const clusterTex = useTexture(LEAF_CLUSTER_URL);
 
   const materials = useMemo(() => {
     const brick = withBrickCourses(
@@ -106,8 +107,8 @@ export function CampusBackdrop({ tier = "A", quality = 0 }: { tier?: "A" | "B" |
         bump: 0.012,
         grimeAmount: 0,
       }),
-      canopy: clusterTex ? createCanopyMaterial(clusterTex, SUN_DIR) : null,
-      canopyDepth: clusterTex ? createCanopyDepthMaterial(clusterTex) : null,
+      canopy: createCanopyMaterial(clusterTex, SUN_DIR),
+      canopyDepth: createCanopyDepthMaterial(clusterTex),
       hallBrick: withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#ae6042", roughness: 0.9 }), { scale: 0.8, albedoVariation: 0.12, tint: "#8f4a30", tintAmount: 0.3, bump: 0 }),
       hallStone: withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#e4d6b6", roughness: 0.85 }), { scale: 1.2, albedoVariation: 0.1, bump: 0 }),
       glass: new THREE.MeshStandardMaterial({ color: "#2d3946", roughness: 0.12, metalness: 0.7 }),
@@ -143,9 +144,7 @@ export function CampusBackdrop({ tier = "A", quality = 0 }: { tier?: "A" | "B" |
       <mesh geometry={geometries.railings} material={materials.iron} castShadow />
 
       <mesh geometry={geometries.trunks} material={materials.bark} castShadow receiveShadow />
-      {materials.canopy && materials.canopyDepth && (
-        <mesh geometry={geometries.canopy} material={materials.canopy} customDepthMaterial={materials.canopyDepth} castShadow />
-      )}
+      <mesh geometry={geometries.canopy} material={materials.canopy} customDepthMaterial={materials.canopyDepth} castShadow />
 
       <group position={[0, 0, HALL_Z]} name="HeritageHall">
         <mesh geometry={hall.brick} material={materials.hallBrick} />

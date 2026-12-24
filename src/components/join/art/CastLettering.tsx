@@ -1,15 +1,16 @@
 "use client";
 
 // "TAMIL SANGAM" as cast, bevelled bronze letters standing on the overthrow arch (one
-// merged draw), spaced by their real advance widths along the curve, and the bronze
-// plaque on the transom carrying the existing Tamil inscription.
+// merged draw), spaced by their real advance widths along the curve, and the existing
+// Tamil inscription on the gate's name board.
 import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { Font } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
-import { chamferedBox, mergeParts, type Part } from "@/gl/art/geometry";
+import { mergeParts, type Part } from "@/gl/art/geometry";
 import { createSurfaceMaterial } from "@/gl/art/surface";
 import { useDisposeOnUnmount } from "@/gl/dispose";
+import { useStudioReflections } from "@/gl/art/StudioRig";
 import fontData from "./optimerBoldCaps.json";
 import { ARCH, PLAQUE } from "./ironwork";
 
@@ -85,35 +86,28 @@ export function CastLettering() {
   const geometries = useMemo(
     () => ({
       letters: buildArchLetters(ARCH.outer + 0.06, ARCH.centerY),
-      plaque: mergeParts([
-        { geometry: chamferedBox(PLAQUE.width, PLAQUE.height, 0.05, 0.012), position: [0, 0, 0] },
-        { geometry: chamferedBox(PLAQUE.width - 0.08, 0.018, 0.02, 0.004), position: [0, PLAQUE.height / 2 - 0.035, 0.03] },
-        { geometry: chamferedBox(PLAQUE.width - 0.08, 0.018, 0.02, 0.004), position: [0, -PLAQUE.height / 2 + 0.035, 0.03] },
-      ]),
     }),
     []
   );
   const materials = useMemo(
     () => ({
       // Polished cast letters: little patina, bright rubbed faces.
-      letters: createSurfaceMaterial("bronze", { color: "#a07434", roughness: 0.3 }, { tintAmount: 0.13, scale: 18, roughnessVariation: 0.14 }),
-      plaque: createSurfaceMaterial("bronze", { color: "#2e2116", roughness: 0.62, metalness: 0.7 }, { tintAmount: 0.35, wearAmount: 0.3 }),
+      letters: createSurfaceMaterial("bronze", { color: "#d39a40", roughness: 0.26 }, { tintAmount: 0.08, scale: 18, roughnessVariation: 0.14 }),
       // Ivory-gold letters on the dark field; a little emissive keeps them legible in the gate's shade.
       inscription: new THREE.MeshStandardMaterial({ map: inscription, alphaTest: 0.35, color: "#f8ead0", roughness: 0.4, metalness: 0.25, emissive: "#5a4524" }),
     }),
     [inscription]
   );
   useDisposeOnUnmount(geometries, materials);
+  useStudioReflections(materials.letters, 2.6);
 
   return (
     <group name="CastLettering">
       <mesh geometry={geometries.letters} material={materials.letters} castShadow />
-      <group position={[0, PLAQUE.y, 0.08]}>
-        <mesh geometry={geometries.plaque} material={materials.plaque} castShadow />
-        <mesh position={[0, 0, 0.03]} material={materials.inscription}>
-          <planeGeometry args={[PLAQUE.width - 0.24, (PLAQUE.width - 0.24) / 12]} />
-        </mesh>
-      </group>
+      {/* The board itself is part of the gate model. */}
+      <mesh position={[0, PLAQUE.y, PLAQUE.front]} material={materials.inscription}>
+        <planeGeometry args={[PLAQUE.width - 0.24, (PLAQUE.width - 0.24) / 12]} />
+      </mesh>
     </group>
   );
 }
