@@ -68,6 +68,19 @@
 - **Origin / Source**: Built by `scripts/blender/about_gateway.py` and `scripts/blender/about_medallion.py`. Ornament is generic Dravidian vocabulary already used on the page (kapota, kudu, lotus, full pot, shrine parapet); no deity figures and no copy of a specific temple.
 - **License / Attribution**: Repository-authored.
 
+## 1h. Join hero models and foliage
+
+| File | Source | Rights |
+|---|---|---|
+| `public/models/join/gate.glb` | Modelled and baked in this repo by `scripts/blender/join_gate.py`. No third-party meshes or textures. | Project-owned |
+| `public/join/leaf-cluster.webp` | Rendered in this repo by `scripts/blender/join_leaves.py`. | Project-owned |
+
+## 1i. Suggestions hero models
+
+| File | Source | Rights |
+|---|---|---|
+| `public/models/suggestions/desk.glb` | Modelled and baked in this repo by `scripts/blender/suggestions_desk.py`. The coin is an invented design, not a copy of any currency. | Project-owned |
+
 ## 2. Sensory Layer — Color Grading & Audio Synthesis
 
 ### Color Grade LUT (`public/luts/heritage-33.png`, `public/luts/identity-33.cube`)

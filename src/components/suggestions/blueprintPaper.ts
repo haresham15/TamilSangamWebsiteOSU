@@ -131,12 +131,18 @@ const FRAG_COLOR = /* glsl */ `
     diffuseColor.rgb = mix(diffuseColor.rgb * (0.9 + 0.2 * mottle), uGridColor, clamp(vg * 0.25 + vedge * 0.6, 0.0, 1.0));
     diffuseColor.a *= 0.75 + 0.5 * fibre + vg * 0.35 + vedge;
   #elif defined(PAPER_CARD)
-    // Folded card: faces take their tone from orientation to the lamp (north-west, above),
+    // Folded card: faces take their tone from orientation to the lamp (north-east, above),
     // and darken where they meet the sheet.
     vec3 cn = normalize(vPaperN) * (gl_FrontFacing ? 1.0 : -1.0);
-    vec2 toLamp = normalize(vec2(-0.92, -0.4));
-    cardTone = clamp(0.42 + 0.3 * max(cn.y, 0.0) + 0.5 * dot(cn.xz, toLamp), 0.18, 1.2);
+    vec2 toLamp = normalize(vec2(0.59, -0.81));
+    cardTone = clamp(0.55 + 0.25 * max(cn.y, 0.0) + 0.4 * dot(cn.xz, toLamp), 0.34, 1.2);
     cardTone *= mix(0.45, 1.0, smoothstep(0.0, 0.8, vPaperW.y));
+    // The seating is laminated from sheets of card: each layer shows a lit tread and a cut edge.
+    float layer = vPaperW.y * 6.5;
+    float layerFw = max(fwidth(layer), 1e-4);
+    float raked = smoothstep(0.25, 0.4, cn.y) * (1.0 - smoothstep(0.93, 0.98, cn.y)) * (1.0 - smoothstep(0.3, 0.7, layerFw));
+    float lf = fract(layer);
+    cardTone *= mix(1.0, (0.80 + 0.34 * lf) * mix(0.62, 1.0, smoothstep(0.0, max(layerFw * 1.5, 0.12), lf)), raked);
     // Card thickness: a cut edge catches the lamp, about two pixels wide at any distance.
     vec2 ce = min(vCardEdge, 1.0 - vCardEdge);
     float edgeD = min(ce.x, ce.y);
@@ -144,11 +150,19 @@ const FRAG_COLOR = /* glsl */ `
     cardBevel = 1.0 - smoothstep(edgeW * 0.8, edgeW * 2.6, edgeD);
     diffuseColor.rgb *= cardTone * (0.92 + 0.12 * pFbm(vPaperW.xz * 1.5 + vPaperW.y * 2.0));
   #else
-    diffuseColor.rgb *= 0.9 + 0.2 * pFbm(vPaperW.xz * 0.12) + 0.04 * (fibre - 0.5);
+    // Walnut boards running east to west: long grain, darker figure, a thin shadow at each joint.
+    float board = floor(vPaperW.z / 5.5);
+    vec2 gp = vec2(vPaperW.x * 0.16 + board * 7.3, vPaperW.z * 1.5 + pNoise(vec2(vPaperW.x * 0.12, board)) * 1.1);
+    float grain = pFbm(gp) * 0.65 + mix(pNoise(gp * vec2(1.5, 7.0)), 0.5, smoothstep(0.1, 0.5, fwidth(gp.y) * 7.0)) * 0.35;
+    float joint = abs(fract(vPaperW.z / 5.5) - 0.5) * 5.5;
+    diffuseColor.rgb *= (0.62 + 0.7 * grain) * (0.85 + 0.3 * pHash(vec2(board, 3.0))) * mix(0.25, 1.0, smoothstep(0.0, 0.05, 2.75 - joint));
   #endif
 `;
 
 const FRAG_ROUGHNESS = /* glsl */ `
+  #if defined(PAPER_TABLE)
+    roughnessFactor -= 0.25 * (grain - 0.3);
+  #endif
   roughnessFactor = clamp(roughnessFactor + (fibre - 0.5) * 0.18 + (tooth - 0.5) * 0.12, 0.12, 1.0);
   #if defined(PAPER_SHEET)
     // The scan leaves a moving gloss behind it that catches the lamp.
@@ -157,7 +171,7 @@ const FRAG_ROUGHNESS = /* glsl */ `
 `;
 
 const FRAG_NORMAL = /* glsl */ `
-  #if defined(PAPER_SHEET) || defined(PAPER_TABLE)
+  #if defined(PAPER_SHEET)
   {
     // Derivative bump (Mikkelsen) from the tooth height field; no texture needed.
     vec3 pdx = dFdx(-vViewPosition);
@@ -230,6 +244,6 @@ export function createPaperMaterial(kind: PaperKind, uniforms: PaperUniforms, op
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${FRAG_NORMAL}`)
       .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n${FRAG_EMISSIVE}`);
   };
-  material.customProgramCacheKey = () => `blueprint-paper-v3-${kind}`;
+  material.customProgramCacheKey = () => `blueprint-paper-v4-${kind}`;
   return material;
 }

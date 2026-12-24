@@ -8,6 +8,7 @@ const HEROES = {
   guide: { route: "/guide", poster: "guide-hero-poster", model: "guide/window.glb" },
   home: { route: "/", poster: "home-hero-poster", model: "home/letter.glb" },
   join: { route: "/join", poster: "join-hero-poster", model: "join/gate.glb" },
+  suggestions: { route: "/suggestions", selector: 'svg[viewBox="0 0 1000 700"]', model: "suggestions/desk.glb" },
   about: { route: "/about", poster: "about-hero-poster", model: "about/gateway.glb" },
 };
 const hero = HEROES[process.argv[2]];
@@ -38,14 +39,14 @@ await Promise.all(Object.entries(CASES).map(async ([name, c]) => {
   // Heroes that load behind a poster cover get time to lift it.
   if (!c.poster) await page.waitForFunction((p) => performance.now() > 4000 && ![...document.images].some((i) => i.currentSrc.includes(p) && i.checkVisibility({ opacityProperty: true })), hero.poster, { timeout: 40000 }).catch(() => {});
   await page.waitForTimeout(5000);
-  const seen = await page.evaluate((poster) => {
-    const visible = [...document.querySelectorAll("img, [style*='background-image']")].some((el) => {
+  const seen = await page.evaluate(({ poster, selector }) => {
+    const visible = [...document.querySelectorAll(selector ?? "img, [style*='background-image']")].some((el) => {
       const src = `${el.currentSrc || el.src || ""}${el.style.backgroundImage}`;
       const box = el.getBoundingClientRect();
-      return src.includes(poster) && box.width > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      return (selector || src.includes(poster)) && box.width > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
     });
     return { visible, overflow: document.documentElement.scrollWidth - innerWidth };
-  }, hero.poster);
+  }, hero);
   const ok = seen.visible === c.poster && seen.overflow <= 0;
   if (!ok) failed = true;
   console.log(ok ? "PASS" : "FAIL", name, JSON.stringify({ ...seen, models }));

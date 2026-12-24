@@ -31,7 +31,8 @@ interface BlueprintScene3DProps {
 export function BlueprintScene3D({ scrollProgress, isLiteMode = false, newPin = null, onSelectPin, className = "" }: BlueprintScene3DProps) {
   const { mode, qualityLevel } = useRenderMode();
   const [cinematic] = useState(() => isHeroCinematicEnabled("suggestions"));
-  const showStaticSvg = isLiteMode || mode === "static";
+  const [sceneFailed, setSceneFailed] = useState(false);
+  const showStaticSvg = isLiteMode || mode === "static" || sceneFailed;
 
   useEffect(() => {
     if (showStaticSvg) {
@@ -66,6 +67,7 @@ export function BlueprintScene3D({ scrollProgress, isLiteMode = false, newPin = 
       className={className}
       mode={mode}
       qualityLevel={qualityLevel}
+      onSceneError={() => setSceneFailed(true)}
     />
   );
 }

@@ -6,7 +6,7 @@
 // underdrawing into ink and leaving a gloss on the paper. The water-main overlay sits on a
 // tracing-vellum sheet; the coin marks the feeder junction (PRD §2.1).
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { PerspectiveCamera } from "@react-three/drei";
@@ -16,10 +16,10 @@ import { useHeroStageVisibility } from "@/components/canvas/HeroScrollStage";
 import type { RenderMode } from "@/components/providers/useRenderMode";
 import { createHeroKineticsTracker } from "@/lib/heroKinetics";
 import { createCinemaCameraDamper, smootherstep } from "@/lib/cinemaCameraDamper";
-import { BakedEnvironment } from "@/gl/BakedEnvironment";
+import { StudioRig, useStudioReflections, type StudioStrip } from "@/gl/art/StudioRig";
+import { preloadHeroAsset, useHeroAsset } from "@/gl/art/heroAsset";
 import { useShadowUpdates } from "@/gl/shadows";
 import { useDisposeOnUnmount } from "@/gl/dispose";
-import { createSurfaceMaterial } from "@/gl/art/surface";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
 import { DustMotes, HazeLayer } from "@/gl/art/Atmosphere";
 import { latheProfile } from "@/gl/art/geometry";
@@ -27,7 +27,7 @@ import { BLUEPRINT_PINS, type BlueprintPin } from "./BlueprintSVG";
 import { buildOhioStadiumLines, LINE_WEIGHT } from "./OhioStadiumWireframe";
 import { LineBatchBuilder, LINE_KIND, bindViewportResolution, createLineGeometries, createLineMaterial, createLineUniforms, type LineKind } from "./blueprintLines";
 import { createPaperMaterial, createPaperUniforms } from "./blueprintPaper";
-import { buildProps, propContactSpots, PROP_LAYOUT, type PropMaterialKey } from "./blueprintProps";
+import { propContactSpots, PROP_LAYOUT, type PropLayout } from "./blueprintProps";
 
 type Vec3 = [number, number, number];
 
@@ -44,6 +44,8 @@ export interface BlueprintSceneGLProps {
   className?: string;
   mode: Exclude<RenderMode, "static">;
   qualityLevel: number;
+  /** The scene or its models failed: the page swaps to the static drawing. */
+  onSceneError?: () => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -52,15 +54,15 @@ export interface BlueprintSceneGLProps {
 // brass only for the rotunda accent and the physical brass on the table.
 // ---------------------------------------------------------------------------
 const PALETTE = {
-  table: "#1d1310",
+  table: "#4a2f20",
   fog: "#110b0b",
   haze: "#c98a3e",
   sheet: "#243e69",
   grid: "#89cde3",
   vellum: "#b8d4e6",
-  card: "#5a5566",
+  card: "#666b82",
   // Light the card model carries from the room, so faces turned from the lamp stay a tone, not a hole.
-  cardGlow: "#121a2b",
+  cardGlow: "#141d30",
   ink: "#dff6f4",
   inkSoft: "#8ec9d6",
   pencil: "#6f86a3",
@@ -70,7 +72,7 @@ const PALETTE = {
   mint: "#a6f0cf",
   scan: "#bff3f0",
   lamp: "#ffbd6e",
-  fill: "#3a3f58",
+  fill: "#56648c",
   rim: "#7fb6c4",
 } as const;
 
@@ -120,7 +122,25 @@ function buildSheetGeometries() {
   edge.computeVertexNormals();
   return { top, edge };
 }
-const LAMP: Vec3 = [-14, 9.5, -6];
+
+const DESK_URL = "/models/suggestions/desk.glb";
+preloadHeroAsset(DESK_URL);
+const PROP_NAMES = Object.keys(PROP_LAYOUT) as (keyof PropLayout)[];
+const DESK_MESHES = [...PROP_NAMES, "lamp_head", "lamp_arm", "lamp_inner", "lamp_bulb"] as const;
+/** Swivel of the lamp shade; matches HEAD in the Blender script. */
+const LAMP_HEAD: Vec3 = [4.0, 8.9, -8.4];
+/** The shade opens this way: down onto the model and a little toward the viewer. */
+const LAMP_AIM = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-0.12, -0.6, 0.79).normalize());
+/** The light itself stands further back on the same side, so its pool covers the whole sheet evenly. */
+const KEY: Vec3 = [8, 15, -11];
+const DESK_STRIPS: StudioStrip[] = [
+  { position: [5, 7, -5], size: [2.4, 5], color: "#ffb765", intensity: 7 },
+  { position: [-8, 4, 3], size: [0.8, 9], color: "#ffd9a8", intensity: 4 },
+  { position: [7, 5, 7], size: [0.6, 7], color: "#ffe6c4", intensity: 3 },
+  // Where flat brass on the table looks when seen from the camera.
+  { position: [-5, 5.6, -6.4], size: [6, 3.4], color: "#ffca8a", intensity: 2.6 },
+  { position: [-9, 3, -4], size: [0.8, 6], color: "#7fb6e4", intensity: 3 },
+];
 
 // Survey pins: landmark on the drawing, head above it (PRD: 50-yard line, North Rotunda, press box).
 const PIN_ANCHORS: { base: Vec3; head: Vec3 }[] = [
@@ -367,6 +387,7 @@ function ArchitectCamera({ scrollProgress }: { scrollProgress: React.MutableRefO
   const pos = useMemo(() => new THREE.Vector3(), []);
   const look = useMemo(() => new THREE.Vector3(), []);
   const lastAspect = useRef(0);
+  const framed = useRef<THREE.Camera | null>(null);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -391,7 +412,9 @@ function ArchitectCamera({ scrollProgress }: { scrollProgress: React.MutableRefO
     camera.lookAt(result.lookAt);
     camera.rotation.z = result.roll;
 
-    if (Math.abs(aspect - lastAspect.current) > 1e-3) {
+    // The default camera is swapped after the first frames; the new one needs the offset too.
+    if (camera !== framed.current || Math.abs(aspect - lastAspect.current) > 1e-3) {
+      framed.current = camera;
       lastAspect.current = aspect;
       camera.filmOffset = aspect > 1.2 ? -6.5 : 0;
       camera.updateProjectionMatrix();
@@ -409,7 +432,7 @@ function WarRoom({
   onSelectPin,
   mode,
   qualityLevel,
-}: Omit<BlueprintSceneGLProps, "className">) {
+}: Omit<BlueprintSceneGLProps, "className" | "onSceneError">) {
   useWarmup("ideas-blueprint");
   const full = mode === "A";
   const shadows = full && qualityLevel < 2;
@@ -431,8 +454,8 @@ function WarRoom({
   );
   const paperUniforms = useMemo(() => createPaperUniforms(PALETTE.scan, PALETTE.grid), []);
   useEffect(() => {
-    lineUniforms.uLamp.value.set(-2.5, -2.0, 15);
-    paperUniforms.uPool.value.set(-3.0, -2.0, 12.5);
+    lineUniforms.uLamp.value.set(0.5, -1.5, 17);
+    paperUniforms.uPool.value.set(0.5, -1.0, 15);
     paperUniforms.uLampColor.value.set(PALETTE.lamp);
   }, [lineUniforms, paperUniforms]);
 
@@ -487,19 +510,19 @@ function WarRoom({
     []
   );
 
-  const props = useMemo(() => buildProps(PROP_LAYOUT, full ? 0 : 1), [full]);
-  const propMaterials = useMemo<Record<PropMaterialKey | "sheetEdge", THREE.Material>>(
+  const desk = useHeroAsset(DESK_URL, DESK_MESHES);
+  const deskMaterials = useMemo(
     () => ({
-      brass: createSurfaceMaterial("agedBrass", { color: "#a47c3a", roughness: 0.31 }, { cavity: true, bump: 0, roughnessVariation: 0.16, wearRoughness: -0.13, cavityStrength: 0.88 }),
-      steel: createSurfaceMaterial("bronze", { color: "#6f7480", roughness: 0.32 }, { cavity: true, bump: 0, tintAmount: 0, wearColor: "#c9d2dc" }),
-      paper: createSurfaceMaterial("plaster", { color: "#e8dcc4", roughness: 0.88, side: THREE.DoubleSide }, { cavity: true, scale: 9, grimeAmount: 0.15 }),
-      lacquer: createSurfaceMaterial("lacquerWood", { color: "#d39a2c", roughness: 0.42 }, { cavity: true, tint: "#d9a441", tintAmount: 0.2, bump: 0 }),
-      core: new THREE.MeshStandardMaterial({ color: "#1d1712", roughness: 0.8, side: THREE.DoubleSide }),
+      props: desk.coin.material.clone(),
+      // Inside of the shade and the bulb: light sources, so they pass the bloom threshold.
+      inner: new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 0.42, 0.13), toneMapped: false }),
+      bulb: new THREE.MeshBasicMaterial({ color: new THREE.Color(7, 4.8, 2.6), toneMapped: false }),
       sheetEdge: new THREE.MeshStandardMaterial({ color: "#8e9cb6", roughness: 0.9, side: THREE.DoubleSide }),
     }),
-    []
+    [desk]
   );
-  useDisposeOnUnmount(occluder, surfaces, planes, props, propMaterials);
+  useStudioReflections(deskMaterials.props, 1.5);
+  useDisposeOnUnmount(occluder, surfaces, planes, deskMaterials);
 
   const contactSpots = useMemo<ContactSpot[]>(
     () => [
@@ -562,40 +585,31 @@ function WarRoom({
       <fog attach="fog" args={[PALETTE.fog, 32, 70]} />
       <PerspectiveCamera makeDefault position={[14.5, 17.5, 17]} fov={30} near={0.5} far={160} />
 
-      <BakedEnvironment resolution={128}>
-        <mesh position={[LAMP[0], LAMP[1], LAMP[2]]} rotation={[Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[7, 7]} />
-          <meshBasicMaterial color={[3.6, 2.5, 1.3]} side={THREE.DoubleSide} />
-        </mesh>
-        <mesh position={[0, 3, -30]}>
-          <planeGeometry args={[60, 4]} />
-          <meshBasicMaterial color={[0.05, 0.08, 0.09]} side={THREE.DoubleSide} />
-        </mesh>
-      </BakedEnvironment>
+      <StudioRig strips={DESK_STRIPS} ambient="#0b0a10" drift={0.5} intensity={0.25} />
 
-      {/* Key: the war-room lamp over the north-west of the table. The only shadow caster. */}
+      {/* Key: the drafting lamp, north-east of the model. The only shadow caster. */}
       <spotLight
-        position={LAMP}
+        position={KEY}
         color={PALETTE.lamp}
-        intensity={2700}
-        angle={0.74}
-        penumbra={0.85}
+        intensity={4600}
+        angle={0.72}
+        penumbra={0.9}
         decay={2}
         castShadow={shadows}
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.04}
-        shadow-radius={4}
+        shadow-radius={5}
         shadow-camera-near={4}
         shadow-camera-far={45}
         userData={{ gradeRole: "key" }}
       />
-      <hemisphereLight args={[PALETTE.fill, PALETTE.table, 0.26]} userData={{ gradeRole: "fill" }} />
-      <directionalLight position={[10, 7, -16]} color={PALETTE.rim} intensity={0.48} userData={{ gradeRole: "rim" }} />
+      <hemisphereLight args={[PALETTE.fill, PALETTE.table, 0.7]} userData={{ gradeRole: "fill" }} />
+      <directionalLight position={[-14, 7, -12]} color={PALETTE.rim} intensity={0.35} userData={{ gradeRole: "rim" }} />
 
       <mesh geometry={planes.table} material={surfaces.table} position={[0, TABLE_Y, 0]} receiveShadow />
       <mesh geometry={planes.sheet} material={surfaces.sheet} position={[SHEET.center[0], 0, SHEET.center[1]]} receiveShadow />
-      <mesh geometry={planes.sheetEdge} material={propMaterials.sheetEdge} position={[SHEET.center[0], 0, SHEET.center[1]]} />
+      <mesh geometry={planes.sheetEdge} material={deskMaterials.sheetEdge} position={[SHEET.center[0], 0, SHEET.center[1]]} />
       <mesh
         geometry={planes.vellum}
         material={surfaces.vellum}
@@ -609,9 +623,19 @@ function WarRoom({
       <mesh ref={(m) => bindViewportResolution(m, lineUniforms)} geometry={lines.hidden} material={lineMaterials.hidden} frustumCulled={false} renderOrder={2} />
       <mesh ref={(m) => bindViewportResolution(m, lineUniforms)} geometry={lines.visible} material={lineMaterials.visible} frustumCulled={false} renderOrder={3} />
 
-      {(Object.keys(props) as PropMaterialKey[]).map((key) => (
-        <mesh key={key} geometry={props[key]} material={propMaterials[key]} castShadow={shadows && key !== "core"} receiveShadow />
-      ))}
+      {PROP_NAMES.map((name) => {
+        const { position, yaw, scale = 1 } = PROP_LAYOUT[name];
+        return (
+          <mesh key={name} geometry={desk[name].geometry} material={deskMaterials.props} position={position} rotation={[0, yaw, 0]} scale={scale} castShadow={shadows} receiveShadow />
+        );
+      })}
+      {/* The lamp casts no shadow: the key stands behind it and would black out its own pool. */}
+      <mesh geometry={desk.lamp_arm.geometry} material={deskMaterials.props} />
+      <group position={LAMP_HEAD} quaternion={LAMP_AIM}>
+        <mesh geometry={desk.lamp_head.geometry} material={deskMaterials.props} />
+        <mesh geometry={desk.lamp_inner.geometry} material={deskMaterials.inner} />
+        <mesh geometry={desk.lamp_bulb.geometry} material={deskMaterials.bulb} />
+      </group>
 
       <SurveyPins uniforms={lineUniforms} onSelectPin={onSelectPin} />
       {newPin && <DroppedPin key={newPin.id} pin={newPin} />}
@@ -624,7 +648,7 @@ function WarRoom({
   );
 }
 
-export function BlueprintSceneGL({ className = "", ...props }: BlueprintSceneGLProps) {
+export function BlueprintSceneGL({ className = "", onSceneError, ...props }: BlueprintSceneGLProps) {
   const visible = useHeroStageVisibility();
   return (
     <div className={`relative w-full h-full bg-transparent ${className}`}>
@@ -632,9 +656,13 @@ export function BlueprintSceneGL({ className = "", ...props }: BlueprintSceneGLP
         className="w-full h-full pointer-events-auto"
         index={2}
         visible={visible}
+        onSceneError={onSceneError}
         grade={{ hero: "suggestions", profile: "kaththi-blueprint" }}
       >
-        <WarRoom {...props} />
+        {/* Set and warm-up wait for the models together, so nothing appears half-built. */}
+        <Suspense fallback={null}>
+          <WarRoom {...props} />
+        </Suspense>
       </View>
     </div>
   );

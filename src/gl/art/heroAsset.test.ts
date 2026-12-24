@@ -11,6 +11,8 @@ const ROUTES: Record<string, Record<string, number>> = {
   events: { "coin.glb": 2.1 },
   guide: { "window.glb": 2 },
   home: { "letter.glb": 1.1 },
+  join: { "gate.glb": 7.5 },
+  suggestions: { "desk.glb": 14 },
   about: { "gateway.glb": 18.5, "medallion.glb": 12.5 },
 };
 
