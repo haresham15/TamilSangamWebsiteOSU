@@ -125,7 +125,7 @@ function testIdentityLut() {
 // 2. Brand Swatch Test — GradePass (src/gl/grade/gradeShaders.ts) vs the ungraded renderer.
 // Same scene radiance through both pipelines:
 //   ungraded: sRGB(ACES(1.05·x))                     (GlobalCanvas, toneMappingExposure 1.05)
-//   graded:   mix(c, LUT(c), lutOpacity), c = sRGB(TM(exposure·x))  per HERO_GRADE_PROFILES
+//   graded:   mix(c, LUT(c), lutOpacity), c = sRGB(ACES(exposure·x))  per HERO_GRADE_PROFILES
 // Vignette/grain are spatial and excluded (centre pixel).
 const mul3 = (cols, v) => [0, 1, 2].map((i) => cols[0][i] * v[0] + cols[1][i] * v[1] + cols[2][i] * v[2]);
 const clamp01 = (v) => v.map((c) => Math.min(1, Math.max(0, c)));
@@ -140,51 +140,18 @@ function acesFilmic(v) {
   return clamp01(mul3(outM, c));
 }
 
-function agx(v) {
-  const toRec2020 = [[0.6274, 0.0691, 0.0164], [0.3293, 0.9195, 0.088], [0.0433, 0.0113, 0.8956]];
-  const toSrgb = [[1.6605, -0.1246, -0.0182], [-0.5876, 1.1329, -0.1006], [-0.0728, -0.0083, 1.1187]];
-  const inset = [[0.856627153315983, 0.137318972929847, 0.11189821299995], [0.0951212405381588, 0.761241990602591, 0.0767994186031903], [0.0482516061458583, 0.101439036467562, 0.811302368396859]];
-  const outset = [[1.1271005818144368, -0.1413297634984383, -0.14132976349843826], [-0.11060664309660323, 1.157823702216272, -0.11060664309660294], [-0.016493938717834573, -0.016493938717834257, 1.2519364065950405]];
-  const minEv = -12.47393, maxEv = 4.026069;
-  let c = mul3(inset, mul3(toRec2020, v));
-  c = c.map((x) => Math.min(1, Math.max(0, (Math.log2(Math.max(x, 1e-10)) - minEv) / (maxEv - minEv))));
-  c = c.map((x) => { const x2 = x * x, x4 = x2 * x2; return 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232; });
-  c = mul3(outset, c).map((x) => Math.pow(Math.max(0, x), 2.2));
-  return clamp01(mul3(toSrgb, c));
-}
-
-// The shared correction after AgX, read from the shader's own source of truth.
-function readLook() {
-  const src = fs.readFileSync(path.resolve(process.cwd(), "src/gl/grade/sangamLook.ts"), "utf-8");
-  const num = (name) => Number(src.match(new RegExp(`${name} = ([\\d.]+);`))[1]);
-  const mix = src.match(/LOOK_MIX = \[([^\]]+)\]/)[1].split(",").map(Number);
-  if (mix.length !== 6 || mix.some(Number.isNaN)) throw new Error("could not parse LOOK_MIX");
-  return { exposure: num("LOOK_EXPOSURE"), power: num("LOOK_POWER"), mix };
-}
-const LOOK = readLook();
-function sangamAgx(v) {
-  const [rg, rb, gr, gb, br, bg] = LOOK.mix;
-  const c = agx(v.map((x) => x * LOOK.exposure));
-  const m = [
-    (1 - rg - rb) * c[0] + rg * c[1] + rb * c[2],
-    gr * c[0] + (1 - gr - gb) * c[1] + gb * c[2],
-    br * c[0] + bg * c[1] + (1 - br - bg) * c[2],
-  ];
-  return clamp01(m.map((x) => Math.pow(Math.max(0, x), LOOK.power)));
-}
-
-// Neutral ramp through AgX and the correction, before the film grade tints it: greys stay grey, brightness never reverses, highlights keep detail.
+// Neutral ramp through ACES, before the film grade tints it: greys stay grey, brightness never reverses, highlights keep detail.
 function testNeutralRamp() {
   let previous = -1;
   let chroma = 0;
   let monotonic = true;
   for (let ev = -8; ev <= 4; ev += 0.25) {
-    const c = srgbOetf(sangamAgx([0, 0, 0].map(() => 0.18 * 2 ** ev * 1.05)));
+    const c = srgbOetf(acesFilmic([0, 0, 0].map(() => 0.18 * 2 ** ev * 1.05)));
     chroma = Math.max(chroma, Math.max(...c) - Math.min(...c));
     if (c[1] < previous - 1e-4) monotonic = false;
     previous = c[1];
   }
-  const white = srgbOetf(sangamAgx([1.05, 1.05, 1.05]))[1];
+  const white = srgbOetf(acesFilmic([1.05, 1.05, 1.05]))[1];
   return { pass: chroma < 0.01 && monotonic && white < 0.95, chroma, monotonic, white };
 }
 
@@ -218,9 +185,9 @@ function profilesFromConfig() {
   const src = fs.readFileSync(path.resolve(process.cwd(), "src/gl/grade/gradeConfig.ts"), "utf-8");
   const body = src.slice(src.indexOf("HERO_GRADE_PROFILES"), src.indexOf("export const gradeConfig"));
   const profiles = [];
-  const re = /"([a-z-]+)": \{\s*toneMapping: "(aces|agx)",\s*exposure: ([\d.]+),[\s\S]*?lutOpacity: ([\d.]+)/g;
+  const re = /"([a-z-]+)": \{\s*film: (true|false),\s*exposure: ([\d.]+),[\s\S]*?lutOpacity: ([\d.]+)/g;
   let m;
-  while ((m = re.exec(body))) profiles.push({ name: m[1], toneMapping: m[2], exposure: Number(m[3]), lutOpacity: Number(m[4]) });
+  while ((m = re.exec(body))) profiles.push({ name: m[1], film: m[2] === "true", exposure: Number(m[3]), lutOpacity: Number(m[4]) });
   return profiles;
 }
 
@@ -238,15 +205,14 @@ function testBrandSwatches() {
   const rows = [];
   let identityMax = 0;
   for (const p of profiles) {
-    const tm = p.toneMapping === "agx" ? sangamAgx : acesFilmic;
     for (const [label, rgb] of Object.entries(swatches)) {
       const lin = rgb.map((c) => srgbEotf(c / 255));
       const ungraded = srgbOetf(acesFilmic(lin.map((x) => x * 1.05)));
-      const c = srgbOetf(tm(lin.map((x) => x * p.exposure)));
-      const film = p.toneMapping === "agx" ? filmLook : (v) => v;
+      const c = srgbOetf(acesFilmic(lin.map((x) => x * p.exposure)));
+      const film = p.film ? filmLook : (v) => v;
       const mixWith = (lut) => film(c.map((v, k) => v + (sampleCube(lut, c)[k] - v) * p.lutOpacity));
       const deltaE = deltaE2000(to255(ungraded), to255(mixWith(heritage)));
-      if (p.toneMapping === "aces") identityMax = Math.max(identityMax, deltaE2000(to255(ungraded), to255(mixWith(identity))));
+      if (!p.film) identityMax = Math.max(identityMax, deltaE2000(to255(ungraded), to255(mixWith(identity))));
       rows.push({ profile: p.name, swatch: label, deltaE });
     }
   }
@@ -300,7 +266,7 @@ console.log(`   worst: ${brandRes.worst.profile} / ${brandRes.worst.swatch} ΔE 
 if (!brandRes.pass) process.exitCode = 1;
 
 const rampRes = testNeutralRamp();
-console.log(`2b. AgX Neutral Ramp: ${rampRes.pass ? "PASS" : "FAIL"} (max channel spread ${rampRes.chroma.toFixed(4)}, monotonic ${rampRes.monotonic}, diffuse white ${rampRes.white.toFixed(3)})`);
+console.log(`2b. ACES Neutral Ramp: ${rampRes.pass ? "PASS" : "FAIL"} (max channel spread ${rampRes.chroma.toFixed(4)}, monotonic ${rampRes.monotonic}, diffuse white ${rampRes.white.toFixed(3)})`);
 if (!rampRes.pass) process.exitCode = 1;
 
 const seamRes = testHandoffSeams();

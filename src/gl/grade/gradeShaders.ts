@@ -2,7 +2,6 @@
 // GLSL3 sources for GradePass. RawShaderMaterial: three injects nothing, so tone mapping,
 // output transfer and alpha handling below are the only conversions applied.
 import { FILM_LOOK_GLSL } from "./filmLook";
-import { LOOK_EXPOSURE, SANGAM_LOOK_GLSL } from "./sangamLook";
 
 export const FULLSCREEN_VERT = /* glsl */ `
 in vec3 position;
@@ -110,6 +109,70 @@ void main() {
   outColor = vec4(c / 16.0, 1.0);
 }`;
 
+/**
+ * Half-resolution ambient occlusion from scene depth (after McGuire's Scalable Ambient Obscurance).
+ * Writes (visibility, view depth); the depth guides the blur.
+ */
+export const AO_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tDepth;
+uniform mat4 uProjInv;
+uniform vec2 uTexel;       // of the full-resolution depth
+uniform float uRadius;     // metres
+uniform float uPixels;     // pixels one metre covers at 1 m, in UV height
+uniform float uFar;
+in vec2 vUv;
+out vec4 outColor;
+const int TAPS = 7;
+
+vec3 viewPos(vec2 uv, float d) {
+  vec4 p = uProjInv * vec4(vec3(uv, d) * 2.0 - 1.0, 1.0);
+  return p.xyz / p.w;
+}
+vec3 at(vec2 uv) { return viewPos(uv, textureLod(tDepth, uv, 0.0).r); }
+
+void main() {
+  float d = textureLod(tDepth, vUv, 0.0).r;
+  if (d >= 1.0) { outColor = vec4(1.0, 1e4, 0.0, 1.0); return; }
+  vec3 P = viewPos(vUv, d);
+  // Normal from the nearer neighbour on each axis, so silhouettes do not bend it.
+  vec3 r = at(vUv + vec2(uTexel.x, 0.0)) - P, l = P - at(vUv - vec2(uTexel.x, 0.0));
+  vec3 u = at(vUv + vec2(0.0, uTexel.y)) - P, b = P - at(vUv - vec2(0.0, uTexel.y));
+  vec3 N = normalize(cross(abs(r.z) < abs(l.z) ? r : l, abs(u.z) < abs(b.z) ? u : b));
+  float reach = min(uRadius * uPixels / -P.z, 0.12);
+  float spin = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+  float occ = 0.0;
+  float r2 = uRadius * uRadius;
+  for (int i = 0; i < TAPS; i++) {
+    float t = (float(i) + 0.5) / float(TAPS);
+    float a = spin + t * 6.2832 * 3.0;
+    vec3 v = at(vUv + vec2(cos(a) * uTexel.x / uTexel.y, sin(a)) * reach * t) - P;
+    float vv = dot(v, v);
+    float f = max(r2 - vv, 0.0);
+    occ += f * f * f * max((dot(v, N) - 0.0024 * -P.z - 0.004) / (vv + 0.0004), 0.0);
+  }
+  float ao = max(0.0, 1.0 - occ * 5.0 / (r2 * r2 * r2 * float(TAPS)) * uRadius);
+  outColor = vec4(mix(ao, 1.0, smoothstep(0.5 * uFar, uFar, -P.z)), -P.z, 0.0, 1.0);
+}`;
+
+/** 4×4 box over the rotation pattern, ignoring samples on another surface. */
+export const AO_BLUR_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tSrc;
+uniform vec2 uTexel;
+in vec2 vUv;
+out vec4 outColor;
+void main() {
+  vec2 c = textureLod(tSrc, vUv, 0.0).rg;
+  float sum = c.r, w = 1.0;
+  for (int y = -2; y < 2; y++) for (int x = -2; x < 2; x++) {
+    vec2 s = textureLod(tSrc, vUv + (vec2(x, y) + 0.5) * uTexel, 0.0).rg;
+    float k = 1.0 - smoothstep(0.01, 0.04, abs(s.g - c.g) / c.g);
+    sum += s.r * k; w += k;
+  }
+  outColor = vec4(sum / w, c.g, 0.0, 1.0);
+}`;
+
 const TONEMAP_GLSL = /* glsl */ `
 vec3 RRTAndODTFit(vec3 v) {
   vec3 a = v * (v + 0.0245786) - 0.000090537;
@@ -132,43 +195,6 @@ vec3 acesFilmic(vec3 color) {
   color = ACESOutputMat * color;
   return clamp(color, 0.0, 1.0);
 }
-const mat3 LINEAR_REC2020_TO_LINEAR_SRGB = mat3(
-  vec3( 1.6605, -0.1246, -0.0182),
-  vec3(-0.5876,  1.1329, -0.1006),
-  vec3(-0.0728, -0.0083,  1.1187));
-const mat3 LINEAR_SRGB_TO_LINEAR_REC2020 = mat3(
-  vec3(0.6274, 0.0691, 0.0164),
-  vec3(0.3293, 0.9195, 0.0880),
-  vec3(0.0433, 0.0113, 0.8956));
-vec3 agxDefaultContrastApprox(vec3 x) {
-  vec3 x2 = x * x;
-  vec3 x4 = x2 * x2;
-  return 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232;
-}
-// three.js AgXToneMapping (r186), exposure applied by the caller.
-vec3 agx(vec3 color) {
-  const mat3 AgXInsetMatrix = mat3(
-    vec3(0.856627153315983, 0.137318972929847, 0.11189821299995),
-    vec3(0.0951212405381588, 0.761241990602591, 0.0767994186031903),
-    vec3(0.0482516061458583, 0.101439036467562, 0.811302368396859));
-  const mat3 AgXOutsetMatrix = mat3(
-    vec3( 1.1271005818144368, -0.1413297634984383, -0.14132976349843826),
-    vec3(-0.11060664309660323, 1.157823702216272, -0.11060664309660294),
-    vec3(-0.016493938717834573, -0.016493938717834257, 1.2519364065950405));
-  const float AgxMinEv = -12.47393;
-  const float AgxMaxEv = 4.026069;
-  color = LINEAR_SRGB_TO_LINEAR_REC2020 * color;
-  color = AgXInsetMatrix * color;
-  color = max(color, 1e-10);
-  color = log2(color);
-  color = (color - AgxMinEv) / (AgxMaxEv - AgxMinEv);
-  color = clamp(color, 0.0, 1.0);
-  color = agxDefaultContrastApprox(color);
-  color = AgXOutsetMatrix * color;
-  color = pow(max(vec3(0.0), color), vec3(2.2));
-  color = LINEAR_REC2020_TO_LINEAR_SRGB * color;
-  return clamp(color, 0.0, 1.0);
-}
 vec3 srgbOETF(vec3 c) {
   return mix(c * 12.92, pow(c, vec3(0.41666)) * 1.055 - 0.055, step(0.0031308, c));
 }`;
@@ -183,8 +209,8 @@ float hash12(vec2 p) {
 }`;
 
 /**
- * Composite: linear HDR scene (premultiplied) + bloom → exposure → ACES or AgX + Sangam look → sRGB OETF →
- * 33³ LUT mix → film grade (AgX profiles) → vignette (postprocessing DEFAULT technique) → midtone grain at 24 Hz →
+ * Composite: linear HDR scene (premultiplied) × AO + bloom → exposure → ACES → sRGB OETF →
+ * 33³ LUT mix → film grade (`film` profiles) → vignette (postprocessing DEFAULT technique) → midtone grain at 24 Hz →
  * ±0.5/255 dither → premultiplied output.
  */
 export const COMPOSITE_FRAG = /* glsl */ `
@@ -194,10 +220,13 @@ precision highp sampler3D;
 uniform sampler2D tScene;
 uniform sampler2D tBloom;
 uniform sampler3D tLut;
+uniform sampler2D tAO;
+uniform float uAO;          // strength, 0 = off
+uniform float uFogDensity;  // FogExp2: occlusion must not show through the haze
 uniform bool uBloomOn;
 uniform float uBloomIntensity;
 uniform float uExposure;
-uniform int uToneMap;
+uniform bool uFilm;
 uniform float uLutSize;
 uniform float uLutOpacity;
 uniform float uVigOffset;
@@ -208,25 +237,31 @@ uniform vec2 uResolution;
 in vec2 vUv;
 out vec4 outColor;
 ${TONEMAP_GLSL}
-${SANGAM_LOOK_GLSL}
 ${FILM_LOOK_GLSL}
 ${NOISE_GLSL}
 void main() {
   vec4 s = texture(tScene, vUv);
   uvec4 exponent = floatBitsToUint(s) & 0x7f800000u;
   if (any(equal(exponent, uvec4(0x7f800000u)))) s = vec4(0.0, 0.0, 0.0, 1.0);
+  if (uAO > 0.0) {
+    vec2 ao = texture(tAO, vUv).rg;
+    float haze = ao.g * uFogDensity;
+    // Emitters and lit haze are not surfaces: fade out as radiance climbs.
+    float lit = 1.0 - smoothstep(0.35, 1.1, dot(s.rgb, vec3(0.2126, 0.7152, 0.0722)));
+    s.rgb *= 1.0 - (1.0 - ao.r) * uAO * exp(-haze * haze) * lit;
+  }
   vec3 bloom = uBloomOn ? texture(tBloom, vUv).rgb * uBloomIntensity : vec3(0.0);
   vec3 lin = s.rgb + bloom;
   float a = clamp(s.a + dot(bloom, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
   if (a < 1e-4) { outColor = vec4(0.0); return; }
   vec3 c = (lin / a) * uExposure;
 
-  c = uToneMap == 1 ? sangamLook(agx(c * ${LOOK_EXPOSURE.toFixed(4)})) : acesFilmic(c);
+  c = acesFilmic(c);
   c = srgbOETF(c);
 
   vec3 lutCoord = c * ((uLutSize - 1.0) / uLutSize) + 0.5 / uLutSize;
   c = mix(c, texture(tLut, lutCoord).rgb, uLutOpacity);
-  if (uToneMap == 1) c = filmLook(c);
+  if (uFilm) c = filmLook(c);
 
   float d = distance(vUv, vec2(0.5));
   c *= smoothstep(0.8, uVigOffset * 0.799, d * (uVigDarkness + uVigOffset));

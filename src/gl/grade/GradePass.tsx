@@ -1,13 +1,14 @@
 // src/gl/grade/GradePass.tsx
 "use client";
 
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { HERO_GRADE_PROFILES, type HeroGradeProfileName } from "./gradeConfig";
 import { GradeRig, type ViewportRect } from "./gradeTargets";
 import { applySangamLook } from "./sangamLook";
-import { bloomMipsFor, qualityGovernor, renderScaleFor, type QualityLevel } from "@/engine/qualityGovernor";
+import { heroFxEnabled } from "@/config/heroCinematicFlags";
+import { aoOnFor, bloomMipsFor, qualityGovernor, renderScaleFor, type QualityLevel } from "@/engine/qualityGovernor";
 
 export type GradeMode = "full" | "overlay";
 
@@ -36,13 +37,13 @@ export function GradePass({ element, active, mode, profile, lut, index }: GradeP
   useEffect(() => () => rig.dispose(), [rig]);
   const quality = useSyncExternalStore(qualityGovernor.subscribe, qualityGovernor.getLevel, (): QualityLevel => 0);
   const settings = HERO_GRADE_PROFILES[profile];
+  const [fx] = useState(heroFxEnabled);
   const time = useRef(0);
   const scene = useThree((s) => s.scene);
 
-  // Tier B draws straight to the canvas, so the renderer itself applies the AgX look there.
+  // Tier B draws straight to the canvas, so the renderer itself applies the look there.
   const gl = useThree((s) => s.gl);
-  const agx = settings.toneMapping === "agx";
-  useEffect(() => (agx && mode === "overlay" ? applySangamLook(gl) : undefined), [agx, mode, gl]);
+  useEffect(() => (settings.film && mode === "overlay" ? applySangamLook(gl) : undefined), [settings.film, mode, gl]);
 
   // Tier B: approximate the LUT with light/fog tints on lights tagged userData.gradeRole.
   useEffect(() => {
@@ -118,7 +119,8 @@ export function GradePass({ element, active, mode, profile, lut, index }: GradeP
         settings,
         lut!,
         time.current,
-        bloomMipsFor(quality)
+        bloomMipsFor(quality),
+        fx && aoOnFor(quality)
       );
     },
     mode === "full" ? index : index + 1

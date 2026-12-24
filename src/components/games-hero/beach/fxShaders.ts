@@ -156,7 +156,7 @@ export const spriteFragment = /* glsl */ `
       float hot = clamp((n + (grain - 0.5) * 0.3 - 0.5) / 0.2, 0.0, 1.0);
       float core = 1.0 - smoothstep(0.0, 0.95, r);
       float heat = vHeat.x;
-      // Deeper than blackbody orange: AgX pulls bright warm tones toward white, and true flame
+      // Deeper than blackbody orange: tone mapping pulls bright warm tones toward white, and true flame
       // colours came out as brown and cream.
       vec3 body = mix(vec3(0.55, 0.045, 0.004), vec3(3.4, 0.62, 0.035), contrast * sqrt(min(heat, 1.0))) * sqrt(heat);
       vec3 flecks = mix(vec3(1.0, 0.36, 0.03), fxBlackbody(vHeat.y), hot * hot * core) * 7.0 * heat * hot * hot * (0.25 + 0.75 * core);

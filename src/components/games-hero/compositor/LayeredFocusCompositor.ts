@@ -38,7 +38,7 @@ export const blurFragment = /* glsl */ `
 export const compositeFragment = /* glsl */ `
   #include <tonemapping_pars_fragment>
   uniform sampler2D uBackground;
-  // 1 = scene-linear HDR background (the live beach) graded here with gamesAgX; 0 = display-referred texture.
+  // 1 = scene-linear HDR background (the live beach) tone mapped here with ACES; 0 = display-referred texture.
   uniform float uBackgroundLinear;
   uniform sampler2D uForeground;
   uniform sampler2D uLensMask;
@@ -51,7 +51,6 @@ export const compositeFragment = /* glsl */ `
   uniform float uBgCenterX;
   // Cinematic look (0 = legacy ACES foreground, no plate treatment).
   uniform float uLook;
-  uniform float uLookPower;
   uniform float uGrain;
   uniform float uGrainSeed;
   uniform vec4 uHeat[3];
@@ -72,31 +71,6 @@ export const compositeFragment = /* glsl */ `
     f = f * f * (3.0 - 2.0 * f);
     return mix(mix(gamesHash(i), gamesHash(i + vec2(1.0, 0.0)), f.x),
       mix(gamesHash(i + vec2(0.0, 1.0)), gamesHash(i + vec2(1.0, 1.0)), f.x), f.y);
-  }
-
-  // Blender's AgX (the offline renders' view transform) with a log-space power standing in for its
-  // "Medium High Contrast" look; one transform for the live beach, skin and acetate.
-  vec3 gamesAgX(vec3 color) {
-    const mat3 inset = mat3(
-      vec3(0.856627153315983, 0.137318972929847, 0.11189821299995),
-      vec3(0.0951212405381588, 0.761241990602591, 0.0767994186031903),
-      vec3(0.0482516061458583, 0.101439036467562, 0.811302368396859));
-    const mat3 outset = mat3(
-      vec3(1.1271005818144368, -0.1413297634984383, -0.14132976349843826),
-      vec3(-0.11060664309660323, 1.157823702216272, -0.11060664309660294),
-      vec3(-0.016493938717834573, -0.016493938717834257, 1.2519364065950405));
-    const float minEv = -12.47393;
-    const float maxEv = 4.026069;
-    color *= toneMappingExposure;
-    color = LINEAR_SRGB_TO_LINEAR_REC2020 * color;
-    color = inset * color;
-    color = clamp((log2(max(color, 1e-10)) - minEv) / (maxEv - minEv), 0.0, 1.0);
-    color = agxDefaultContrastApprox(color);
-    color = pow(max(color, 0.0), vec3(uLookPower));
-    color = outset * color;
-    color = pow(max(vec3(0.0), color), vec3(2.2));
-    color = LINEAR_REC2020_TO_LINEAR_SRGB * color;
-    return clamp(color, 0.0, 1.0);
   }
 
   // Heat haze above each blast: a scroll-driven refraction of the background, never a blur.
@@ -129,9 +103,9 @@ export const compositeFragment = /* glsl */ `
     }
     if (uLook > 0.5) bgUv = clamp(bgUv + heatOffset(bgUv), 0.0, 1.0);
     vec3 background = texture2D(uBackground, bgUv).rgb;
-    if (uBackgroundLinear > 0.5) background = gamesAgX(background);
+    if (uBackgroundLinear > 0.5) background = ACESFilmicToneMapping(background);
     if (uLook > 0.5 && uBackgroundLinear > 0.5) {
-      // Hold the split between amber land and blue air that AgX pulls together.
+      // Hold the split between amber land and blue air that tone mapping pulls together.
       float sky = smoothstep(0.0, 0.12, background.b - background.r);
       background *= mix(vec3(1.05, 0.97, 0.90), vec3(0.86, 0.96, 1.05), sky);
     }
@@ -148,8 +122,7 @@ export const compositeFragment = /* glsl */ `
     // Render targets contain scene-linear premultiplied foreground; grade straight color once.
     if (foreground.a > 0.00001) {
       vec3 straight = foreground.rgb / foreground.a;
-      vec3 graded = uLook > 0.5 ? gamesAgX(straight) : ACESFilmicToneMapping(straight);
-      foreground.rgb = graded * foreground.a;
+      foreground.rgb = ACESFilmicToneMapping(straight) * foreground.a;
     } else {
       foreground.rgb = vec3(0.0);
     }
@@ -293,7 +266,6 @@ export function createLayeredFocusTargets(
       uTextureAspect: { value: 2.39 },
       uBgCenterX: { value: 0.5 },
       uLook: { value: 0 },
-      uLookPower: { value: 1 },
       uGrain: { value: 0 },
       uGrainSeed: { value: 0 },
       uHeat: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] },

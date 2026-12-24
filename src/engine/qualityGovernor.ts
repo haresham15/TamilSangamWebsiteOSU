@@ -6,7 +6,7 @@
  * level 2 (active scroll/animation). Judges p95 frame interval over 2 s windows:
  *   - two consecutive windows over 1.2× budget → step down one level
  *   - four consecutive windows (8 s) under 0.75× budget → step back up
- * Levels: 0 full · 1 render scale −25% + 4 bloom mips · 2 DPR cap 1.25 · 3 hero Tier-B feature set.
+ * Levels: 0 full · 1 render scale −25% + 4 bloom mips, no AO, half-size reflections · 2 DPR cap 1.25, no reflections · 3 hero Tier-B feature set.
  * Never drops to Tier C mid-session (static fallback is decided by TierProvider/Lite only).
  *
  * CPU-bound windows (long tasks fill ≥25% of the window) do not step down: lowering
@@ -142,6 +142,16 @@ export function renderScaleFor(q: QualityLevel): number {
 
 export function bloomMipsFor(q: QualityLevel): number {
   return q >= 1 ? 4 : 5;
+}
+
+/** Screen-space AO is the first thing to go. */
+export function aoOnFor(q: QualityLevel): boolean {
+  return q === 0;
+}
+
+/** Planar reflection target scale relative to the drawing buffer; 0 stops the pass. */
+export function reflectionScaleFor(q: QualityLevel): number {
+  return q === 0 ? 0.25 : q === 1 ? 0.125 : 0;
 }
 
 export function dprCapFor(q: QualityLevel, tierCap: number): number {

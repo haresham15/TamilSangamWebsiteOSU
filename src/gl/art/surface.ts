@@ -10,8 +10,10 @@
 //   - cavity / AO         from the `aCavity` attribute baked by vertexAO.ts
 //   - edge wear           exposed edges lighten/polish (or chip, for paint)
 //   - grime               dirt gathering toward the ground
+//   - rim / wrap          optional Fresnel edge light, and light bleeding past the terminator
 // Noise is evaluated in world space by default, so instanced copies do not repeat.
 import * as THREE from "three";
+import { heroFxEnabled } from "@/config/heroCinematicFlags";
 
 export interface SurfaceDetailOptions {
   /** Noise frequency in cycles per metre. */
@@ -39,6 +41,15 @@ export interface SurfaceDetailOptions {
   grimeAmount?: number;
   grimeFrom?: number;
   grimeTo?: number;
+  /** Fresnel edge light, linear radiance at grazing angles. 0 compiles it out. */
+  rimColor?: THREE.ColorRepresentation;
+  rimStrength?: number;
+  rimPower?: number;
+  /** World direction the rim comes from; edges facing away get a quarter of it. */
+  rimFrom?: readonly [number, number, number];
+  /** Light carried past the terminator, tinted as it scatters (cloth, stone, wax; not metal). 0 compiles it out. */
+  wrapColor?: THREE.ColorRepresentation;
+  wrapStrength?: number;
   /** "local" keeps the pattern attached to an object that moves; "world" breaks instancing repetition. */
   space?: "world" | "local";
 }
@@ -62,6 +73,12 @@ const DEFAULTS: Resolved = {
   grimeAmount: 0,
   grimeFrom: 0,
   grimeTo: 1,
+  rimColor: "#ffffff",
+  rimStrength: 0,
+  rimPower: 3.5,
+  rimFrom: [0, 1, 0],
+  wrapColor: "#ffffff",
+  wrapStrength: 0,
   space: "world",
 };
 
@@ -100,6 +117,14 @@ const FRAG_PARS = /* glsl */ `
   uniform vec4 uArtWear;     // rgb, amount
   uniform vec4 uArtGrime;    // rgb, amount
   uniform vec3 uArtRange;    // grimeFrom, grimeTo, wearRoughness
+
+  #ifdef ART_RIM
+    uniform vec4 uArtRim;      // radiance, power
+    uniform vec3 uArtRimFrom;
+  #endif
+  #ifdef ART_WRAP
+    uniform vec3 uArtWrap;
+  #endif
 
   float artHash(vec3 p) {
     p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
@@ -193,6 +218,26 @@ const FRAG_AO = /* glsl */ `
   }
 `;
 
+const RIM_BODY = /* glsl */ `
+    float artGraze = pow(1.0 - saturate(dot(normal, geometryViewDir)), uArtRim.w);
+    float artSide = dot(normal, (viewMatrix * vec4(uArtRimFrom, 0.0)).xyz) * 0.5 + 0.5;
+    outgoingLight += uArtRim.rgb * artGraze * mix(0.25, 1.0, artSide);
+`;
+const FRAG_RIM = `#ifdef ART_RIM\n{ ${RIM_BODY} }\n#endif`;
+
+// three's direct diffuse term. Wrapping it here keeps each light's own shadow, falloff and colour.
+const DIFFUSE_LINE = "reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution ) * ( 1.0 - F );";
+const WRAP_LINE = /* glsl */ `
+    float artNL = dot(geometryNormal, directLight.direction);
+    vec3 artScatter = directLight.color * uArtWrap * max(saturate((artNL + 0.5) / 1.5) - saturate(artNL), 0.0);
+    reflectedLight.directDiffuse += artScatter * BRDF_Lambert( material.diffuseContribution );
+`;
+
+function wrapLights(fragmentShader: string) {
+  const chunk = THREE.ShaderChunk.lights_physical_pars_fragment;
+  return fragmentShader.replace("#include <lights_physical_pars_fragment>", chunk.replace(DIFFUSE_LINE, `${DIFFUSE_LINE}\n${WRAP_LINE}`));
+}
+
 const vec4From = (color: THREE.ColorRepresentation, w: number) => {
   const c = new THREE.Color(color);
   return new THREE.Vector4(c.r, c.g, c.b, w);
@@ -204,6 +249,7 @@ const vec4From = (color: THREE.ColorRepresentation, w: number) => {
  */
 export function withSurfaceDetail<T extends THREE.MeshStandardMaterial>(material: T, options: SurfaceDetailOptions = {}): T {
   const o: Resolved = { ...DEFAULTS, ...options };
+  const fx = heroFxEnabled();
   const uniforms = {
     uArtA: { value: new THREE.Vector4(o.scale, o.albedoVariation, o.roughnessVariation, o.bump) },
     uArtTint: { value: vec4From(o.tint, o.tintAmount) },
@@ -211,10 +257,16 @@ export function withSurfaceDetail<T extends THREE.MeshStandardMaterial>(material
     uArtWear: { value: vec4From(o.wearColor, o.wearAmount) },
     uArtGrime: { value: vec4From(o.grimeColor, o.grimeAmount) },
     uArtRange: { value: new THREE.Vector3(o.grimeFrom, o.grimeTo, o.wearRoughness) },
+    uArtRim: { value: new THREE.Vector4(...new THREE.Color(o.rimColor).multiplyScalar(o.rimStrength).toArray(), o.rimPower) },
+    uArtRimFrom: { value: new THREE.Vector3(...o.rimFrom).normalize() },
+    uArtWrap: { value: new THREE.Color(o.wrapColor).multiplyScalar(o.wrapStrength) },
   };
   material.defines = { ...(material.defines ?? {}) };
   if (o.cavity) material.defines.ART_CAVITY = "";
   if (o.space === "local") material.defines.ART_LOCAL = "";
+  // Defines, not the cache key: callers that chain another patch replace the key with their own.
+  if (fx && o.rimStrength > 0) material.defines.ART_RIM = "";
+  if (fx && o.wrapStrength > 0) material.defines.ART_WRAP = "";
   material.userData.artUniforms = uniforms;
 
   material.onBeforeCompile = (shader) => {
@@ -227,9 +279,11 @@ export function withSurfaceDetail<T extends THREE.MeshStandardMaterial>(material
       .replace("#include <color_fragment>", `#include <color_fragment>\n${FRAG_COLOR}`)
       .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${FRAG_ROUGHNESS}`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${FRAG_NORMAL}`)
-      .replace("#include <aomap_fragment>", `#include <aomap_fragment>\n${FRAG_AO}`);
+      .replace("#include <aomap_fragment>", `#include <aomap_fragment>\n${FRAG_AO}`)
+      .replace("#include <opaque_fragment>", `${FRAG_RIM}\n#include <opaque_fragment>`);
+    if (material.defines?.ART_WRAP !== undefined) shader.fragmentShader = wrapLights(shader.fragmentShader);
   };
-  material.customProgramCacheKey = () => "art-surface-v1";
+  material.customProgramCacheKey = () => "art-surface-v2";
   material.needsUpdate = true;
   return material;
 }
@@ -317,4 +371,32 @@ export function createSurfaceMaterial(
   const merged = { ...def.params, ...params };
   const material = def.physical ? new THREE.MeshPhysicalMaterial(merged) : new THREE.MeshStandardMaterial(merged as THREE.MeshStandardMaterialParameters);
   return withSurfaceDetail(material, { ...def.detail, ...detail });
+}
+
+type EdgeOptions = Pick<SurfaceDetailOptions, "rimColor" | "rimStrength" | "rimPower" | "rimFrom" | "wrapColor" | "wrapStrength">;
+
+/** Rim and light wrap alone, for materials that carry their own detail (baked models, paper). */
+export function withEdgeLight<T extends THREE.MeshStandardMaterial>(material: T, options: EdgeOptions): T {
+  const o = { ...DEFAULTS, ...options };
+  const rim = o.rimStrength > 0;
+  const wrap = o.wrapStrength > 0;
+  if (!heroFxEnabled() || (!rim && !wrap)) return material;
+  const uniforms = {
+    uArtRim: { value: new THREE.Vector4(...new THREE.Color(o.rimColor).multiplyScalar(o.rimStrength).toArray(), o.rimPower) },
+    uArtRimFrom: { value: new THREE.Vector3(...o.rimFrom).normalize() },
+    uArtWrap: { value: new THREE.Color(o.wrapColor).multiplyScalar(o.wrapStrength) },
+  };
+  const previous = material.onBeforeCompile;
+  const key = `${material.customProgramCacheKey()}|edge-${rim}-${wrap}`;
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
+    Object.assign(shader.uniforms, uniforms);
+    const pars = `${rim ? "uniform vec4 uArtRim;\nuniform vec3 uArtRimFrom;" : ""}\n${wrap ? "uniform vec3 uArtWrap;" : ""}`;
+    shader.fragmentShader = shader.fragmentShader.replace("#include <common>", `#include <common>\n${pars}`);
+    if (rim) shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `{ ${RIM_BODY} }\n#include <opaque_fragment>`);
+    if (wrap) shader.fragmentShader = wrapLights(shader.fragmentShader);
+  };
+  material.customProgramCacheKey = () => key;
+  material.needsUpdate = true;
+  return material;
 }

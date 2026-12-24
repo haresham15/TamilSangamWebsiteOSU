@@ -50,8 +50,8 @@ const SHADOW_WARMUP_FRAMES = 3;
  * three SUVs, palms and the garden fountain, laid out from beachLayout (the Blender scene).
  *
  * Owns its scene's `fog` and `environment` (a baked sky PMREM) while mounted, so mount it in its
- * own scene. Output is scene-linear HDR, calibrated for the plates' view transform (AgX at
- * −0.7 EV, see LayeredFocusCompositor.gamesAgX). One shadow-casting light, rendered once.
+ * own scene. Output is scene-linear HDR, calibrated on the offline plates (Blender AgX at
+ * −0.7 EV) and tone mapped with ACES by LayeredFocusCompositor. One shadow-casting light, rendered once.
  */
 export function BeachWorld({ quality, frozen = false }: BeachWorldProps) {
   const gl = useThree((s) => s.gl);

@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import type { HeroGradeProfile } from "./gradeConfig";
 import { isPerfProbeEnabled, reportGpuBytes } from "@/engine/perfProbe";
-import { COMPOSITE_FRAG, DOWNSAMPLE_FRAG, FULLSCREEN_VERT, OVERLAY_FRAG, UPSAMPLE_FRAG } from "./gradeShaders";
+import { AO_BLUR_FRAG, AO_FRAG, COMPOSITE_FRAG, DOWNSAMPLE_FRAG, FULLSCREEN_VERT, OVERLAY_FRAG, UPSAMPLE_FRAG } from "./gradeShaders";
 
 /**
  * GradeRig: per-View grade resources (one per mounted HeroView).
@@ -47,6 +47,7 @@ function makeTarget(w: number, h: number, samples: number, depth: boolean) {
 export class GradeRig {
   private sceneTarget: THREE.WebGLRenderTarget | null = null;
   private bloom: THREE.WebGLRenderTarget[] = [];
+  private ao: THREE.WebGLRenderTarget[] = [];
   private width = 0;
   private height = 0;
   private samples = 0;
@@ -58,6 +59,8 @@ export class GradeRig {
   private readonly quad: THREE.Mesh;
   private readonly downMat: THREE.RawShaderMaterial;
   private readonly upMat: THREE.RawShaderMaterial;
+  private readonly aoMat: THREE.RawShaderMaterial;
+  private readonly aoBlurMat: THREE.RawShaderMaterial;
   private readonly compositeMat: THREE.RawShaderMaterial;
   private readonly overlayMat: THREE.RawShaderMaterial;
   private readonly clearColor = new THREE.Color();
@@ -89,6 +92,25 @@ export class GradeRig {
       blendEquation: THREE.AddEquation,
       uniforms: { tSrc: { value: null }, uTexel: { value: new THREE.Vector2() }, uRadius: { value: 1 } },
     });
+    this.aoMat = new THREE.RawShaderMaterial({
+      ...base,
+      fragmentShader: AO_FRAG,
+      blending: THREE.NoBlending,
+      uniforms: {
+        tDepth: { value: null },
+        uProjInv: { value: new THREE.Matrix4() },
+        uTexel: { value: new THREE.Vector2() },
+        uRadius: { value: 0.5 },
+        uPixels: { value: 1 },
+        uFar: { value: 40 },
+      },
+    });
+    this.aoBlurMat = new THREE.RawShaderMaterial({
+      ...base,
+      fragmentShader: AO_BLUR_FRAG,
+      blending: THREE.NoBlending,
+      uniforms: { tSrc: { value: null }, uTexel: { value: new THREE.Vector2() } },
+    });
     this.compositeMat = new THREE.RawShaderMaterial({
       ...base,
       fragmentShader: COMPOSITE_FRAG,
@@ -96,11 +118,14 @@ export class GradeRig {
       uniforms: {
         tScene: { value: null },
         tBloom: { value: null },
+        tAO: { value: null },
+        uAO: { value: 0 },
+        uFogDensity: { value: 0 },
         tLut: { value: null },
         uBloomOn: { value: true },
         uBloomIntensity: { value: 0.5 },
         uExposure: { value: 1.05 },
-        uToneMap: { value: 0 },
+        uFilm: { value: false },
         uLutSize: { value: 33 },
         uLutOpacity: { value: 0.75 },
         uVigOffset: { value: 0.35 },
@@ -128,9 +153,9 @@ export class GradeRig {
     this.quad.frustumCulled = false;
   }
 
-  private ensureTargets(w: number, h: number, mips: number, pixelScale: number) {
+  private ensureTargets(w: number, h: number, mips: number, pixelScale: number, ao: boolean) {
     const samples = w * h <= MSAA4_PIXEL_LIMIT && pixelScale < DENSE_PIXEL_SCALE ? 4 : 2;
-    if (this.sceneTarget && w === this.width && h === this.height && samples === this.samples && mips === this.mips) return;
+    if (this.sceneTarget && w === this.width && h === this.height && samples === this.samples && mips === this.mips && ao === this.ao.length > 0) return;
     if (isPerfProbeEnabled()) {
       // ?perf: reallocation log (each entry = targets rebuilt; should only follow resizes/quality steps)
       const g = globalThis as unknown as { __gradeAllocs?: string[] };
@@ -144,6 +169,15 @@ export class GradeRig {
     this.sceneTarget = makeTarget(w, h, samples, true);
     // color + depth per sample, plus the resolved texture
     this.bytes = w * h * (8 + 4) * samples + w * h * 8;
+    if (ao) {
+      const depth = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
+      depth.minFilter = depth.magFilter = THREE.NearestFilter;
+      this.sceneTarget.depthTexture = depth;
+      const aw = Math.max(1, w >> 1);
+      const ah = Math.max(1, h >> 1);
+      this.ao = [makeTarget(aw, ah, 0, false), makeTarget(aw, ah, 0, false)];
+      this.bytes += w * h * 4 + aw * ah * 16;
+    }
     let bw = Math.max(1, w >> 1);
     let bh = Math.max(1, h >> 1);
     for (let i = 0; i < mips; i++) {
@@ -156,7 +190,10 @@ export class GradeRig {
   }
 
   private disposeTargets() {
+    this.sceneTarget?.depthTexture?.dispose();
     this.sceneTarget?.dispose();
+    for (const rt of this.ao) rt.dispose();
+    this.ao = [];
     this.sceneTarget = null;
     for (const rt of this.bloom) rt.dispose();
     this.bloom = [];
@@ -183,12 +220,14 @@ export class GradeRig {
     profile: HeroGradeProfile,
     lut: THREE.Texture,
     timeSec: number,
-    bloomMips = MAX_BLOOM_MIPS
+    bloomMips = MAX_BLOOM_MIPS,
+    aoOn = false
   ) {
     const w = Math.max(1, Math.round(view.width * pixelScale));
     const h = Math.max(1, Math.round(view.height * pixelScale));
     const mips = Math.min(MAX_BLOOM_MIPS, Math.max(0, bloomMips));
-    this.ensureTargets(w, h, mips, pixelScale);
+    const ao = aoOn ? profile.ao : undefined;
+    this.ensureTargets(w, h, mips, pixelScale, Boolean(ao));
     const sceneTarget = this.sceneTarget!;
 
     const prevTarget = gl.getRenderTarget();
@@ -203,6 +242,21 @@ export class GradeRig {
     gl.setRenderTarget(sceneTarget);
     gl.render(scene, camera);
     gl.autoClear = false;
+
+    if (ao) {
+      const a = this.aoMat.uniforms;
+      a.tDepth.value = sceneTarget.depthTexture;
+      a.uProjInv.value.copy(camera.projectionMatrixInverse);
+      a.uTexel.value.set(1 / w, 1 / h);
+      a.uRadius.value = ao.radius;
+      a.uPixels.value = camera.projectionMatrix.elements[5] * 0.5;
+      a.uFar.value = ao.far;
+      this.blit(gl, this.aoMat, this.ao[0]);
+      const b = this.aoBlurMat.uniforms;
+      b.tSrc.value = this.ao[0].texture;
+      b.uTexel.value.set(1 / this.ao[0].width, 1 / this.ao[0].height);
+      this.blit(gl, this.aoBlurMat, this.ao[1]);
+    }
 
     // 2. Bloom: threshold + Karis prefilter into mip 0, 13-tap down chain, tent up-chain.
     const bloomOn = mips > 0 && profile.bloom.intensity > 0;
@@ -234,12 +288,16 @@ export class GradeRig {
     const u = this.compositeMat.uniforms;
     u.tScene.value = sceneTarget.texture;
     u.tBloom.value = bloomOn ? this.bloom[0].texture : sceneTarget.texture;
+    u.tAO.value = ao ? this.ao[1].texture : null;
+    u.uAO.value = ao ? ao.strength : 0;
+    const fog = (scene as THREE.Scene).fog;
+    u.uFogDensity.value = fog instanceof THREE.FogExp2 ? fog.density : 0;
     u.tLut.value = lut;
     u.uBloomOn.value = bloomOn;
     // Mips are summed by the up-chain; normalise so intensity reads like postprocessing's mipmapBlur.
     u.uBloomIntensity.value = bloomOn ? profile.bloom.intensity / Math.max(1, this.bloom.length * 0.5) : 0;
     u.uExposure.value = profile.exposure;
-    u.uToneMap.value = profile.toneMapping === "agx" ? 1 : 0;
+    u.uFilm.value = profile.film;
     u.uLutSize.value = profile.lutSize;
     u.uLutOpacity.value = profile.lutOpacity;
     u.uVigOffset.value = profile.vignette.offset;
@@ -283,6 +341,8 @@ export class GradeRig {
     this.quad.geometry.dispose();
     this.downMat.dispose();
     this.upMat.dispose();
+    this.aoMat.dispose();
+    this.aoBlurMat.dispose();
     this.compositeMat.dispose();
     this.overlayMat.dispose();
   }

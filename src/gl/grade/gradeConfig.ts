@@ -11,15 +11,11 @@ export type HeroGradeProfileName =
   | "nanban-morning"
   | "jailer-sunblast";
 
-export type GradeToneMapping = "aces" | "agx";
-
 export interface HeroGradeProfile {
   /**
-   * Tone operator applied in GradePass (scene renders linear HDR into the grade target).
-   * "agx" is AgX plus the correction in sangamLook.ts and the film grade in filmLook.ts: the look
-   * of every live hero. Gallery keeps "aces".
+   * Film grade (filmLook.ts) after ACES tone mapping: the look of every live hero. Gallery is off.
    */
-  toneMapping: GradeToneMapping;
+  film: boolean;
   /**
    * Pre-tonemap exposure; 1.05 matches GlobalCanvas toneMappingExposure for ungraded parity.
    * Keep it at 1.05 on every profile: the identity-LUT parity gate in scripts/test-color-pipeline.mjs
@@ -30,7 +26,7 @@ export interface HeroGradeProfile {
   lutPath: string;
   lutSize: number;
   /**
-   * Heritage LUT mix. Capped at 0.33: scripts/test-color-pipeline.mjs measures brand swatches
+   * Heritage LUT mix. Capped at 0.24 with the film grade on: scripts/test-color-pipeline.mjs measures brand swatches
    * (emblem purple, mint, gold) drifting past ΔE2000 4 above that (0.72–0.78 gave ΔE 6–8.5).
    */
   lutOpacity: number;
@@ -39,6 +35,8 @@ export interface HeroGradeProfile {
     intensity: number;
     mipmapBlur: boolean;
   };
+  /** Screen-space occlusion (Tier A): sample radius in metres, darkness 0–1, distance where it is gone. */
+  ao?: { radius: number; strength: number; far: number };
   vignette: {
     offset: number;
     darkness: number;
@@ -57,7 +55,6 @@ export interface HeroGradeProfile {
 export interface GradeConfig {
   lutPath: string;
   lutSize: number;
-  toneMapping: GradeToneMapping;
   exposure: number;
   intensity: number; // 0.6 - 0.85 per PRD §3.3 to preserve Dravidian brand tokens
   bloom: {
@@ -76,12 +73,13 @@ export interface GradeConfig {
 
 export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile> = {
   "kolam-hearth": {
-    toneMapping: "agx",
+    film: true,
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     lutOpacity: 0.20,
     bloom: { luminanceThreshold: 1.0, intensity: 0.50, mipmapBlur: true },
+    ao: { radius: 0.22, strength: 0.7, far: 40 },
     vignette: { offset: 0.45, darkness: 0.22 },
     grain: { opacity: 0.020 },
     tierBFallback: {
@@ -92,12 +90,13 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "leo-forge": {
-    toneMapping: "agx",
+    film: true,
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
-    lutOpacity: 0.33,
+    lutOpacity: 0.24,
     bloom: { luminanceThreshold: 1.0, intensity: 0.62, mipmapBlur: true },
+    ao: { radius: 0.55, strength: 0.8, far: 45 },
     vignette: { offset: 0.32, darkness: 0.48 },
     grain: { opacity: 0.020 },
     tierBFallback: {
@@ -108,12 +107,13 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "chola-gopuram": {
-    toneMapping: "agx",
+    film: true,
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     lutOpacity: 0.20,
     bloom: { luminanceThreshold: 1.0, intensity: 0.50, mipmapBlur: true },
+    ao: { radius: 1.1, strength: 0.75, far: 90 },
     vignette: { offset: 0.45, darkness: 0.24 },
     grain: { opacity: 0.020 },
     tierBFallback: {
@@ -124,7 +124,7 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "darbar-torch": {
-    toneMapping: "agx",
+    film: true,
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
@@ -132,6 +132,7 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     // highlights (finale disc) chartreuse at 0.32.
     lutOpacity: 0.12,
     bloom: { luminanceThreshold: 1.0, intensity: 0.55, mipmapBlur: true },
+    ao: { radius: 0.45, strength: 0.8, far: 32 },
     vignette: { offset: 0.30, darkness: 0.36 },
     grain: { opacity: 0.018 },
     tierBFallback: {
@@ -142,7 +143,7 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "vaaranam-kodachrome": {
-    toneMapping: "aces",
+    film: false,
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
@@ -158,13 +159,14 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "alaipayuthey-bluehour": {
-    toneMapping: "agx",
+    film: true,
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     lutOpacity: 0.20,
     // The compartment already has a local halo. Keep the light off the seated silhouette.
     bloom: { luminanceThreshold: 1.0, intensity: 0.20, mipmapBlur: true },
+    ao: { radius: 0.45, strength: 0.7, far: 40 },
     vignette: { offset: 0.42, darkness: 0.26 },
     grain: { opacity: 0.020 },
     tierBFallback: {
@@ -175,12 +177,13 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "kaththi-blueprint": {
-    toneMapping: "agx",
+    film: true,
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
-    lutOpacity: 0.30,
+    lutOpacity: 0.24,
     bloom: { luminanceThreshold: 1.0, intensity: 0.55, mipmapBlur: true },
+    ao: { radius: 0.35, strength: 0.7, far: 40 },
     vignette: { offset: 0.38, darkness: 0.48 },
     grain: { opacity: 0.020 },
     tierBFallback: {
@@ -191,7 +194,7 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "nanban-morning": {
-    toneMapping: "aces",
+    film: false,
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
@@ -207,7 +210,7 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "jailer-sunblast": {
-    toneMapping: "aces",
+    film: false,
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
@@ -227,7 +230,6 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
 export const gradeConfig: GradeConfig = {
   lutPath: "/luts/heritage-33.png",
   lutSize: 33,
-  toneMapping: "agx",
   exposure: 1.0,
   intensity: 0.75, // balanced intensity preserving brand tokens (ΔE <= 4)
   bloom: {

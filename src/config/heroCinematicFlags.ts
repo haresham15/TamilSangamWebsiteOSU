@@ -9,6 +9,8 @@
  * - `?cinematic=0`: Forces all cinematic elevations OFF (pure baseline comparison).
  * - `?cinematic=1`: Forces all cinematic elevations ON.
  * - `?cinematic_<hero>=0|1`: Per-hero targeted override (e.g., `?cinematic_home=1`).
+ * - `?fx=0`: keeps the look but drops screen-space AO, planar reflections, caustics, rim and light wrap,
+ *   so their cost and effect can be compared back to back.
  */
 
 export type HeroCinematicKey =
@@ -53,4 +55,10 @@ export function isHeroCinematicEnabled(hero: HeroCinematicKey): boolean {
   }
 
   return CINEMATIC_V2_FLAGS[hero];
+}
+
+/** Screen-space AO, planar reflections, caustics, Fresnel rim and light wrap. Read when a scene is built. */
+export function heroFxEnabled(): boolean {
+  if (typeof window === "undefined") return true;
+  return new URLSearchParams(window.location.search).get("fx") !== "0";
 }

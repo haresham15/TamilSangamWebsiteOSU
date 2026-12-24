@@ -18,9 +18,8 @@ import {
   disposeLayeredFocusTargets,
 } from "./compositor/LayeredFocusCompositor";
 
-/** View transform: AgX for the last hour of sun. */
-const LOOK_EXPOSURE = 2 ** -0.25;
-const LOOK_POWER = 1.1;
+/** Exposure into ACES, for the last hour of sun. */
+const LOOK_EXPOSURE = 0.62;
 /** Display-referred grain peak shared by both layers. */
 const LOOK_GRAIN = 2 / 255;
 /** Offline blast lights: colour (1, .22, .025); the hand receives their full (unscaled) energy. */
@@ -264,7 +263,7 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
     cache.background.texture = null;
     warmup.current = SHADOW_WARMUP_FRAMES;
   }, [resources, cache]);
-  // Without renderable float colour buffers the beach would clip at 1.0 before gamesAgX (grey, banded sky):
+  // Without renderable float colour buffers the beach would clip at 1.0 before tone mapping (grey, banded sky):
   // hand over to the poster stills instead.
   useEffect(() => {
     if (!resources.hdr) onUnsupported?.();
@@ -492,7 +491,6 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
       uniforms.uTextureAspect.value = 0;
       uniforms.uBgCenterX.value = 0.5;
       uniforms.uLook.value = cinematic ? 1 : 0;
-      uniforms.uLookPower.value = cinematic ? LOOK_POWER : 1;
       if (cinematic) {
         uniforms.uGrain.value = LOOK_GRAIN;
         uniforms.uGrainSeed.value = Math.round(scrollP * 400);
