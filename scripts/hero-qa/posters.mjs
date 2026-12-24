@@ -1,5 +1,5 @@
 // Regenerates hero static-fallback posters from the live scenes (tier A forced, UI hidden).
-// Usage: node posters.mjs <projectRoot> <home|guide|events|games> [--p=<progress>] [--out=<dir>]
+// Usage: node posters.mjs <projectRoot> <home|board|guide|events|games> [--p=<progress>] [--out=<dir>]
 // Env: BASE (default http://localhost:3000). Run with MSYS_NO_PATHCONV=1 under Git Bash.
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -14,6 +14,8 @@ const BASE = process.env.BASE || "http://localhost:3000";
 // mode: how progress is applied. "events" = window.__eventsHero, "debug" = ?debug=p, "scroll" = fraction of page scroll.
 const HEROES = {
   home: { route: "/", mode: "scroll", targets: [{ out: "public/home/home-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
+  // HIDE_CSS blanks this page, so the UI is hidden by visibility only and the layout stays put.
+  board: { route: "/board", mode: "scroll", css: "*{visibility:hidden!important} canvas{visibility:visible!important}", targets: [{ out: "public/board/board-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   guide: { route: "/guide", mode: "scroll", targets: [{ out: "public/guide/guide-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   events: { route: "/events", mode: "events", targets: [{ out: "public/events/events-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   games: {
@@ -45,7 +47,7 @@ for (const t of cfg.targets) {
   await page.goto(`${BASE}${cfg.route}${cfg.mode === "debug" ? `?debug=${p}` : ""}`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("canvas", { timeout: 30000 });
   await page.waitForTimeout(12000);
-  await page.addStyleTag({ content: HIDE_CSS });
+  await page.addStyleTag({ content: cfg.css ?? HIDE_CSS });
   if (cfg.mode === "events") await page.evaluate((v) => window.__eventsHero?.setProgress(v), p);
   else if (cfg.mode === "scroll" && p > 0) {
     await page.evaluate((v) => window.scrollTo(0, v * (document.documentElement.scrollHeight - innerHeight)), p);

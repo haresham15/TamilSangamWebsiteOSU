@@ -16,8 +16,8 @@ export type GradeToneMapping = "aces" | "agx";
 export interface HeroGradeProfile {
   /**
    * Tone operator applied in GradePass (scene renders linear HDR into the grade target).
-   * Every profile uses ACES: AgX (asked for by the Events/Suggestions PRDs) moves emblem purple
-   * ΔE2000 9.6 from the ungraded look even with no LUT, failing the brand-swatch gate.
+   * "agx" is AgX plus the shared correction in sangamLook.ts; plain AgX moves the brand swatches
+   * up to ΔE2000 8.5 and fails the gate. A profile switches to it when its hero has been relit.
    */
   toneMapping: GradeToneMapping;
   /**
@@ -124,16 +124,16 @@ export const HERO_GRADE_PROFILES: Record<HeroGradeProfileName, HeroGradeProfile>
     },
   },
   "darbar-torch": {
-    toneMapping: "aces",
+    toneMapping: "agx",
     exposure: 1.05,
     lutPath: "/luts/heritage-33.png",
     lutSize: 33,
     // Torch-lit golds: the heritage LUT's mint highlight push turned saturated yellow
     // highlights (finale disc) chartreuse at 0.32.
     lutOpacity: 0.12,
-    bloom: { luminanceThreshold: 0.72, intensity: 0.62, mipmapBlur: true },
-    vignette: { offset: 0.30, darkness: 0.50 },
-    grain: { opacity: 0.040 },
+    bloom: { luminanceThreshold: 1.0, intensity: 0.55, mipmapBlur: true },
+    vignette: { offset: 0.30, darkness: 0.36 },
+    grain: { opacity: 0.018 },
     tierBFallback: {
       keyLightTint: "#A6F0CF",
       fillLightTint: "#452C6D",

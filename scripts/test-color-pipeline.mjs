@@ -148,6 +148,41 @@ function agx(v) {
   return clamp01(mul3(toSrgb, c));
 }
 
+// The shared correction after AgX, read from the shader's own source of truth.
+function readLook() {
+  const src = fs.readFileSync(path.resolve(process.cwd(), "src/gl/grade/sangamLook.ts"), "utf-8");
+  const num = (name) => Number(src.match(new RegExp(`${name} = ([\\d.]+);`))[1]);
+  const mix = src.match(/LOOK_MIX = \[([^\]]+)\]/)[1].split(",").map(Number);
+  if (mix.length !== 6 || mix.some(Number.isNaN)) throw new Error("could not parse LOOK_MIX");
+  return { exposure: num("LOOK_EXPOSURE"), power: num("LOOK_POWER"), mix };
+}
+const LOOK = readLook();
+function sangamAgx(v) {
+  const [rg, rb, gr, gb, br, bg] = LOOK.mix;
+  const c = agx(v.map((x) => x * LOOK.exposure));
+  const m = [
+    (1 - rg - rb) * c[0] + rg * c[1] + rb * c[2],
+    gr * c[0] + (1 - gr - gb) * c[1] + gb * c[2],
+    br * c[0] + bg * c[1] + (1 - br - bg) * c[2],
+  ];
+  return clamp01(m.map((x) => Math.pow(Math.max(0, x), LOOK.power)));
+}
+
+// Neutral ramp through the look: greys stay grey, brightness never reverses, highlights keep detail.
+function testNeutralRamp() {
+  let previous = -1;
+  let chroma = 0;
+  let monotonic = true;
+  for (let ev = -8; ev <= 4; ev += 0.25) {
+    const c = srgbOetf(sangamAgx([0, 0, 0].map(() => 0.18 * 2 ** ev * 1.05)));
+    chroma = Math.max(chroma, Math.max(...c) - Math.min(...c));
+    if (c[1] < previous - 1e-4) monotonic = false;
+    previous = c[1];
+  }
+  const white = srgbOetf(sangamAgx([1.05, 1.05, 1.05]))[1];
+  return { pass: chroma < 0.01 && monotonic && white < 0.95, chroma, monotonic, white };
+}
+
 function loadCube(file) {
   const lines = fs.readFileSync(file, "utf-8").split(/\r?\n/);
   const size = Number(lines.find((l) => l.startsWith("LUT_3D_SIZE")).split(/\s+/)[1]);
@@ -198,7 +233,7 @@ function testBrandSwatches() {
   const rows = [];
   let identityMax = 0;
   for (const p of profiles) {
-    const tm = p.toneMapping === "agx" ? agx : acesFilmic;
+    const tm = p.toneMapping === "agx" ? sangamAgx : acesFilmic;
     for (const [label, rgb] of Object.entries(swatches)) {
       const lin = rgb.map((c) => srgbEotf(c / 255));
       const ungraded = srgbOetf(acesFilmic(lin.map((x) => x * 1.05)));
@@ -257,6 +292,10 @@ for (const r of brandRes.rows) {
 }
 console.log(`   worst: ${brandRes.worst.profile} / ${brandRes.worst.swatch} ΔE ${brandRes.worst.deltaE.toFixed(2)}`);
 if (!brandRes.pass) process.exitCode = 1;
+
+const rampRes = testNeutralRamp();
+console.log(`2b. AgX Neutral Ramp: ${rampRes.pass ? "PASS" : "FAIL"} (max channel spread ${rampRes.chroma.toFixed(4)}, monotonic ${rampRes.monotonic}, diffuse white ${rampRes.white.toFixed(3)})`);
+if (!rampRes.pass) process.exitCode = 1;
 
 const seamRes = testHandoffSeams();
 console.log(`3. Handoff Seam Test: ${seamRes.pass ? "PASS" : "FAIL"} (Gallery Seam ΔE: ${seamRes.seamEdgeDelta.toFixed(2)}, About Seam ΔE: ${seamRes.aboutEdgeDelta.toFixed(2)} <= 2.0)`);

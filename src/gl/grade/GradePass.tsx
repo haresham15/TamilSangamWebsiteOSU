@@ -6,6 +6,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { HERO_GRADE_PROFILES, type HeroGradeProfileName } from "./gradeConfig";
 import { GradeRig, type ViewportRect } from "./gradeTargets";
+import { applySangamLook } from "./sangamLook";
 import { bloomMipsFor, qualityGovernor, renderScaleFor, type QualityLevel } from "@/engine/qualityGovernor";
 
 export type GradeMode = "full" | "overlay";
@@ -37,6 +38,11 @@ export function GradePass({ element, active, mode, profile, lut, index }: GradeP
   const settings = HERO_GRADE_PROFILES[profile];
   const time = useRef(0);
   const scene = useThree((s) => s.scene);
+
+  // Tier B draws straight to the canvas, so the renderer itself applies the AgX look there.
+  const gl = useThree((s) => s.gl);
+  const agx = settings.toneMapping === "agx";
+  useEffect(() => (agx && mode === "overlay" ? applySangamLook(gl) : undefined), [agx, mode, gl]);
 
   // Tier B: approximate the LUT with light/fog tints on lights tagged userData.gradeRole.
   useEffect(() => {

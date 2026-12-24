@@ -1,6 +1,7 @@
 // src/gl/grade/gradeShaders.ts
 // GLSL3 sources for GradePass. RawShaderMaterial: three injects nothing, so tone mapping,
 // output transfer and alpha handling below are the only conversions applied.
+import { LOOK_EXPOSURE, SANGAM_LOOK_GLSL } from "./sangamLook";
 
 export const FULLSCREEN_VERT = /* glsl */ `
 in vec3 position;
@@ -181,7 +182,7 @@ float hash12(vec2 p) {
 }`;
 
 /**
- * Composite: linear HDR scene (premultiplied) + bloom → exposure → ACES/AgX → sRGB OETF →
+ * Composite: linear HDR scene (premultiplied) + bloom → exposure → ACES or AgX + Sangam look → sRGB OETF →
  * 33³ LUT mix → vignette (postprocessing DEFAULT technique) → midtone grain at 24 Hz →
  * ±0.5/255 dither → premultiplied output.
  */
@@ -206,6 +207,7 @@ uniform vec2 uResolution;
 in vec2 vUv;
 out vec4 outColor;
 ${TONEMAP_GLSL}
+${SANGAM_LOOK_GLSL}
 ${NOISE_GLSL}
 void main() {
   vec4 s = texture(tScene, vUv);
@@ -217,7 +219,7 @@ void main() {
   if (a < 1e-4) { outColor = vec4(0.0); return; }
   vec3 c = (lin / a) * uExposure;
 
-  c = uToneMap == 1 ? agx(c) : acesFilmic(c);
+  c = uToneMap == 1 ? sangamLook(agx(c * ${LOOK_EXPOSURE.toFixed(4)})) : acesFilmic(c);
   c = srgbOETF(c);
 
   vec3 lutCoord = c * ((uLutSize - 1.0) / uLutSize) + 0.5 / uLutSize;
