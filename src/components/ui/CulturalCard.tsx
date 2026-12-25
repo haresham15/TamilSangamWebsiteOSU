@@ -48,7 +48,7 @@ export function CulturalCard({
     <Tag
       data-cultural-card="true"
       data-variant={variant}
-      className={`relative overflow-hidden transition-colors duration-200 ${VARIANT[variant]} ${STRIPE[topStripe]} ${className}`.trim()}
+      className={`relative overflow-hidden transition-colors duration-state ${VARIANT[variant]} ${STRIPE[topStripe]} ${className}`.trim()}
       {...(props as React.HTMLAttributes<HTMLElement>)}
     >
       {variant === "pathirikai" &&
@@ -56,7 +56,7 @@ export function CulturalCard({
           <span
             key={pos}
             aria-hidden="true"
-            className={`pointer-events-none absolute ${pos} select-none font-serif text-[10px] leading-none text-accent-zari/40`}
+            className={`pointer-events-none absolute ${pos} select-none font-serif text-xs leading-none text-accent-zari/40`}
           >
             ❖
           </span>

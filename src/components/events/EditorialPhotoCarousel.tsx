@@ -204,7 +204,7 @@ export function EditorialPhotoCarousel() {
                   className="object-cover group-hover:scale-105 motion-reduce:group-hover:scale-100"
                 />
                 <span
-                  className="sangam-chamfer pointer-events-none absolute top-3 left-3 bg-bg-sangam-deep/90 border border-accent-zari/30 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-alabaster"
+                  className="sangam-chamfer pointer-events-none absolute top-3 left-3 bg-bg-sangam-deep/90 border border-accent-zari/30 px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-alabaster"
                 >
                   Plate {String(index + 1).padStart(2, "0")}
                 </span>

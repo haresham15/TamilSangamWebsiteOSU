@@ -83,7 +83,7 @@ export function InitiativesClient() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => selectPillar(pillar.id)}
                   onKeyDown={(event) => onTabKey(event, index)}
-                  className={`group relative flex min-h-12 cursor-pointer items-start gap-4 border-b border-border-zari-muted px-2 py-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal-dark sm:border-b-0 sm:px-5 sm:py-7 ${
+                  className={`group relative flex min-h-12 cursor-pointer items-start gap-4 border-b border-border-zari-muted px-2 py-5 text-left transition-colors duration-state focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal-dark sm:border-b-0 sm:px-5 sm:py-7 ${
                     isSelected ? "bg-surface-card-dark/70" : "hover:bg-surface-card-dark/40"
                   }`}
                 >

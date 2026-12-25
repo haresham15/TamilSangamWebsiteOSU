@@ -117,7 +117,7 @@ export function GameShell({
 
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
-                <h1 className="text-base sm:text-lg font-serif font-medium text-[#F4F0FA] truncate flex items-center gap-1.5">
+                <h1 className="text-base sm:text-lg font-serif font-medium text-[#F4F0FA] leading-tight flex flex-col sm:flex-row sm:items-center gap-x-1.5">
                   {titleEn}
                   <span
                     lang="ta"
@@ -128,19 +128,19 @@ export function GameShell({
                   </span>
                 </h1>
                 {isPracticeMode ? (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#E5B869]">
+                  <span className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#E5B869]">
                     <span className="w-1 h-1 rotate-45 bg-[#E5B869]" aria-hidden="true" />
                     Practice
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF]">
+                  <span className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#A6F0CF]">
                     <span className="w-1 h-1 rotate-45 bg-[#A6F0CF]" aria-hidden="true" />
                     #{puzzleNumber}
                   </span>
                 )}
               </div>
               {subtitleEn && (
-                <p className="text-[11px] text-[#C4B7D7] font-sans truncate hidden sm:block">
+                <p className="text-xs text-[#C4B7D7] font-sans truncate hidden sm:block">
                   {subtitleEn}
                 </p>
               )}
@@ -224,7 +224,7 @@ export function GameShell({
       </main>
 
       {/* Footer Cultural Line */}
-      <footer className="w-full py-3 px-4 text-center border-t border-[rgba(125,96,166,0.2)] text-[11px] font-mono text-[#C4B7D7]/70">
+      <footer className="w-full py-3 px-4 text-center border-t border-[rgba(125,96,166,0.2)] text-xs font-mono text-[#C4B7D7]/70">
         The Sangam Daily Arcade · Built with pride for Ohio State University
       </footer>
 

@@ -88,7 +88,7 @@ export function VirtualKeyboard({
                 type="button"
                 onClick={() => handleKeyClick(key)}
                 disabled={disabled}
-                className={`relative flex items-center justify-center rounded-lg text-xs sm:text-sm font-mono transition-all border overflow-hidden ${
+                className={`relative flex items-center justify-center rounded-lg text-xs sm:text-sm font-mono transition border overflow-hidden ${
                   isWide
                     ? "px-2.5 sm:px-4 py-3 sm:py-3.5 bg-[#25173B] text-[#A6F0CF] font-semibold border-[rgba(125,96,166,0.4)]"
                     : "flex-1 max-w-[42px] h-11 sm:h-12"
@@ -107,7 +107,7 @@ export function VirtualKeyboard({
                 {/* Key Label */}
                 <span className="relative z-10 font-bold drop-shadow-sm">
                   {key === "ENTER" ? (
-                    <span className="flex items-center gap-1 text-[11px] sm:text-xs">
+                    <span className="flex items-center gap-1 text-xs">
                       ENTER <CornerDownLeft className="w-3 h-3" />
                     </span>
                   ) : key === "BACKSPACE" || key === "DELETE" ? (

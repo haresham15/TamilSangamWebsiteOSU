@@ -61,7 +61,7 @@ export const GuestbookField = forwardRef<HTMLInputElement & HTMLTextAreaElement,
               onChange={onChange}
               onKeyDown={onKeyDown}
               placeholder={placeholder}
-              className="w-full bg-transparent border-b-2 border-border-zari-muted focus:border-accent-zari py-3 text-lg sm:text-xl font-sans text-ink-alabaster placeholder:text-ink-alabaster/30 focus:outline-none transition-colors duration-200 resize-none leading-relaxed"
+              className="w-full bg-transparent border-b-2 border-border-zari-muted focus:border-accent-zari py-3 text-lg sm:text-xl font-sans text-ink-alabaster placeholder:text-ink-alabaster/30 focus:outline-none transition-colors duration-state resize-none leading-relaxed"
             />
           ) : (
             <input
@@ -72,7 +72,7 @@ export const GuestbookField = forwardRef<HTMLInputElement & HTMLTextAreaElement,
               onChange={onChange}
               onKeyDown={onKeyDown}
               placeholder={placeholder}
-              className="w-full bg-transparent border-b-2 border-border-zari-muted focus:border-accent-zari py-3 text-xl sm:text-2xl font-sans text-ink-alabaster placeholder:text-ink-alabaster/30 focus:outline-none transition-colors duration-200"
+              className="w-full bg-transparent border-b-2 border-border-zari-muted focus:border-accent-zari py-3 text-xl sm:text-2xl font-sans text-ink-alabaster placeholder:text-ink-alabaster/30 focus:outline-none transition-colors duration-state"
             />
           )}
 

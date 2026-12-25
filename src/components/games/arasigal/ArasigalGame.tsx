@@ -399,7 +399,7 @@ export function ArasigalGame() {
         </div>
 
         {/* Footer instructions */}
-        <p className="text-[11px] font-mono text-[#C4B7D7] mt-3 text-center">
+        <p className="text-xs font-mono text-[#C4B7D7] mt-3 text-center">
           Tap once: <span className="text-[#C4B7D7]">×</span> · Tap twice:{" "}
           <span className="text-[#E5B869]">👑 Crown</span> · Drag to fast-mark ×
         </p>

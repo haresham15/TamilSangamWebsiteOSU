@@ -195,7 +195,7 @@ export function FramedGame() {
                 type="button"
                 disabled={!isUnlocked}
                 onClick={() => isUnlocked && setActiveFrame(frameNum)}
-                className={`tap-target h-7 flex-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                className={`tap-target h-7 flex-1 rounded-lg text-xs font-mono font-bold transition cursor-pointer border ${
                   isCurrent
                     ? "bg-[#A6F0CF] text-[#140C20] border-[#A6F0CF] shadow-[0_0_10px_rgba(166,240,207,0.4)]"
                     : isUnlocked
@@ -224,14 +224,14 @@ export function FramedGame() {
                 <span key={i} className="w-2.5 h-1.5 rounded-[2px] bg-white/20" />
               ))}
             </div>
-            <span className="text-[9px] font-mono tracking-widest text-[#E5B869]/80">
+            <span className="text-xs font-mono tracking-widest text-[#E5B869]/80">
               35MM · REEL {activeFrame}/6
             </span>
           </div>
 
           {/* Center Projected Clue Content */}
           <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-4">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#A6F0CF] font-bold mb-2.5">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#A6F0CF] font-bold mb-2.5">
               <Film className="w-3.5 h-3.5" aria-hidden="true" />
               CLUE FRAME {activeFrame} OF 6
             </span>
@@ -261,7 +261,7 @@ export function FramedGame() {
             {/* Frame 2: Prop / Atmosphere */}
             {activeFrame === 2 && (
               <div className="w-full flex flex-col items-center">
-                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                <span className="text-xs font-mono uppercase text-[#C4B7D7] mb-1.5">
                   Iconic Prop &amp; Atmosphere
                 </span>
                 <p className="text-base sm:text-lg font-serif text-[#F4F0FA] mb-1.5 max-w-md">
@@ -276,7 +276,7 @@ export function FramedGame() {
             {/* Frame 3: Famous Dialogue */}
             {activeFrame === 3 && (
               <div className="w-full flex flex-col items-center">
-                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                <span className="text-xs font-mono uppercase text-[#C4B7D7] mb-1.5">
                   Iconic Dialogue
                 </span>
                 <p className="text-base sm:text-xl font-serif italic text-[#A6F0CF] mb-1.5 max-w-md">
@@ -291,7 +291,7 @@ export function FramedGame() {
             {/* Frame 4: Setting / Backdrop */}
             {activeFrame === 4 && (
               <div className="w-full flex flex-col items-center">
-                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                <span className="text-xs font-mono uppercase text-[#C4B7D7] mb-1.5">
                   Primary Setting
                 </span>
                 <p className="text-base sm:text-lg font-serif text-[#F4F0FA] mb-1.5 max-w-md">
@@ -306,7 +306,7 @@ export function FramedGame() {
             {/* Frame 5: Cast Initials & Director */}
             {activeFrame === 5 && (
               <div className="w-full flex flex-col items-center">
-                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                <span className="text-xs font-mono uppercase text-[#C4B7D7] mb-1.5">
                   Cast &amp; Director
                 </span>
                 <p className="text-lg sm:text-xl font-serif text-[#A6F0CF] font-bold mb-1">
@@ -321,7 +321,7 @@ export function FramedGame() {
             {/* Frame 6: Iconic Scene Clue */}
             {activeFrame === 6 && (
               <div className="w-full flex flex-col items-center">
-                <span className="text-[10px] font-mono uppercase text-[#C4B7D7] mb-1.5">
+                <span className="text-xs font-mono uppercase text-[#C4B7D7] mb-1.5">
                   Climax / Iconic Scene
                 </span>
                 <p className="text-base sm:text-lg font-serif text-[#F4F0FA] max-w-md">
@@ -333,7 +333,7 @@ export function FramedGame() {
 
           {/* Bottom 35mm Film Sprocket Strip */}
           <div className="h-5 w-full bg-black/50 border-t border-white/10 px-3 flex items-center justify-between" aria-hidden="true">
-            <span className="text-[9px] font-mono tracking-widest text-[#C4B7D7]/60">
+            <span className="text-xs font-mono tracking-widest text-[#C4B7D7]/60">
               KOLLYWOOD ARCHIVE
             </span>
             <div className="flex gap-2">
@@ -347,7 +347,7 @@ export function FramedGame() {
         {/* Revealed Movie Card on Finish */}
         {(isWon || isLost) && (
           <div className="sangam-chamfer w-full mb-4 p-4 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-1">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-1">
               {isWon ? "FRAMED!" : "TODAY'S FILM"}
             </span>
             <h3 className="text-xl font-serif font-medium text-[#F4F0FA]">
@@ -409,7 +409,7 @@ export function FramedGame() {
                       <span className="font-serif text-[#F4F0FA] group-hover:text-[#A6F0CF] block">
                         {m.title}
                       </span>
-                      <span className="text-[11px] text-[#C4B7D7]">
+                      <span className="text-xs text-[#C4B7D7]">
                         {m.year} · {m.director}
                       </span>
                     </div>

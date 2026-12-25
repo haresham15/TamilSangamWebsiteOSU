@@ -140,13 +140,13 @@ export function PaatamSonicJamDeck() {
                 {/* Note Badge */}
                 <div className="w-20 shrink-0 font-mono text-xs flex items-center justify-between text-[#C79347]/80 group-hover:text-[#C79347]">
                   <span className="font-bold">{str.note}</span>
-                  <span className="text-[10px] text-[#CBBBA8]">{str.pitch}</span>
+                  <span className="text-xs text-[#CBBBA8]">{str.pitch}</span>
                 </div>
 
                 {/* Physical Wire String Line */}
                 <div className="relative flex-1 h-6 flex items-center">
                   <div
-                    className={`w-full transition-all duration-150 ${
+                    className={`w-full transition-[height,background-color,box-shadow] duration-press ${
                       isPlaying
                         ? "h-[3px] bg-[#2BB5A8] shadow-[0_0_12px_#2BB5A8]"
                         : "h-[1.5px] bg-[#C79347]/40 group-hover:bg-[#C79347] group-hover:h-[2px]"
@@ -155,7 +155,7 @@ export function PaatamSonicJamDeck() {
                 </div>
 
                 {/* Frequency & Pluck Action */}
-                <span className="shrink-0 text-[11px] font-mono text-[#CBBBA8] group-hover:text-[#2BB5A8] w-16 text-right">
+                <span className="shrink-0 text-xs font-mono text-[#CBBBA8] group-hover:text-[#2BB5A8] w-16 text-right">
                   {str.hz}
                 </span>
               </div>
@@ -192,7 +192,7 @@ export function PaatamSonicJamDeck() {
                 spotlightColor="rgba(43, 181, 168, 0.14)"
                 goldColor="rgba(199, 147, 71, 0.10)"
                 radius={380}
-                className={`p-6 sm:p-8 rounded-2xl border transition-[border-color,background-color,box-shadow] duration-200 flex flex-col justify-between ${
+                className={`p-6 sm:p-8 rounded-2xl border transition-[border-color,background-color,box-shadow] duration-state flex flex-col justify-between ${
                   isSelected
                     ? "bg-[#1C122B] border-[#2BB5A8] shadow-lg shadow-[#2BB5A8]/15"
                     : "bg-[#1C122B] border-[#C79347]/20 hover:border-[#2BB5A8]/35"
@@ -204,7 +204,7 @@ export function PaatamSonicJamDeck() {
               >
                 <div className="space-y-5">
                   <div className="flex items-center justify-between gap-4 border-b border-[#C79347]/20 pb-4">
-                    <span className="text-[11px] font-mono tracking-widest uppercase font-semibold text-[#CBBBA8]">
+                    <span className="text-xs font-mono tracking-widest uppercase font-semibold text-[#CBBBA8]">
                       {era.era}
                     </span>
                     <Icon className="w-5 h-5 text-[#2BB5A8]" />
@@ -225,14 +225,14 @@ export function PaatamSonicJamDeck() {
 
                   {/* Representative Track Pills */}
                   <div className="space-y-1.5 pt-2">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#CBBBA8] block">
+                    <span className="text-xs font-mono uppercase tracking-widest text-[#CBBBA8] block">
                       Inspirational Anthems:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {era.highlights.map((track) => (
                         <span
                           key={track}
-                          className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-[#271A3C] text-[#FAF5ED] border border-[#C79347]/20"
+                          className="px-2.5 py-1 rounded-full text-xs font-mono bg-[#271A3C] text-[#FAF5ED] border border-[#C79347]/20"
                         >
                           {track}
                         </span>
@@ -242,7 +242,7 @@ export function PaatamSonicJamDeck() {
 
                   {/* Campus Blueprint Box */}
                   <div className="p-3.5 rounded-xl bg-[#271A3C]/70 border border-[#C79347]/20 space-y-1">
-                    <span className="text-[10px] font-mono uppercase tracking-widest font-bold text-[#FAF5ED] block">
+                    <span className="text-xs font-mono uppercase tracking-widest font-bold text-[#FAF5ED] block">
                       Campus Blueprint 2026–2027:
                     </span>
                     <p className="text-xs font-sans text-[#CBBBA8] leading-relaxed">

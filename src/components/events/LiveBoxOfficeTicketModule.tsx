@@ -88,7 +88,7 @@ export function LiveBoxOfficeTicketModule({ className = "" }: LiveBoxOfficeTicke
               </p>
               <p className="mt-0.5 font-sans text-xs leading-relaxed text-ink-sand">{tier.description}</p>
             </div>
-            <span className="mt-1 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-zari">
+            <span className="mt-1 shrink-0 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-zari">
               TBA
             </span>
           </li>

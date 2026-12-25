@@ -450,7 +450,7 @@ export function HomeClient() {
                       ? "Click to pause pronunciation · ஒலி வடிவத்தை நிறுத்தவும்"
                       : "Click quote to hear Tamil pronunciation · குறள் 81 ஒலி கேட்க"
                   }
-                  className="group cursor-pointer font-noto-serif-tamil text-[clamp(1.15rem,1.65vw,1.55rem)] text-[#FAFAFA] font-medium p-3 sm:p-4 rounded-xl transition-colors duration-200 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+                  className="group cursor-pointer font-noto-serif-tamil text-[clamp(1.15rem,1.65vw,1.55rem)] text-[#FAFAFA] font-medium p-3 sm:p-4 rounded-xl transition-colors duration-state hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
                   style={{ letterSpacing: "0px" }}
                 >
                   <span className="block sm:whitespace-nowrap leading-[1.8] sm:leading-[1.9]">
@@ -473,9 +473,9 @@ export function HomeClient() {
               {/* Tier 3: Clean, unboxed monospace line with subtle audio button (§MASTER DIRECTIVE) */}
               <div
                 ref={kuralMetaRef}
-                className="mt-5 sm:mt-6 flex items-center justify-center gap-2.5 font-space-mono text-[10px] sm:text-[11px] text-accent-zari tracking-[0.22em] uppercase pointer-events-auto [text-shadow:0_0_6px_#2A1A14,0_0_14px_#2A1A14,0_0_2px_#2A1A14]"
+                className="mt-5 sm:mt-6 flex items-center justify-center gap-2.5 font-space-mono text-xs text-accent-zari tracking-[0.22em] uppercase pointer-events-auto [text-shadow:0_0_6px_#2A1A14,0_0_14px_#2A1A14,0_0_2px_#2A1A14]"
               >
-                <span>THIRUKKURAL 81 · விருந்தோம்பல்</span>
+                <span>THIRUKKURAL 81 · <span lang="ta" className="font-tamil normal-case tracking-normal">விருந்தோம்பல்</span></span>
                 <ThirukkuralAudioButton
                   tamilText={kural81Tamil}
                   label="குறள் 81 ஒலி வடிவம்"
@@ -513,7 +513,7 @@ export function HomeClient() {
                 {/* Architectural Backdrop: Oversized Centered Tamil Glyph (த) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-44 -translate-x-1/2 select-none font-noto-serif-tamil text-[clamp(16rem,36vw,44rem)] font-bold text-accent-zari opacity-[0.05] leading-none md:drop-shadow-[0_0_60px_rgba(199,147,71,0.2)] transition-transform duration-700 ease-out"
+                  className="pointer-events-none absolute left-1/2 top-44 -translate-x-1/2 select-none font-noto-serif-tamil text-[clamp(16rem,36vw,44rem)] font-bold text-accent-zari opacity-[0.05] leading-none md:drop-shadow-[0_0_60px_rgba(199,147,71,0.2)] transition-transform duration-reveal ease-out"
                 >
                   த
                 </div>
@@ -568,10 +568,10 @@ export function HomeClient() {
                   <Link
                     href="/join"
                     onClick={playClick}
-                    className="sangam-chamfer group inline-flex items-center gap-3 px-7 py-3.5 bg-brand-teal hover:bg-brand-teal-hover text-ink-alabaster font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-200 border border-brand-teal-dark/30"
+                    className="sangam-chamfer group inline-flex items-center gap-3 px-7 py-3.5 bg-brand-teal hover:bg-brand-teal-hover text-ink-alabaster font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-state border border-brand-teal-dark/30"
                   >
                     <span>Join Us</span>
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    <span className="transition-transform duration-panel group-hover:translate-x-1">→</span>
                   </Link>
                 </div>
               </div>
@@ -586,16 +586,16 @@ export function HomeClient() {
                       href={pillar.href}
                       onClick={playClick}
                       onMouseEnter={() => audioLayer.playTapeClack()}
-                      className="group block py-8 sm:py-10 px-4 sm:px-6 transition-colors duration-300 hover:bg-[radial-gradient(ellipse_at_center,rgba(199,147,71,0.08),transparent_70%)] focus-visible:bg-surface-card-dark/35"
+                      className="group block py-8 sm:py-10 px-4 sm:px-6 transition-colors duration-state hover:bg-[radial-gradient(ellipse_at_center,rgba(199,147,71,0.08),transparent_70%)] focus-visible:bg-surface-card-dark/35"
                     >
                       <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10">
-                        <div className="flex items-start gap-5 transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-3">
-                          <span className="font-space-mono text-sm sm:text-base font-semibold text-accent-zari group-hover:text-brand-teal-dark transition-colors duration-300">
+                        <div className="flex items-start gap-5 transition-transform duration-panel ease-out motion-safe:group-hover:translate-x-3">
+                          <span className="font-space-mono text-sm sm:text-base font-semibold text-accent-zari group-hover:text-brand-teal-dark transition-colors duration-state">
                             {pillar.num} ·
                           </span>
                           <div>
                             <div className="flex items-baseline gap-3 flex-wrap">
-                              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-ink-alabaster group-hover:text-accent-zari transition-colors duration-300">
+                              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-ink-alabaster group-hover:text-accent-zari transition-colors duration-state">
                                 {pillar.title}
                               </h3>
                               <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-base text-accent-zari">
@@ -607,7 +607,7 @@ export function HomeClient() {
                             </p>
                             <div className="mt-4 flex items-center gap-1.5 font-space-mono text-xs text-ink-sand group-hover:text-brand-teal-dark transition-colors">
                               <span className="hidden sm:inline">Explore</span>
-                              <span aria-hidden="true" className="text-sm font-mono transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
+                              <span aria-hidden="true" className="text-sm font-mono transition-transform duration-panel motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
                                 ↗
                               </span>
                             </div>
@@ -639,13 +639,13 @@ export function HomeClient() {
                     playClick();
                     smoothScrollToTarget("#flagship-gathering");
                   }}
-                  className="group mt-4 inline-flex flex-col items-center gap-1.5 font-space-mono text-[11px] sm:text-xs text-accent-zari hover:text-brand-teal-dark tracking-[0.25em] uppercase font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark rounded-md px-4 py-2"
+                  className="group mt-4 inline-flex flex-col items-center gap-1.5 font-space-mono text-xs text-accent-zari hover:text-brand-teal-dark tracking-[0.25em] uppercase font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark rounded-md px-4 py-2"
                 >
                   <span className="flex items-center gap-2">
                     <span>UP NEXT</span>
-                    <span className="transition-transform duration-300 group-hover:translate-y-1">↓</span>
+                    <span className="transition-transform duration-panel group-hover:translate-y-1">↓</span>
                   </span>
-                  <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-[11px] text-ink-sand/75 group-hover:text-brand-teal-dark/90 font-normal">
+                  <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-xs text-ink-sand/75 group-hover:text-brand-teal-dark/90 font-normal">
                     அடுத்த நிகழ்வு
                   </span>
                 </a>

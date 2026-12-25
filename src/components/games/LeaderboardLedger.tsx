@@ -113,7 +113,7 @@ export function LeaderboardLedger({
       <div className={`flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b ${hairlineBorder}`}>
         <div className="flex items-center gap-2">
           <span className={`size-1.5 rotate-45 ${isDark ? "bg-[#E5B869]" : "bg-accent-zari"}`} aria-hidden="true" />
-          <h3 className={`font-mono text-[11px] font-semibold uppercase tracking-[0.16em] ${textPrimary}`}>
+          <h3 className={`font-mono text-xs font-semibold uppercase tracking-[0.16em] ${textPrimary}`}>
             {title}
           </h3>
         </div>
@@ -127,7 +127,7 @@ export function LeaderboardLedger({
                 setIsEditingName((v) => !v);
                 setFormError(null);
               }}
-              className={`font-mono text-[10px] uppercase tracking-[0.12em] ${textMuted} hover:${textAccent} underline-offset-4 hover:underline transition-colors cursor-pointer`}
+              className={`font-mono text-xs uppercase tracking-[0.12em] ${textMuted} hover:${textAccent} underline-offset-4 hover:underline transition-colors cursor-pointer`}
             >
               {isEditingName ? "Cancel" : `${player.displayName} · Change Name`}
             </button>
@@ -139,7 +139,7 @@ export function LeaderboardLedger({
                   setIsEditingName(true);
                   setFormError(null);
                 }}
-                className={`font-mono text-[10px] uppercase tracking-[0.12em] ${textAccent} underline-offset-4 hover:underline transition-colors cursor-pointer`}
+                className={`tap-target font-mono text-xs uppercase tracking-[0.12em] ${textAccent} underline-offset-4 hover:underline transition-colors cursor-pointer`}
               >
                 Set Name
               </button>
@@ -158,7 +158,7 @@ export function LeaderboardLedger({
             <div className="flex-1 min-w-0">
               <label
                 htmlFor={`${railId}-name`}
-                className={`block font-mono text-[10px] uppercase tracking-[0.14em] ${textMuted} mb-1`}
+                className={`block font-mono text-xs uppercase tracking-[0.14em] ${textMuted} mb-1`}
               >
                 {pendingScore !== null && pendingScore !== undefined
                   ? "Enter display name to record score"
@@ -182,7 +182,7 @@ export function LeaderboardLedger({
             <button
               type="submit"
               disabled={submitting}
-              className={`sangam-chamfer-sm shrink-0 px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-50 ${
+              className={`sangam-chamfer-sm shrink-0 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-50 ${
                 isDark
                   ? "bg-[#E5B869] text-[#140C20] hover:bg-[#efd092]"
                   : "bg-brand-purple text-ink-alabaster hover:bg-brand-purple/90"
@@ -192,7 +192,7 @@ export function LeaderboardLedger({
             </button>
           </div>
           {formError && (
-            <p className="mt-1.5 font-mono text-[10px] text-[#E06D58]">{formError}</p>
+            <p className="mt-1.5 font-mono text-xs text-[#E06D58]">{formError}</p>
           )}
         </form>
       )}
@@ -214,7 +214,7 @@ export function LeaderboardLedger({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setScope(tab.id)}
-                className={`relative py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                className={`relative py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                   active ? activeTabText : `${textMuted} opacity-70 hover:opacity-100`
                 }`}
               >
@@ -236,15 +236,15 @@ export function LeaderboardLedger({
       {/* Rows */}
       <div className="divide-y divide-transparent">
         {loading && entries.length === 0 ? (
-          <div className={`py-5 text-center font-mono text-[11px] uppercase tracking-[0.12em] ${textMuted}`}>
+          <div className={`py-5 text-center font-mono text-xs uppercase tracking-[0.12em] ${textMuted}`}>
             Loading ledger...
           </div>
         ) : !configured ? (
-          <div className={`py-5 text-center font-mono text-[11px] tracking-[0.06em] ${textMuted}`}>
+          <div className={`py-5 text-center font-mono text-xs tracking-[0.06em] ${textMuted}`}>
             Leaderboard syncing offline — connect Upstash Redis in Vercel to publish campus ranks.
           </div>
         ) : entries.length === 0 ? (
-          <div className={`py-5 text-center font-mono text-[11px] tracking-[0.06em] ${textMuted}`}>
+          <div className={`py-5 text-center font-mono text-xs tracking-[0.06em] ${textMuted}`}>
             No scores recorded yet. Be the first on the ledger.
           </div>
         ) : (

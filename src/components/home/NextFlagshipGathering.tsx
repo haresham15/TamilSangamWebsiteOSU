@@ -114,7 +114,7 @@ export const NextFlagshipGathering: React.FC<NextFlagshipGatheringProps> = ({
                 <span className="underline decoration-brand-teal/50 decoration-2 underline-offset-[6px] group-hover:decoration-brand-teal-hover">
                   All Events
                 </span>
-                <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                <span aria-hidden="true" className="transition-transform duration-state group-hover:translate-x-1">→</span>
               </Link>
             </li>
           </ul>

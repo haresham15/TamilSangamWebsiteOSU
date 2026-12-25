@@ -327,7 +327,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
                 <p className="font-sans text-xs tracking-wider font-semibold opacity-90 mb-1">
                   {cat.tiles.map((t: ThodarpuTile) => t.termEn).join(", ")}
                 </p>
-                <p className="font-sans text-[11px] opacity-75 italic max-w-lg">
+                <p className="font-sans text-xs opacity-75 italic max-w-lg">
                   {cat.culturalExplanation}
                 </p>
               </motion.div>
@@ -347,7 +347,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
                 animate={isSelected && shakeSelection ? { x: [-6, 6, -4, 4, 0] } : {}}
                 transition={{ duration: 0.35 }}
                 onClick={() => toggleSelect(tile.id)}
-                className={`aspect-4/3 rounded-xl p-2.5 flex flex-col items-center justify-center text-center transition-all duration-150 relative cursor-pointer ${
+                className={`aspect-4/3 rounded-xl p-2.5 flex flex-col items-center justify-center text-center transition duration-150 relative cursor-pointer ${
                   isSelected
                     ? "bg-[#C79347] text-[#140C20] border border-[#E5B869] shadow-md scale-[1.02]"
                     : "bg-[#25173B] hover:bg-[#352254] hover:border-[#C79347]/60 text-[#F4F0FA] border border-[rgba(125,96,166,0.3)]"
@@ -358,7 +358,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
                 </span>
                 <span
                   lang="ta"
-                  className={`font-tamil text-[10px] mt-0.5 leading-tight ${
+                  className={`font-tamil text-xs mt-0.5 leading-tight ${
                     isSelected ? "text-[#140C20]/80" : "text-[#F4F0FA]/70"
                   }`}
                 >
@@ -367,7 +367,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
 
                 {/* Cultural Hint Popover Badge */}
                 {showHints && tile.hint && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-[#A6F0CF] text-[#140C20] text-[9px] px-1.5 py-0.5 rounded-full font-mono font-bold shadow-xs">
+                  <span className="absolute -top-1.5 -right-1.5 bg-[#A6F0CF] text-[#140C20] text-xs px-1.5 py-0.5 rounded-full font-mono font-bold shadow-xs">
                     <span className="inline-flex items-center gap-1"><Lightbulb className="w-2.5 h-2.5 shrink-0" />{tile.hint}</span>
                   </span>
                 )}

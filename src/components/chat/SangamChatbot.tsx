@@ -268,10 +268,10 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
             interactive
             chamfered
             aria-label="Ask Nanba - OSU Tamil Sangam AI Assistant"
-            className="sangam-bracket relative group min-h-11 text-ink-alabaster px-3.5 py-2 hover:text-accent-zari flex items-center gap-2 transition-colors duration-200 cursor-pointer overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
+            className="sangam-bracket relative group min-h-11 text-ink-alabaster px-3.5 py-2 hover:text-accent-zari flex items-center gap-2 transition-colors duration-state cursor-pointer overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
           >
             <NanbaAvatar size={16} className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">
               Ask Nanba
             </span>
           </LiquidGlass>
@@ -314,7 +314,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                           நண்பா
                         </span>
                       </h3>
-                      <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-ink-sand/80">
+                      <p className="text-xs font-mono uppercase tracking-[0.14em] text-ink-sand/80">
                         Sangam Knowledge Companion
                       </p>
                     </div>
@@ -326,7 +326,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                       onClick={() => setIsEditorOpen(!isEditorOpen)}
                       title="Edit Knowledge Base"
                       aria-label="Toggle Knowledge Base Editor"
-                      className={`sangam-bracket px-2.5 py-1.5 min-h-[36px] flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.14em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari transition-colors duration-150 cursor-pointer ${
+                      className={`sangam-bracket px-2.5 py-1.5 min-h-[36px] flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.14em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari transition-colors duration-press cursor-pointer ${
                         isEditorOpen
                           ? "text-brand-teal-dark"
                           : "text-ink-sand hover:text-ink-alabaster"
@@ -339,7 +339,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                       type="button"
                       onClick={handleClose}
                       aria-label="Close Chat"
-                      className="sangam-bracket px-3 py-1.5 min-h-[36px] flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-accent-zari hover:text-ink-alabaster transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
+                      className="sangam-bracket px-3 py-1.5 min-h-[36px] flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-accent-zari hover:text-ink-alabaster transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
                     >
                       <span>ESC / CLOSE</span>
                       <X className="w-3.5 h-3.5" />
@@ -353,7 +353,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                   aria-label="Quick site navigation"
                   className="py-2.5 flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-accent-zari/15 shrink-0"
                 >
-                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-sand/70 shrink-0 mr-1">
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-ink-sand/70 shrink-0 mr-1">
                     Jump to:
                   </span>
                   {SITE_SHORTCUTS.map((item) => (
@@ -361,7 +361,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                       key={item.href}
                       href={item.href}
                       onClick={handleClose}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#1E1330] border border-accent-zari/20 hover:border-accent-zari/60 text-[10px] font-mono uppercase tracking-wider text-ink-alabaster hover:text-accent-zari transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#1E1330] border border-accent-zari/20 hover:border-accent-zari/60 text-xs font-mono uppercase tracking-wider text-ink-alabaster hover:text-accent-zari transition-colors shrink-0"
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight className="w-2.5 h-2.5 opacity-75" />
@@ -379,14 +379,14 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                   className="py-4 text-xs font-body overflow-y-auto max-h-[320px] shrink-0"
                 >
                   <div className="flex items-center justify-between mb-2.5">
-                    <span className="font-mono text-[10px] font-semibold text-accent-zari uppercase flex items-center gap-1.5 tracking-[0.16em]">
+                    <span className="font-mono text-xs font-semibold text-accent-zari uppercase flex items-center gap-1.5 tracking-[0.16em]">
                       <PlusCircle className="w-3.5 h-3.5 text-accent-zari" />
                       Add Knowledge to AI Engine
                     </span>
                     <Link
                       href="/guide"
                       onClick={handleClose}
-                      className="text-[10px] font-mono uppercase tracking-wider text-brand-teal-dark hover:underline flex items-center gap-0.5"
+                      className="text-xs font-mono uppercase tracking-wider text-brand-teal-dark hover:underline flex items-center gap-0.5"
                     >
                       Open Full Guide & Manager →
                     </Link>
@@ -443,7 +443,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                     <button
                       type="submit"
                       disabled={editorStatus === "saving"}
-                      className="sangam-chamfer w-full py-2.5 bg-brand-teal hover:bg-brand-teal-hover text-ink-alabaster text-[11px] font-mono uppercase font-semibold transition-colors cursor-pointer disabled:opacity-50 tracking-[0.14em]"
+                      className="sangam-chamfer w-full py-2.5 bg-brand-teal hover:bg-brand-teal-hover text-ink-alabaster text-xs font-mono uppercase font-semibold transition-colors cursor-pointer disabled:opacity-50 tracking-[0.14em]"
                     >
                       {editorStatus === "saving" ? "Indexing Entry..." : editorStatus === "success" ? "Saved to Knowledge Base!" : "Save & Index Fact"}
                     </button>
@@ -481,7 +481,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                         {/* Citations / Links */}
                         {m.citations && m.citations.length > 0 && (
                           <div className="mt-3 pt-2.5 flex flex-wrap items-center gap-2.5">
-                            <span className="text-[10px] font-mono uppercase font-semibold text-ink-sand/80 tracking-[0.14em]">
+                            <span className="text-xs font-mono uppercase font-semibold text-ink-sand/80 tracking-[0.14em]">
                               Sources
                             </span>
                             {m.citations.map((cit, idx) => (
@@ -489,7 +489,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                                 key={idx}
                                 href={cit.route}
                                 onClick={handleClose}
-                                className="sangam-bracket inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-brand-teal-dark hover:text-accent-zari transition-colors"
+                                className="sangam-bracket inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono uppercase tracking-wider text-brand-teal-dark hover:text-accent-zari transition-colors"
                               >
                                 <span>{cit.title}</span>
                                 <ArrowUpRight className="w-2.5 h-2.5" />
@@ -527,7 +527,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                     key={idx}
                     type="button"
                     onClick={() => handleSendMessage(prompt)}
-                    className="sangam-bracket whitespace-nowrap px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-ink-sand hover:text-accent-zari transition-colors shrink-0 cursor-pointer"
+                    className="sangam-bracket whitespace-nowrap px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-ink-sand hover:text-accent-zari transition-colors shrink-0 cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -562,7 +562,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                   type="submit"
                   disabled={!inputQuery.trim() || isLoading}
                   aria-label="Send message to Nanba"
-                  className="sangam-chamfer-sm p-3 min-w-[46px] min-h-[46px] flex items-center justify-center bg-brand-teal hover:bg-brand-teal-hover text-ink-alabaster active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari disabled:opacity-40 transition-all duration-150 cursor-pointer"
+                  className="sangam-chamfer-sm p-3 min-w-[46px] min-h-[46px] flex items-center justify-center bg-brand-teal hover:bg-brand-teal-hover text-ink-alabaster active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari disabled:opacity-40 transition duration-press cursor-pointer"
                 >
                   <Send className="w-4 h-4 text-ink-alabaster" />
                 </button>

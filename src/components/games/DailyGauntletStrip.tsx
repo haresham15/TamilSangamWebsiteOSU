@@ -43,10 +43,10 @@ export function DailyGauntletStrip() {
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-accent-zari font-bold">
+              <span className="text-xs font-mono uppercase tracking-widest text-accent-zari font-bold">
                 DAILY GAUNTLET
               </span>
-              <span className="text-[10px] font-mono text-ink-sand/60">·</span>
+              <span className="text-xs font-mono text-ink-sand">·</span>
               <span lang="ta" className="text-xs text-accent-bronze-dark" style={{ letterSpacing: 0 }}>
                 தினசரி களஞ்சியம்
               </span>
@@ -60,7 +60,7 @@ export function DailyGauntletStrip() {
 
         {/* Middle: Progress Bar with 12 Segments */}
         <div className="w-full md:w-64 flex flex-col gap-1.5">
-          <div className="flex items-center justify-between text-[11px] font-mono">
+          <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-ink-sand">Gauntlet Completion</span>
             <span className="text-accent-zari font-bold">{pct}%</span>
           </div>
@@ -84,7 +84,7 @@ export function DailyGauntletStrip() {
           {nextGameMeta ? (
             <Link
               href={`/games/${nextGameMeta.slug}`}
-              className="sangam-chamfer-sm w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-teal text-ink-alabaster font-medium text-xs font-mono uppercase tracking-wider hover:bg-brand-teal-hover transition-colors group"
+              className="sangam-chamfer-sm w-full md:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 bg-brand-teal text-ink-alabaster font-medium text-xs font-mono uppercase tracking-wider hover:bg-brand-teal-hover transition-colors group"
             >
               <span>Play Next: {nextGameMeta.titleEn}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

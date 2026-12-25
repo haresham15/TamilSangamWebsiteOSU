@@ -140,7 +140,7 @@ export default function FaqPage() {
                   <span>{link.label}</span>
                   <ArrowRight
                     aria-hidden="true"
-                    className="size-6 text-brand-lavender transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+                    className="size-6 text-brand-lavender transition-transform duration-state group-hover:translate-x-1 motion-reduce:transition-none"
                   />
                 </Link>
               </li>

@@ -207,7 +207,7 @@ function CloseButton({ label, onClose, className }: { label: string; onClose: ()
       type="button"
       onClick={onClose}
       aria-label={label}
-      className={`sangam-bracket inline-flex h-10 shrink-0 items-center justify-center gap-1.5 px-3 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari cursor-pointer ${className}`}
+      className={`sangam-bracket inline-flex h-12 shrink-0 items-center justify-center gap-1.5 px-3 font-mono text-xs uppercase tracking-[0.16em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari cursor-pointer ${className}`}
     >
       <span>ESC / CLOSE</span>
       <X className="h-3.5 w-3.5" aria-hidden="true" />

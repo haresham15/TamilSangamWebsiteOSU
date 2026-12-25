@@ -83,7 +83,7 @@ export function PathirikaiFormFrame({
         <iframe
           src={embedSrc}
           title={titleEn}
-          className="h-full w-full border-0 transition-opacity duration-300"
+          className="h-full w-full border-0 transition-opacity duration-state"
           style={{ minHeight, opacity: isLoaded ? 1 : 0 }}
           onLoad={() => setIsLoaded(true)}
           loading="lazy"

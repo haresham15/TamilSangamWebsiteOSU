@@ -88,10 +88,10 @@ export function ThodarpuThumbnail() {
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
                 className={`relative rounded-md bg-linear-to-b ${cat.color} ${cat.border} border ${cat.textColor} py-1.5 px-1 flex flex-col items-center justify-center text-center shadow-[0_3px_8px_rgba(0,0,0,0.4)]`}
               >
-                <span className="font-sans text-[11px] font-bold leading-tight truncate w-full">
+                <span className="font-sans text-xs font-bold leading-tight truncate w-full">
                   {tile.en}
                 </span>
-                <span className="font-tamil text-[9px] opacity-80 leading-tight truncate w-full mt-0.5">
+                <span className="font-tamil text-xs opacity-80 leading-tight truncate w-full mt-0.5">
                   {tile.ta}
                 </span>
 
@@ -107,7 +107,7 @@ export function ThodarpuThumbnail() {
       </div>
 
       {/* Bottom Editorial Caption Stamp */}
-      <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-[10px] font-mono tracking-widest uppercase text-[#C4B7D7]">
+      <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-xs font-mono tracking-widest uppercase text-[#C4B7D7]">
         <span className="flex items-center gap-1.5">
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E8B94F]" />
           4×4 CONNECTIONS MATRIX

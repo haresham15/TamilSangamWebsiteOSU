@@ -121,14 +121,14 @@ export function KondatamSeasonAlmanac() {
                 setSelectedSeason(season.id);
                 audioLayer.playTapeClack();
               }}
-              className={`p-4 rounded-xl text-left transition-[border-color,background-color,box-shadow] duration-200 border cursor-pointer ${
+              className={`p-4 rounded-xl text-left transition-[border-color,background-color,box-shadow] duration-state border cursor-pointer ${
                 isSelected
                   ? "bg-[#1C122B] border-[#2BB5A8] shadow-md shadow-[#2BB5A8]/15"
                   : "bg-[#1C122B] border-transparent hover:border-[#C79347]/20"
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-mono tracking-widest uppercase text-[#CBBBA8]">
+                <span className="text-xs font-mono tracking-widest uppercase text-[#CBBBA8]">
                   {season.monthRange}
                 </span>
                 <Icon
@@ -172,7 +172,7 @@ export function KondatamSeasonAlmanac() {
           <Link
             href={`/ideas?category=EVENT+IDEA&pillar=kondatam&prompt=${encodeURIComponent(activeSeason.prompt)}`}
             onClick={() => audioLayer.playTapeClack()}
-            className="px-6 py-3 bg-[#0F766E] text-[#FAF5ED] font-sans text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#0B5C56] transition-all flex items-center gap-2 w-fit shadow-md cursor-pointer"
+            className="px-6 py-3 bg-[#0F766E] text-[#FAF5ED] font-sans text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#0B5C56] transition flex items-center gap-2 w-fit shadow-md cursor-pointer"
           >
             <span>Pitch an Idea for this Season</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -214,7 +214,7 @@ export function KondatamSeasonAlmanac() {
 
         {/* Vision Narrative */}
         <div className="p-6 rounded-2xl bg-[#25173B]/70 border border-[rgba(125,96,166,0.25)] space-y-2">
-          <span className="text-[11px] font-mono uppercase tracking-widest font-bold text-[#F4F0FA] block">
+          <span className="text-xs font-mono uppercase tracking-widest font-bold text-[#F4F0FA] block">
             The Living Blueprint Vision:
           </span>
           <p className="font-sans text-sm text-[#C4B7D7] leading-relaxed">

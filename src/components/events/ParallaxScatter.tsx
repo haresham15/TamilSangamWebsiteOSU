@@ -101,10 +101,10 @@ export function ParallaxScatter({ photos, eventTitle, googlePhotosUrl }: Paralla
         </div>
 
         {/* Minimal Colophon Caption */}
-        <figcaption className="mt-2 flex items-baseline justify-end text-[11px] font-sans font-semibold tracking-[0.14em] text-ink-alabaster/75 uppercase">
+        <figcaption className="mt-2 flex items-baseline justify-end text-xs font-sans font-semibold tracking-[0.14em] text-ink-alabaster/75 uppercase">
           <span
             aria-hidden="true"
-            className="text-[11px] text-brand-teal-dark opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+            className="text-xs text-brand-teal-dark opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
           >
             Inspect ↗
           </span>

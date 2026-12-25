@@ -247,7 +247,7 @@ export function SuggestionsClient() {
             className="sangam-bracket group flex items-center gap-2.5 whitespace-nowrap min-h-12 px-6 py-2.5 bg-bg-sangam-deep/75 text-accent-zari font-mono text-xs font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition-colors hover:text-ink-alabaster focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari cursor-pointer"
           >
             <span>Dispatch suggestion</span>
-            <ArrowDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
+            <ArrowDown className="w-3.5 h-3.5 transition-transform duration-state group-hover:translate-y-0.5" aria-hidden="true" />
           </button>
         </div>
       </HeroScrollStage>
@@ -483,7 +483,7 @@ export function SuggestionsClient() {
                   </form>
                 ) : (
                   /* Warm Confirmation State - Borderless */
-                  <div role="status" className="space-y-6 py-4 animate-in fade-in duration-500">
+                  <div role="status" className="space-y-6 py-4 animate-in fade-in duration-panel">
                     <Eyebrow tamil="கோரிக்கை ஏற்றுக்கொள்ளப்பட்டது">
                       <span className="inline-flex items-center gap-1.5">
                         <Check className="h-4 w-4 text-brand-teal" aria-hidden="true" />

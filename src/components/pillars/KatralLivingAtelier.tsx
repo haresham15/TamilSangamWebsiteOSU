@@ -178,7 +178,7 @@ export function KatralLivingAtelier() {
           return (
             <SpotlightCard
               key={phrase.id}
-              className={`p-6 sm:p-7 rounded-2xl cursor-pointer transition-[border-color,background-color,box-shadow] duration-200 border flex flex-col justify-between ${
+              className={`p-6 sm:p-7 rounded-2xl cursor-pointer transition-[border-color,background-color,box-shadow] duration-state border flex flex-col justify-between ${
                 isSelected
                   ? "bg-[#1C122B] text-[#FAF5ED] border-[#2BB5A8] shadow-xl shadow-[#2BB5A8]/15"
                   : "bg-[#1C122B] text-[#FAF5ED] border-[#C79347]/20 hover:border-[#2BB5A8]/40 hover:bg-[#271A3C]"
@@ -190,7 +190,7 @@ export function KatralLivingAtelier() {
                 {/* Header Tag & Audio Button */}
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                    className={`text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
                       isSelected
                         ? "bg-[#2BB5A8]/20 text-[#2BB5A8] border-[#2BB5A8]/40"
                         : "bg-[#1C122B]/5 text-[#CBBBA8] border-[#C79347]/20"
@@ -202,7 +202,7 @@ export function KatralLivingAtelier() {
                   <button
                     type="button"
                     onClick={(e) => handlePronounce(phrase, e)}
-                    className={`p-2 rounded-full transition-all duration-200 ${
+                    className={`p-2 rounded-full transition duration-state ${
                       isSelected
                         ? "bg-[#1C122B]/10 hover:bg-[#1C122B]/20 text-[#FAF5ED]"
                         : "bg-[#1C122B]/5 hover:bg-[#1C122B]/10 text-[#FAF5ED]"
@@ -256,7 +256,7 @@ export function KatralLivingAtelier() {
               </div>
 
               {/* Bottom Hint */}
-              <div className="pt-4 border-t border-current/10 mt-4 flex items-center justify-between text-[11px] font-mono">
+              <div className="pt-4 border-t border-current/10 mt-4 flex items-center justify-between text-xs font-mono">
                 <span className={isSelected ? "text-[#CBBBA8]" : "text-[#CBBBA8]"}>
                   {isSelected ? "Active in memory" : "Tap to pronounce"}
                 </span>
@@ -296,7 +296,7 @@ export function KatralLivingAtelier() {
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#B5A642] uppercase tracking-wider block">
+                    <span className="text-xs font-mono text-[#B5A642] uppercase tracking-wider block">
                       {track.timeframe}
                     </span>
                     <h5 className="font-serif text-lg text-[#F4F0FA] font-medium leading-snug">

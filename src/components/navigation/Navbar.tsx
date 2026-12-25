@@ -237,7 +237,7 @@ export const Navbar: React.FC = () => {
                 : "bg-transparent text-[#FAF5ED]"
             }`}
           >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 sm:py-2">
           {/* ======================================================================= */}
           {/* DESKTOP VIEW (>= 1024px): Full-bleed architectural top rail             */}
           {/* ======================================================================= */}
@@ -247,7 +247,7 @@ export const Navbar: React.FC = () => {
               href="/"
               onClick={handleBrandClick}
               aria-label="OSU Tamil Sangam Home"
-              className="group flex items-center gap-2.5 text-left shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347] select-none pr-2"
+              className="group flex min-h-11 items-center gap-2.5 text-left shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347] select-none pr-2"
             >
               <div className="relative w-7 h-7 shrink-0 rounded-full bg-[#1C122B]/80 border border-[#C79347]/40 flex items-center justify-center p-1">
                 <Image
@@ -265,7 +265,7 @@ export const Navbar: React.FC = () => {
                 <span
                   lang="ta"
                   style={{ letterSpacing: 0 }}
-                  className="font-tamil text-[9px] text-[#CBBBA8] opacity-80 group-hover:opacity-100 transition-opacity mt-0.5 leading-none font-medium"
+                  className={`font-tamil text-xs text-[#CBBBA8] opacity-80 group-hover:opacity-100 transition-opacity mt-0.5 leading-none font-medium ${isOpen ? "hidden xl:block" : ""}`}
                 >
                   {locale === "ta" ? "The Ohio State University" : "ஒஹியோ மாநிலப் பல்கலைக்கழகம்"}
                 </span>
@@ -286,9 +286,9 @@ export const Navbar: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.2 }}
-                    className="sangam-bracket group inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-sans text-[#FAF5ED] select-none cursor-pointer transition-colors hover:text-[#C79347] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347]"
+                    className="sangam-bracket group inline-flex min-h-11 items-center gap-2 px-3.5 text-xs font-sans text-[#FAF5ED] select-none cursor-pointer transition-colors hover:text-[#C79347] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347]"
                   >
-                    <span className="font-medium tracking-wide uppercase text-[11px] font-mono">
+                    <span className="font-medium tracking-wide uppercase text-xs font-mono">
                       {locale === "ta" ? activeRoute.ta : activeRoute.en}
                     </span>
                     <span
@@ -298,7 +298,7 @@ export const Navbar: React.FC = () => {
                     <span
                       lang="ta"
                       style={{ letterSpacing: 0 }}
-                      className="font-tamil text-[10px] text-[#C79347] opacity-90 group-hover:opacity-100 transition-opacity"
+                      className="font-tamil text-xs text-[#C79347] opacity-90 group-hover:opacity-100 transition-opacity"
                     >
                       {locale === "ta" ? activeRoute.en : activeRoute.ta}
                     </span>
@@ -355,7 +355,7 @@ export const Navbar: React.FC = () => {
                         href="/join"
                         onClick={handleLinkClick}
                         tabIndex={isOpen ? 0 : -1}
-                        className="sangam-chamfer-sm group inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.12em] text-[11px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347] py-1.5 px-3.5 text-[#FAF5ED] hover:text-[#C79347] bg-[#271A3C]/90 hover:bg-[#352254] border border-[#C79347]/40"
+                        className="sangam-chamfer-sm group inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.12em] text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347] py-1.5 px-3.5 text-[#FAF5ED] hover:text-[#C79347] bg-[#271A3C]/90 hover:bg-[#352254] border border-[#C79347]/40"
                       >
                         <span>{locale === "ta" ? "இணைந்திருங்கள்" : "Join Us"}</span>
                         <span className="text-xs transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#2BB5A8]">
@@ -386,7 +386,7 @@ export const Navbar: React.FC = () => {
                 href="/"
                 onClick={handleBrandClick}
                 aria-label="OSU Tamil Sangam Home"
-                className="group flex items-center gap-2 text-left shrink-0 cursor-pointer select-none"
+                className="group flex min-h-11 items-center gap-2 text-left shrink-0 cursor-pointer select-none"
               >
                 <div className="relative w-6 h-6 shrink-0 rounded-full bg-[#1C122B]/80 border border-[#C79347]/40 flex items-center justify-center p-0.5">
                   <Image
@@ -404,7 +404,7 @@ export const Navbar: React.FC = () => {
                   <span
                     lang="ta"
                     style={{ letterSpacing: 0 }}
-                    className="font-tamil text-[8.5px] leading-none mt-0.5 font-medium text-[#CBBBA8] opacity-80"
+                    className="font-tamil text-xs leading-none mt-0.5 font-medium text-[#CBBBA8] opacity-80"
                   >
                     {locale === "ta" ? "The Ohio State University" : "ஒஹியோ மாநிலப் பல்கலைக்கழகம்"}
                   </span>
@@ -418,7 +418,7 @@ export const Navbar: React.FC = () => {
                   onClick={handleToggle}
                   aria-label={`Current page: ${locale === "ta" ? activeRoute.ta : activeRoute.en}. Click to open navigation menu.`}
                   title="Click to explore all pages"
-                  className="sangam-bracket flex items-center gap-1.5 px-2.5 py-1 cursor-pointer text-[11px] font-mono uppercase tracking-wider text-[#FAF5ED]"
+                  className="sangam-bracket flex min-h-11 items-center gap-1.5 px-2.5 cursor-pointer text-xs font-mono uppercase tracking-wider text-[#FAF5ED]"
                 >
                   <span className="font-medium truncate max-w-[84px]">
                     {locale === "ta" ? activeRoute.ta : activeRoute.en}
@@ -485,7 +485,7 @@ export const Navbar: React.FC = () => {
                             <span
                               lang="ta"
                               style={{ letterSpacing: 0 }}
-                              className="font-tamil text-[9px] mt-0.5 text-[#2BB5A8]"
+                              className="font-tamil text-xs mt-0.5 text-[#2BB5A8]"
                             >
                               {locale === "ta" ? route.en : route.ta}
                             </span>

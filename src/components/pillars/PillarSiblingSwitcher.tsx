@@ -36,7 +36,7 @@ export function PillarSiblingSwitcher({ currentSlug }: PillarSiblingSwitcherProp
                   onMouseEnter={() => {
                     if (!isActive) soundEngine.playPillarHover(idx);
                   }}
-                  className={`group flex h-full flex-col gap-3 px-2 py-6 transition-colors duration-200 sm:px-6 sm:py-8 ${FOCUS} ${isActive ? "bg-surface-card-peacock" : "hover:bg-surface-card-peacock/60"}`}
+                  className={`group flex h-full flex-col gap-3 px-2 py-6 transition-colors duration-state sm:px-6 sm:py-8 ${FOCUS} ${isActive ? "bg-surface-card-peacock" : "hover:bg-surface-card-peacock/60"}`}
                 >
                   <span className="flex items-center justify-between gap-3">
                     <span className="font-serif text-lg text-accent-zari">{pillar.number}</span>

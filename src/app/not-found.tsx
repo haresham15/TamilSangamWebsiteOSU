@@ -60,7 +60,7 @@ export default function NotFound() {
                   <div className="text-xs font-semibold font-sans text-ink-alabaster group-hover:text-brand-teal-dark transition-colors" {...(locale === "ta" ? { lang: "ta" } : {})}>
                     {locale === "ta" ? "முகப்பு" : "Return to Home"}
                   </div>
-                  <div className="text-[11px] font-sans text-ink-sand/70">osutamilsangam.org</div>
+                  <div className="text-xs font-sans text-ink-sand/70">osutamilsangam.org</div>
                 </div>
               </div>
               <ArrowRight className="w-3.5 h-3.5 text-ink-sand group-hover:translate-x-1 group-hover:text-brand-teal-dark transition-transform" />
@@ -79,7 +79,7 @@ export default function NotFound() {
                   <div className="text-xs font-semibold font-sans text-ink-alabaster group-hover:text-brand-teal-dark transition-colors" {...(locale === "ta" ? { lang: "ta" } : {})}>
                     {locale === "ta" ? "நிகழ்வுகள்" : "Browse Events"}
                   </div>
-                  <div className="text-[11px] font-sans text-ink-sand/70">Upcoming campus gatherings</div>
+                  <div className="text-xs font-sans text-ink-sand/70">Upcoming campus gatherings</div>
                 </div>
               </div>
               <ArrowRight className="w-3.5 h-3.5 text-ink-sand group-hover:translate-x-1 group-hover:text-brand-teal-dark transition-transform" />
@@ -98,7 +98,7 @@ export default function NotFound() {
                   <div className="text-xs font-semibold font-sans text-ink-alabaster group-hover:text-brand-teal-dark transition-colors" {...(locale === "ta" ? { lang: "ta" } : {})}>
                     {locale === "ta" ? "வழிகாட்டி & FAQ" : "User Guide & FAQ"}
                   </div>
-                  <div className="text-[11px] font-sans text-ink-sand/70">Handbook and answers</div>
+                  <div className="text-xs font-sans text-ink-sand/70">Handbook and answers</div>
                 </div>
               </div>
               <ArrowRight className="w-3.5 h-3.5 text-ink-sand group-hover:translate-x-1 group-hover:text-brand-teal-dark transition-transform" />
@@ -117,7 +117,7 @@ export default function NotFound() {
                   <div className="text-xs font-semibold font-sans text-ink-alabaster group-hover:text-brand-teal-dark transition-colors" {...(locale === "ta" ? { lang: "ta" } : {})}>
                     {locale === "ta" ? "நண்பாவிடம் கேளுங்கள்" : "Ask Nanba (AI Guide)"}
                   </div>
-                  <div className="text-[11px] font-sans text-brand-teal-dark">Instant club assistance</div>
+                  <div className="text-xs font-sans text-brand-teal-dark">Instant club assistance</div>
                 </div>
               </div>
               <ArrowRight className="w-3.5 h-3.5 text-brand-teal-dark group-hover:translate-x-1 transition-transform" />

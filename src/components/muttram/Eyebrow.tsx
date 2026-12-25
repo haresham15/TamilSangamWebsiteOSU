@@ -26,7 +26,7 @@ export function Eyebrow({ children, tamil, tone = "light", as: Tag = "span", cla
       <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em]">{children}</span>
       {tamil && (
         <>
-          <span aria-hidden="true" className="text-[10px] opacity-60">
+          <span aria-hidden="true" className="opacity-60">
             ❖
           </span>
           <span lang="ta" className="font-tamil text-sm normal-case leading-[1.6] tracking-normal opacity-90">

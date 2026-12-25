@@ -230,7 +230,7 @@ export function GamesHub() {
               <Eyebrow tamil="பதிப்பைத் தேர்ந்தெடுக்கவும்">Select edition</Eyebrow>
 
               {nextUnlock && (
-                <div className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] tabular-nums text-ink-umber">
+                <div className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] tabular-nums text-ink-umber">
                   {/* Clock-derived text differs between the static prerender and the client; that drift is expected. */}
                   <span suppressHydrationWarning>
                     NEXT DROP · {String(nextUnlock.days).padStart(2, "0")}D {String(nextUnlock.hours).padStart(2, "0")}H
@@ -269,7 +269,7 @@ export function GamesHub() {
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => selectEdition(edId)}
-                        className={`group relative flex min-w-[84px] flex-1 flex-col items-center justify-end px-2 pt-5 pb-3.5 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone ${
+                        className={`group relative flex min-w-[104px] flex-1 flex-col items-center justify-end px-2 pt-5 pb-3.5 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone ${
                           unlocked
                             ? "cursor-pointer border-b border-[rgba(74,37,116,0.25)]"
                             : "cursor-not-allowed border-b border-dashed border-[rgba(74,37,116,0.2)]"
@@ -277,14 +277,14 @@ export function GamesHub() {
                       >
                         {/* Live micro-label floating cleanly above numeral */}
                         {isLive && (
-                          <span className="mb-1 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-accent-zari">
+                          <span className="mb-1 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent-zari">
                             LIVE
                           </span>
                         )}
 
                         {/* Numeral + status dot */}
                         <div
-                          className={`relative inline-flex items-center justify-center gap-1.5 transition-all duration-200 ${
+                          className={`relative inline-flex items-center justify-center gap-1.5 transition duration-200 ${
                             unlocked
                               ? isSelected
                                 ? "text-brand-purple"
@@ -307,7 +307,7 @@ export function GamesHub() {
                         {/* Date range (or crossfade to unlock date on hover for locked editions) */}
                         {unlocked ? (
                           <span
-                            className={`mt-1.5 block whitespace-nowrap font-mono text-[10px] tracking-[0.05em] transition-colors duration-200 ${
+                            className={`mt-1.5 block whitespace-nowrap font-mono text-xs tracking-[0.05em] transition-colors duration-200 ${
                               isSelected
                                 ? "font-medium text-brand-purple/80"
                                 : "text-ink-umber/80 group-hover:text-brand-purple/75"
@@ -316,7 +316,7 @@ export function GamesHub() {
                             {dateRange}
                           </span>
                         ) : (
-                          <span className="relative mt-1.5 block h-3.5 w-full overflow-hidden whitespace-nowrap font-mono text-[10px] tracking-[0.05em] text-ink-umber opacity-35 transition-opacity duration-200 group-hover:opacity-65 group-focus-visible:opacity-65">
+                          <span className="relative mt-1.5 block h-3.5 w-full overflow-hidden whitespace-nowrap font-mono text-xs tracking-[0.05em] text-ink-umber opacity-35 transition-opacity duration-200 group-hover:opacity-65 group-focus-visible:opacity-65">
                             <span className="block transition-opacity duration-200 group-hover:opacity-0 group-focus-visible:opacity-0">
                               {dateRange}
                             </span>
@@ -402,8 +402,8 @@ export function GamesHub() {
             <div className="mb-14">
               <div className="flex items-baseline justify-between pb-3 mb-6 border-b border-accent-bronze-dark/20">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-accent-zari font-bold block mb-1">
-                    SECTION 01 · தர்க்க விளையாட்டுகள்
+                  <span className="text-xs font-mono uppercase tracking-widest text-accent-zari font-bold block mb-1">
+                    SECTION 01 · <span lang="ta" className="font-tamil normal-case tracking-normal">தர்க்க விளையாட்டுகள்</span>
                   </span>
                   <h3 className="text-3xl sm:text-4xl font-serif font-normal text-ink-alabaster">
                     Logic & Geometry
@@ -432,8 +432,8 @@ export function GamesHub() {
             <div className="mb-14">
               <div className="flex items-baseline justify-between pb-3 mb-6 border-b border-accent-bronze-dark/20">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-accent-zari font-bold block mb-1">
-                    SECTION 02 · சொல் புதிர்கள்
+                  <span className="text-xs font-mono uppercase tracking-widest text-accent-zari font-bold block mb-1">
+                    SECTION 02 · <span lang="ta" className="font-tamil normal-case tracking-normal">சொல் புதிர்கள்</span>
                   </span>
                   <h3 className="text-3xl sm:text-4xl font-serif font-normal text-ink-alabaster">
                     Words & Culture
@@ -527,8 +527,8 @@ export function GamesHub() {
             <div className="mb-10">
               <div className="flex items-baseline justify-between pb-3 mb-6 border-b border-[rgba(125,96,166,0.3)]">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-action-primary font-bold block mb-1">
-                    SECTION 03 · சினிமா & நிலவியல்
+                  <span className="text-xs font-mono uppercase tracking-widest text-action-primary font-bold block mb-1">
+                    SECTION 03 · <span lang="ta" className="font-tamil normal-case tracking-normal">சினிமா & நிலவியல்</span>
                   </span>
                   <h3 className="text-3xl sm:text-4xl font-serif font-normal text-text-primary">
                     Kollywood & Geography
@@ -653,7 +653,7 @@ export function GamesHub() {
                   </div>
 
                   <span className="font-mono text-xs uppercase tracking-widest text-action-primary font-bold block mb-1">
-                    LOCKED BIWEEKLY EDITION · எதிர்காலப் புதிர்
+                    LOCKED BIWEEKLY EDITION · <span lang="ta" className="font-tamil normal-case tracking-normal">எதிர்காலப் புதிர்</span>
                   </span>
 
                   <h3 className="font-serif text-2xl font-bold text-text-primary mb-1">
@@ -704,7 +704,7 @@ export function GamesHub() {
                   <button
                     type="button"
                     onClick={() => setIsHelpOpen(false)}
-                    className="sangam-bracket px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-zari hover:text-ink-alabaster transition-colors cursor-pointer shrink-0 flex items-center gap-1.5"
+                    className="sangam-bracket min-h-12 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-accent-zari hover:text-ink-alabaster transition-colors cursor-pointer shrink-0 flex items-center gap-1.5"
                   >
                     <span>ESC / CLOSE</span>
                     <X className="size-3.5" />
@@ -715,7 +715,7 @@ export function GamesHub() {
                 <div className="space-y-6 text-sm font-sans leading-relaxed text-text-primary/85">
                   <div className="border-b border-accent-bronze-dark/25 pb-6">
                     <h4 className="font-serif text-xl font-normal text-ink-alabaster mb-2">
-                      Biweekly Release Schedule · இருவார அட்டவணை
+                      Biweekly Release Schedule · <span lang="ta" className="font-tamil">இருவார அட்டவணை</span>
                     </h4>
                     <p className="text-sm text-text-primary/85">
                       A brand-new edition of Sollu and Thodarpu drops twice every month (on the <strong>1st</strong> and <strong>15th</strong> at 00:00 midnight). You can freely replay previous editions from the archive bar above.
@@ -724,7 +724,7 @@ export function GamesHub() {
 
                   <div className="border-b border-accent-bronze-dark/25 pb-6">
                     <h4 className="font-serif text-xl font-normal text-ink-alabaster mb-2">
-                      01 Sollu (சொல்லு) · The Cultural Wordle
+                      01 Sollu (<span lang="ta" className="font-tamil">சொல்லு</span>) · The Cultural Wordle
                     </h4>
                     <p className="mb-2">
                       Guess the secret 5-letter Tanglish word or variable-length Tamil Akshara word in 6 attempts.
@@ -738,13 +738,13 @@ export function GamesHub() {
 
                   <div className="border-b border-accent-bronze-dark/25 pb-6">
                     <h4 className="font-serif text-xl font-normal text-ink-alabaster mb-2">
-                      02 Thodarpu (தொடர்பு) · Cultural Connections
+                      02 Thodarpu (<span lang="ta" className="font-tamil">தொடர்பு</span>) · Cultural Connections
                     </h4>
                     <p className="mb-2">
                       Find 4 groups of 4 culturally connected tiles without making 4 mistakes.
                     </p>
                     <ul className="list-none border-l-2 border-accent-zari/50 pl-4 space-y-2 text-sm">
-                      <li>Select 4 tiles and press <strong>Submit · சரிபார்</strong>.</li>
+                      <li>Select 4 tiles and press <strong>Submit · <span lang="ta">சரிபார்</span></strong>.</li>
                       <li>Categories range in difficulty from <strong>Straightforward 🟨</strong>, <strong>Medium 🟩</strong>, <strong>Challenging 🟧</strong>, to <strong>Tricky 🟦</strong>.</li>
                       <li>Turn on <strong>Cultural Hints</strong> for non-spoiler definitions of classical instruments, dishes, and cinema lore.</li>
                     </ul>
@@ -752,7 +752,7 @@ export function GamesHub() {
 
                   <div>
                     <h4 className="font-serif text-xl font-normal text-ink-alabaster mb-2">
-                      03 Aazham (ஆழம்) · Rarest-Answer Trivia
+                      03 Aazham (<span lang="ta" className="font-tamil">ஆழம்</span>) · Rarest-Answer Trivia
                     </h4>
                     <p className="mb-2">
                       Answer 7 cultural prompts under a 25-second countdown. The rarer your valid answer, the deeper you sink toward Kumari Kandam (up to 7,000 meters).

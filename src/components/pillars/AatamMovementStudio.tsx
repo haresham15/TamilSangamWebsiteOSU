@@ -111,7 +111,7 @@ export function AatamMovementStudio() {
                 spotlightColor="rgba(43, 181, 168, 0.16)"
                 goldColor="rgba(199, 147, 71, 0.12)"
                 radius={360}
-                className={`h-full cursor-pointer transition-[border-color,background-color,box-shadow] duration-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between border ${
+                className={`h-full cursor-pointer transition-[border-color,background-color,box-shadow] duration-state rounded-2xl p-6 sm:p-8 flex flex-col justify-between border ${
                   isSelected
                     ? "bg-[#1C122B] border-[#2BB5A8] shadow-xl shadow-[#2BB5A8]/15"
                     : "bg-[#1C122B] border-[#C79347]/20 hover:border-[#2BB5A8]/35 shadow-sm"
@@ -121,7 +121,7 @@ export function AatamMovementStudio() {
                 <div className="space-y-6">
                   {/* Top Badge & Metric */}
                   <div className="flex items-center justify-between gap-4 border-b border-[#C79347]/20 pb-4">
-                    <span className="text-[11px] font-mono tracking-widest uppercase font-semibold text-[#C79347]">
+                    <span className="text-xs font-mono tracking-widest uppercase font-semibold text-[#C79347]">
                       {movement.bpm}
                     </span>
                     <span
@@ -148,7 +148,7 @@ export function AatamMovementStudio() {
 
                   {/* Rhythm Sonic Bar */}
                   <div className="p-3 rounded-lg bg-[#271A3C]/60 border border-[#C79347]/20 space-y-1">
-                    <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#CBBBA8]">
+                    <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#CBBBA8]">
                       <span>Sonic Texture</span>
                       {isSelected && (
                         <span className="text-[#2BB5A8]">
@@ -168,7 +168,7 @@ export function AatamMovementStudio() {
 
                   {/* Living Blueprint Integration Box */}
                   <div className="pt-4 border-t border-[rgba(125,96,166,0.25)] space-y-1.5">
-                    <span className="text-[10px] font-mono uppercase tracking-widest font-bold text-[#F4F0FA] block">
+                    <span className="text-xs font-mono uppercase tracking-widest font-bold text-[#F4F0FA] block">
                       Campus Blueprint 2026–2027:
                     </span>
                     <p className="text-xs font-sans text-[#C4B7D7] leading-relaxed">

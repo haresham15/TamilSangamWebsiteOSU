@@ -112,12 +112,12 @@ export function VaultCta({
                     href={googlePhotosUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex flex-wrap items-baseline gap-x-4 text-ink-alabaster transition-colors duration-300 hover:text-accent-zari focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark focus-visible:ring-offset-8 focus-visible:ring-offset-bg-peacock-deep"
+                    className="group inline-flex flex-wrap items-baseline gap-x-4 text-ink-alabaster transition-colors duration-state hover:text-accent-zari focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark focus-visible:ring-offset-8 focus-visible:ring-offset-bg-peacock-deep"
                   >
                     <span>Open the Google Photos Vault</span>
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="h-8 w-8 shrink-0 text-ink-alabaster transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 sm:h-11 sm:w-11"
+                      className="h-8 w-8 shrink-0 text-ink-alabaster transition-transform duration-panel group-hover:-translate-y-1 group-hover:translate-x-1 sm:h-11 sm:w-11"
                     />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>

@@ -163,20 +163,20 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
         {/* 1. S — Quick Orientation + Header + category filters + search */}
         <div className="mx-auto max-w-7xl px-6 sm:px-10 py-16 sm:py-24">
           <div className="mb-10 border-b border-border-warm pb-8">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-purple mb-2">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand-purple mb-2">
               Quick Orientation · Out-of-State &amp; First-Year Handbook
             </p>
             <p className="max-w-3xl font-sans text-base sm:text-lg leading-relaxed text-ink-earth">
               New to Columbus or coming from outside Ohio? This guide cuts straight to what you actually need: where to buy South Indian groceries and filter coffee, which theaters screen Tamil FDFS movies, the best dosa and biryani spots near OSU, and how to navigate campus life with Tamil Sangam.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs">
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 font-mono text-xs">
               <button
                 type="button"
                 onClick={() => {
                   playClick();
                   setSelectedCategory("Food & Groceries");
                 }}
-                className="text-brand-teal hover:underline underline-offset-4 cursor-pointer"
+                className="inline-flex min-h-12 items-center text-brand-teal hover:underline underline-offset-4 cursor-pointer"
               >
                 → Groceries &amp; South Indian Food
               </button>
@@ -187,7 +187,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                   playClick();
                   setSelectedCategory("Theaters & Kollywood");
                 }}
-                className="text-brand-teal hover:underline underline-offset-4 cursor-pointer"
+                className="inline-flex min-h-12 items-center text-brand-teal hover:underline underline-offset-4 cursor-pointer"
               >
                 → Tamil Movie Theaters
               </button>
@@ -198,7 +198,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                   playClick();
                   setSelectedCategory("Campus Shortcuts");
                 }}
-                className="text-brand-teal hover:underline underline-offset-4 cursor-pointer"
+                className="inline-flex min-h-12 items-center text-brand-teal hover:underline underline-offset-4 cursor-pointer"
               >
                 → Campus &amp; Transit Shortcuts
               </button>
@@ -246,7 +246,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                         playClick();
                         setSelectedCategory(cat.id);
                       }}
-                      className={`inline-flex min-h-12 items-center gap-2 px-4 font-sans text-sm transition-colors duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone ${
+                      className={`inline-flex min-h-12 items-center gap-2 px-4 font-sans text-sm transition-colors duration-state motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-sandstone ${
                         isSelected
                           ? "sangam-chamfer bg-brand-purple font-semibold text-ink-alabaster"
                           : "sangam-bracket border border-border-warm bg-surface-card-light/80 font-medium text-ink-earth hover:border-brand-purple/50 hover:text-brand-purple"

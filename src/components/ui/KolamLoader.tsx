@@ -110,7 +110,7 @@ export const KolamLoader: React.FC<KolamLoaderProps> = ({
 
   const content = (
     <div
-      className={`relative z-10 flex flex-col items-center justify-center select-none text-center px-4 max-w-full transition-all duration-300 ${
+      className={`relative z-10 flex flex-col items-center justify-center select-none text-center px-4 max-w-full transition duration-300 ${
         isExpanding ? "opacity-0 scale-95" : "opacity-100 scale-100"
       }`}
     >

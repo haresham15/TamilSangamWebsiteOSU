@@ -86,7 +86,7 @@ export function FaqAccordion({
           <li
             key={faq.id}
             onMouseEnter={onInspect ? () => onInspect(faq) : undefined}
-            className={`border-l-[3px] pl-4 sm:pl-6 transition-[border-color] duration-200 motion-reduce:transition-none ${
+            className={`border-l-[3px] pl-4 sm:pl-6 transition-[border-color] duration-state motion-reduce:transition-none ${
               isOpen ? t.bar : "border-l-transparent hover:border-l-accent-zari focus-within:border-l-accent-zari"
             }`}
           >
@@ -119,7 +119,7 @@ export function FaqAccordion({
                 </span>
                 <Plus
                   aria-hidden="true"
-                  className={`mt-1.5 size-6 shrink-0 transition-transform duration-300 motion-reduce:transition-none ${t.icon} ${
+                  className={`mt-1.5 size-6 shrink-0 transition-transform duration-panel motion-reduce:transition-none ${t.icon} ${
                     isOpen ? "rotate-45" : ""
                   }`}
                 />
@@ -131,7 +131,7 @@ export function FaqAccordion({
               aria-labelledby={questionId}
               aria-hidden={!isOpen}
               inert={!isOpen}
-              className={`grid transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none ${
+              className={`grid transition-[grid-template-rows,visibility] duration-panel motion-reduce:transition-none ${
                 isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
               }`}
             >
@@ -201,7 +201,7 @@ export function FaqCategoryNav({ categories, ariaLabel }: FaqCategoryNavProps) {
                 href={`#${c.id}`}
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => setActiveId(c.id)}
-                className={`flex min-h-12 items-center justify-between gap-6 border-l-[3px] px-4 font-sans text-base transition-colors duration-200 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory md:w-64 ${
+                className={`flex min-h-12 items-center justify-between gap-6 border-l-[3px] px-4 font-sans text-base transition-colors duration-state motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory md:w-64 ${
                   isActive
                     ? "border-l-brand-purple bg-brand-purple-soft font-semibold text-brand-purple"
                     : "border-l-border-warm text-ink-umber hover:border-l-brand-purple/50 hover:text-brand-purple"

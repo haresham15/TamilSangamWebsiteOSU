@@ -49,7 +49,7 @@ export const SikkuKolamToggle: React.FC<SikkuKolamToggleProps> = ({
       aria-label={isOpen ? "Close navigation menu" : "Open navigation menu (Sikku Kolam)"}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.94 }}
-      className={`group relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border transition-[border-color,background-color,box-shadow] duration-200 select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2BB5A8] ${
+      className={`group relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-[border-color,background-color,box-shadow] duration-state select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2BB5A8] ${
         isOpen
           ? isDarkHero
             ? "border-[#C79347]/40 bg-[#C79347]/20 text-[#FAF5ED] shadow-[0_0_12px_rgba(199,147,71,0.3)]"

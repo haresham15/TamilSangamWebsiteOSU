@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { MixedText } from "@/components/ui/MixedText";
 import { GameShell } from "../shared/GameShell";
 import {
   getThodarbuPuzzle,
@@ -217,12 +218,12 @@ export function ThodarbuGame() {
             return (
               <div
                 key={idx}
-                className={`p-3.5 sm:p-4 rounded-xl border transition-all duration-300 flex items-center justify-between ${
+                className={`p-3.5 sm:p-4 rounded-xl border transition duration-300 flex items-center justify-between ${
                   isRevealed
                     ? isLatest
                       ? "bg-[#25173B] border-[#A6F0CF]/60 shadow-[0_0_15px_rgba(166,240,207,0.1)]"
                       : "bg-[#1E142E] border-[rgba(125,96,166,0.35)] text-[#F4F0FA]"
-                    : "bg-[#140C20]/50 border-dashed border-[rgba(125,96,166,0.2)] text-[#C4B7D7]/30"
+                    : "bg-[#140C20]/50 border-dashed border-[rgba(125,96,166,0.2)] text-[#C4B7D7]"
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -230,18 +231,18 @@ export function ThodarbuGame() {
                     className={`w-6 h-6 rounded-full text-xs font-mono font-bold flex items-center justify-center shrink-0 ${
                       isRevealed
                         ? "bg-[#A6F0CF] text-[#140C20]"
-                        : "bg-[#25173B] text-[#C4B7D7]/40"
+                        : "bg-[#25173B] text-[#C4B7D7]"
                     }`}
                   >
                     {idx + 1}
                   </span>
-                  <p className="text-sm sm:text-base font-serif font-medium truncate">
-                    {isRevealed ? clue : "Locked Clue"}
+                  <p className="text-sm sm:text-base font-serif font-medium leading-snug">
+                    {isRevealed ? <MixedText text={clue} /> : "Locked Clue"}
                   </p>
                 </div>
 
                 {isRevealed && (
-                  <span className="text-[10px] font-mono uppercase text-[#A6F0CF] shrink-0 ml-2">
+                  <span className="text-xs font-mono uppercase text-[#A6F0CF] shrink-0 ml-2">
                     {idx === 0 ? "5 Pts" : `${5 - idx} Pts`}
                   </span>
                 )}
@@ -253,7 +254,7 @@ export function ThodarbuGame() {
         {/* Revealed Solution Banner on End */}
         {(isWon || isLost) && (
           <div className="sangam-chamfer w-full mb-4 p-4 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#A6F0CF] block mb-1">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#A6F0CF] block mb-1">
               THE HIDDEN CONNECTION
             </span>
             <h3 className="text-xl font-serif font-medium text-[#F4F0FA]">
@@ -268,7 +269,7 @@ export function ThodarbuGame() {
         {/* Past Incorrect Guesses */}
         {pastGuesses.length > 0 && !isWon && !isLost && (
           <div className="flex flex-wrap gap-1.5 justify-center mb-3">
-            <span className="text-[10px] font-mono uppercase text-[#C4B7D7]/60 self-center mr-1">
+            <span className="text-xs font-mono uppercase text-[#C4B7D7]/60 self-center mr-1">
               Tried:
             </span>
             {pastGuesses.map((g, idx) => (
@@ -314,7 +315,7 @@ export function ThodarbuGame() {
                 type="submit"
                 disabled={!guessInput.trim()}
                 aria-label="Submit guess"
-                className="px-5 py-3 rounded-xl bg-[#A6F0CF] text-[#140C20] font-medium text-sm flex items-center gap-1.5 hover:bg-[#bbf4dc] disabled:opacity-40 transition-all shrink-0"
+                className="px-5 py-3 rounded-xl bg-[#A6F0CF] text-[#140C20] font-medium text-sm flex items-center gap-1.5 hover:bg-[#bbf4dc] disabled:opacity-40 transition shrink-0"
               >
                 <Send className="w-4 h-4" />
                 <span className="hidden sm:inline">Guess</span>

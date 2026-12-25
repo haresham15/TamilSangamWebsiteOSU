@@ -56,7 +56,7 @@ export const NavBilingualItem: React.FC<NavBilingualItemProps> = ({
             ? `${locale === "ta" ? route.ta : route.en}, new puzzles available`
             : undefined
         }
-        className={`group relative flex flex-col items-center justify-center cursor-pointer select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari px-2 xl:px-2.5 py-1.5 transition-colors duration-200 ${
+        className={`group relative flex flex-col items-center justify-center cursor-pointer select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari px-1.5 xl:px-2.5 py-1.5 transition-colors duration-state ${
           isActive
             ? "text-ink-alabaster"
             : "text-ink-sand hover:text-ink-alabaster"
@@ -72,7 +72,7 @@ export const NavBilingualItem: React.FC<NavBilingualItemProps> = ({
 
         {/* Primary Navigation Text */}
         <span
-          className={`font-sans text-[12px] xl:text-[13px] leading-tight tracking-tight whitespace-nowrap transition-colors duration-200 inline-flex items-center gap-1.5 ${
+          className={`font-sans text-[12px] xl:text-[13px] leading-tight tracking-tight whitespace-nowrap transition-colors duration-state inline-flex items-center gap-1.5 ${
             isDarkHero
               ? isActive
                 ? "font-semibold text-ink-alabaster"
@@ -86,11 +86,11 @@ export const NavBilingualItem: React.FC<NavBilingualItemProps> = ({
 
           {/* Unboxed Route Markers */}
           {route.isNextEvent ? (
-            <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-brand-teal-dark">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand-teal-dark">
               {locale === "ta" ? "அடுத்தது" : "NEXT"}
             </span>
           ) : route.isNew ? (
-            <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.16em] text-accent-zari">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent-zari">
               {locale === "ta" ? "புதிது" : "NEW"}
             </span>
           ) : null}
@@ -100,7 +100,7 @@ export const NavBilingualItem: React.FC<NavBilingualItemProps> = ({
         <span
           lang="ta"
           style={{ letterSpacing: 0 }}
-          className={`font-tamil text-[9px] xl:text-[9.5px] leading-none mt-0.5 whitespace-nowrap transition-all duration-200 pointer-events-none ${
+          className={`font-tamil text-xs leading-none mt-0.5 whitespace-nowrap transition duration-state pointer-events-none ${
             isDarkHero
               ? isActive
                 ? "text-brand-teal-dark font-semibold opacity-100"

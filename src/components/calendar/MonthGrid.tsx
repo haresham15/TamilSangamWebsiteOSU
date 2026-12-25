@@ -234,7 +234,7 @@ export const MonthGrid: React.FC<MonthGridProps> = ({
                   {day.getDate()}
                 </span>
                 {isToday && (
-                  <span className="text-[10px] font-sans uppercase tracking-[0.14em] text-brand-purple font-semibold hidden sm:inline">
+                  <span className="text-xs font-sans uppercase tracking-[0.14em] text-brand-purple font-semibold hidden sm:inline">
                     Today
                   </span>
                 )}
@@ -260,13 +260,13 @@ export const MonthGrid: React.FC<MonthGridProps> = ({
                         <span aria-hidden="true" className={`w-1.5 h-1.5 rounded-full shrink-0 ${colors.dot}`} />
                         <span
                           lang={locale === "ta" && evt.titleTa ? "ta" : undefined}
-                          className={`text-[11px] font-sans font-semibold truncate ${colors.text}`}
+                          className={`text-xs font-sans font-semibold truncate ${colors.text}`}
                         >
                           {locale === "ta" && evt.titleTa ? evt.titleTa : evt.titleEn}
                         </span>
                       </div>
                       {!evt.allDay && (
-                        <span className="text-[10px] font-sans tabular-nums text-ink-umber block truncate pl-3">
+                        <span className="text-xs font-sans tabular-nums text-ink-umber block truncate pl-3">
                           {formatEventTimeET(evt.start, undefined, false)}
                         </span>
                       )}
@@ -283,7 +283,7 @@ export const MonthGrid: React.FC<MonthGridProps> = ({
                       setSelectedDayKey(dayKey);
                       setDayPopover({ dayKey, events: dayEvents });
                     }}
-                    className="text-[11px] font-sans text-brand-teal hover:text-brand-teal-hover hover:underline font-semibold text-left pl-1 cursor-pointer transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                    className="text-xs font-sans text-brand-teal hover:text-brand-teal-hover hover:underline font-semibold text-left pl-1 cursor-pointer transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
                   >
                     +{dayEvents.length - 2} more
                   </button>

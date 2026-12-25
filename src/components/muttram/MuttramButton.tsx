@@ -69,7 +69,7 @@ export const MuttramButton: React.FC<MuttramButtonProps> = ({
         ghost: "link-editorial-underline text-ink-earth font-medium hover:text-brand-teal",
       })[variant];
 
-  const baseStyles = `inline-flex items-center justify-center font-sans transition-colors duration-200 select-none cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari ${sizeStyles} ${
+  const baseStyles = `inline-flex items-center justify-center font-sans transition-colors duration-state select-none cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari ${sizeStyles} ${
     liquid && variant === "primary"
       ? "text-ink-alabaster font-semibold overflow-hidden"
       : variantStyles

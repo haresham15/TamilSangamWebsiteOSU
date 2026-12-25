@@ -93,7 +93,7 @@ export function GroupMePulseGateways({ className = "" }: GroupMePulseGatewaysPro
                   <span className={`rounded-lg p-2.5 ${card.iconClass}`}>
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-sand">
+                  <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-sand">
                     {card.badge}
                   </span>
                 </div>

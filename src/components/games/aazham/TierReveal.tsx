@@ -39,7 +39,7 @@ export function TierReveal({ result, sampleAnswers }: TierRevealProps) {
       {!isTimeout && tierMeta ? (
         <>
           {/* Top Stamp Label */}
-          <div className="flex items-center gap-2 mb-2 font-mono text-[11px] uppercase tracking-widest font-bold">
+          <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-widest font-bold">
             {result.tier === 100 ? (
               <span className="flex items-center gap-1.5 text-[#00F5D4] drop-shadow-[0_0_8px_#00F5D4]">
                 <Sparkles className="size-3.5" />
@@ -84,7 +84,7 @@ export function TierReveal({ result, sampleAnswers }: TierRevealProps) {
           )}
 
           {/* Plunge Status Line */}
-          <div className="mt-3.5 flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-[#5EEAD4]/80">
+          <div className="mt-3.5 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#5EEAD4]/80">
             <span className="inline-block size-1.5 rounded-full bg-[#5EEAD4]" />
             <span>Sinking {tierMeta.depthMeters} meters deeper into the trench...</span>
           </div>
@@ -92,7 +92,7 @@ export function TierReveal({ result, sampleAnswers }: TierRevealProps) {
       ) : (
         <>
           {/* Timeout Fallback */}
-          <div className="flex items-center gap-1.5 text-rose-400 font-mono text-[11px] uppercase tracking-widest font-bold mb-1">
+          <div className="flex items-center gap-1.5 text-rose-400 font-mono text-xs uppercase tracking-widest font-bold mb-1">
             <Anchor className="size-3.5" />
             <span>SURFACED · TIME EXPIRED (+0m)</span>
           </div>
@@ -108,7 +108,7 @@ export function TierReveal({ result, sampleAnswers }: TierRevealProps) {
             </p>
           )}
 
-          <div className="mt-3 text-[10px] font-mono uppercase tracking-widest text-white/40">
+          <div className="mt-3 text-xs font-mono uppercase tracking-widest text-white/40">
             Continuing dive...
           </div>
         </>

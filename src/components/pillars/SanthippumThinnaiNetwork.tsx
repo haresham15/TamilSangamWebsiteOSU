@@ -96,19 +96,19 @@ export function SanthippumThinnaiNetwork() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#55CCA2]/20 text-xs font-mono">
           <div className="p-4 rounded-xl bg-white/[0.03] border border-[#55CCA2]/20 space-y-1">
             <span className="text-[#55CCA2] font-bold block">01 · ZERO DUES ENTRY</span>
-            <p className="text-[11px] text-[#C4B7D7] font-sans">
+            <p className="text-xs text-[#C4B7D7] font-sans">
               No financial barrier, no membership dues, no exclusionary screening. The porch is unconditionally free for all.
             </p>
           </div>
           <div className="p-4 rounded-xl bg-white/[0.03] border border-[#55CCA2]/20 space-y-1">
             <span className="text-[#55CCA2] font-bold block">02 · ALL DIASPORA WELCOME</span>
-            <p className="text-[11px] text-[#C4B7D7] font-sans">
+            <p className="text-xs text-[#C4B7D7] font-sans">
               Tamil speakers, friends from across South Asia, and Buckeyes of all cultural backgrounds belong here equally.
             </p>
           </div>
           <div className="p-4 rounded-xl bg-white/[0.03] border border-[#55CCA2]/20 space-y-1">
             <span className="text-[#55CCA2] font-bold block">03 · RECIPROCAL KINSHIP</span>
-            <p className="text-[11px] text-[#C4B7D7] font-sans">
+            <p className="text-xs text-[#C4B7D7] font-sans">
               Mentorship flows naturally: as upperclassmen graduate, underclassmen step up to guide the next incoming class.
             </p>
           </div>
@@ -139,7 +139,7 @@ export function SanthippumThinnaiNetwork() {
                 spotlightColor="rgba(85, 204, 162, 0.15)"
                 goldColor="rgba(212, 175, 55, 0.08)"
                 radius={360}
-                className={`p-6 sm:p-8 rounded-2xl border transition-[border-color,background-color,box-shadow] duration-200 flex flex-col justify-between ${
+                className={`p-6 sm:p-8 rounded-2xl border transition-[border-color,background-color,box-shadow] duration-state flex flex-col justify-between ${
                   isSelected
                     ? "bg-[#140C20] border-[#55CCA2] shadow-xl shadow-[#55CCA2]/10"
                     : "bg-[#140C20] border-[rgba(125,96,166,0.25)] hover:border-[#55CCA2]/40"
@@ -155,7 +155,7 @@ export function SanthippumThinnaiNetwork() {
                   </div>
 
                   <div className="space-y-1">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#C4B7D7] font-semibold block">
+                    <span className="text-xs font-mono uppercase tracking-widest text-[#C4B7D7] font-semibold block">
                       {branch.role}
                     </span>
                     <h5 className="font-serif text-2xl text-[#F4F0FA] font-normal">
@@ -168,7 +168,7 @@ export function SanthippumThinnaiNetwork() {
 
                   {/* Focus Areas List */}
                   <div className="space-y-2 pt-2 border-t border-[rgba(125,96,166,0.25)]">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#C4B7D7] block">
+                    <span className="text-xs font-mono uppercase tracking-widest text-[#C4B7D7] block">
                       Key Fellowship Initiatives:
                     </span>
                     <ul className="space-y-1.5">
@@ -183,7 +183,7 @@ export function SanthippumThinnaiNetwork() {
 
                   {/* Blueprint Goal */}
                   <div className="p-3.5 rounded-xl bg-[#25173B]/70 border border-[rgba(125,96,166,0.25)] space-y-1">
-                    <span className="text-[10px] font-mono uppercase tracking-widest font-bold text-[#F4F0FA] block">
+                    <span className="text-xs font-mono uppercase tracking-widest font-bold text-[#F4F0FA] block">
                       Living Blueprint Vision:
                     </span>
                     <p className="text-xs font-sans text-[#C4B7D7] leading-relaxed">

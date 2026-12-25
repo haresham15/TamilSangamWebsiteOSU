@@ -86,7 +86,7 @@ export const SubscribePopover: React.FC<SubscribePopoverProps> = ({
         <div
           role="dialog"
           aria-label={locale === "ta" ? "நேரலை நாட்காட்டி சந்தா" : "Live Calendar Sync"}
-          className="absolute right-0 sm:right-auto sm:left-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface-card-light border border-border-warm rounded-2xl shadow-[0_16px_40px_rgba(91,44,134,0.14)] z-50 p-4 text-left space-y-3 animate-in fade-in zoom-in-95 duration-150"
+          className="absolute right-0 sm:right-auto sm:left-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface-card-light border border-border-warm rounded-2xl shadow-[0_16px_40px_rgba(91,44,134,0.14)] z-50 p-4 text-left space-y-3 animate-in fade-in zoom-in-95 duration-press"
         >
           <div className="border-b border-border-warm pb-2">
             <h4 lang={locale === "ta" ? "ta" : undefined} className="font-serif text-base font-semibold text-ink-earth">
@@ -117,7 +117,7 @@ export const SubscribePopover: React.FC<SubscribePopoverProps> = ({
                 </div>
                 <div>
                   <span className="font-medium block">Google Calendar</span>
-                  <span className="text-[11px] text-ink-umber">One-tap web add</span>
+                  <span className="text-xs text-ink-umber">One-tap web add</span>
                 </div>
               </div>
               <ExternalLink aria-hidden="true" className="w-3.5 h-3.5 text-ink-umber group-hover:text-brand-teal" />
@@ -138,7 +138,7 @@ export const SubscribePopover: React.FC<SubscribePopoverProps> = ({
                 </div>
                 <div>
                   <span className="font-medium block">Apple & Outlook</span>
-                  <span className="text-[11px] text-ink-umber">Direct webcal protocol</span>
+                  <span className="text-xs text-ink-umber">Direct webcal protocol</span>
                 </div>
               </div>
               <ExternalLink aria-hidden="true" className="w-3.5 h-3.5 text-ink-umber group-hover:text-brand-teal" />
@@ -164,10 +164,10 @@ export const SubscribePopover: React.FC<SubscribePopoverProps> = ({
                       ? "iCal இணைப்பை நகலெடு"
                       : "Copy iCal Link"}
                   </span>
-                  <span className="text-[11px] text-ink-umber">Standard RFC 5545 feed</span>
+                  <span className="text-xs text-ink-umber">Standard RFC 5545 feed</span>
                 </div>
               </div>
-              {copied && <span className="text-[11px] font-sans uppercase tracking-[0.14em] text-brand-teal font-semibold">Copied</span>}
+              {copied && <span className="text-xs font-sans uppercase tracking-[0.14em] text-brand-teal font-semibold">Copied</span>}
             </button>
           </div>
         </div>

@@ -73,7 +73,7 @@ export function DiveHeader({
             aria-label="Return to Arcade catalog"
           >
             <ArrowLeft className="size-3.5" />
-            <span className="hidden sm:inline uppercase tracking-wider text-[10px]">
+            <span className="hidden sm:inline uppercase tracking-wider text-xs">
               Arcade
             </span>
           </button>
@@ -91,12 +91,12 @@ export function DiveHeader({
             <span className="text-white/30 hidden lg:inline">|</span>
             <span
               lang="ta"
-              className="font-tamil text-white/60 hidden lg:inline text-[11px] truncate"
+              className="font-tamil text-white/60 hidden lg:inline text-xs truncate"
             >
               {zone.ta}
             </span>
           </div>
-          <span className="text-[10px] text-white/40 tracking-widest hidden sm:inline">
+          <span className="text-xs text-white/40 tracking-widest hidden sm:inline">
             13.08°N · 80.27°E ◆ DIVE {editionNo}
           </span>
         </div>
@@ -130,7 +130,7 @@ export function DiveHeader({
               title={`Round 0${i + 1}${result ? `: +${result.depthMeters}m` : ""}`}
             >
               <div
-                className={`size-2.5 sm:size-3 rounded-full border transition-all duration-300 ${dotBg} ${dotBorder} ${
+                className={`size-2.5 sm:size-3 rounded-full border transition duration-200 ${dotBg} ${dotBorder} ${
                   isCurrent ? "ring-2 ring-white/60 scale-110" : ""
                 }`}
               />
@@ -142,7 +142,7 @@ export function DiveHeader({
       {/* 3. RIGHT ODOMETER DEPTH & SOUND TOGGLE */}
       <div className="flex items-center gap-3 shrink-0">
         <div className="flex items-baseline gap-1 bg-black/40 border border-white/10 px-3 py-1 rounded-md text-white font-mono shadow-inner">
-          <span className="text-[10px] text-white/40 uppercase tracking-wider mr-1 hidden sm:inline">
+          <span className="text-xs text-white/40 uppercase tracking-wider mr-1 hidden sm:inline">
             DEPTH
           </span>
           <span
@@ -154,7 +154,7 @@ export function DiveHeader({
             {currentDepth.toString().padStart(4, "0")}
             <span className="text-xs text-white/50 ml-0.5">m</span>
           </span>
-          <span className="text-[10px] text-white/30 hidden sm:inline">
+          <span className="text-xs text-white/30 hidden sm:inline">
             / 7,000m
           </span>
         </div>

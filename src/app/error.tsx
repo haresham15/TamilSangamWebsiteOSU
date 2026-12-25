@@ -34,7 +34,7 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
               An unexpected render or network glitch occurred while loading this view. You can reload this component, return to the home page, or alert the executive board if the issue persists.
             </p>
             {error.digest && (
-              <div className="p-3 rounded-xl bg-bg-sangam-deep border border-border-zari-muted text-[11px] font-mono text-ink-sand">
+              <div className="p-3 rounded-xl bg-bg-sangam-deep border border-border-zari-muted text-xs font-mono text-ink-sand">
                 Diagnostic ID: <span className="font-bold text-accent-zari">{error.digest}</span>
               </div>
             )}

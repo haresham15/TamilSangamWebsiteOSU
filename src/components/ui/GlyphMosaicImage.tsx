@@ -54,9 +54,9 @@ export const GlyphMosaicImage: React.FC<GlyphMosaicImageProps> = ({
     <div className={`relative overflow-hidden rounded-2xl group-data-[gl-ready=true]:bg-transparent bg-[#090b14] ${aspectRatio} ${className}`}>
       {/* Glyph-Mosaic Layer (Active while loading) */}
       {!isLoaded && !isLiteMode && (
-        <div className="absolute inset-0 grid grid-cols-8 grid-rows-6 p-4 gap-1 items-center justify-items-center select-none pointer-events-none z-10 transition-opacity duration-700 font-mono text-xs sm:text-sm text-[var(--accent-tint)] opacity-70">
+        <div className="absolute inset-0 grid grid-cols-8 grid-rows-6 p-4 gap-1 items-center justify-items-center select-none pointer-events-none z-10 transition-opacity duration-reveal font-mono text-xs sm:text-sm text-[var(--accent-tint)] opacity-70">
           {mosaicChars.map((char, idx) => (
-            <span key={idx} className="transition-all duration-150">
+            <span key={idx} className="transition duration-press">
               {char}
             </span>
           ))}
@@ -74,7 +74,7 @@ export const GlyphMosaicImage: React.FC<GlyphMosaicImageProps> = ({
         decoding="async"
         onLoad={() => setIsLoaded(true)}
         onError={() => setIsLoaded(true)}
-        className={`object-cover transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+        className={`object-cover transition-[opacity,transform] duration-panel ease-out motion-reduce:transition-none ${
           isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105 bg-[#140C20]"
         }`}
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

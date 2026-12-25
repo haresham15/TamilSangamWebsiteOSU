@@ -187,7 +187,7 @@ export const AgendaList: React.FC<AgendaListProps> = ({
                     }}
                     className="w-full min-h-12 text-left py-3 px-1 text-xs hover:bg-brand-purple-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
                   >
-                    <span className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink-umber block">
+                    <span className="font-sans text-xs uppercase tracking-[0.14em] text-ink-umber block">
                       {formatEventDateDisplay(evt.start)}
                     </span>
                     <span

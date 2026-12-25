@@ -185,14 +185,14 @@ export function ViewfinderCursor() {
         <div
           ref={ringVisualRef}
           data-state="default"
-          className="cursor-visual rounded-full flex items-center justify-center text-center transition-[background-color,border-color,opacity,transform] duration-200 ease-out"
+          className="cursor-visual rounded-full flex items-center justify-center text-center transition-[background-color,border-color,opacity,transform] duration-state ease-out"
         >
           <span
             ref={labelRef}
-            className="text-center font-mono text-[9px] uppercase tracking-wider text-white opacity-0 transition-opacity duration-150 leading-tight select-none pointer-events-none"
+            className="text-center font-mono text-xs uppercase tracking-wider text-white opacity-0 transition-opacity duration-press leading-tight select-none pointer-events-none"
           >
             VIEW<br />
-            <span lang="ta" className="font-tamil text-[10px] tracking-normal">
+            <span lang="ta" className="font-tamil text-xs tracking-normal">
               பார்
             </span>
           </span>

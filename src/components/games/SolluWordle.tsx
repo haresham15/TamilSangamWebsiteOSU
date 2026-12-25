@@ -421,7 +421,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
         <div className="flex items-center gap-1 p-1 bg-[#1C122B] rounded-xl border border-[#C79347]/30 shadow-xs">
           <button
             onClick={() => handleModeChange("tanglish")}
-            className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all ${
+            className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition ${
               mode === "tanglish"
                 ? "bg-[#271A3C] text-[#2BB5A8] shadow-xs border border-[#2BB5A8]/30 font-bold"
                 : "text-[#CBBBA8] hover:text-[#FAF5ED]"
@@ -431,7 +431,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
           </button>
           <button
             onClick={() => handleModeChange("tamil")}
-            className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all ${
+            className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition ${
               mode === "tamil"
                 ? "bg-[#271A3C] text-[#2BB5A8] shadow-xs border border-[#2BB5A8]/30 font-bold"
                 : "text-[#CBBBA8] hover:text-[#FAF5ED]"
@@ -448,7 +448,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setIsHintOpen((prev) => !prev)}
-            className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+            className={`flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border transition ${
               isHintOpen
                 ? "bg-[#D49B27]/20 border-[#D49B27] text-[#D49B27]"
                 : "bg-[#25173B] border-[rgba(125,96,166,0.3)] text-[#F4F0FA]/80 hover:text-[#D49B27] hover:border-[#D49B27]/50"
@@ -462,7 +462,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
 
           <button
             onClick={() => setIsStatsOpen((prev) => !prev)}
-            className={`flex items-center gap-1 p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-medium border transition-all ${
+            className={`flex items-center gap-1 p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-medium border transition ${
               isStatsOpen
                 ? "bg-[#A6F0CF]/20 border-[#A6F0CF] text-[#A6F0CF]"
                 : "bg-[#25173B] border-[rgba(125,96,166,0.3)] text-[#F4F0FA]/80 hover:text-[#A6F0CF] hover:border-[#A6F0CF]/50"
@@ -486,7 +486,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
           >
             <div className="p-3.5 rounded-xl bg-[#25173B]/90 border border-[#D49B27]/50 shadow-md">
               <div className="flex items-center justify-between mb-1">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#D49B27] font-bold flex items-center gap-1">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#D49B27] font-bold flex items-center gap-1">
                   <Lightbulb className="size-3 text-[#D49B27]" />
                   CULTURAL HINT · சொல்லின் குறிப்பு
                 </span>
@@ -503,7 +503,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
                   : edition.tamilAkshara?.clue || edition.culturalContext}
               </p>
               {edition.tanglish?.phonetic && (
-                <div className="mt-1 text-[11px] font-mono text-[#A6F0CF]/80">
+                <div className="mt-1 text-xs font-mono text-[#A6F0CF]/80">
                   Phonetic: <span className="font-sans font-medium text-[#F4F0FA]">{edition.tanglish.phonetic}</span>
                 </div>
               )}
@@ -523,7 +523,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
           >
             <div className="p-4 rounded-2xl bg-[#1C122C] border border-[#A6F0CF]/40 shadow-xl">
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#A6F0CF] font-bold flex items-center gap-1.5">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#A6F0CF] font-bold flex items-center gap-1.5">
                   <Trophy className="size-3.5 text-[#A6F0CF]" />
                   SOLLU PERFORMANCE · புள்ளிவிவரங்கள்
                 </span>
@@ -539,30 +539,30 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
               <div className="grid grid-cols-4 gap-2 mb-4 text-center">
                 <div className="p-2 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.25)]">
                   <div className="text-xl font-bold font-mono text-[#F4F0FA]">{stats.played}</div>
-                  <div className="text-[10px] text-[#C4B7D7] font-sans">ஆடியவை</div>
+                  <div className="text-xs text-[#C4B7D7] font-sans">ஆடியவை</div>
                 </div>
                 <div className="p-2 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.25)]">
                   <div className="text-xl font-bold font-mono text-[#A6F0CF]">
                     {stats.played > 0 ? Math.round((stats.won / stats.played) * 100) : 0}%
                   </div>
-                  <div className="text-[10px] text-[#C4B7D7] font-sans">வெற்றி %</div>
+                  <div className="text-xs text-[#C4B7D7] font-sans">வெற்றி %</div>
                 </div>
                 <div className="p-2 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.25)]">
                   <div className="text-xl font-bold font-mono text-[#D49B27] flex items-center justify-center gap-1">
                     {stats.currentStreak}
                     <Flame className="size-3.5 text-[#D49B27]" />
                   </div>
-                  <div className="text-[10px] text-[#C4B7D7] font-sans">தொடர்</div>
+                  <div className="text-xs text-[#C4B7D7] font-sans">தொடர்</div>
                 </div>
                 <div className="p-2 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.25)]">
                   <div className="text-xl font-bold font-mono text-[#F4F0FA]">{stats.maxStreak}</div>
-                  <div className="text-[10px] text-[#C4B7D7] font-sans">அதிகபட்சம்</div>
+                  <div className="text-xs text-[#C4B7D7] font-sans">அதிகபட்சம்</div>
                 </div>
               </div>
 
               {/* Guess Distribution Bars */}
               <div className="space-y-1">
-                <div className="text-[10px] font-mono text-[#C4B7D7] mb-1">GUESS DISTRIBUTION · வாய்ப்புகள்</div>
+                <div className="text-xs font-mono text-[#C4B7D7] mb-1">GUESS DISTRIBUTION · வாய்ப்புகள்</div>
                 {[1, 2, 3, 4, 5, 6].map((num) => {
                   const count = stats.guessDistribution[num as 1 | 2 | 3 | 4 | 5 | 6] || 0;
                   const maxCount = Math.max(1, ...Object.values(stats.guessDistribution));
@@ -574,7 +574,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
                       <div className="flex-1 bg-[#25173B] rounded-sm overflow-hidden h-4">
                         <div
                           style={{ width: `${pct}%` }}
-                          className={`h-full flex items-center justify-end px-1.5 text-[10px] font-bold ${
+                          className={`h-full flex items-center justify-end px-1.5 text-xs font-bold ${
                             count > 0 ? "bg-[#2D8A68] text-white" : "bg-transparent text-[#C4B7D7]/40"
                           }`}
                         >
@@ -834,8 +834,8 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
                       else if (key === "⌫") handleBackspace();
                       else handleKey(key);
                     }}
-                    className={`h-12 rounded-lg font-bold text-xs sm:text-sm transition-all active:scale-95 ${
-                      isAction ? "px-2.5 sm:px-4 text-[11px] sm:text-xs" : "flex-1 max-w-[42px]"
+                    className={`h-12 rounded-lg font-bold text-xs sm:text-sm transition active:scale-95 ${
+                      isAction ? "px-2.5 sm:px-4 text-xs" : "flex-1 max-w-[42px]"
                     } ${bgClass}`}
                   >
                     {key}
@@ -871,7 +871,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
                   key={akshara}
                   onClick={() => handleKey(akshara)}
                   lang="ta"
-                  className={`size-11 sm:size-12 rounded-xl font-tamil font-bold text-base sm:text-lg shadow-xs active:scale-95 transition-all ${bgClass}`}
+                  className={`size-11 sm:size-12 rounded-xl font-tamil font-bold text-base sm:text-lg shadow-xs active:scale-95 transition ${bgClass}`}
                 >
                   {akshara}
                 </button>

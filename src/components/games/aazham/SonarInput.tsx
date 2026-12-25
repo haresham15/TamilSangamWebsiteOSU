@@ -105,12 +105,12 @@ export function SonarInput({
     <div className="w-full flex flex-col select-none">
       {/* 1. TIMER READOUT ABOVE THE CONSOLE (RIGHT-ALIGNED) */}
       <div className="w-full flex items-center justify-between pb-1.5 px-1 font-mono text-xs">
-        <span className="text-[10px] text-white/40 uppercase tracking-widest hidden sm:inline">
+        <span className="text-xs text-white/40 uppercase tracking-widest hidden sm:inline">
           SONAR INPUT CONSOLE
         </span>
 
         <div className="flex items-center gap-1.5 ml-auto">
-          <span className="text-[10px] text-white/40 uppercase tracking-wider">
+          <span className="text-xs text-white/40 uppercase tracking-wider">
             REMAINING:
           </span>
           <span
@@ -174,7 +174,7 @@ export function SonarInput({
             <button
               type="submit"
               disabled={disabled || !hasContent}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md border font-mono text-xs uppercase tracking-wider transition-all duration-200 ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md border font-mono text-xs uppercase tracking-wider transition duration-200 ${
                 hasContent
                   ? "bg-[#DFB968]/20 border-[#DFB968]/70 text-[#DFB968] shadow-[0_0_12px_rgba(223,185,104,0.3)] cursor-pointer"
                   : "bg-white/[0.04] border-white/10 text-white/30 cursor-not-allowed"
@@ -205,14 +205,14 @@ export function SonarInput({
           <motion.span
             initial={{ opacity: 0, y: -2 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-amber-400 flex items-center gap-1 text-[11px]"
+            className="text-amber-400 flex items-center gap-1 text-xs"
             role="alert"
             aria-live="polite"
           >
             <span>◆ {rejectedMessage}</span>
           </motion.span>
         ) : roundNum === 1 ? (
-          <span className="text-white/35 text-[10.5px]">
+          <span className="text-white/35 text-xs">
             First accepted valid answer locks your round.
           </span>
         ) : null}

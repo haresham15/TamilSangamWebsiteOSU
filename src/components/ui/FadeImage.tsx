@@ -64,7 +64,7 @@ export function FadeImage({
         setLoadedSrc(srcKey);
         onError?.(e);
       }}
-      className={`transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
+      className={`transition-[opacity,transform] duration-panel ease-out motion-reduce:transition-none ${
         isLoaded ? "opacity-100" : `opacity-0 ${placeholderClassName}`
       } ${className}`}
       {...rest}

@@ -96,7 +96,7 @@ export function GameDrawer({
           <div className="grid grid-cols-2 gap-3 my-5">
             {timeFormatted && (
               <div className="sangam-bracket p-3.5 bg-[#1c122b]/50 text-center">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#C4B7D7] block">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#C4B7D7] block">
                   Time
                 </span>
                 <span className="text-xl font-mono font-medium text-[#A6F0CF] mt-0.5 block">
@@ -106,7 +106,7 @@ export function GameDrawer({
             )}
             {movesOrGuesses !== undefined && (
               <div className="sangam-bracket p-3.5 bg-[#1c122b]/50 text-center">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#C4B7D7] block">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#C4B7D7] block">
                   Effort
                 </span>
                 <span className="text-xl font-mono font-medium text-[#E5B869] mt-0.5 block">
@@ -119,7 +119,7 @@ export function GameDrawer({
           {/* Cultural Trivia Blurb */}
           {culturalTrivia && (
             <div className="mb-5 p-4 border-l-2 border-[#E5B869]/60 bg-[#140C20]/60">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#E5B869] font-semibold flex items-center gap-1.5 mb-1">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#E5B869] font-semibold flex items-center gap-1.5 mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 CULTURAL CONTEXT
               </span>
@@ -169,7 +169,7 @@ export function GameDrawer({
                 className="w-full py-3 px-4 rounded-xl bg-[#25173B] border border-[rgba(125,96,166,0.4)] text-[#F4F0FA] hover:border-[#A6F0CF]/60 hover:text-[#A6F0CF] font-medium text-sm flex items-center justify-between transition-colors group"
               >
                 <div className="text-left">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] block">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#A6F0CF] block">
                     NEXT UNPLAYED GAME
                   </span>
                   <span className="text-sm font-serif">

@@ -128,7 +128,7 @@ export function AboutClient() {
                   className="group inline-flex min-h-12 items-center gap-2 rounded-sm font-serif text-2xl sm:text-3xl font-normal leading-snug text-brand-teal underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory"
                 >
                   <span>New to OSU or Tamil Sangam? Read the Student Guide &amp; FAQ</span>
-                  <span aria-hidden="true" className="transition-transform duration-200 motion-safe:group-hover:translate-x-1">
+                  <span aria-hidden="true" className="transition-transform duration-state motion-safe:group-hover:translate-x-1">
                     →
                   </span>
                 </Link>

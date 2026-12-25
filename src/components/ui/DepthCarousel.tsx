@@ -502,7 +502,7 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
             {/* In-Card Title Teaser */}
             <div className="absolute bottom-4 left-4 right-4 z-10 text-left pointer-events-none">
               {item.badge && (
-                <span className="block text-[10px] font-mono font-semibold uppercase tracking-widest text-[#C79347] mb-1">
+                <span className="block text-xs font-mono font-semibold uppercase tracking-widest text-[#C79347] mb-1">
                   {item.badge}
                 </span>
               )}
@@ -512,7 +512,7 @@ export const DepthCarousel: React.FC<DepthCarouselProps> = ({
                 </h4>
               )}
               {item.date && (
-                <p className="text-[11px] font-sans text-white/70 mt-0.5 font-medium">
+                <p className="text-xs font-sans text-white/70 mt-0.5 font-medium">
                   {item.date}
                 </p>
               )}

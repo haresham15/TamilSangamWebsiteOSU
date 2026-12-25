@@ -41,6 +41,13 @@ html.sangam-fallback .hero-runway > [data-hero-viewport] > div { min-height: 100
 html.sangam-fallback #guide-station-hero section { min-height: 100dvh !important; }
 
 @theme {
+  /* Motion timing: press, state change, panel, reveal. Hero scroll animation has its own clock. */
+  --transition-duration-press: 150ms;
+  --transition-duration-state: 200ms;
+  --transition-duration-panel: 400ms;
+  --transition-duration-reveal: 700ms;
+  --ease-sangam: cubic-bezier(0.16, 1, 0.3, 1);
+
   /* Logo-Derived Core Token Architecture (Single Source of Truth) */
   --color-bg: #140C20;
   --color-bg-subtle: #1A1028;
@@ -432,7 +439,7 @@ html.sangam-fallback #guide-station-hero section { min-height: 100dvh !important
     text-align: center;
   }
 
-  .guide-station-poster__board span { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--color-station-practical); }
+  .guide-station-poster__board span { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--color-station-practical); }
   .guide-station-poster__board strong { font-family: var(--font-mono); font-size: clamp(0.75rem, 2vw, 1.15rem); letter-spacing: 0.08em; line-height: 1.35; }
 
   .guide-station-handoff { background: linear-gradient(to bottom, transparent 82%, color-mix(in oklch, var(--color-station-fog) 70%, transparent) 92%, var(--color-surface-base) 100%); }
@@ -775,7 +782,7 @@ body {
   gap: 0.5rem;
   padding: 0.25rem 0.625rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1210,7 +1217,7 @@ html {
 /* Pillar 3: The Camera Viewfinder (High-Tech Metadata) */
 .font-viewfinder {
   font-family: var(--font-fragment-mono), monospace;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1314,7 +1321,7 @@ input, textarea {
 }
 
 /* Scroll reveals (components/ui/Reveal). Only elements marked "wait" after mount are ever hidden. */
-[data-reveal] { transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), translate 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms), clip-path 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms); }
+[data-reveal] { transition: opacity var(--transition-duration-reveal) var(--ease-sangam) var(--reveal-delay, 0ms), translate var(--transition-duration-reveal) var(--ease-sangam) var(--reveal-delay, 0ms), clip-path var(--transition-duration-reveal) var(--ease-sangam) var(--reveal-delay, 0ms); }
 [data-reveal="wait"][data-reveal-kind="rise"] { opacity: 0; translate: 0 24px; }
 [data-reveal="wait"][data-reveal-kind="clip"] { clip-path: inset(100% 0 0 0); }
 [data-reveal="in"][data-reveal-kind="clip"] { clip-path: inset(0); }

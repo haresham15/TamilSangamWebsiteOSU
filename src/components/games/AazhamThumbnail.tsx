@@ -26,7 +26,7 @@ export function AazhamThumbnail() {
       <div className="absolute -bottom-8 right-10 w-44 h-24 bg-[#A6F0CF]/15 rounded-full blur-2xl pointer-events-none" />
 
       {/* Header Depth Gauge Indicator */}
-      <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-[#A6F0CF]">
+      <div className="relative z-10 flex items-center justify-between text-xs font-mono text-[#A6F0CF]">
         <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#140C20]/80 border border-[#A6F0CF]/30">
           <Anchor className="size-3 text-[#A6F0CF]" />
           <span>0m ➔ 7,000m</span>
@@ -46,7 +46,7 @@ export function AazhamThumbnail() {
             whileHover={{ y: -2 }}
             className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-amber-950/60 border border-amber-500/40 text-amber-200 text-xs font-mono shadow-xs"
           >
-            <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider">
+            <span className="text-xs text-amber-400 font-bold uppercase tracking-wider">
               புத்திசாலி Trap
             </span>
             <span className="font-bold text-amber-300">+150m (15pt)</span>
@@ -57,7 +57,7 @@ export function AazhamThumbnail() {
             whileHover={{ y: -2 }}
             className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-indigo-950/70 border border-indigo-500/40 text-indigo-200 text-xs font-mono shadow-xs"
           >
-            <span className="text-[10px] text-indigo-300 font-bold uppercase tracking-wider">
+            <span className="text-xs text-indigo-300 font-bold uppercase tracking-wider">
               ஆழம் · The Deep
             </span>
             <span className="font-bold text-indigo-200">+600m (60pt)</span>
@@ -68,7 +68,7 @@ export function AazhamThumbnail() {
             whileHover={{ y: -2 }}
             className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#A6F0CF] text-[#140C20] text-xs font-mono shadow-[0_0_15px_rgba(166,240,207,0.3)] font-bold"
           >
-            <span className="flex items-center gap-1 text-[10px] uppercase tracking-wider">
+            <span className="flex items-center gap-1 text-xs uppercase tracking-wider">
               <Compass className="size-3" />
               <span>கோடியில் ஒன்னு</span>
             </span>
@@ -79,7 +79,7 @@ export function AazhamThumbnail() {
 
       {/* Trench Glowing Tamil Glyphs */}
       <div className="relative z-10 flex items-center justify-between pt-2 border-t border-[rgba(125,96,166,0.25)] text-xs font-mono">
-        <span className="text-[#F4F0FA]/60 text-[10px]">7 Prompts · 25s Clocks</span>
+        <span className="text-[#F4F0FA]/60 text-xs">7 Prompts · 25s Clocks</span>
         <div lang="ta" className="flex items-center gap-2 font-tamil text-sm text-[#A6F0CF]/80">
           <span className="hover:text-[#A6F0CF] transition-colors">அ</span>
           <span className="text-[#38BDF8]">·</span>

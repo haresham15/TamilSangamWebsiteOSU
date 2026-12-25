@@ -144,18 +144,18 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
 
               return (
                 <div key={i} className="flex flex-col items-center gap-1.5 flex-1">
-                  <span className="text-[9px] font-mono text-white/40">
+                  <span className="text-xs font-mono text-white/40">
                     +{r.depthMeters}m
                   </span>
                   <div
-                    className="w-4 rounded-t-xs transition-all duration-500"
+                    className="w-4 rounded-t-xs transition-[height] duration-500"
                     style={{
                       height: `${heightPercent}%`,
                       backgroundColor: barColor,
                       boxShadow: `0 0 8px ${barColor}55`,
                     }}
                   />
-                  <span className="text-[9px] font-mono text-white/50">
+                  <span className="text-xs font-mono text-white/50">
                     0{i + 1}
                   </span>
                 </div>
@@ -185,7 +185,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={handleShare}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#5EEAD4] text-[#02080C] hover:bg-[#4dd2bd] font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(94,234,212,0.3)] cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#5EEAD4] text-[#02080C] hover:bg-[#4dd2bd] font-mono font-bold text-xs uppercase tracking-wider transition shadow-[0_0_20px_rgba(94,234,212,0.3)] cursor-pointer"
             >
               {copied ? (
                 <>
@@ -202,7 +202,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
 
             <button
               onClick={onPlayAgain}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-mono font-bold text-xs uppercase tracking-wider transition cursor-pointer"
             >
               <RotateCcw className="size-4 text-[#DFB968]" />
               <span>Dive Again</span>
@@ -211,7 +211,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
             {onBackToArcade && (
               <button
                 onClick={onBackToArcade}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-transparent text-white/60 hover:text-white font-mono text-xs uppercase tracking-wider transition-all"
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-transparent text-white/60 hover:text-white font-mono text-xs uppercase tracking-wider transition"
               >
                 <ArrowLeft className="size-3.5" />
                 <span>Return to Arcade</span>
@@ -250,7 +250,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
                     <span className="px-2 py-0.5 rounded-md bg-white/[0.06] text-[#DFB968] font-bold">
                       0{prompt.order}
                     </span>
-                    <span className="text-white/40 uppercase tracking-widest text-[10px]">
+                    <span className="text-white/40 uppercase tracking-widest text-xs">
                       {prompt.category}
                     </span>
                   </div>
@@ -320,7 +320,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
                 )}
 
                 {/* Obvious Trap vs Valampuri Deep Cuts */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono pt-1">
                   <div className="p-2 rounded-md bg-black/25 border border-white/[0.05]">
                     <span className="text-amber-400 font-bold block mb-0.5">
                       The Obvious Trap (15pt):
@@ -328,7 +328,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
                     <span className="text-white/80">
                       {prompt.trapAnswer}
                       {trapEntity?.trapWarning && (
-                        <span className="block text-[10px] text-white/40 italic mt-0.5">
+                        <span className="block text-xs text-white/40 italic mt-0.5">
                           &ldquo;{trapEntity.trapWarning}&rdquo;
                         </span>
                       )}

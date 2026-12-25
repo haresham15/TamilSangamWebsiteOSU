@@ -93,7 +93,7 @@ END:VCALENDAR`;
           <Link
             href="/events"
             onClick={playClick}
-            className="inline-flex min-h-12 items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-accent-zari transition-colors duration-200 hover:text-ink-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+            className="inline-flex min-h-12 items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-accent-zari transition-colors duration-state hover:text-ink-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Return to gatherings register</span>

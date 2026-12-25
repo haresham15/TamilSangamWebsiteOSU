@@ -292,7 +292,7 @@ export function HeardleGame() {
                 <div
                   key={i}
                   style={{ height: `${hPct}%` }}
-                  className={`flex-1 rounded-full transition-all duration-100 ${
+                  className={`flex-1 rounded-full transition-[height,background-color,box-shadow] duration-100 ${
                     isWaveActive
                       ? "bg-[#A6F0CF] shadow-[0_0_8px_#A6F0CF]"
                       : i / 32 <= (step + 1) / 6
@@ -322,7 +322,7 @@ export function HeardleGame() {
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? "Pause song snippet" : "Play song snippet"}
-              className="w-14 h-14 rounded-full bg-[#A6F0CF] text-[#140C20] shadow-[0_0_20px_rgba(166,240,207,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              className="w-14 h-14 rounded-full bg-[#A6F0CF] text-[#140C20] shadow-[0_0_20px_rgba(166,240,207,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer"
             >
               {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-0.5" />}
             </button>
@@ -330,7 +330,7 @@ export function HeardleGame() {
               <span className="block text-xs font-mono text-[#C4B7D7]">
                 {unlockedSeconds}s snippet
               </span>
-              <span className="block text-[10px] font-mono text-[#E5B869]/80">
+              <span className="block text-xs font-mono text-[#E5B869]/80">
                 {audioStatus === "loading"
                   ? "Loading audio preview..."
                   : audioStatus === "unavailable"
@@ -346,7 +346,7 @@ export function HeardleGame() {
         {/* Revealed Song Card on Finish */}
         {(isWon || isLost) && (
           <div className="sangam-chamfer w-full mb-4 p-4 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-1">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-1">
               {isWon ? "SOLVED TRACK" : "TODAY'S TRACK"}
             </span>
             <h3 className="text-lg font-serif font-medium text-[#F4F0FA]">
@@ -414,7 +414,7 @@ export function HeardleGame() {
                       <span className="font-serif text-[#F4F0FA] group-hover:text-[#A6F0CF] block">
                         {t.title}
                       </span>
-                      <span className="text-[11px] text-[#C4B7D7]">
+                      <span className="text-xs text-[#C4B7D7]">
                         {t.movie} · {t.composer}
                       </span>
                     </div>

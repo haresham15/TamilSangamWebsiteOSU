@@ -43,7 +43,7 @@ export function SolluThumbnail() {
               <span className="font-tamil text-base sm:text-lg font-bold text-[#FFF5E6] drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] leading-none">
                 {item.ta}
               </span>
-              <span className="font-mono text-[8px] font-semibold text-[#A6F0CF] tracking-wider mt-0.5 opacity-90">
+              <span className="font-mono text-xs font-semibold text-[#A6F0CF] tracking-wider mt-0.5 opacity-90">
                 {item.sub}
               </span>
               {/* Corner Gold Brass Accent */}
@@ -99,7 +99,7 @@ export function SolluThumbnail() {
       </div>
 
       {/* Bottom Editorial Caption Stamp */}
-      <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-[10px] font-mono tracking-widest uppercase text-[#C4B7D7]">
+      <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-xs font-mono tracking-widest uppercase text-[#C4B7D7]">
         <span className="flex items-center gap-1.5">
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#52B788]" />
           WORDLE MATRIX

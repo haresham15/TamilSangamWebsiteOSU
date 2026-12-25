@@ -70,7 +70,7 @@ export function DepthRail({ currentDepth, roundResults }: DepthRailProps) {
                   {/* Milestone Label */}
                   {isMajor && (
                     <span
-                      className={`text-[9px] font-mono tabular-nums tracking-tighter mr-2 transition-colors ${
+                      className={`text-xs font-mono tabular-nums tracking-tighter mr-2 transition-colors ${
                         isPassed ? "text-[#DFB968] font-bold" : "text-white/30"
                       }`}
                     >
@@ -160,9 +160,9 @@ export function DepthRail({ currentDepth, roundResults }: DepthRailProps) {
       {/* =================================================================== */}
       <div
         aria-label="Mobile Depth Ticker"
-        className="md:hidden relative z-20 w-full h-6 px-4 bg-[#02080C]/80 border-b border-white/[0.08] flex items-center select-none text-[10px] font-mono text-white/50"
+        className="md:hidden relative z-20 w-full h-6 px-4 bg-[#02080C]/80 border-b border-white/[0.08] flex items-center select-none text-xs font-mono text-white/50"
       >
-        <span className="text-[9px] uppercase tracking-wider text-[#DFB968] font-bold mr-2 shrink-0">
+        <span className="text-xs uppercase tracking-wider text-[#DFB968] font-bold mr-2 shrink-0">
           SURFACE
         </span>
 
@@ -175,7 +175,7 @@ export function DepthRail({ currentDepth, roundResults }: DepthRailProps) {
           />
         </div>
 
-        <span className="text-[9px] uppercase tracking-wider text-[#00F5D4] font-bold ml-2 shrink-0">
+        <span className="text-xs uppercase tracking-wider text-[#00F5D4] font-bold ml-2 shrink-0">
           7k ABYSS
         </span>
       </div>

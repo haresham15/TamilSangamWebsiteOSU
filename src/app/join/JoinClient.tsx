@@ -325,7 +325,7 @@ export function JoinClient() {
                       className="group flex h-full min-h-[132px] w-full cursor-pointer flex-col justify-between gap-4 p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
                     >
                       <span className="flex items-center justify-between gap-2">
-                        <span className={`p-2 transition-colors duration-200 ${isSelected ? "bg-brand-purple text-ink-alabaster" : "bg-brand-purple-soft text-brand-purple"}`}>
+                        <span className={`p-2 transition-colors duration-state ${isSelected ? "bg-brand-purple text-ink-alabaster" : "bg-brand-purple-soft text-brand-purple"}`}>
                           <opt.icon className="h-5 w-5" aria-hidden="true" />
                         </span>
                         {isSelected && (
@@ -637,7 +637,7 @@ export function JoinClient() {
                 </CulturalCard>
               ) : (
                 /* Warm Celebration Confirmation (Unboxed) */
-                <div className="space-y-6 py-8 animate-in fade-in duration-500">
+                <div className="space-y-6 py-8 animate-in fade-in duration-panel">
                   <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-teal">
                     Membership Confirmed
                   </p>

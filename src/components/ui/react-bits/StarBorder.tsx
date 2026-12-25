@@ -47,7 +47,7 @@ export function StarBorder({
       {/* Animated Conic Light Glint */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-[-150%] transition-opacity duration-300 motion-reduce:hidden ${
+        className={`pointer-events-none absolute inset-[-150%] transition-opacity duration-state motion-reduce:hidden ${
           active ? "opacity-100" : "opacity-0"
         }`}
         style={{

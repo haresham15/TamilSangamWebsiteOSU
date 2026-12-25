@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, Play, Clock, Sparkles, X, Info, Landmark } from "lucide-react";
 import { getDailyGameRecord, type ArcadeGameMeta } from "@/lib/games/storage";
+import { MixedText } from "@/components/ui/MixedText";
 import { getDailyDateString } from "@/lib/games/seed";
 import {
   KolamKnotGlyph,
@@ -114,7 +115,7 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
                     e.stopPropagation();
                     setIsPinned((prev) => !prev);
                   }}
-                  className="sangam-bracket inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono text-accent-zari hover:text-ink-alabaster transition-colors cursor-pointer"
+                  className="sangam-bracket inline-flex min-h-11 items-center gap-1 px-3 text-xs font-mono text-accent-zari hover:text-ink-alabaster transition-colors cursor-pointer"
                   title="Hover or click for Original vs Tamil comparison"
                   aria-label="Show original game and Tamil adaptation info"
                 >
@@ -124,19 +125,19 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
 
                 {/* Unboxed Status Marker */}
                 {isSolved ? (
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#34D399]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#34D399]">
                     <span className="w-1.5 h-1.5 rotate-45 bg-[#34D399]" aria-hidden="true" />
                     <span>
                       SOLVED {record.solveTimeSeconds ? `· ${formatTimer(record.solveTimeSeconds)}` : ""}
                     </span>
                   </span>
                 ) : isInProgress ? (
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#FBBF24]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#FBBF24]">
                     <span className="w-1.5 h-1.5 rotate-45 bg-[#FBBF24]" aria-hidden="true" />
                     <span>IN PROGRESS</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-accent-zari group-hover:text-brand-teal-dark transition-colors">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-accent-zari group-hover:text-brand-teal-dark transition-colors">
                     <Play className="w-2.5 h-2.5 fill-current" />
                     <span>PLAY</span>
                   </span>
@@ -145,7 +146,7 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
             </div>
 
             {/* Eyebrow: Duration & Tag */}
-            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-ink-sand mb-1">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-sand mb-1">
               <span>{meta.estimatedMinutes} MINS</span>
               <span>·</span>
               <span className="text-accent-zari font-bold">{meta.tagEn}</span>
@@ -165,13 +166,13 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
 
             {/* Description */}
             <p className="text-sm text-ink-sand mt-1.5 leading-relaxed font-sans line-clamp-2">
-              {meta.description}
+              <MixedText text={meta.description} />
             </p>
 
             {/* Quick Inspiration Strip on resting card */}
-            <div className="mt-4 pt-2.5 border-t border-accent-bronze-dark/15 flex items-center justify-between text-[10px] font-mono text-ink-sand/80">
-              <span className="truncate">
-                <span className="text-ink-sand/50">Orig:</span>{" "}
+            <div className="mt-4 pt-2.5 border-t border-accent-bronze-dark/15 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono text-ink-sand/80">
+              <span>
+                <span className="text-ink-sand">Orig:</span>{" "}
                 <span className="text-accent-bronze-dark font-medium">{meta.originalGame}</span>
               </span>
               <span className="text-accent-zari font-medium flex items-center gap-1 shrink-0 ml-1">
@@ -210,7 +211,7 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-ink-sand/70 hidden sm:inline">
+                  <span className="text-xs text-ink-sand/70 hidden sm:inline">
                     {meta.estimatedMinutes}m
                   </span>
                   <button
@@ -221,7 +222,7 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
                       setIsPinned(false);
                       setIsHovered(false);
                     }}
-                    className="p-1 rounded-md text-ink-sand hover:text-ink-alabaster hover:bg-white/10 transition-colors"
+                    className="tap-target p-1 rounded-md text-ink-sand hover:text-ink-alabaster hover:bg-white/10 transition-colors"
                     aria-label="Close info card"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -233,18 +234,18 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
                 {/* Original Mainstream Game Inspiration */}
                 <div className="rounded-xl bg-[#140C20]/80 border border-accent-bronze-dark/20 p-2.5">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[9px] font-mono uppercase tracking-widest text-ink-sand/80 font-bold flex items-center gap-1.5 shrink-0">
+                    <span className="text-xs font-mono uppercase tracking-widest text-ink-sand/80 font-bold flex items-center gap-1.5 shrink-0">
                       <Landmark className="w-3 h-3 text-accent-bronze-dark" />
                       <span>Original Game</span>
                     </span>
-                    <span className="text-[10px] font-mono text-accent-bronze-dark font-semibold truncate">
+                    <span className="text-xs font-mono text-accent-bronze-dark font-semibold truncate">
                       {meta.originalGame}
                     </span>
                   </div>
                   <div className="text-xs font-serif font-medium text-ink-alabaster mb-0.5 truncate">
                     {meta.originalGameSubtitle}
                   </div>
-                  <p className="text-[11px] text-ink-sand leading-snug font-sans line-clamp-2">
+                  <p className="text-xs text-ink-sand leading-snug font-sans line-clamp-2">
                     {meta.originalGameDescription}
                   </p>
                 </div>
@@ -252,13 +253,13 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
                 {/* Altered Tamil Cultural Adaptation */}
                 <div className="rounded-xl bg-[#25173B]/90 border border-brand-teal-dark/30 p-2.5 shadow-inner">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[9px] font-mono uppercase tracking-widest text-brand-teal-dark font-bold flex items-center gap-1.5 shrink-0">
+                    <span className="text-xs font-mono uppercase tracking-widest text-brand-teal-dark font-bold flex items-center gap-1.5 shrink-0">
                       <Sparkles className="w-3 h-3 text-brand-teal-dark" />
                       <span>Tamil Adaptation</span>
                     </span>
                     <span
                       lang="ta"
-                      className="text-[11px] font-sans text-brand-teal-dark truncate"
+                      className="text-xs font-sans text-brand-teal-dark truncate"
                       style={{ letterSpacing: 0 }}
                     >
                       {meta.tagTa}
@@ -267,7 +268,7 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
                   <div className="text-xs font-serif font-medium text-ink-alabaster mb-0.5 line-clamp-1">
                     {meta.alteredTamilVersion}
                   </div>
-                  <p className="text-[11px] text-[#E0D7C9] leading-snug font-sans line-clamp-2">
+                  <p className="text-xs text-[#E0D7C9] leading-snug font-sans line-clamp-2">
                     {meta.alteredTamilTwist}
                   </p>
                 </div>
@@ -276,12 +277,12 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
 
             {/* Launch Action */}
             <div className="mt-2 pt-2 border-t border-accent-bronze-dark/25 flex items-center justify-between gap-2 shrink-0">
-              <span className="text-[10px] font-mono text-ink-sand truncate">
+              <span className="text-xs font-mono text-ink-sand truncate">
                 Daily Drop
               </span>
               <Link
                 href={`/games/${meta.slug}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-accent-zari to-accent-bronze-dark text-bg-sangam-deep text-xs font-mono font-bold uppercase tracking-wider hover:brightness-110 shadow transition-all whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-accent-zari to-accent-bronze-dark text-bg-sangam-deep text-xs font-mono font-bold uppercase tracking-wider hover:brightness-110 shadow transition whitespace-nowrap shrink-0"
               >
                 <span>Play Drop</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { MixedText } from "@/components/ui/MixedText";
 import { GameShell } from "../shared/GameShell";
 import {
   getDailyHoneycomb,
@@ -225,14 +226,14 @@ export function SpellingBeeGame() {
         {/* Score & Rank Progress */}
         <div className="sangam-bracket w-full mb-4 p-3 bg-[#1E142E]/70 flex items-center justify-between text-xs font-mono">
           <div>
-            <span className="text-[#C4B7D7] block text-[10px] uppercase">
+            <span className="text-[#C4B7D7] block text-xs uppercase">
               Current Rank
             </span>
-            <span className="text-[#E5B869] font-bold text-sm">{rank}</span>
+            <span className="text-[#E5B869] font-bold text-sm"><MixedText text={rank} /></span>
           </div>
 
           <div className="text-right">
-            <span className="text-[#C4B7D7] block text-[10px] uppercase">
+            <span className="text-[#C4B7D7] block text-xs uppercase">
               Points
             </span>
             <span className="text-[#A6F0CF] font-bold text-sm">
@@ -269,7 +270,7 @@ export function SpellingBeeGame() {
           {/* Center Button (Gold) */}
           <button
             onClick={() => handleLetterClick(honeycomb.centerLetter)}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-[#E5B869] text-[#140C20] font-mono font-black text-2xl sm:text-3xl shadow-[0_0_25px_rgba(229,184,105,0.4)] hover:scale-105 active:scale-95 transition-all flex items-center justify-center z-10"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-[#E5B869] text-[#140C20] font-mono font-black text-2xl sm:text-3xl shadow-[0_0_25px_rgba(229,184,105,0.4)] hover:scale-105 active:scale-95 transition flex items-center justify-center z-10"
           >
             {honeycomb.centerLetter}
           </button>
@@ -288,7 +289,7 @@ export function SpellingBeeGame() {
                 style={{
                   transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
                 }}
-                className="absolute top-1/2 left-1/2 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#25173B] border border-[rgba(125,96,166,0.5)] text-[#F4F0FA] font-mono font-bold text-xl sm:text-2xl shadow-lg hover:bg-[#342052] hover:border-[#A6F0CF]/50 hover:scale-105 active:scale-95 transition-all flex items-center justify-center"
+                className="absolute top-1/2 left-1/2 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#25173B] border border-[rgba(125,96,166,0.5)] text-[#F4F0FA] font-mono font-bold text-xl sm:text-2xl shadow-lg hover:bg-[#342052] hover:border-[#A6F0CF]/50 hover:scale-105 active:scale-95 transition flex items-center justify-center"
               >
                 {letter}
               </button>
@@ -323,7 +324,7 @@ export function SpellingBeeGame() {
         {/* Found Words Drawer with Tamil Script + English Meanings */}
         {foundWords.length > 0 && (
           <div className="sangam-chamfer w-full mt-2 p-4 bg-[#1B112B]/80 border border-[rgba(125,96,166,0.3)] max-h-48 overflow-y-auto">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold flex items-center gap-1.5 mb-2.5">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#A6F0CF] font-bold flex items-center gap-1.5 mb-2.5">
               <BookOpen className="w-3.5 h-3.5" />
               FOUND WORDS ({foundWords.length})
             </span>
@@ -340,7 +341,7 @@ export function SpellingBeeGame() {
                   <span lang="ta" className="text-[#E5B869]" style={{ letterSpacing: 0 }}>
                     ({w.tamil})
                   </span>
-                  <span className="text-[11px] text-[#C4B7D7]/70 hidden sm:inline">
+                  <span className="text-xs text-[#C4B7D7]/70 hidden sm:inline">
                     · {w.meaning}
                   </span>
                 </div>

@@ -375,7 +375,7 @@ export function TangoGame() {
                   <div
                     key={`${r}-${c}`}
                     onClick={() => handleCellClick(r, c)}
-                    className={`relative flex items-center justify-center rounded-xl transition-all cursor-pointer ${
+                    className={`relative flex items-center justify-center rounded-xl transition cursor-pointer ${
                       isGiven
                         ? "bg-[#25173B] border border-[rgba(125,96,166,0.3)] cursor-default"
                         : "bg-[#201533] border border-[rgba(125,96,166,0.4)] hover:border-[#A6F0CF]/50"
@@ -391,7 +391,7 @@ export function TangoGame() {
                     {/* Horizontal constraint badge on right edge */}
                     {hRight && (
                       <div
-                        className={`absolute right-[-10px] top-1/2 -translate-y-1/2 z-20 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-mono font-bold border ${
+                        className={`absolute right-[-10px] top-1/2 -translate-y-1/2 z-20 w-4 h-4 rounded-full flex items-center justify-center text-xs font-mono font-bold border ${
                           hViolated
                             ? "bg-red-600 text-white border-red-400"
                             : "bg-[#140C20] text-[#A6F0CF] border-[rgba(166,240,207,0.4)]"
@@ -404,7 +404,7 @@ export function TangoGame() {
                     {/* Vertical constraint badge on bottom edge */}
                     {vBottom && (
                       <div
-                        className={`absolute bottom-[-10px] left-1/2 -translate-x-1/2 z-20 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-mono font-bold border ${
+                        className={`absolute bottom-[-10px] left-1/2 -translate-x-1/2 z-20 w-4 h-4 rounded-full flex items-center justify-center text-xs font-mono font-bold border ${
                           vViolated
                             ? "bg-red-600 text-white border-red-400"
                             : "bg-[#140C20] text-[#A6F0CF] border-[rgba(166,240,207,0.4)]"
@@ -421,7 +421,7 @@ export function TangoGame() {
         </div>
 
         {/* Footer instructions */}
-        <p className="text-[11px] font-mono text-[#C4B7D7] mt-3 text-center">
+        <p className="text-xs font-mono text-[#C4B7D7] mt-3 text-center">
           Tap: <span className="text-[#E5B869]">☀ Surya</span> →{" "}
           <span className="text-[#7DD3FC]">☾ Chandra</span> → Clear · Constraint{" "}
           <span className="text-[#A6F0CF] font-bold">=</span> match,{" "}

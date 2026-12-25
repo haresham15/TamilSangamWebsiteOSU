@@ -404,7 +404,7 @@ export function BoardClient() {
                 return (
                   <li
                     key={member.id}
-                    className={`officer-row relative border border-l-[3px] transition-[background-color,border-color,box-shadow] duration-200 ${
+                    className={`officer-row relative border border-l-[3px] transition-[background-color,border-color,box-shadow] duration-state ${
                       isSelected
                         ? "border-border-warm border-l-brand-purple bg-brand-purple-soft shadow-[0_10px_30px_rgba(91,44,134,0.09)]"
                         : "border-border-warm border-l-transparent bg-surface-card-light hover:border-l-brand-purple/40"
@@ -432,7 +432,7 @@ export function BoardClient() {
                       className="flex w-full scroll-mt-32 items-start gap-4 sm:gap-6 p-5 sm:p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
                     >
                       <div
-                        className={`relative size-14 sm:size-16 shrink-0 overflow-hidden rounded-xl border transition-colors duration-200 ${
+                        className={`relative size-14 sm:size-16 shrink-0 overflow-hidden rounded-xl border transition-colors duration-state ${
                           isSelected ? "border-brand-purple" : "border-border-warm"
                         }`}
                       >

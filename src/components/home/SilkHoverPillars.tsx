@@ -121,7 +121,7 @@ export function SilkHoverPillars() {
                     audioLayer.playSilkSwish(0.35);
                     soundEngine.playPillarHover(idx);
                   }}
-                  className="group grid grid-cols-[auto_1fr] gap-x-6 sm:gap-x-8 py-8 sm:py-10 pl-3 pr-2 border-l-[3px] border-l-transparent hover:border-l-brand-purple hover:bg-brand-purple-soft/60 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory"
+                  className="group grid grid-cols-[auto_1fr] gap-x-6 sm:gap-x-8 py-8 sm:py-10 pl-3 pr-2 border-l-[3px] border-l-transparent hover:border-l-brand-purple hover:bg-brand-purple-soft/60 transition-colors duration-state focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory"
                 >
                   <span
                     className="font-serif text-4xl sm:text-5xl font-light leading-none text-brand-purple tabular-nums"

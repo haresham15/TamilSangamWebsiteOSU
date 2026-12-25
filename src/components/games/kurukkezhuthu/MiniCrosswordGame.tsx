@@ -302,7 +302,7 @@ export function MiniCrosswordGame() {
         {/* Active Clue Header Banner */}
         {activeClue && (
           <div className="sangam-chamfer w-full mb-2 sm:mb-4 p-2.5 sm:p-3 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-0.5">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-0.5">
               {direction.toUpperCase()} · CLUE {activeClue.num}
             </span>
             <p className="text-sm font-serif font-medium text-[#F4F0FA]">
@@ -366,7 +366,7 @@ export function MiniCrosswordGame() {
                   {/* Clue Number In Corner */}
                   {clueNum && (
                     <span
-                      className={`absolute top-0.5 left-1 text-[9px] font-mono leading-none ${
+                      className={`absolute top-0.5 left-1 text-xs font-mono leading-none ${
                         isSelected ? "text-[#140C20]" : "text-[#C4B7D7]"
                       }`}
                     >
@@ -412,7 +412,7 @@ export function MiniCrosswordGame() {
         <div className="w-full grid grid-cols-2 gap-3 text-xs">
           {/* Across Clues */}
           <div className="p-3 rounded-xl bg-[#1B112B] border border-[rgba(125,96,166,0.3)]">
-            <span className="font-mono uppercase text-[#A6F0CF] font-bold block mb-1.5 text-[10px]">
+            <span className="font-mono uppercase text-[#A6F0CF] font-bold block mb-1.5 text-xs">
               ACROSS
             </span>
             <div className="space-y-1.5">
@@ -427,7 +427,7 @@ export function MiniCrosswordGame() {
 
           {/* Down Clues */}
           <div className="p-3 rounded-xl bg-[#1B112B] border border-[rgba(125,96,166,0.3)]">
-            <span className="font-mono uppercase text-[#A6F0CF] font-bold block mb-1.5 text-[10px]">
+            <span className="font-mono uppercase text-[#A6F0CF] font-bold block mb-1.5 text-xs">
               DOWN
             </span>
             <div className="space-y-1.5">

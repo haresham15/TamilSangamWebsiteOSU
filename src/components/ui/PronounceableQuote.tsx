@@ -64,7 +64,7 @@ export function ThirukkuralAudioButton({
   // Sizing: compact circular buttons by default, pill if label requested
   const sizeClasses = showLabel
     ? {
-        sm: "h-7 px-2.5 text-[10px] gap-1.5 rounded-full",
+        sm: "h-7 px-2.5 text-xs gap-1.5 rounded-full",
         md: "h-8 px-3 text-xs gap-2 rounded-full",
         lg: "h-9 px-3.5 text-xs sm:text-sm gap-2.5 rounded-full",
       }[size]
@@ -96,7 +96,7 @@ export function ThirukkuralAudioButton({
           ? "ஒலி வடிவத்தை நிறுத்தவும் · Click to stop pronunciation"
           : "குறள் ஒலி கேட்க · Click to hear pronunciation"
       }
-      className={`group/kural-btn shrink-0 inline-flex items-center justify-center border font-mono font-medium transition-all duration-200 cursor-pointer select-none active:scale-95 hover:scale-105 focus:outline-none focus-visible:ring-1.5 focus-visible:ring-offset-1 focus-visible:ring-current ${toneClasses} ${sizeClasses} ${className}`}
+      className={`tap-target group/kural-btn shrink-0 inline-flex items-center justify-center border font-mono font-medium transition duration-state cursor-pointer select-none active:scale-95 hover:scale-105 focus:outline-none focus-visible:ring-1.5 focus-visible:ring-offset-1 focus-visible:ring-current ${toneClasses} ${sizeClasses} ${className}`}
     >
       {speaking ? (
         <>
@@ -110,7 +110,7 @@ export function ThirukkuralAudioButton({
       ) : (
         <>
           <Volume2
-            className={`${iconSizes} text-current shrink-0 transition-transform duration-200 group-hover/kural-btn:scale-110`}
+            className={`${iconSizes} text-current shrink-0 transition-transform duration-state group-hover/kural-btn:scale-110`}
             aria-hidden="true"
           />
           {showLabel && (
@@ -177,7 +177,7 @@ export function KaraokeTamilText({
         return (
           <React.Fragment key={idx}>
             <span
-              className={`inline-block transition-all duration-200 ${
+              className={`inline-block transition duration-state ${
                 isActive ? highlightClass : "opacity-90"
               }`}
             >
@@ -243,7 +243,7 @@ export function PronounceableQuote({
     <Component
       role="region"
       aria-label={label || `Tamil pronunciation available for: ${tamilText}`}
-      className={`group relative select-none rounded-xl transition-[box-shadow,ring-color] duration-200 ${speakingRingClasses} ${className}`}
+      className={`group relative select-none rounded-xl transition-[box-shadow,ring-color] duration-state ${speakingRingClasses} ${className}`}
     >
       {/* Top Badge */}
       {showWaveBadge && badgePosition === "top" && (
@@ -270,7 +270,7 @@ export function PronounceableQuote({
                 ? "ஒலி வடிவத்தை நிறுத்தவும் · Click to stop pronunciation"
                 : "குறள் ஒலி கேட்கவும் · Click to hear pronunciation"
             }
-            className={`cursor-pointer transition-transform duration-200 ${
+            className={`cursor-pointer transition-transform duration-state ${
               speaking ? "scale-[1.008]" : "group-hover:scale-[1.003]"
             }`}
           >
@@ -300,7 +300,7 @@ export function PronounceableQuote({
               ? "ஒலி வடிவத்தை நிறுத்தவும் · Click to stop pronunciation"
               : "குறள் ஒலி கேட்கவும் · Click to hear pronunciation"
           }
-          className={`cursor-pointer transition-transform duration-200 ${
+          className={`cursor-pointer transition-transform duration-state ${
             speaking ? "scale-[1.008]" : "group-hover:scale-[1.003]"
           }`}
         >

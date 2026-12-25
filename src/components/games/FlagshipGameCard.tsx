@@ -78,7 +78,7 @@ export function FlagshipGameCard({
                   e.stopPropagation();
                   setIsPinned((prev) => !prev);
                 }}
-                className="sangam-bracket inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono text-accent-zari hover:text-ink-alabaster transition-colors cursor-pointer"
+                className="sangam-bracket inline-flex min-h-11 items-center gap-1 px-3 text-xs font-mono text-accent-zari hover:text-ink-alabaster transition-colors cursor-pointer"
                 title="Hover or tap for Original vs Tamil comparison"
                 aria-label="Show original game and Tamil adaptation info"
               >
@@ -87,7 +87,7 @@ export function FlagshipGameCard({
               </button>
 
               <span
-                className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider"
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider"
                 style={{ color: accentColor }}
               >
                 <span className="w-1 h-1 rotate-45" style={{ backgroundColor: accentColor }} aria-hidden="true" />
@@ -99,7 +99,7 @@ export function FlagshipGameCard({
           {/* Titles */}
           <h4 className={`font-serif text-ink-alabaster font-medium tracking-tight flex items-baseline gap-2 ${lead ? "text-4xl sm:text-6xl mb-4" : "text-3xl mb-1"}`}>
             <span>{titleEn}</span>
-            <span className="text-white/40">·</span>
+            <span className="text-ink-sand">·</span>
             <span
               lang="ta"
               style={{ color: accentColor, letterSpacing: 0 }}
@@ -120,9 +120,9 @@ export function FlagshipGameCard({
 
         {/* Resting Blueprint Hint Bar */}
         <div>
-          <div className="mt-3 pt-2.5 border-t border-accent-bronze-dark/15 flex items-center justify-between text-[10px] font-mono text-ink-sand/80">
-            <span className="truncate">
-              <span className="text-ink-sand/50">Orig:</span>{" "}
+          <div className="mt-3 pt-2.5 border-t border-accent-bronze-dark/15 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-mono text-ink-sand/80">
+            <span>
+              <span className="text-ink-sand">Orig:</span>{" "}
               <span className="text-accent-bronze-dark font-medium">{originalGame}</span>
             </span>
             <span className="text-accent-zari font-medium flex items-center gap-1 shrink-0 ml-1">
@@ -169,7 +169,7 @@ export function FlagshipGameCard({
 
                 <div className="flex items-center gap-2">
                   <span
-                    className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full"
+                    className="text-xs font-bold uppercase px-2 py-0.5 rounded-full"
                     style={{ color: accentColor, backgroundColor: `${accentColor}15` }}
                   >
                     Flagship
@@ -181,7 +181,7 @@ export function FlagshipGameCard({
                       setIsPinned(false);
                       setIsHovered(false);
                     }}
-                    className="p-1 rounded-md text-ink-sand hover:text-ink-alabaster hover:bg-white/10 transition-colors"
+                    className="tap-target p-1 rounded-md text-ink-sand hover:text-ink-alabaster hover:bg-white/10 transition-colors"
                     aria-label="Close info card"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -192,18 +192,18 @@ export function FlagshipGameCard({
               {/* Original Mainstream Game Inspiration */}
               <div className="rounded-xl bg-[#140C20]/80 border border-accent-bronze-dark/20 p-3 mb-3">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[9px] font-mono uppercase tracking-widest text-ink-sand/80 font-bold flex items-center gap-1.5">
+                  <span className="text-xs font-mono uppercase tracking-widest text-ink-sand/80 font-bold flex items-center gap-1.5">
                     <Landmark className="w-3 h-3 text-accent-bronze-dark" />
                     <span>Original Game</span>
                   </span>
-                  <span className="text-[10px] font-mono text-accent-bronze-dark font-semibold">
+                  <span className="text-xs font-mono text-accent-bronze-dark font-semibold">
                     {originalGame}
                   </span>
                 </div>
                 <div className="text-xs font-serif font-medium text-ink-alabaster mb-0.5">
                   {originalGameSubtitle}
                 </div>
-                <p className="text-[11px] text-ink-sand leading-relaxed font-sans line-clamp-2">
+                <p className="text-xs text-ink-sand leading-relaxed font-sans line-clamp-2">
                   {originalGameDescription}
                 </p>
               </div>
@@ -211,13 +211,13 @@ export function FlagshipGameCard({
               {/* Altered Tamil Cultural Transformation */}
               <div className="rounded-xl bg-[#25173B]/90 border border-brand-teal-dark/30 p-3 shadow-inner">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[9px] font-mono uppercase tracking-widest text-brand-teal-dark font-bold flex items-center gap-1.5">
+                  <span className="text-xs font-mono uppercase tracking-widest text-brand-teal-dark font-bold flex items-center gap-1.5">
                     <Sparkles className="w-3 h-3 text-brand-teal-dark" />
                     <span>Tamil Adaptation</span>
                   </span>
                   <span
                     lang="ta"
-                    className="text-[11px] font-sans text-brand-teal-dark"
+                    className="text-xs font-sans text-brand-teal-dark"
                     style={{ letterSpacing: 0 }}
                   >
                     {titleTa}
@@ -226,7 +226,7 @@ export function FlagshipGameCard({
                 <div className="text-xs font-serif font-medium text-ink-alabaster mb-0.5">
                   {alteredTamilVersion}
                 </div>
-                <p className="text-[11px] text-[#E0D7C9] leading-relaxed font-sans line-clamp-3">
+                <p className="text-xs text-[#E0D7C9] leading-relaxed font-sans line-clamp-3">
                   {alteredTamilTwist}
                 </p>
               </div>
@@ -234,13 +234,13 @@ export function FlagshipGameCard({
 
             {/* Launch Action */}
             <div className="pt-3 border-t border-accent-bronze-dark/25 flex items-center justify-between">
-              <span className="text-[10px] font-mono text-ink-sand">
+              <span className="text-xs font-mono text-ink-sand">
                 Biweekly Cultural Edition
               </span>
               <button
                 type="button"
                 onClick={onSelect}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-accent-zari to-accent-bronze-dark text-bg-sangam-deep text-xs font-mono font-bold uppercase tracking-wider hover:brightness-110 shadow transition-all"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-accent-zari to-accent-bronze-dark text-bg-sangam-deep text-xs font-mono font-bold uppercase tracking-wider hover:brightness-110 shadow transition"
               >
                 <span>{actionText}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

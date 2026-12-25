@@ -358,7 +358,7 @@ export function BlueprintSVG({
           return (
             <g
               key={pin.id}
-              className="cursor-pointer transition-transform duration-200"
+              className="cursor-pointer transition-transform duration-state"
               onClick={() => {
                 setActivePin(isActive ? null : pin);
                 if (onSelectCategory) onSelectCategory(pin.category);
@@ -419,7 +419,7 @@ export function BlueprintSVG({
       {/* Roundel Hover Lens Callout Card (§2.3 Roundel Hover Lens pattern) */}
       {activePin && (
         <div
-          className="absolute z-30 transition-[left,top] duration-200 pointer-events-auto max-w-xs"
+          className="absolute z-30 transition-[left,top] duration-state pointer-events-auto max-w-xs"
           style={{
             left: `${(activePin.x / 1000) * 100}%`,
             top: `${(activePin.y / 700) * 100}%`,
@@ -435,7 +435,7 @@ export function BlueprintSVG({
               <X className="w-3.5 h-3.5" />
             </button>
 
-            <div className="flex items-center gap-1.5 text-[#C79347] text-[10px] font-mono font-bold uppercase tracking-wider mb-1.5">
+            <div className="flex items-center gap-1.5 text-[#C79347] text-xs font-mono font-bold uppercase tracking-wider mb-1.5">
               <Lightbulb className="w-3.5 h-3.5" />
               <span>{locale === "ta" ? activePin.labelTa : activePin.labelEn}</span>
             </div>
@@ -451,7 +451,7 @@ export function BlueprintSVG({
                 const formEl = document.getElementById("suggestion-form-box");
                 if (formEl) formEl.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full text-center py-2 px-3 bg-[#0F766E] hover:bg-[#0B5C56] text-[#FAF5ED] rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="w-full text-center py-2 px-3 bg-[#0F766E] hover:bg-[#0B5C56] text-[#FAF5ED] rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               {locale === "ta" ? "யோசனையை எழுத" : "Suggest for this area →"}
             </button>

@@ -132,7 +132,7 @@ const CATEGORY = {
 } as const;
 
 const SMALL_CAPS = "font-sans font-semibold uppercase tracking-[0.14em]";
-const META = `${SMALL_CAPS} text-[11px]`;
+const META = `${SMALL_CAPS} text-xs`;
 const FOCUS_RING = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal";
 
 interface LinkCardProps {
@@ -166,7 +166,7 @@ function LinkCard({ href, external = false, icon: Icon, category, label, labelTa
               </span>
             )}
             {chip && (
-              <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-[10px] text-ink-umber`}>
+              <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-xs text-ink-umber`}>
                 {chip}
               </span>
             )}
@@ -277,7 +277,7 @@ export function LinksClient() {
         {/* Club Handle & Institutional Badge */}
         <div className="mb-1 flex flex-wrap items-center justify-center gap-2">
           <h1 className="font-serif text-2xl font-bold text-ink-earth sm:text-3xl">{SITE_CONFIG.brandNameEn}</h1>
-          <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-[10px] text-brand-purple`}>
+          <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-xs text-brand-purple`}>
             Official RSO
           </span>
         </div>
@@ -354,7 +354,7 @@ export function LinksClient() {
           >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
               <Eyebrow tone="dark">Spring 2027</Eyebrow>
-              <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-[10px] text-accent-zari`}>
+              <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-xs text-accent-zari`}>
                 Updates in GroupMe
               </span>
             </div>
@@ -436,7 +436,7 @@ export function LinksClient() {
                   <span className="block min-w-0">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className={`${META} ${CATEGORY.bronze.label}`}>Photo Archive</span>
-                      <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-[10px] text-ink-umber`}>
+                      <span className={`inline-flex items-center gap-1.5 ${SMALL_CAPS} text-xs text-ink-umber`}>
                         {PREVIOUS_EVENT_ALBUMS.length} Albums
                       </span>
                     </span>

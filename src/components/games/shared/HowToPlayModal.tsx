@@ -43,7 +43,7 @@ export function HowToPlayModal({
             <ul className="space-y-2.5 text-sm text-[#E2D9EE] leading-relaxed">
               {rules.map((rule, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <span className="flex-shrink-0 w-5 h-5 bg-[#25173B] border border-[rgba(166,240,207,0.3)] text-[#A6F0CF] text-[10px] font-mono flex items-center justify-center mt-0.5">
+                  <span className="flex-shrink-0 w-5 h-5 bg-[#25173B] border border-[rgba(166,240,207,0.3)] text-[#A6F0CF] text-xs font-mono flex items-center justify-center mt-0.5">
                     {idx + 1}
                   </span>
                   <span>{rule}</span>
@@ -55,7 +55,7 @@ export function HowToPlayModal({
           {/* Pro Tips */}
           {tips && tips.length > 0 && (
             <div className="mt-5 p-3.5 border-l-2 border-[#A6F0CF]/40 bg-[#25173B]/40">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#A6F0CF] font-semibold block mb-1.5">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#A6F0CF] font-semibold block mb-1.5">
                 PRO TIPS
               </span>
               <ul className="space-y-1.5 text-xs text-[#C4B7D7] leading-relaxed">
@@ -72,7 +72,7 @@ export function HowToPlayModal({
           {/* Cultural Soul */}
           {culturalNote && (
             <div className="mt-4 p-3.5 rounded-xl bg-[#140C20] border border-[rgba(229,184,105,0.3)]">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#E5B869] font-semibold flex items-center gap-1.5 mb-1">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#E5B869] font-semibold flex items-center gap-1.5 mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 TAMIL HERITAGE
               </span>

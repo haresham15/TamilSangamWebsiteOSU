@@ -238,7 +238,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="sangam-bracket px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-accent-zari hover:text-ink-alabaster cursor-pointer shrink-0"
+            className="sangam-bracket px-2.5 py-1 text-xs font-mono uppercase tracking-[0.16em] text-accent-zari hover:text-ink-alabaster cursor-pointer shrink-0"
           >
             ESC / CLOSE
           </button>
@@ -268,7 +268,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                   aria-selected={isSelected}
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between px-4 py-3 cursor-pointer border-2 transition-[background-color,border-color,box-shadow,color] duration-150 ease-out ${
+                  className={`flex items-center justify-between px-4 py-3 cursor-pointer border-2 transition-[background-color,border-color,box-shadow,color] duration-press ease-out ${
                     isSelected ? "bg-surface-card-dark border-brand-lavender shadow-[3px_3px_0px_var(--color-brand-lavender)] text-ink-alabaster" : "border-transparent text-ink-alabaster/90 hover:bg-white/5"
                   }`}
                 >
@@ -279,7 +279,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold truncate text-ink-alabaster">{item.title}</span>
-                        <span className="text-[10px] font-sans font-semibold uppercase tracking-[0.14em] text-ink-sand shrink-0">
+                        <span className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-ink-sand shrink-0">
                           {item.category}
                         </span>
                       </div>
@@ -294,7 +294,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-6 py-3 border-t border-border-zari-muted bg-surface-card-dark flex items-center justify-between text-[11px] text-ink-sand font-mono shrink-0">
+        <div className="px-6 py-3 border-t border-border-zari-muted bg-surface-card-dark flex items-center justify-between text-xs text-ink-sand font-mono shrink-0">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
             <span>↵ Select</span>

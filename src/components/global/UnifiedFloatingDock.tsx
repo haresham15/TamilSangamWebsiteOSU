@@ -114,7 +114,7 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
         pulliReveal
         interactive
         chamfered
-        className="sangam-bracket text-ink-alabaster h-11 px-2 sm:px-2.5 flex items-center gap-1 overflow-hidden"
+        className="sangam-bracket text-ink-alabaster h-12 px-2 sm:px-2.5 flex items-center gap-1 overflow-hidden"
       >
         {/* 1. Ask Nanba Trigger */}
         <button
@@ -125,7 +125,7 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
           }}
           aria-label="Ask Nanba - OSU Tamil Sangam AI Assistant"
           aria-expanded={isChatOpen}
-          className="group flex h-10 min-w-10 items-center gap-2 px-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-alabaster hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
+          className="group flex h-12 min-w-11 items-center gap-2 px-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-alabaster hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
         >
           <NanbaAvatar size={16} className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110" />
           <span {...(locale === "ta" ? { lang: "ta", className: "font-tamil normal-case tracking-normal text-xs" } : {})}>
@@ -142,7 +142,7 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
           onClick={toggleSound}
           aria-label={isSoundEnabled ? "Mute interactive audio" : "Enable interactive audio"}
           title={isSoundEnabled ? "Mute sound" : "Unmute sound"}
-          className={`flex items-center justify-center w-10 h-10 hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari ${
+          className={`flex items-center justify-center w-11 h-12 hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari ${
             isSoundEnabled ? "text-brand-teal-dark" : "text-ink-sand"
           }`}
         >
@@ -165,11 +165,11 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
           }}
           aria-label="Open command search"
           title={shortcutLabel ? `Search (${shortcutLabel})` : "Search"}
-          className="flex h-10 min-w-10 items-center justify-center gap-1.5 px-2 font-mono text-[11px] text-ink-sand hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
+          className="flex h-12 min-w-11 items-center justify-center gap-1.5 px-2 font-mono text-xs text-ink-sand hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
         >
           <Search className="w-3.5 h-3.5 text-brand-lavender" aria-hidden="true" />
           {shortcutLabel && (
-            <span className="hidden md:inline-block text-[10px] tracking-widest font-semibold text-brand-lavender/90">
+            <span className="hidden md:inline-block text-xs tracking-widest font-semibold text-brand-lavender/90">
               {shortcutLabel}
             </span>
           )}

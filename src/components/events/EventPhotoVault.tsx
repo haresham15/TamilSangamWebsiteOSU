@@ -241,7 +241,7 @@ export function EventPhotoVault({
                   <li key={photo.id}>
                     <figure
                       data-dossier-photo={photo.imageUrl}
-                      className={`group relative h-full transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${PRINT_MATTE} ${
+                      className={`group relative h-full transition-transform duration-state hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${PRINT_MATTE} ${
                         i % 2 ? "lg:rotate-[0.6deg]" : "lg:-rotate-[0.6deg]"
                       }`}
                     >
@@ -347,7 +347,7 @@ export function EventPhotoVault({
                   {selectedPhoto.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-brand-lavender"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-brand-lavender"
                     >
                       <span className="w-1 h-1 rotate-45 bg-accent-zari" aria-hidden="true" />
                       #{tag}

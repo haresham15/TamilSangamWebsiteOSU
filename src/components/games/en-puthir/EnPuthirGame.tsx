@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
+import { MixedText } from "@/components/ui/MixedText";
 import { GameShell } from "../shared/GameShell";
 import {
   getDailyEquation,
@@ -274,7 +275,7 @@ export function EnPuthirGame() {
         <div className="w-full flex items-center justify-between mb-3 px-1">
           <button
             onClick={() => setUseTamilNumerals((t) => !t)}
-            className={`tap-target px-3 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2 border transition-all ${
+            className={`tap-target px-3 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2 border transition ${
               useTamilNumerals
                 ? "bg-[#E5B869]/20 text-[#E5B869] border-[#E5B869]/50 shadow-[0_0_12px_rgba(229,184,105,0.2)]"
                 : "bg-[#25173B] text-[#C4B7D7] border-[rgba(125,96,166,0.35)] hover:text-[#F4F0FA]"
@@ -282,14 +283,14 @@ export function EnPuthirGame() {
           >
             <Languages className="w-3.5 h-3.5" />
             <span>
-              {useTamilNumerals ? "தமிழ் எண்கள்: ON (௧ ௨ ௩)" : "தமிழ் எண்கள்: OFF"}
+              <MixedText text={useTamilNumerals ? "தமிழ் எண்கள்: ON (௧ ௨ ௩)" : "தமிழ் எண்கள்: OFF"} />
             </span>
           </button>
 
           {useTamilNumerals && (
             <span
               lang="ta"
-              className="text-[11px] font-sans text-[#E5B869] hidden sm:inline"
+              className="text-xs font-sans text-[#E5B869] hidden sm:inline"
               style={{ letterSpacing: 0 }}
             >
               ௧=1 ௨=2 ௩=3 ௪=4 ௫=5 ௬=6 ௭=7 ௮=8 ௯=9 ௦=0
@@ -329,7 +330,7 @@ export function EnPuthirGame() {
                   return (
                     <div
                       key={cIdx}
-                      className={`w-10 h-12 sm:w-12 sm:h-14 rounded-xl flex items-center justify-center font-mono font-bold text-base sm:text-lg border-2 transition-all ${getTileBg(
+                      className={`w-10 h-12 sm:w-12 sm:h-14 rounded-xl flex items-center justify-center font-mono font-bold text-base sm:text-lg border-2 transition ${getTileBg(
                         ev
                       )}`}
                     >
@@ -369,7 +370,7 @@ export function EnPuthirGame() {
                       else handleChar(key);
                     }}
                     disabled={isWon || isLost}
-                    className={`h-11 sm:h-12 rounded-lg font-mono font-bold border flex items-center justify-center transition-all ${
+                    className={`h-11 sm:h-12 rounded-lg font-mono font-bold border flex items-center justify-center transition ${
                       isWide ? "px-3 sm:px-4 text-xs" : "flex-1 max-w-[44px] text-sm sm:text-base"
                     } ${bgClass}`}
                   >

@@ -75,7 +75,7 @@ interface EventsClientViewProps {
 }
 
 const CAROUSEL_BUTTON =
-  "inline-flex size-12 cursor-pointer items-center justify-center border border-border-warm text-ink-earth transition-[color,border-color,background-color,scale] duration-200 hover:border-brand-purple hover:bg-brand-purple-soft hover:text-brand-purple active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal";
+  "inline-flex size-12 cursor-pointer items-center justify-center border border-border-warm text-ink-earth transition-[color,border-color,background-color,scale] duration-state hover:border-brand-purple hover:bg-brand-purple-soft hover:text-brand-purple active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal";
 
 export function EventsClientView({ initialCalendarData }: EventsClientViewProps) {
   const { locale } = useLocale();
@@ -265,7 +265,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                         playClick();
                         setFilterYear(yr);
                       }}
-                      className={`min-h-12 cursor-pointer border-b-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
+                      className={`min-h-12 cursor-pointer border-b-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-state focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
                         isSelected
                           ? "border-brand-purple text-brand-purple"
                           : "border-transparent text-ink-umber hover:text-brand-purple"

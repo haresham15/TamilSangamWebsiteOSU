@@ -70,23 +70,23 @@ export const OrganicRouteGateway: React.FC<OrganicRouteGatewayProps> = ({
         {/* Kinetic Peacock Teal Curtain Fill on Hover */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-brand-teal origin-bottom sm:origin-left scale-y-0 sm:scale-y-100 sm:scale-x-0 group-hover:scale-y-100 sm:group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] z-0"
+          className="absolute inset-0 bg-brand-teal origin-bottom sm:origin-left scale-y-0 sm:scale-y-100 sm:scale-x-0 group-hover:scale-y-100 sm:group-hover:scale-x-100 transition-transform duration-panel ease-[cubic-bezier(0.16,1,0.3,1)] z-0"
         />
 
         {/* Content Container */}
-        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 sm:px-12 py-10 sm:py-14 lg:py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-colors duration-400 group-hover:text-ink-alabaster">
+        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 sm:px-12 py-10 sm:py-14 lg:py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-colors duration-panel group-hover:text-ink-alabaster">
           
           {/* Editorial Serif Headline + Tamil Script + optional one-line description */}
           <div className="flex-1 min-w-0 space-y-3">
           <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-5">
-            <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight leading-tight transition-transform duration-300 group-hover:translate-x-1 text-ink-alabaster">
+            <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight leading-tight transition-transform duration-panel group-hover:translate-x-1 text-ink-alabaster">
               {displayTitle}
             </h3>
             {displayTamil && (
               <span
                 lang="ta"
                 style={{ letterSpacing: 0 }}
-                className="font-tamil text-lg sm:text-xl leading-[1.6] text-brand-teal-dark group-hover:text-ink-alabaster transition-colors duration-300 shrink-0"
+                className="font-tamil text-lg sm:text-xl leading-[1.6] text-brand-teal-dark group-hover:text-ink-alabaster transition-colors duration-state shrink-0"
               >
                 {displayTamil}
               </span>
@@ -94,7 +94,7 @@ export const OrganicRouteGateway: React.FC<OrganicRouteGatewayProps> = ({
           </div>
 
             {description && (
-              <p className="max-w-2xl font-sans text-sm leading-relaxed text-ink-sand group-hover:text-ink-alabaster/90 transition-colors duration-300">
+              <p className="max-w-2xl font-sans text-sm leading-relaxed text-ink-sand group-hover:text-ink-alabaster/90 transition-colors duration-state">
                 {description}
               </p>
             )}
@@ -102,12 +102,12 @@ export const OrganicRouteGateway: React.FC<OrganicRouteGatewayProps> = ({
 
           {/* Right: Action Label + Magnetic Circular Arrow */}
           <div className="flex items-center gap-4 shrink-0 self-end md:self-center">
-            <span className="hidden sm:inline-block font-sans text-sm font-medium text-ink-sand group-hover:text-ink-alabaster transition-colors duration-300">
+            <span className="hidden sm:inline-block font-sans text-sm font-medium text-ink-sand group-hover:text-ink-alabaster transition-colors duration-state">
               {primaryLabel}
             </span>
             <Magnet magnetStrength={2.5} maxOffset={10}>
-              <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full border border-border-zari-muted group-hover:border-accent-zari flex items-center justify-center bg-surface-card-peacock group-hover:bg-bg-peacock-deep text-ink-alabaster group-hover:text-brand-teal-dark shadow-sm group-hover:shadow-lg group-hover:scale-105 transition-[background-color,border-color,color,box-shadow,transform] duration-200">
-                <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full border border-border-zari-muted group-hover:border-accent-zari flex items-center justify-center bg-surface-card-peacock group-hover:bg-bg-peacock-deep text-ink-alabaster group-hover:text-brand-teal-dark shadow-sm group-hover:shadow-lg group-hover:scale-105 transition-[background-color,border-color,color,box-shadow,transform] duration-state">
+                <ArrowUpRight className="w-5 h-5 transition-transform duration-panel group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Magnet>
           </div>

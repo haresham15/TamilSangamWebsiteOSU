@@ -259,7 +259,7 @@ export function StrandsGame() {
       <div className="w-full max-w-md mx-auto flex flex-col items-center">
         {/* Theme Clue Banner */}
         <div className="sangam-chamfer w-full mb-2 sm:mb-3 p-2.5 sm:p-3.5 bg-[#25173B]/75 border border-[rgba(166,240,207,0.3)] text-center">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-0.5">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#A6F0CF] font-bold block mb-0.5">
             TODAY&apos;S THEME
           </span>
           <h2 className="text-base font-serif font-medium text-[#F4F0FA]">
@@ -343,7 +343,7 @@ export function StrandsGame() {
                     key={key}
                     onPointerDown={() => handlePointerDown(r, c)}
                     onPointerEnter={() => handlePointerEnter(r, c)}
-                    className={`rounded-xl flex items-center justify-center font-mono font-bold text-sm sm:text-base border transition-all cursor-pointer ${tileStyle}`}
+                    className={`rounded-xl flex items-center justify-center font-mono font-bold text-sm sm:text-base border transition cursor-pointer ${tileStyle}`}
                   >
                     {letter}
                   </div>
@@ -365,7 +365,7 @@ export function StrandsGame() {
           <button
             onClick={handleUseHint}
             disabled={hintCharge < 3}
-            className={`tap-target px-3 py-1.5 rounded-xl border flex items-center gap-1.5 transition-all ${
+            className={`tap-target px-3 py-1.5 rounded-xl border flex items-center gap-1.5 transition ${
               hintCharge >= 3
                 ? "bg-[#E5B869] text-[#140C20] font-bold border-[#FDE047] shadow-[0_0_12px_rgba(229,184,105,0.4)]"
                 : "bg-[#25173B] text-[#C4B7D7]/40 border-[rgba(125,96,166,0.2)] opacity-60"

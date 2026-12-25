@@ -56,7 +56,7 @@ export function SpotlightCard({
       {/* Radial Spotlight Surface Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-state motion-reduce:hidden"
         style={{
           opacity,
           background: `radial-gradient(${radius}px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), ${spotlightColor}, ${goldColor} 40%, transparent 70%)`,

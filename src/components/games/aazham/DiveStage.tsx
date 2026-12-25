@@ -72,7 +72,7 @@ export function DiveStage({
           {/* 2. RAZOR-THIN EDITORIAL EYEBROW (NO PURPLE PILL!) */}
           <div className="flex items-center gap-2.5 mb-4 text-xs font-mono uppercase tracking-[0.24em] text-white/60">
             <span className="font-bold text-[#DFB968]">{roundPad} / 07</span>
-            <span className="text-[#DFB968] text-[9px]">◆</span>
+            <span className="text-[#DFB968] text-xs">◆</span>
             <span className="tracking-[0.22em]">
               {prompt.category} ·{" "}
               <span lang="ta" className="font-tamil normal-case tracking-normal text-white/50">

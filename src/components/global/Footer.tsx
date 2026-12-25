@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 <React.Fragment key={officer.id}>
                   <span className="mx-4 text-ink-alabaster/30">·</span>
                   <span className="mx-4 text-ink-alabaster/90">
-                    {officer.roleEn.toUpperCase()}: {officer.nameEn.toUpperCase()} ({officer.nameTa})
+                    {officer.roleEn.toUpperCase()}: {officer.nameEn.toUpperCase()} (<span lang="ta">{officer.nameTa}</span>)
                   </span>
                 </React.Fragment>
               ))}
@@ -171,7 +171,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 <React.Fragment key={`dup-${officer.id}`}>
                   <span className="mx-4 text-ink-alabaster/30">·</span>
                   <span className="mx-4 text-ink-alabaster/90">
-                    {officer.roleEn.toUpperCase()}: {officer.nameEn.toUpperCase()} ({officer.nameTa})
+                    {officer.roleEn.toUpperCase()}: {officer.nameEn.toUpperCase()} (<span lang="ta">{officer.nameTa}</span>)
                   </span>
                 </React.Fragment>
               ))}
@@ -229,7 +229,7 @@ export const Footer: React.FC<FooterProps> = () => {
                     <Link
                       href={linkHref}
                       onClick={playClick}
-                      className="inline-flex items-center gap-2 pb-1 border-b border-brand-teal-dark text-xs font-sans text-ink-alabaster hover:text-brand-teal-dark transition-colors group"
+                      className="inline-flex min-h-12 items-center gap-2 border-b border-brand-teal-dark text-xs font-sans text-ink-alabaster hover:text-brand-teal-dark transition-colors group"
                     >
                       <span className="text-brand-teal-dark font-semibold uppercase tracking-[0.14em] font-sans">
                         {locale === "ta" ? "அடுத்த நிகழ்வு:" : "Next Event:"}
@@ -249,7 +249,7 @@ export const Footer: React.FC<FooterProps> = () => {
                     <Link
                       href={`/events/${nextFlagship.slug}`}
                       onClick={playClick}
-                      className="inline-flex items-center gap-2 pb-1 border-b border-brand-teal-dark text-xs font-sans text-ink-alabaster hover:text-brand-teal-dark transition-colors group"
+                      className="inline-flex min-h-12 items-center gap-2 border-b border-brand-teal-dark text-xs font-sans text-ink-alabaster hover:text-brand-teal-dark transition-colors group"
                     >
                       <span className="text-brand-teal-dark font-semibold uppercase tracking-[0.14em] font-sans">
                         {locale === "ta" ? "அடுத்த நிகழ்வு:" : "Next Event:"}
@@ -268,7 +268,7 @@ export const Footer: React.FC<FooterProps> = () => {
                     href={SITE_CONFIG.groupMeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 pb-1 border-b border-brand-teal-dark text-xs font-sans text-ink-alabaster hover:text-brand-teal-dark transition-colors group"
+                    className="inline-flex min-h-12 items-center gap-2 border-b border-brand-teal-dark text-xs font-sans text-ink-alabaster hover:text-brand-teal-dark transition-colors group"
                   >
                     <span className="text-brand-teal-dark font-semibold uppercase tracking-[0.14em] font-sans">
                       {locale === "ta" ? "அடுத்த நிகழ்வு:" : "Next Event:"}
@@ -325,7 +325,7 @@ export const Footer: React.FC<FooterProps> = () => {
                       setStatus("idle");
                       setEmail("");
                     }}
-                    className="text-[11px] font-sans text-ink-alabaster/60 hover:text-ink-alabaster underline cursor-pointer"
+                    className="min-h-12 text-xs font-sans text-ink-alabaster/70 hover:text-ink-alabaster underline cursor-pointer"
                   >
                     Use another email
                   </button>
@@ -355,13 +355,13 @@ export const Footer: React.FC<FooterProps> = () => {
                       autoComplete="email"
                       required
                       disabled={status === "loading"}
-                      className="w-full py-2.5 bg-transparent border-b border-white/20 text-ink-alabaster placeholder:text-ink-alabaster/40 text-base sm:text-xs outline-none focus:border-brand-teal-dark transition-colors font-sans disabled:opacity-50"
+                      className="min-h-12 w-full bg-transparent border-b border-white/40 text-ink-alabaster placeholder:text-ink-alabaster/60 text-base sm:text-sm outline-none focus:border-brand-teal-dark transition-colors font-sans disabled:opacity-50"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="pb-2.5 border-b-2 border-brand-teal-dark text-brand-teal-dark hover:text-ink-alabaster hover:border-ink-alabaster font-semibold text-xs font-sans uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shrink-0 disabled:opacity-60 cursor-pointer"
+                    className="min-h-12 border-b-2 border-brand-teal-dark text-brand-teal-dark hover:text-ink-alabaster hover:border-ink-alabaster font-semibold text-xs font-sans uppercase tracking-wider transition flex items-center justify-center gap-1.5 shrink-0 disabled:opacity-60 cursor-pointer"
                   >
                     {status === "loading" ? (
                       <>
@@ -384,7 +384,7 @@ export const Footer: React.FC<FooterProps> = () => {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-[11px] font-sans text-ink-alabaster/50 pt-1">
+                <div className="flex items-center justify-between text-xs font-sans text-ink-alabaster/70 pt-1">
                   <span>Open to all Buckeyes & friends · No Tamil required</span>
                   {subscriberCount && (
                     <span className="text-accent-zari font-sans tabular-nums font-semibold">
@@ -406,16 +406,16 @@ export const Footer: React.FC<FooterProps> = () => {
             <Link href="/games" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "விளையாட்டு" : "Games"}</Link>
             <Link href="/dance" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "நடனம்" : "Dance"}</Link>
             <Link href="/gallery" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "புகைப்படங்கள்" : "Gallery"}</Link>
-            <Link href="/board" className="hover:text-brand-teal-dark font-semibold transition-colors">{t("nav.board")}</Link>
+            <Link href="/board" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark font-semibold transition-colors">{t("nav.board")}</Link>
             <Link href="/about" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{t("nav.about")}</Link>
             <Link href="/suggestions" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "கருத்துகள்" : "Ideas"}</Link>
-            <Link href="/join" className="hover:text-brand-teal-hover-dark font-semibold text-brand-teal-dark transition-colors">{t("nav.join")}</Link>
+            <Link href="/join" className="inline-flex min-h-11 items-center hover:text-brand-teal-hover-dark font-semibold text-brand-teal-dark transition-colors">{t("nav.join")}</Link>
             <Link href="/links" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "இணைப்புகள்" : "Links"}</Link>
             <Link href="/faq" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "கேள்வி-பதில்" : "FAQ"}</Link>
             <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "தனியுரிமை" : "Privacy"}</Link>
             <a 
               href={`mailto:${SITE_CONFIG.contactEmail}`}
-              className="text-ink-alabaster/80 hover:text-brand-teal-dark transition-colors"
+              className="inline-flex min-h-11 items-center text-ink-alabaster/80 hover:text-brand-teal-dark transition-colors"
             >
               Contact
             </a>
@@ -423,7 +423,7 @@ export const Footer: React.FC<FooterProps> = () => {
               href={SITE_CONFIG.instagramUrl}
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-ink-alabaster/80 hover:text-brand-teal-dark transition-colors"
+              className="inline-flex min-h-11 items-center text-ink-alabaster/80 hover:text-brand-teal-dark transition-colors"
             >
               Instagram
             </a>
@@ -431,7 +431,7 @@ export const Footer: React.FC<FooterProps> = () => {
               href={SITE_CONFIG.groupMeUrl}
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-ink-alabaster/80 hover:text-brand-teal-dark transition-colors"
+              className="inline-flex min-h-11 items-center text-ink-alabaster/80 hover:text-brand-teal-dark transition-colors"
             >
               GroupMe
             </a>
@@ -439,7 +439,7 @@ export const Footer: React.FC<FooterProps> = () => {
               href={SITE_CONFIG.constitutionPdfPath} 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-accent-zari font-semibold hover:underline transition-colors flex items-center gap-1.5"
+              className="text-accent-zari font-semibold inline-flex min-h-11 items-center gap-1.5 hover:underline transition-colors"
             >
               <span>{locale === "ta" ? "சாசனம் (PDF)" : "Constitution"}</span>
               <ExternalLink className="w-3 h-3" />
@@ -447,8 +447,8 @@ export const Footer: React.FC<FooterProps> = () => {
           </nav>
 
           {/* 1-Hop Crawler Links for Event Dossiers */}
-          <div className="w-full pt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] font-sans text-ink-alabaster/50 border-t border-white/5">
-            <span className="font-sans font-semibold text-accent-zari/80 uppercase tracking-[0.14em] text-[10px]">Past Events:</span>
+          <div className="w-full pt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-sans text-ink-alabaster/70 border-t border-white/5">
+            <span className="font-sans font-semibold text-accent-zari/80 uppercase tracking-[0.14em] text-xs">Past Events:</span>
             <Link href="/events/yaar-andha-killer" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Yaar Andha Killer?</Link>
             <Link href="/events/berry-cute-picnic" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Berry Cute Picnic</Link>
             <Link href="/events/streetside-sapad" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Streetside Sapad</Link>
@@ -456,9 +456,9 @@ export const Footer: React.FC<FooterProps> = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="text-center md:text-right font-sans text-[11px] space-y-1">
+            <div className="text-center md:text-right font-sans text-xs space-y-1">
               <p className="text-ink-alabaster/90">© {new Date().getFullYear()} OSU Tamil Sangam. The Ohio State University.</p>
-              <p className="text-ink-alabaster/40 text-[10px]">
+              <p className="text-ink-alabaster/70 text-xs">
                 Registered student organization at Ohio State. Not an official university entity.
               </p>
             </div>

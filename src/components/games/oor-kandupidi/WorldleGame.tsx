@@ -201,7 +201,7 @@ export function WorldleGame() {
               stroke="#A6F0CF"
               strokeWidth="2.5"
               strokeLinejoin="round"
-              className="transition-all duration-500"
+              className="transition duration-500"
             />
           </svg>
 
@@ -221,7 +221,7 @@ export function WorldleGame() {
         {/* Bonus Trivia Round on Victory */}
         {isWon && targetDistrict.bonus && (
           <div className="sangam-chamfer w-full mb-4 p-4 bg-[#25173B]/75 border border-[rgba(229,184,105,0.35)]">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#E5B869] font-bold flex items-center gap-1.5 mb-1.5">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#E5B869] font-bold flex items-center gap-1.5 mb-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               BONUS CULTURAL ROUND
             </span>
@@ -251,7 +251,7 @@ export function WorldleGame() {
                       if (isCorrect) arcadeAudio.playVictoryArpeggio();
                       else arcadeAudio.playErrorThud();
                     }}
-                    className={`py-2 px-3 rounded-xl text-xs text-left border transition-all ${btnStyle}`}
+                    className={`py-2 px-3 rounded-xl text-xs text-left border transition ${btnStyle}`}
                   >
                     {option}
                   </button>
@@ -321,7 +321,7 @@ export function WorldleGame() {
               className="p-3 rounded-xl bg-[#1E142E] border border-[rgba(125,96,166,0.35)] flex items-center justify-between gap-3 text-xs font-mono"
             >
               <div className="min-w-0 flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#25173B] text-[#A6F0CF] flex items-center justify-center text-[10px] shrink-0">
+                <span className="w-5 h-5 rounded-full bg-[#25173B] text-[#A6F0CF] flex items-center justify-center text-xs shrink-0">
                   {idx + 1}
                 </span>
                 <span className="truncate font-serif text-[#F4F0FA] text-sm">
@@ -336,7 +336,7 @@ export function WorldleGame() {
                 </span>
                 <div className="w-14 sm:w-16 h-2 rounded-full bg-[#140C20] overflow-hidden">
                   <div
-                    className={`h-full transition-all ${
+                    className={`h-full transition-[width,background-color] ${
                       g.proximity === 100
                         ? "bg-[#10B981]"
                         : g.proximity >= 80
