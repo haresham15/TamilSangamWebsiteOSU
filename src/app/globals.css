@@ -36,6 +36,7 @@ html {
 .hero-runway { min-height: var(--runway, 100svh); }
 html.sangam-fallback .hero-runway { height: auto !important; min-height: var(--still, 100svh) !important; }
 html.sangam-fallback .hero-runway-fixed { height: var(--still) !important; }
+html.sangam-fallback [data-hero-loader] > div { max-height: var(--still, 100svh); }
 html.sangam-fallback .hero-runway > [data-hero-viewport] { position: relative; height: auto; min-height: 100svh; }
 html.sangam-fallback .hero-runway > [data-hero-viewport] > div { min-height: 100svh; }
 html.sangam-fallback #guide-station-hero section { min-height: 100dvh !important; }

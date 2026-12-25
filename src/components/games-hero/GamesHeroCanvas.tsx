@@ -9,6 +9,8 @@ import { useLenis } from "@/components/providers/MotionProvider";
 import { registerSystem, scroll as masterScroll } from "@/engine/masterTick";
 import { GamesFocusScene, gamesBeachQuality } from "./GamesFocusScene";
 import { BeachPropsGate } from "./beach/BeachWorld";
+import { BEACH_PROPS_URL } from "./beach/beachWorldBuild";
+import { preloadHeroAsset } from "@/gl/art/heroAsset";
 import { gamesDiagnosticsEnabled, type GamesRenderDiagnostics } from "./compositor/GamesRenderDiagnostics";
 import { getDebugScrollProgress } from "./gamesRail";
 import { getGamesExitOpacity, mapGamesScrollProgress } from "./gamesScroll";
@@ -249,7 +251,8 @@ export function GamesHeroCanvas() {
       setDrawn(false);
       setHand(null);
     });
-    // The beach is built in-process; the hand is the only download.
+    // Fetched beside the hand, and only when a scene will be drawn (Lite and reduced motion never get here).
+    preloadHeroAsset(BEACH_PROPS_URL);
     loadForeground(controller.signal)
       .then(group => {
         foreground = group;

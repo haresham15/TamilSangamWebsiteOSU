@@ -270,7 +270,7 @@ export function PronounceableQuote({
                 ? "ஒலி வடிவத்தை நிறுத்தவும் · Click to stop pronunciation"
                 : "குறள் ஒலி கேட்கவும் · Click to hear pronunciation"
             }
-            className={`cursor-pointer transition-transform duration-state ${
+            className={`tap-target cursor-pointer transition-transform duration-state ${
               speaking ? "scale-[1.008]" : "group-hover:scale-[1.003]"
             }`}
           >
@@ -300,7 +300,7 @@ export function PronounceableQuote({
               ? "ஒலி வடிவத்தை நிறுத்தவும் · Click to stop pronunciation"
               : "குறள் ஒலி கேட்கவும் · Click to hear pronunciation"
           }
-          className={`cursor-pointer transition-transform duration-state ${
+          className={`tap-target cursor-pointer transition-transform duration-state ${
             speaking ? "scale-[1.008]" : "group-hover:scale-[1.003]"
           }`}
         >

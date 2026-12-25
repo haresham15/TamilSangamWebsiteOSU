@@ -4,7 +4,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useHeroAsset, preloadHeroAsset, type HeroMeshes } from "@/gl/art/heroAsset";
+import { useHeroAsset, type HeroMeshes } from "@/gl/art/heroAsset";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
 import { FOUNTAIN, GROUND_TOP, PALMS, PARASOL, SUV_XS, SUV_Z } from "./beachLayout";
@@ -203,5 +203,3 @@ export function BeachWorld({ quality, progressRef, frozen = false }: BeachWorldP
     </group>
   );
 }
-
-preloadHeroAsset(BEACH_PROPS_URL);

@@ -123,7 +123,7 @@ export function PillarDetailView({ pillar }: PillarDetailViewProps) {
             <h1 className="mt-8 font-serif text-[length:var(--text-display)] font-normal leading-[1.04] tracking-tight text-ink-alabaster">
               <SplitText text={pillar.titleEn} stagger={0.06} />
             </h1>
-            <p lang="ta" className="mt-3 font-tamil text-2xl leading-[1.6] tracking-normal text-brand-teal-dark sm:text-4xl">
+            <p lang="ta" className="mt-3 font-tamil text-xl leading-[1.6] tracking-normal text-brand-teal-dark sm:text-4xl">
               <BlurText text={pillar.titleTa} animateBy="words" delay={0.1} />
             </p>
             <p className="mt-6 max-w-3xl font-serif text-xl leading-snug text-ink-sand sm:text-2xl lg:text-3xl">{pillar.heroTagline}</p>
