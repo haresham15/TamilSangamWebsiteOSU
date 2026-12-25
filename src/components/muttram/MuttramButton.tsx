@@ -81,6 +81,7 @@ export const MuttramButton: React.FC<MuttramButtonProps> = ({
     return (
       <motion.div
         whileHover={{ scale: disabled ? 1 : 1.02 }}
+        tabIndex={-1} // whileTap would make this wrapper a second Tab stop before the real control
         whileTap={{ scale: disabled ? 1 : 0.98 }}
         transition={{ type: "spring", stiffness: 350, damping: 25 }}
         className="inline-block"
