@@ -46,6 +46,15 @@ For current styling, inspect [runtime CSS](src/app/globals.css), [font loading](
 - Animate discrete properties. Use restrained springs for direct manipulation and intentional tweens for systemic transitions; use Framer Motion variants/staggering and `layoutId` where appropriate. Keep major expressive moments to three per page.
 - Follow **critique → accessibility audit → polish** for UI changes. Evaluate hierarchy and primary actions before aesthetic refinement. Steering commands (`/critique`, `/audit`, `/polish`, `/bolder`, `/quieter`, `/clarify`, `/distill`, `/typeset`, `/delight`) express the requested pass; use available tools to carry it out.
 
+## 3D and WebGL
+
+- **Versions:** Check the installed `three`, `@react-three/fiber`, and `@react-three/drei` versions in [package.json](package.json) before using an API. The Three.js Resources MCP may document a newer release than this repo installs; confirm unfamiliar APIs in `node_modules/three`.
+- **Renderer:** WebGL only; adopting `three/webgpu` or `three/tsl` needs an explicit user decision. Reuse [GlobalCanvas](src/components/gl/GlobalCanvas.tsx) and the [renderer registry](src/engine/renderer.ts).
+- **Clock:** The `THREE.Clock` types in the renderer registry match the clock R3F v9 supplies. Do not migrate them as incidental cleanup.
+- **Pixel ratio:** Cap DPR at 2 or lower, and respect the tier cap in `GlobalCanvas`.
+- **New models:** Ship `.glb` only (1 Blender unit = 1 m) with Meshopt or Draco geometry and WebP or KTX2 textures, and wire the matching decoder into the loader. Leave existing models unchanged unless the task is to revise them. Record sources in [media rights](assets/RIGHTS.md).
+- **Checks:** Do not take screenshots. Report console and shader errors, `window.__r3fRenderer.info` counts, a performance trace, and canvas pixel samples where useful. These cannot judge appearance, so say when a scene needs the user's visual review.
+
 ## Evidence and completion
 
 - **Docs only:** Check referenced paths, commands, instruction consistency, and the final diff. Runtime tests are unnecessary when behavior is unchanged.
