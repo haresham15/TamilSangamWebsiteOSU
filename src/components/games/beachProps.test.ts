@@ -21,6 +21,7 @@ describe("beach props", () => {
     const hit = FIREBALLS[0].hit;
     for (let p = hit; p < 1; p += 0.002) expect(Math.abs(blastSwing(p, hit, 16, 18))).toBeLessThanOrEqual(1);
     expect(Math.abs(blastSwing(1, hit, 16, 18))).toBeLessThan(0.005);
+    expect(truckMatrix(0, 0.95).equals(truckMatrix(0).clone())).toBe(true);
     const there = truckMatrix(1, 0.7).clone();
     truckMatrix(1, 0.9);
     expect(truckMatrix(1, 0.7).equals(there)).toBe(true);

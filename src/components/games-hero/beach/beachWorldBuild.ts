@@ -295,6 +295,12 @@ export function blastSwing(p: number, hit: number, rate: number, swings: number)
   return age <= 0 ? 0 : Math.exp(-age * rate) * Math.sin(age * swings * Math.PI * 2);
 }
 
+/** Truck `i`'s swing at progress `p`: exactly 0 before its hit and once the movement is too small to see. */
+export function truckSwing(i: number, p: number) {
+  const { hit } = FIREBALLS[i];
+  return Math.exp((hit - p) * 16) < 0.02 ? 0 : blastSwing(p, hit, 16, 18);
+}
+
 /** Parks truck `i`; `p` rocks the body on its springs when its missile lands (wheels pass none). */
 export function truckMatrix(i: number, p?: number) {
   spot.set(SUV_XS[i], GROUND_TOP, SUV_Z);
@@ -302,7 +308,7 @@ export function truckMatrix(i: number, p?: number) {
   turn.setFromAxisAngle(UP, [0.03, -0.022, 0.014][i]);
   instance.compose(spot, turn, size.setScalar(1));
   if (p === undefined) return instance;
-  const swing = blastSwing(p, FIREBALLS[i].hit, 16, 18);
+  const swing = truckSwing(i, p);
   // Pitch and roll about the axle height, so the body moves and the wheels stay planted.
   rockAngles.set(-0.05 * swing, 0, 0.035 * swing * (i === 2 ? -1 : 1));
   rock.makeRotationFromEuler(rockAngles).setPosition(0, 0.04 * swing, 0);

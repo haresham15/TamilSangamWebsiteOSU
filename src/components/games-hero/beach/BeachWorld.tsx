@@ -30,6 +30,7 @@ import {
   palmMatrix,
   prepareBeachProps,
   truckMatrix,
+  truckSwing,
 } from "./beachWorldBuild";
 
 export type BeachQuality = 0 | 1 | 2;
@@ -81,7 +82,10 @@ function createInstances(props: Props, m: Materials) {
   const bodies = TRUCK_BODY_PARTS.map((name) => make(name, SUV_XS.length, (i) => truckMatrix(i)));
   const wheels = TRUCK_WHEEL_PARTS.map((name) => make(name, SUV_XS.length, (i) => truckMatrix(i)));
   const palms = (["PalmTrunk", "PalmFronds"] as const).map((name) => make(name, PALMS.length, palmMatrix));
-  return { bodies, all: [...bodies, ...wheels, ...palms] };
+  // The four body parts of a truck move as one, so they read one buffer.
+  const rocking = bodies[0].instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  for (const mesh of bodies) mesh.instanceMatrix = rocking;
+  return { rocking, all: [...bodies, ...wheels, ...palms] };
 }
 
 /** Shadow maps are rendered for the first few frames (materials still compiling), then held. */
@@ -159,7 +163,8 @@ export function BeachWorld({ quality, progressRef, frozen = false }: BeachWorldP
   }, [sun]);
 
   const posed = useRef(NaN);
-  useEffect(() => { posed.current = NaN; }, [instances]);
+  const swings = useRef([0, 0, 0]);
+  useEffect(() => { posed.current = NaN; swings.current.fill(0); }, [instances]);
   const animated = quality === 0 && !frozen;
   useEffect(() => {
     sway.value = quality === 0 ? 1 : 0;
@@ -177,11 +182,16 @@ export function BeachWorld({ quality, progressRef, frozen = false }: BeachWorldP
     if (p !== posed.current) {
       posed.current = p;
       gust.value = blastGust(p);
+      // Upload only while a truck rocks: rewriting a buffer the GPU still reads stalls the frame.
+      let moved = false;
       for (let i = 0; i < SUV_XS.length; i++) {
-        const matrix = truckMatrix(i, p);
-        for (const mesh of instances.bodies) mesh.setMatrixAt(i, matrix);
+        const swing = truckSwing(i, p);
+        if (swing === swings.current[i]) continue;
+        swings.current[i] = swing;
+        truckMatrix(i, p).toArray(instances.rocking.array, i * 16);
+        moved = true;
       }
-      for (const mesh of instances.bodies) mesh.instanceMatrix.needsUpdate = true;
+      if (moved) instances.rocking.needsUpdate = true;
     }
   });
 
