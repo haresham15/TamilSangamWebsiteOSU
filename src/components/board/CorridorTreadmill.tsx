@@ -11,8 +11,6 @@ import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
 import { noise1D } from "./noise";
 import { chamferedBox, flutedShaft, latheProfile, mergeParts } from "@/gl/art/geometry";
 import { bakeVertexAO } from "@/gl/art/vertexAO";
-import { NO_REFLECT, PlanarReflectionPass } from "@/gl/art/PlanarReflectionPass";
-import { createPlanarReflection, withPlanarReflection, type PlanarReflection } from "@/gl/art/planarReflection";
 import { createSurfaceMaterial, withSurfaceDetail, type SurfaceDetailOptions } from "@/gl/art/surface";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
 import { useDisposeOnUnmount } from "@/gl/dispose";
@@ -62,9 +60,6 @@ export { AISLE_WIDTH, PILLAR_HEIGHT, POOL_SIZE, UNIT_LENGTH } from "./corridorLa
 
 const DUMMY = new THREE.Object3D();
 
-/** The floor itself, and the dark roof: too dim to read in a blurred reflection, too costly to redraw. */
-const UNREFLECTED = new Set<ArchGeometryKey>(["floor", "inlay", "groove", "ceiling", "joist"]);
-
 function useInstancedPlacement(
   ref: React.RefObject<THREE.InstancedMesh | null>,
   transforms: { position: Vec3; rotation?: Vec3; scale?: Vec3 }[]
@@ -90,14 +85,12 @@ function InstancedPart({
   transforms,
   castShadow,
   receiveShadow,
-  noReflect,
 }: {
   geometry: THREE.BufferGeometry;
   material: THREE.Material;
   transforms: { position: Vec3; rotation?: Vec3; scale?: Vec3 }[];
   castShadow?: boolean;
   receiveShadow?: boolean;
-  noReflect?: boolean;
 }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   useInstancedPlacement(ref, transforms);
@@ -107,7 +100,6 @@ function InstancedPart({
       args={[geometry, material, transforms.length]}
       castShadow={castShadow}
       receiveShadow={receiveShadow}
-      userData={noReflect ? NO_REFLECT : undefined}
     />
   );
 }
@@ -371,11 +363,11 @@ function ArtCorridorLamps({ lampLight }: { lampLight: LampLightUniforms }) {
 
   return (
     <group>
-      <InstancedPart geometry={sconce.geometry} material={sconce.material} transforms={sconce.transforms} noReflect />
+      <InstancedPart geometry={sconce.geometry} material={sconce.material} transforms={sconce.transforms} />
       <InstancedPart geometry={flame.geometry} material={flame.material} transforms={flame.transforms} />
-      <InstancedPart geometry={pool.geometry} material={pool.material} transforms={pool.transforms} noReflect />
+      <InstancedPart geometry={pool.geometry} material={pool.material} transforms={pool.transforms} />
       {/* Placed in the vertex shader from the camera, so the CPU bounds mean nothing. */}
-      <instancedMesh args={[reflection.geometry, reflection.material, reflection.count]} frustumCulled={false} renderOrder={2} userData={NO_REFLECT} />
+      <instancedMesh args={[reflection.geometry, reflection.material, reflection.count]} frustumCulled={false} renderOrder={2} />
       <pointLight ref={lightA} color="#FF9E44" intensity={lampLight.uLampIntensity.value} distance={7} decay={2} />
       <pointLight ref={lightB} color="#FF9E44" intensity={lampLight.uLampIntensity.value} distance={7} decay={2} />
     </group>
@@ -399,7 +391,7 @@ function CarvedHall({ lampLight }: { lampLight: LampLightUniforms }) {
   return (
     <>
       <InstancedPart geometry={kit.pillar.geometry} material={material} transforms={pillars} receiveShadow />
-      <InstancedPart geometry={kit.wall.geometry} material={material} transforms={walls} noReflect />
+      <InstancedPart geometry={kit.wall.geometry} material={material} transforms={walls} />
     </>
   );
 }
@@ -494,8 +486,7 @@ function createLegacyPillar(): Geometries {
 
 function createArchitecture(
   cinematic: boolean,
-  lampLight: LampLightUniforms | null,
-  reflection: PlanarReflection
+  lampLight: LampLightUniforms | null
 ): { geometries: Geometries; materials: Materials } {
   const geometries: Geometries = {
     floor: new THREE.BoxGeometry(AISLE_WIDTH + 2.4, 0.3, UNIT_LENGTH),
@@ -547,8 +538,6 @@ function createArchitecture(
       if (m instanceof THREE.MeshStandardMaterial) withLampLight(m, lampLight, LAMP_GRID);
     }
     withSlabs(floor as THREE.MeshStandardMaterial);
-    withPlanarReflection(floor as THREE.MeshStandardMaterial, reflection, { f0: 0.05 });
-    withPlanarReflection(inlay as THREE.MeshStandardMaterial, reflection, { f0: 0.06 });
   }
   return { geometries, materials };
 }
@@ -563,8 +552,7 @@ export function CorridorTreadmill() {
         : null,
     [cinematic]
   );
-  const reflection = useMemo(() => createPlanarReflection(), []);
-  const arch = useMemo(() => createArchitecture(cinematic, lampLight, reflection), [cinematic, lampLight, reflection]);
+  const arch = useMemo(() => createArchitecture(cinematic, lampLight), [cinematic, lampLight]);
   const placements = useMemo(
     () =>
       ARCH_PARTS.map((part) =>
@@ -623,12 +611,9 @@ export function CorridorTreadmill() {
           // crown, so the colonnade stays out of the shadow pass (it was ~100k extra triangles).
           castShadow={part.castShadow && !cinematic}
           receiveShadow={part.receiveShadow}
-          noReflect={UNREFLECTED.has(part.geometry)}
         />
         );
       })}
-
-      {cinematic && <PlanarReflectionPass reflection={reflection} height={0.005} fade={0.035} />}
 
       {cinematic && <ContactShadows spots={plinthShadows} softness={0.8} />}
 

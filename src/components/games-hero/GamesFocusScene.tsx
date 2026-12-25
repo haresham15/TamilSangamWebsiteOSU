@@ -19,7 +19,7 @@ import {
 } from "./compositor/LayeredFocusCompositor";
 
 /** Exposure into ACES, for the last hour of sun. */
-const LOOK_EXPOSURE = 0.62;
+const LOOK_EXPOSURE = 0.58;
 /** Display-referred grain peak shared by both layers. */
 const LOOK_GRAIN = 2 / 255;
 /** Offline blast lights: colour (1, .22, .025); the hand receives their full (unscaled) energy. */

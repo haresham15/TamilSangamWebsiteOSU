@@ -28,7 +28,8 @@ export const NO_REFLECT = { reflectHidden: true } as const;
 
 /**
  * Draws the scene mirrored in a floor, at a quarter of the resolution, before the main render.
- * Tier A only. Objects are skipped by hiding them for the pass, never by layers: a layer mask
+ * Tier A only, every other frame: the texture keeps the matrix it was drawn with, so it stays locked
+ * to the floor in between. Objects are skipped by hiding them for the pass, never by layers: a layer mask
  * would also drop lights, and a different light count recompiles every shader.
  */
 export function PlanarReflectionPass({ reflection, normal = [0, 1, 0], height = 0, strength = 1, fade = 0.03 }: PlanarReflectionPassProps) {
@@ -41,7 +42,7 @@ export function PlanarReflectionPass({ reflection, normal = [0, 1, 0], height = 
       minFilter: THREE.LinearMipmapLinearFilter,
       generateMipmaps: true,
     });
-    return { target, camera: new THREE.PerspectiveCamera(), hidden: [] as THREE.Object3D[], size: new THREE.Vector2(), clear: new THREE.Color() };
+    return { target, camera: new THREE.PerspectiveCamera(), hidden: [] as THREE.Object3D[], odd: false, clear: new THREE.Color() };
   }, []);
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(...normal), -height), [normal, height]);
   useEffect(
@@ -63,6 +64,9 @@ export function PlanarReflectionPass({ reflection, normal = [0, 1, 0], height = 
       u.uPlanar.value.x = 0;
       return;
     }
+    // Hold the last image for one frame; a new view always draws.
+    res.odd = !res.odd;
+    if (!res.odd && u.uPlanar.value.x > 0) return;
     const k = scale * gl.getPixelRatio();
     const w = Math.max(4, Math.round(size.width * k));
     const h = Math.max(4, Math.round(size.height * k));
@@ -83,9 +87,11 @@ export function PlanarReflectionPass({ reflection, normal = [0, 1, 0], height = 
     const prevTarget = gl.getRenderTarget();
     const { autoUpdate, needsUpdate } = gl.shadowMap;
     const autoClear = gl.autoClear;
+    const autoMatrix = scene.matrixWorldAutoUpdate;
     const alpha = gl.getClearAlpha();
     gl.getClearColor(res.clear);
     // Shadow maps are drawn from the objects visible in the first render, so leave them to the main one.
+    scene.matrixWorldAutoUpdate = false; // the main render updates them; last frame's will do here
     gl.shadowMap.autoUpdate = false;
     gl.shadowMap.needsUpdate = false;
     gl.autoClear = true;
@@ -96,6 +102,7 @@ export function PlanarReflectionPass({ reflection, normal = [0, 1, 0], height = 
     gl.setRenderTarget(prevTarget);
     gl.setClearColor(res.clear, alpha);
     gl.autoClear = autoClear;
+    scene.matrixWorldAutoUpdate = autoMatrix;
     gl.shadowMap.autoUpdate = autoUpdate;
     gl.shadowMap.needsUpdate = needsUpdate;
     for (const o of res.hidden) o.visible = true;

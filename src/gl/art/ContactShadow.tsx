@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useDisposeOnUnmount } from "@/gl/dispose";
+import { NO_REFLECT } from "./PlanarReflectionPass";
 
 type Vec3 = [number, number, number];
 
@@ -102,5 +103,5 @@ export function ContactShadows({
   }, [spots, lift]);
 
   if (spots.length === 0) return null;
-  return <instancedMesh ref={ref} args={[geometry, material, spots.length]} renderOrder={1} />;
+  return <instancedMesh ref={ref} args={[geometry, material, spots.length]} renderOrder={1} userData={NO_REFLECT} />;
 }

@@ -12,6 +12,7 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { seeded } from "./geometry";
+import { NO_REFLECT } from "./PlanarReflectionPass";
 
 type Vec3 = [number, number, number];
 
@@ -299,5 +300,5 @@ export function HazeLayer({ position, rotation = [0, 0, 0], size = [8, 4], color
     material.uniforms.uTime.value += dt;
   });
 
-  return <mesh geometry={geometry} material={material} position={position} rotation={rotation} renderOrder={4} />;
+  return <mesh geometry={geometry} material={material} position={position} rotation={rotation} renderOrder={4} userData={NO_REFLECT} />;
 }

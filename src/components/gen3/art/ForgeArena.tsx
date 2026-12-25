@@ -202,7 +202,9 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       <StruckCoin position={COIN_POS} radius={COIN_RADIUS} />
 
       {/* Audience */}
-      <ArenaCrowd slots={crowd} />
+      <group userData={NO_REFLECT}>
+        <ArenaCrowd slots={crowd} />
+      </group>
       <PhoneTorches spots={torches} />
       <SparkFountains emitters={GERBS} perEmitter={quality === 0 ? 320 : quality === 1 ? 200 : 120} />
 

@@ -188,7 +188,7 @@ function upgradeHand(hand: THREE.Group): HandMaterialSwap[] {
     if (!object.geometry.getAttribute("aCavity")) bakeVertexAO(object.geometry, { cavity: 1.4, edges: 0.6, smooth: 2 });
     const skin = withSkinWrap(withSurfaceDetail(new THREE.MeshPhysicalMaterial({
       // ACES pushes warm skin toward orange; a cool multiplier holds it at brown.
-      color: "#a9c6d4",
+      color: "#c3dbe6",
       map: source.map,
       normalMap: source.normalMap,
       normalScale: source.normalScale.clone(),
