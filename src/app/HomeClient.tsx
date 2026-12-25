@@ -33,6 +33,7 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { OrganicRouteGateway } from "@/components/muttram/OrganicRouteGateway";
 import { NextFlagshipGathering } from "@/components/home/NextFlagshipGathering";
 import { EditorialSheetHandoff } from "@/components/ui/EditorialSheetHandoff";
+import { FadeImage } from "@/components/ui/FadeImage";
 import { KorvaiDivider } from "@/components/ui/CulturalDividers";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
@@ -347,26 +348,14 @@ export function HomeClient() {
           onEnter: () => {
             if (!decodedMonolithRef.current) {
               decodedMonolithRef.current = true;
-              if (monolithPrologueRef.current) {
-                gsap.to(monolithPrologueRef.current, {
+              for (const el of [monolithPrologueRef.current, monolithTamilRef.current]) {
+                if (!el) continue;
+                // Decoding letters wrap differently; hold the box so the page below stays still.
+                el.style.height = `${el.offsetHeight}px`;
+                gsap.to(el, {
                   duration: 0.8,
-                  scrambleText: {
-                    text: monolithPrologueRef.current.textContent ?? "",
-                    chars: SANGAM_CIPHER_CHARS,
-                    speed: 1.2,
-                    revealDelay: 0.1,
-                  },
-                });
-              }
-              if (monolithTamilRef.current) {
-                gsap.to(monolithTamilRef.current, {
-                  duration: 0.8,
-                  scrambleText: {
-                    text: monolithTamilRef.current.textContent ?? "",
-                    chars: SANGAM_CIPHER_CHARS,
-                    speed: 1.2,
-                    revealDelay: 0.1,
-                  },
+                  scrambleText: { text: el.textContent ?? "", chars: SANGAM_CIPHER_CHARS, speed: 1.2, revealDelay: 0.1 },
+                  onComplete: () => { el.style.height = ""; },
                 });
               }
             }
@@ -389,7 +378,7 @@ export function HomeClient() {
       {/* Accessible Skip Link (PRD §7.11) — First focusable element */}
       <a
         href={staticHero ? "#flagship-gathering" : "#monolith"}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0F766E] focus:text-[#FAF5ED] focus:font-space-mono focus:text-xs focus:font-bold focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-teal focus:text-ink-alabaster focus:font-space-mono focus:text-xs focus:font-bold focus:outline-none"
       >
         SKIP TO CONTENT &rarr;
       </a>
@@ -461,7 +450,7 @@ export function HomeClient() {
                       ? "Click to pause pronunciation · ஒலி வடிவத்தை நிறுத்தவும்"
                       : "Click quote to hear Tamil pronunciation · குறள் 81 ஒலி கேட்க"
                   }
-                  className="group cursor-pointer font-noto-serif-tamil text-[clamp(1.15rem,1.65vw,1.55rem)] text-[#FAFAFA] font-medium p-3 sm:p-4 rounded-xl transition-colors duration-200 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2BB5A8]"
+                  className="group cursor-pointer font-noto-serif-tamil text-[clamp(1.15rem,1.65vw,1.55rem)] text-[#FAFAFA] font-medium p-3 sm:p-4 rounded-xl transition-colors duration-200 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
                   style={{ letterSpacing: "0px" }}
                 >
                   <span className="block sm:whitespace-nowrap leading-[1.8] sm:leading-[1.9]">
@@ -484,7 +473,7 @@ export function HomeClient() {
               {/* Tier 3: Clean, unboxed monospace line with subtle audio button (§MASTER DIRECTIVE) */}
               <div
                 ref={kuralMetaRef}
-                className="mt-5 sm:mt-6 flex items-center justify-center gap-2.5 font-space-mono text-[10px] sm:text-[11px] text-[#C79347] tracking-[0.22em] uppercase pointer-events-auto [text-shadow:0_0_6px_#2A1A14,0_0_14px_#2A1A14,0_0_2px_#2A1A14]"
+                className="mt-5 sm:mt-6 flex items-center justify-center gap-2.5 font-space-mono text-[10px] sm:text-[11px] text-accent-zari tracking-[0.22em] uppercase pointer-events-auto [text-shadow:0_0_6px_#2A1A14,0_0_14px_#2A1A14,0_0_2px_#2A1A14]"
               >
                 <span>THIRUKKURAL 81 · விருந்தோம்பல்</span>
                 <ThirukkuralAudioButton
@@ -524,7 +513,7 @@ export function HomeClient() {
                 {/* Architectural Backdrop: Oversized Centered Tamil Glyph (த) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-44 -translate-x-1/2 select-none font-noto-serif-tamil text-[clamp(16rem,36vw,44rem)] font-bold text-[#C79347] opacity-[0.05] leading-none md:drop-shadow-[0_0_60px_rgba(199,147,71,0.2)] transition-transform duration-700 ease-out"
+                  className="pointer-events-none absolute left-1/2 top-44 -translate-x-1/2 select-none font-noto-serif-tamil text-[clamp(16rem,36vw,44rem)] font-bold text-accent-zari opacity-[0.05] leading-none md:drop-shadow-[0_0_60px_rgba(199,147,71,0.2)] transition-transform duration-700 ease-out"
                 >
                   த
                 </div>
@@ -537,13 +526,13 @@ export function HomeClient() {
 
                 {/* Bilingual Eyebrow */}
                 <div className="relative z-10 flex items-center justify-center gap-2.5">
-                  <span className="font-space-mono text-xs sm:text-[13px] text-[#C79347] tracking-[0.24em] uppercase font-semibold">
+                  <span className="font-space-mono text-xs sm:text-[13px] text-accent-zari tracking-[0.24em] uppercase font-semibold">
                     OHIO STATE · EST. 2021
                   </span>
                 </div>
 
                 {/* Main Display Headline */}
-                <h2 className="relative z-10 mt-4 font-serif text-[clamp(2.1rem,4.5vw,4.25rem)] font-normal text-[#FAF5ED] leading-[1.14] tracking-tight max-w-4xl mx-auto">
+                <h2 className="relative z-10 mt-4 font-serif text-[clamp(2.1rem,4.5vw,4.25rem)] font-normal text-ink-alabaster leading-[1.14] tracking-tight max-w-4xl mx-auto">
                   Tamil Culture at Ohio State.
                 </h2>
 
@@ -552,7 +541,7 @@ export function HomeClient() {
                   ref={monolithTamilRef}
                   lang="ta"
                   style={{ letterSpacing: 0 }}
-                  className="relative z-10 mt-3.5 font-tamil text-xl sm:text-2xl md:text-3xl text-[#C79347] font-normal leading-[1.6] max-w-3xl mx-auto"
+                  className="relative z-10 mt-3.5 font-tamil text-xl sm:text-2xl md:text-3xl text-accent-zari font-normal leading-[1.6] max-w-3xl mx-auto"
                 >
                   ஒஹையோ மாநிலப் பல்கலைக்கழக மாணவர்களின் தமிழ் சங்கமம்.
                 </p>
@@ -560,17 +549,17 @@ export function HomeClient() {
                 {/* Scannable Identity Strip: Crisp 2-line welcome summary */}
                 <p
                   ref={monolithPrologueRef}
-                  className="relative z-10 mt-5 font-body text-sm sm:text-base md:text-lg text-[#CBBBA8] leading-relaxed max-w-2xl mx-auto"
+                  className="relative z-10 mt-5 font-body text-sm sm:text-base md:text-lg text-ink-sand leading-relaxed max-w-2xl mx-auto"
                 >
                   A student-run community at Ohio State for Tamil food, music, festivals, and good company. Open to everyone.
                 </p>
 
                 {/* Hairline Metadata Strip */}
-                <div className="relative z-10 mt-8 pt-6 border-t border-[#C79347]/20 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs sm:text-sm text-[#2BB5A8] tracking-wider uppercase font-medium">
+                <div className="relative z-10 mt-8 pt-6 border-t border-accent-zari/20 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs sm:text-sm text-brand-teal-dark tracking-wider uppercase font-medium">
                   <span>Free to join</span>
-                  <span className="text-[#C79347]/40" aria-hidden="true">·</span>
+                  <span className="text-accent-zari/40" aria-hidden="true">·</span>
                   <span>No Tamil required</span>
-                  <span className="text-[#C79347]/40" aria-hidden="true">·</span>
+                  <span className="text-accent-zari/40" aria-hidden="true">·</span>
                   <span>Open to all majors</span>
                 </div>
 
@@ -579,7 +568,7 @@ export function HomeClient() {
                   <Link
                     href="/join"
                     onClick={playClick}
-                    className="sangam-chamfer group inline-flex items-center gap-3 px-7 py-3.5 bg-[#0F766E] hover:bg-[#0B5C56] text-[#FAF5ED] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-200 border border-[#2BB5A8]/30"
+                    className="sangam-chamfer group inline-flex items-center gap-3 px-7 py-3.5 bg-brand-teal hover:bg-brand-teal-hover text-ink-alabaster font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors duration-200 border border-brand-teal-dark/30"
                   >
                     <span>Join Us</span>
                     <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -588,7 +577,7 @@ export function HomeClient() {
               </div>
 
               {/* Beat 2: The Living Pillars — Interactive Showcase */}
-              <div className="relative z-10 mt-20 sm:mt-28 w-full max-w-5xl mx-auto px-6 sm:px-10 lg:px-12">
+              <div className="relative z-10 mt-20 sm:mt-28 w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
                 <div className="sangam-hairline" aria-hidden="true" />
                 <div className="flex flex-col">
                   {LIVING_PILLARS.map((pillar) => (
@@ -597,33 +586,37 @@ export function HomeClient() {
                       href={pillar.href}
                       onClick={playClick}
                       onMouseEnter={() => audioLayer.playTapeClack()}
-                      className="group block py-8 sm:py-10 px-4 sm:px-6 transition-colors duration-300 hover:bg-[radial-gradient(ellipse_at_center,rgba(199,147,71,0.08),transparent_70%)] focus-visible:bg-[#271A3C]/35"
+                      className="group block py-8 sm:py-10 px-4 sm:px-6 transition-colors duration-300 hover:bg-[radial-gradient(ellipse_at_center,rgba(199,147,71,0.08),transparent_70%)] focus-visible:bg-surface-card-dark/35"
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
-                        <div className="flex items-start gap-5 transition-transform duration-300 ease-out group-hover:translate-x-3">
-                          <span className="font-space-mono text-sm sm:text-base font-semibold text-[#C79347] group-hover:text-[#2BB5A8] transition-colors duration-300">
+                      <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10">
+                        <div className="flex items-start gap-5 transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-3">
+                          <span className="font-space-mono text-sm sm:text-base font-semibold text-accent-zari group-hover:text-brand-teal-dark transition-colors duration-300">
                             {pillar.num} ·
                           </span>
                           <div>
                             <div className="flex items-baseline gap-3 flex-wrap">
-                              <h3 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#FAF5ED] group-hover:text-[#C79347] transition-colors duration-300">
+                              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-ink-alabaster group-hover:text-accent-zari transition-colors duration-300">
                                 {pillar.title}
                               </h3>
-                              <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-sm text-[#C79347]/80">
+                              <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-base text-accent-zari">
                                 {pillar.tamilSubtitle}
                               </span>
                             </div>
-                            <p className="mt-2 font-body text-xs sm:text-sm text-[#CBBBA8] leading-relaxed max-w-2xl">
+                            <p className="mt-2 font-body text-base text-ink-sand leading-relaxed max-w-2xl">
                               {pillar.description}
                             </p>
+                            <div className="mt-4 flex items-center gap-1.5 font-space-mono text-xs text-ink-sand group-hover:text-brand-teal-dark transition-colors">
+                              <span className="hidden sm:inline">Explore</span>
+                              <span aria-hidden="true" className="text-sm font-mono transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
+                                ↗
+                              </span>
+                            </div>
                           </div>
                         </div>
 
-                        <div className="mt-2 sm:mt-0 flex items-center gap-1.5 font-space-mono text-xs text-[#FAF5ED]/50 group-hover:text-[#2BB5A8] transition-colors shrink-0 self-end sm:self-center">
-                          <span className="hidden sm:inline">Explore</span>
-                          <span className="text-sm font-mono transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                            ↗
-                          </span>
+                        {/* A sliver at rest, the whole photo on hover or focus; always open on touch and in Lite. */}
+                        <div className="photo-door relative aspect-[3/2] w-full overflow-hidden bg-surface-card-dark sm:w-60 lg:w-80">
+                          <FadeImage src={pillar.image} alt={pillar.imageAlt} fill className="object-cover" sizes="(max-width: 640px) 100vw, 320px" />
                         </div>
                       </div>
                     </Link>
@@ -636,7 +629,7 @@ export function HomeClient() {
               {/* Beat 3: The Quiet Handoff (Bottom 15%) */}
               <div className="relative z-10 mt-20 sm:mt-28 pb-28 sm:pb-36 flex flex-col items-center justify-center text-center">
                 {/* Centered vertical 1px gold gradient hairline fading downward */}
-                <div className="w-px h-16 sm:h-20 bg-gradient-to-b from-[#C79347]/80 via-[#C79347]/30 to-transparent" />
+                <div className="w-px h-16 sm:h-20 bg-gradient-to-b from-accent-zari/80 via-accent-zari/30 to-transparent" />
 
                 {/* Quiet scroll cue: NEXT GATHERING ↓ */}
                 <a
@@ -646,13 +639,13 @@ export function HomeClient() {
                     playClick();
                     smoothScrollToTarget("#flagship-gathering");
                   }}
-                  className="group mt-4 inline-flex flex-col items-center gap-1.5 font-space-mono text-[11px] sm:text-xs text-[#C79347] hover:text-[#2BB5A8] tracking-[0.25em] uppercase font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2BB5A8] rounded-md px-4 py-2"
+                  className="group mt-4 inline-flex flex-col items-center gap-1.5 font-space-mono text-[11px] sm:text-xs text-accent-zari hover:text-brand-teal-dark tracking-[0.25em] uppercase font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark rounded-md px-4 py-2"
                 >
                   <span className="flex items-center gap-2">
                     <span>UP NEXT</span>
                     <span className="transition-transform duration-300 group-hover:translate-y-1">↓</span>
                   </span>
-                  <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-[11px] text-[#CBBBA8]/75 group-hover:text-[#2BB5A8]/90 font-normal">
+                  <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-[11px] text-ink-sand/75 group-hover:text-brand-teal-dark/90 font-normal">
                     அடுத்த நிகழ்வு
                   </span>
                 </a>
@@ -664,7 +657,7 @@ export function HomeClient() {
         <CulturalSection variant="sangam-deep" divider="korvai" aria-labelledby="puranaanuru-title">
           <div className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-20">
             <h2 id="puranaanuru-title" className="sr-only">Puranaanuru 192</h2>
-            <figure className="relative max-w-4xl border-l-2 border-accent-zari pl-6 sm:pl-10">
+            <figure className="relative max-w-6xl border-l-2 border-accent-zari pl-6 sm:pl-10">
               <PronounceableQuote
                 tamilText="யாதும் ஊரே யாவரும் கேளிர்"
                 label="Puranaanuru 192: Yaathum Oore Yaavarum Kaelir"
@@ -672,10 +665,10 @@ export function HomeClient() {
                 badgePosition="corner"
               >
                 <blockquote className="relative">
-                  <p lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-2xl sm:text-4xl lg:text-5xl font-medium leading-[1.6] text-brand-lavender">
+                  <p lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-3xl sm:text-5xl lg:text-7xl font-medium leading-[1.6] text-brand-lavender">
                     யாதும் ஊரே யாவரும் கேளிர்
                   </p>
-                  <p className="mt-2 font-serif italic text-xl sm:text-2xl lg:text-3xl leading-snug text-ink-alabaster">
+                  <p className="mt-2 font-serif italic text-xl sm:text-3xl lg:text-4xl leading-snug text-ink-alabaster">
                     &ldquo;Every town is home, and everyone is family.&rdquo;
                   </p>
                 </blockquote>
@@ -705,21 +698,21 @@ export function HomeClient() {
         <CulturalSection variant="sandstone" divider="korvai" aria-labelledby="community-numbers-title">
           <div className="mx-auto max-w-7xl px-6 sm:px-10 py-20 sm:py-28">
             <h2 id="community-numbers-title" className="sr-only">Our community in numbers</h2>
-            <dl className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 divide-border-warm border-y border-border-warm">
-              <div className="relative flex flex-col gap-3 py-8 md:py-10 md:px-8 lg:px-10">
+            <dl className="grid grid-cols-1 md:grid-cols-12 md:items-end divide-y md:divide-y-0 divide-border-warm border-y border-border-warm">
+              <div className="relative flex flex-col gap-3 py-8 md:col-span-6 md:py-14 md:px-8 lg:px-10">
                 <motion.span aria-hidden="true" className="absolute left-0 top-10 bottom-10 hidden w-px origin-top bg-accent-bronze/40 md:block" initial={reducedMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
                 <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Members &amp; Friends</dt>
-                <dd aria-label="120+" className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-purple"><span aria-hidden="true"><CountUp to={120} />+</span></dd>
-                <dd className="text-sm text-ink-umber font-sans leading-relaxed max-w-xs">
+                <dd aria-label="120+" className="order-first font-serif tabular-nums text-8xl sm:text-9xl lg:text-[11rem] leading-[0.9] font-light text-brand-purple"><span aria-hidden="true"><CountUp to={120} />+</span></dd>
+                <dd className="text-base text-ink-umber font-sans leading-relaxed max-w-md">
                   Undergraduate and graduate students from every college, alumni, and friends across Columbus.
                 </dd>
               </div>
-              <div className="relative flex flex-col gap-3 py-8 md:py-10 md:px-8 lg:px-10">
+              <div className="relative flex flex-col gap-3 py-8 md:col-span-3 md:self-stretch md:justify-end md:py-14 md:px-6 lg:px-8">
                 <motion.span aria-hidden="true" className="absolute left-0 top-10 bottom-10 hidden w-px origin-top bg-accent-bronze/40 md:block" initial={reducedMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
                 <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Years at OSU</dt>
                 <dd aria-label="05+" className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-purple"><span aria-hidden="true">0<CountUp to={Math.max(5, new Date().getFullYear() - 2021)} />+</span></dd>
               </div>
-              <div className="relative flex flex-col gap-3 py-8 md:py-10 md:px-8 lg:px-10">
+              <div className="relative flex flex-col gap-3 py-8 md:col-span-3 md:self-stretch md:justify-end md:py-14 md:px-6 lg:px-8">
                 <motion.span aria-hidden="true" className="absolute left-0 top-10 bottom-10 hidden w-px origin-top bg-accent-bronze/40 md:block" initial={reducedMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
                 <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Free Membership</dt>
                 <dd aria-label="$0" className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-teal"><span aria-hidden="true">$<CountUp to={0} /></span></dd>

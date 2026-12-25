@@ -8,6 +8,7 @@ import { soundEngine } from "@/lib/soundEngine";
 import { audioLayer } from "@/utils/audioLayer";
 import { ArrowUpRight, Gamepad2, Compass, Camera } from "lucide-react";
 import { CourtyardHeader } from "@/components/muttram/CourtyardHeader";
+import { Reveal } from "@/components/ui/Reveal";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 
 interface PillarItem {
@@ -112,7 +113,7 @@ export function SilkHoverPillars() {
             const Icon = pillar.icon;
 
             return (
-              <li key={pillar.id} className="border-b border-border-warm">
+              <Reveal as="li" key={pillar.id} className="ledger-row border-b border-border-warm">
                 <Link
                   href={pillar.href}
                   onClick={playClick}
@@ -165,7 +166,7 @@ export function SilkHoverPillars() {
                     </span>
                   </div>
                 </Link>
-              </li>
+              </Reveal>
             );
           })}
         </ol>
