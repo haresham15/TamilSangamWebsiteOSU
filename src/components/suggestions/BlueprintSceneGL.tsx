@@ -166,6 +166,10 @@ const PIPE_RUNS: [number, number, number, number][] = [
   [2.6, 2.8, 4.9, 2.8],
   [-3.2, -0.2, -3.2, 3.1],
 ];
+/** World x where the main starts filling, and where the ring under the coin is full. */
+const FILL_FROM = VELLUM.center[0] - 5.2;
+const FILL_TO = VELLUM.center[0] + 1.15;
+const fillAt = (p: number) => THREE.MathUtils.smoothstep(p, 0.08, 0.5);
 const PIPE_NODES: [number, number, number][] = [
   [0.4, -0.2, 0.62], // coin junction (double ring)
   [-1.6, -2.2, 0.16],
@@ -397,10 +401,16 @@ function ArchitectCamera({ scrollProgress }: { scrollProgress: React.MutableRefO
     const p = smootherstep(raw);
     const handoff = THREE.MathUtils.smoothstep(raw, 0.6, 1.0);
     const aspect = camera.aspect || 1;
-    const pull = 1.14 * THREE.MathUtils.clamp(1 + (1.15 - aspect) * 1.15, 1, 1.85);
+    let pull = 1.14 * THREE.MathUtils.clamp(1 + (1.15 - aspect) * 1.15, 1, 1.85);
 
     const portraitLift = aspect < 1 ? 1.7 : 0;
     look.set(THREE.MathUtils.lerp(-1.6, -1.3, p), THREE.MathUtils.lerp(2.2, 3.0, p) + handoff * 8.0 - portraitLift, THREE.MathUtils.lerp(-1.8, -1.2, p));
+    // Lean toward the coin while the water reaches it, then back.
+    const lean = THREE.MathUtils.smoothstep(raw, 0.15, 0.42) * (1 - THREE.MathUtils.smoothstep(raw, 0.5, 0.72));
+    look.x += lean * 0.7;
+    look.y -= lean * 0.5;
+    look.z += lean * 0.9;
+    pull *= 1 - 0.05 * lean;
     pos.set(
       THREE.MathUtils.lerp(17.0, 15.0, p) + k.smoothPointerX * 1.4,
       THREE.MathUtils.lerp(19.0, 21.5, p) + k.smoothPointerY * 0.8,
@@ -556,6 +566,7 @@ function WarRoom({
   const scene = useThree((s) => s.scene);
   const intro = useRef(0);
   const smoothP = useRef(0);
+  const waterLight = useRef<THREE.PointLight>(null);
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     intro.current += dt;
@@ -568,6 +579,14 @@ function WarRoom({
     lineUniforms.uScanZ.value = scanZ;
     paperUniforms.uScanZ.value = scanZ;
     lineUniforms.uTime.value += dt;
+    // Kaththi: the main fills with the scroll until the water reaches the coin.
+    const fill = fillAt(smoothP.current);
+    const front = THREE.MathUtils.lerp(FILL_FROM, FILL_TO, fill);
+    lineUniforms.uFill.value = front;
+    if (waterLight.current) {
+      waterLight.current.position.set(Math.min(front, VELLUM.center[0] + 0.4), 0.7, VELLUM.center[1] - 0.2);
+      waterLight.current.intensity = 9 * THREE.MathUtils.smoothstep(fill, 0, 0.12);
+    }
     const focus = camera.position.length();
     lineUniforms.uFocus.value = focus;
     PIN_ANCHORS.forEach(({ base }, i) => {
@@ -610,6 +629,9 @@ function WarRoom({
       />
       <hemisphereLight args={[PALETTE.fill, PALETTE.table, 0.7]} userData={{ gradeRole: "fill" }} />
       <directionalLight position={[-14, 7, -12]} color={PALETTE.rim} intensity={0.35} userData={{ gradeRole: "rim" }} />
+
+      {/* The water lights the paper beside it as it runs. */}
+      <pointLight ref={waterLight} color={PALETTE.water} intensity={0} distance={5} decay={2} />
 
       <mesh geometry={planes.table} material={surfaces.table} position={[0, TABLE_Y, 0]} receiveShadow />
       <mesh geometry={planes.sheet} material={surfaces.sheet} position={[SHEET.center[0], 0, SHEET.center[1]]} receiveShadow />

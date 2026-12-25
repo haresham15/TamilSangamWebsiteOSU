@@ -24,7 +24,7 @@ export const PEN_WIDTH: Record<LineKind, number> = {
   0: 0.7,
   1: 1.15,
   2: 2.0,
-  3: 1.5,
+  3: 3.2, // full of water; the empty main is drawn at half this
   4: 1.25,
 };
 
@@ -139,6 +139,8 @@ export interface LineUniforms {
   uPixelRatio: THREE.IUniform<number>;
   uScanZ: THREE.IUniform<number>;
   uTime: THREE.IUniform<number>;
+  /** World x the water main has filled to. */
+  uFill: THREE.IUniform<number>;
   /** Camera-to-subject distance: depth fade is measured from here. */
   uFocus: THREE.IUniform<number>;
   /** Lamp pool on the table: xz centre, radius. */
@@ -174,6 +176,7 @@ export function createLineUniforms(p: LinePalette): LineUniforms {
     uPixelRatio: { value: 1 },
     uScanZ: { value: -20 },
     uTime: { value: 0 },
+    uFill: { value: -100 },
     uFocus: { value: 25 },
     uLamp: { value: new THREE.Vector3(0, 0, 14) },
     uPinReveal: { value: new THREE.Vector3() },
@@ -237,6 +240,7 @@ const LINE_FRAG = /* glsl */ `
   uniform float uPixelRatio;
   uniform float uScanZ;
   uniform float uTime;
+  uniform float uFill;
   uniform float uFocus;
   uniform vec3 uLamp;
   uniform vec3 uPinReveal;
@@ -282,8 +286,14 @@ const LINE_FRAG = /* glsl */ `
       else if (abs(tone - 4.0) < 0.5) ink = mix(ink, uBrass, 0.55);
     }
 
+    // Water in the main: full up to uFill, with a brighter head.
+    float isPipe = step(2.5, kind) * step(kind, 3.5);
+    float fill = isPipe * (1.0 - smoothstep(-0.12, 0.12, vWorld.x - uFill));
+    float headX = (vWorld.x - uFill) / 0.35;
+    float head = isPipe * exp(-headX * headX);
+
     // Pen weight: the pencil underdrawing is thinner than the ink.
-    float widthPx = vStyle.x * uPixelRatio * mix(0.6, 1.0, inked);
+    float widthPx = vStyle.x * uPixelRatio * mix(0.6, 1.0, inked) * mix(1.0, mix(0.47, 1.0, fill), isPipe);
     float hw = max(widthPx, 1.0) * 0.5;
     float cover = (1.0 - smoothstep(hw - 0.5, hw + 0.5, abs(vSide))) * min(widthPx, 1.0);
 
@@ -300,7 +310,10 @@ const LINE_FRAG = /* glsl */ `
     if (kind > 2.5 && kind < 3.5) {
       // Pipe centreline convention (long dash, dot), flowing slowly.
       float u = fract((vAlong - uTime * 0.3) / 0.9);
-      alpha *= step(u, 0.58) + step(0.7, u) * step(u, 0.76);
+      alpha *= max(step(u, 0.58) + step(0.7, u) * step(u, 0.76), fill);
+      // Slow ripples run along the filled length.
+      col *= 1.0 + fill * (0.55 + 0.25 * sin(vWorld.x * 5.0 - uTime * 2.4));
+      col += uWater * head * 1.1;
     }
     if (kind > 3.5) {
       alpha *= pick(uPinReveal, tone);
