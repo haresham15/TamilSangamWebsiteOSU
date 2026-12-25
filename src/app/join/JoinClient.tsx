@@ -102,7 +102,7 @@ const JoinHeroCanvas = dynamic(
   () => import("@/components/join/JoinHeroCanvas").then((m) => m.JoinHeroCanvas),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/join" minHeight="100svh" />,
+    loading: () => <HeroKolamLoader route="/join" runway="230svh" still="85svh" />,
   }
 );
 

@@ -2,6 +2,15 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 
+/** Keeps html.sangam-fallback (set before paint in app/layout.tsx) in step when Lite, tier or motion changes later. */
+export function syncFallbackClass() {
+  const still =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    localStorage.getItem("sangam_lite_mode") === "true" ||
+    localStorage.getItem("sangam_tier") === "C";
+  document.documentElement.classList.toggle("sangam-fallback", still);
+}
+
 interface LiteModeContextType {
   isLiteMode: boolean;
   toggleLiteMode: () => void;
@@ -29,6 +38,7 @@ export function LiteModeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateAutoPreference = () => {
+      syncFallbackClass();
       const saved = localStorage.getItem("sangam_lite_mode");
       if (saved !== null) {
         setIsLiteModeState(saved === "true");
@@ -46,6 +56,7 @@ export function LiteModeProvider({ children }: { children: React.ReactNode }) {
   const setLiteMode = (enabled: boolean) => {
     setIsLiteModeState(enabled);
     localStorage.setItem("sangam_lite_mode", String(enabled));
+    syncFallbackClass();
   };
 
   const toggleLiteMode = () => {

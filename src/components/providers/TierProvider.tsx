@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { syncFallbackClass } from "@/context/LiteModeContext";
 
 export type Tier = "A" | "B" | "C";
 
@@ -101,6 +102,7 @@ export function TierProvider({ children }: { children: React.ReactNode }) {
     setTierState(newTier);
     if (typeof window !== "undefined") {
       localStorage.setItem("sangam_tier", newTier);
+      syncFallbackClass();
     }
   }, []);
 

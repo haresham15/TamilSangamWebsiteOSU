@@ -82,7 +82,7 @@ const BlueprintScene3D = dynamic(
   () => import("@/components/suggestions/BlueprintScene3D").then((m) => m.BlueprintScene3D),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/suggestions" minHeight="100%" />,
+    loading: () => <HeroKolamLoader route="/suggestions" />,
   }
 );
 

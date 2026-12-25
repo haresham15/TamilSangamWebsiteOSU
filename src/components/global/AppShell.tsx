@@ -57,7 +57,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       <CommandPalette isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 
       {/* 3. Main Route Content with Hardware-Accelerated Fluid Transition */}
-      <main className="flex-1 w-full flex flex-col">
+      {/* More than a screen of height even while a route loads, so the footer (and its shadow) never flashes into view and jumps. */}
+      <main className={`flex-1 w-full flex flex-col ${isLinksPage ? "" : "min-h-[calc(100svh+3rem)]"}`}>
         <motion.div
           key={pathname}
           initial={false}

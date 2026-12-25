@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type MutableRefObject, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type MutableRefObject, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { governor } from "@/engine/governor";
@@ -85,7 +85,7 @@ export function HeroScrollStage({ children, className = "", id, runway = 280, pr
   }, [effectiveStatic, progressRef]);
 
   return (
-    <section ref={section} id={id} data-hero-stage data-tone={tone} className={`hero-scroll-stage relative w-full overflow-visible ${className}`} style={{ minHeight: effectiveStatic ? "100svh" : `${runway}svh` }} suppressHydrationWarning>
+    <section ref={section} id={id} data-hero-stage data-tone={tone} className={`hero-scroll-stage hero-runway relative w-full overflow-visible ${className}`} style={{ "--runway": effectiveStatic ? "100svh" : `${runway}svh` } as CSSProperties} suppressHydrationWarning>
       <div ref={stage} data-hero-viewport className={effectiveStatic ? "relative z-10 min-h-[100svh] w-full overflow-hidden m-0 p-0" : "sticky top-0 z-10 h-[100svh] w-full overflow-hidden m-0 p-0"} suppressHydrationWarning>
         <div ref={innerStage} className={effectiveStatic ? "relative w-full min-h-[100svh]" : "relative w-full h-full"}>
           <VisibilityContext.Provider value={!effectiveStatic && visible}>{children}</VisibilityContext.Provider>

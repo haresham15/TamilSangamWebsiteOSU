@@ -6,7 +6,10 @@ import { KolamLoader } from "./KolamLoader";
 
 interface HeroKolamLoaderProps {
   route: string;
-  minHeight?: string;
+  /** Scroll length of the hero this stands in for, so nothing below moves when it arrives. */
+  runway?: string;
+  /** Height of that hero's still version (Lite, reduced motion). */
+  still?: string;
   className?: string;
 }
 
@@ -17,16 +20,18 @@ interface HeroKolamLoaderProps {
  */
 export function HeroKolamLoader({
   route,
-  minHeight = "100svh",
+  runway,
+  still = "100svh",
   className = "",
 }: HeroKolamLoaderProps) {
   return (
     <div
       data-hero-loader="true"
-      className={`relative w-full flex items-center justify-center bg-[var(--color-bg,#140C20)] text-[#FAF5ED] select-none overflow-hidden ${className}`}
-      style={{ minHeight }}
+      className={`hero-runway relative w-full bg-[var(--color-bg,#140C20)] text-[#FAF5ED] select-none ${className}`}
+      style={{ ...(runway && { "--runway": runway }), "--still": still } as React.CSSProperties}
       aria-label="Loading cultural stage"
     >
+      <div className="sticky top-0 flex h-[min(100svh,var(--runway,100svh))] items-center justify-center overflow-hidden">
       {/* Soft Ambient Courtyard Radial Glow */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -38,6 +43,7 @@ export function HeroKolamLoader({
       />
 
       <KolamLoader route={route} size={130} />
+      </div>
     </div>
   );
 }

@@ -11,7 +11,7 @@ const GamesHeroCanvas = dynamic(
   () => import("@/components/games-hero/GamesHeroCanvas").then((m) => m.GamesHeroCanvas),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/games" />,
+    loading: () => <HeroKolamLoader route="/games" className="[--runway:260svh] max-md:[--runway:210svh]" />,
   }
 );
 

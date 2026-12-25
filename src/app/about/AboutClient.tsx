@@ -3,16 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
-import dynamic from "next/dynamic";
-import { HeroKolamLoader } from "@/components/ui/HeroKolamLoader";
-
-const GopuramZScroll = dynamic(
-  () => import("@/components/about/GopuramZScroll").then((m) => m.GopuramZScroll),
-  {
-    ssr: false,
-    loading: () => <HeroKolamLoader route="/about" minHeight="100svh" />,
-  }
-);
+// Rendered on the server too: its still version is taller than the screen on phones, and the 3D inside loads on its own.
+import { GopuramZScroll } from "@/components/about/GopuramZScroll";
 import { CourtyardHeader } from "@/components/muttram/CourtyardHeader";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 import { OrganicRouteGateway } from "@/components/muttram/OrganicRouteGateway";
