@@ -23,6 +23,7 @@ import { EditorialPhotoCarousel } from "./EditorialPhotoCarousel";
 import type { FlexCarouselHandle, FlexCarouselItem } from "./FlexCarousel";
 const FlexCarousel = dynamic(() => import("./FlexCarousel"), { ssr: false });
 import { LiveBoxOfficeTicketModule } from "./LiveBoxOfficeTicketModule";
+import { Reveal } from "@/components/ui/Reveal";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 
@@ -72,6 +73,9 @@ const ANNUAL_TRADITIONS: AnnualTradition[] = [
 interface EventsClientViewProps {
   initialCalendarData: CalendarResponse;
 }
+
+const CAROUSEL_BUTTON =
+  "inline-flex size-12 cursor-pointer items-center justify-center border border-border-warm text-ink-earth transition-[color,border-color,background-color,scale] duration-200 hover:border-brand-purple hover:bg-brand-purple-soft hover:text-brand-purple active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal";
 
 export function EventsClientView({ initialCalendarData }: EventsClientViewProps) {
   const { locale } = useLocale();
@@ -349,31 +353,33 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                 )}
               </div>
 
-              <div className="mt-4 flex flex-col items-center text-center">
-                <div className="mb-4 flex items-center justify-center gap-3">
+              {/* One caption panel: controls, description, action. The text keeps its height so slides never move the page. */}
+              <div className="mx-auto mt-8 grid max-w-5xl gap-x-10 gap-y-4 border-y border-border-warm py-6 md:grid-cols-[auto_1fr_auto] md:items-center">
+                <div className="flex items-center gap-3">
                   <button
                     type="button"
                     aria-label="Previous gathering"
                     onClick={() => moveCarousel(-1)}
-                    className="inline-flex size-10 items-center justify-center border border-border-warm text-ink-earth transition-colors hover:border-brand-purple hover:text-brand-purple cursor-pointer"
+                    className={CAROUSEL_BUTTON}
                   >
-                    <ArrowLeft className="size-4" aria-hidden="true" />
+                    <ArrowLeft className="size-5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     aria-label="Next gathering"
                     onClick={() => moveCarousel(1)}
-                    className="inline-flex size-10 items-center justify-center border border-border-warm text-ink-earth transition-colors hover:border-brand-purple hover:text-brand-purple cursor-pointer"
+                    className={CAROUSEL_BUTTON}
                   >
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <ArrowRight className="size-5" aria-hidden="true" />
                   </button>
                 </div>
 
                 {centeredEvent && (
                   <>
                     <p
+                      key={centeredEvent.slug}
                       lang={locale === "ta" ? "ta" : undefined}
-                      className={`max-w-xl text-sm text-ink-umber ${
+                      className={`panel-swap min-h-[9.5rem] max-w-2xl text-base text-ink-umber sm:min-h-[5.25rem] ${
                         locale === "ta" ? "font-tamil leading-[1.7]" : "font-sans leading-relaxed"
                       }`}
                     >
@@ -382,10 +388,10 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                     <Link
                       href={`/events/${centeredEvent.slug}`}
                       onClick={playClick}
-                      className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4"
+                      className="group inline-flex min-h-12 items-center gap-2 font-sans text-sm font-semibold text-brand-teal underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
                     >
                       <span>Event details</span>
-                      <span aria-hidden="true">→</span>
+                      <span aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1">→</span>
                     </Link>
                   </>
                 )}
@@ -435,15 +441,16 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
             </Link>
           </div>
 
-          <ol className="grid gap-x-14 md:grid-cols-2">
+          <ol className="grid gap-x-16 gap-y-2 md:grid-cols-2 md:gap-y-0 md:pb-16">
             {ANNUAL_TRADITIONS.map((tradition, index) => (
-              <li key={tradition.title} className="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-border-warm py-8">
-                <span aria-hidden="true" className="font-serif text-3xl leading-none text-brand-purple">
+              <li key={tradition.title} className="md:even:translate-y-16">
+                <Reveal className="ledger-row grid h-full grid-cols-[3.5rem_1fr] gap-x-4 border-t border-border-warm py-9 sm:grid-cols-[5rem_1fr]">
+                <span aria-hidden="true" className="font-serif text-5xl leading-none text-brand-purple">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div className="space-y-2">
                   <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-umber">{tradition.when}</p>
-                  <h3 className="font-serif text-2xl font-normal text-ink-earth">
+                  <h3 className="font-serif text-2xl font-normal leading-snug text-ink-earth sm:text-3xl">
                     {tradition.title}
                     {tradition.titleTa && (
                       <>
@@ -454,8 +461,9 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                       </>
                     )}
                   </h3>
-                  <p className="font-sans text-sm leading-relaxed text-ink-umber">{tradition.body}</p>
+                  <p className="font-sans text-base leading-relaxed text-ink-umber">{tradition.body}</p>
                 </div>
+              </Reveal>
               </li>
             ))}
           </ol>
