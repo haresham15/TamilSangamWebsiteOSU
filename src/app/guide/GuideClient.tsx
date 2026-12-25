@@ -117,6 +117,17 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
   // The teaser shows five; the dedicated "Sangam FAQs" filter shows every match.
   const faqLimit = selectedCategory === "Club FAQs" ? undefined : FAQ_TEASER_LIMIT;
   const shownFaqCount = faqLimit ? Math.min(faqLimit, filteredFaqs.length) : filteredFaqs.length;
+  // The first place of each category leads with a full-width card; one left without a partner fills its row.
+  const wide: boolean[] = [];
+  for (let i = 0; i < filteredSpots.length; i++) {
+    const lead = (at: number) => filteredSpots.findIndex((s) => s.category === filteredSpots[at].category) === at;
+    if (lead(i) || i + 1 >= filteredSpots.length || lead(i + 1)) wide[i] = true;
+    else {
+      wide[i] = wide[i + 1] = false;
+      i++;
+    }
+  }
+
   const activeQuery = searchQuery.trim();
 
   const resetFilters = () => {
@@ -323,12 +334,12 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
               <div className="md:col-span-8">
                 {filteredSpots.length > 0 ? (
                   <ul role="list" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                    {filteredSpots.map((spot) => (
+                    {filteredSpots.map((spot, index) => (
                       <CulturalCard
                         key={spot.id}
                         as="li"
                         variant="light"
-                        className="flex flex-col p-6 sm:p-7"
+                        className={`flex flex-col p-6 sm:p-7 ${wide[index] ? "guide-lead lg:col-span-2 lg:p-10" : ""}`}
                       >
                         <article className="flex h-full flex-col">
                           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -338,7 +349,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                             <span className="font-sans text-xs text-ink-umber">{spot.distanceFromCampus}</span>
                           </div>
 
-                          <h3 className="font-serif text-xl sm:text-2xl leading-snug text-ink-earth">{spot.name}</h3>
+                          <h3 className={`font-serif leading-snug text-ink-earth ${wide[index] ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"}`}>{spot.name}</h3>
                           <p lang="ta" className="mt-1 font-tamil text-sm leading-[1.6] text-brand-purple">
                             {spot.tamilName}
                           </p>
@@ -357,7 +368,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                             {locale === "ta" ? spot.descriptionTa : spot.descriptionEn}
                           </p>
 
-                          <div className="mt-5 rounded-xl bg-surface-card-parchment p-4">
+                          <div className="mt-5 max-w-2xl border-l-2 border-accent-bronze pl-4">
                             <p className="flex items-center gap-2 font-sans text-sm font-semibold text-ink-earth">
                               <Sparkles aria-hidden="true" className="size-4 text-accent-bronze" />
                               <span>Sangam Insider Tip</span>
