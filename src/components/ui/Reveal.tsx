@@ -19,7 +19,8 @@ const shared = () =>
           observer?.unobserve(target);
         });
     },
-    { rootMargin: "0px 0px -8% 0px" }
+    // Everything above the fold line counts as seen, so a jump down the page never leaves blanks behind.
+    { rootMargin: "1000000px 0px -8% 0px" }
   ));
 
 interface RevealProps extends HTMLAttributes<HTMLElement> {
