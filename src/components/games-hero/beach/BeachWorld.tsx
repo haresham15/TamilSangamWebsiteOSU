@@ -62,12 +62,12 @@ const CONTACT_SPOTS: ContactSpot[] = [
 type Props = HeroMeshes<(typeof BEACH_PROP_NAMES)[number]>;
 type Materials = ReturnType<typeof createBeachMaterials>;
 
-/** Three trucks (body and wheels apart, so only the body rocks) and five palms: nine draws. */
+/** Three trucks (body and wheels apart, so only the body rocks) and five palms: eight draws. */
 function createInstances(props: Props, m: Materials) {
   const geometry = Object.fromEntries(BEACH_PROP_NAMES.map((name) => [name, props[name].geometry])) as Record<keyof Props, THREE.BufferGeometry>;
   prepareBeachProps(geometry);
   const material: Partial<Record<keyof Props, THREE.Material>> = {
-    TruckBody: m.suvBody, TruckGlass: m.suvGlass, TruckTrim: m.suvDark, TruckChrome: m.suvChrome, TruckLamps: m.suvLamps,
+    TruckBody: m.suvBody, TruckGlass: m.suvGlass, TruckTrim: m.suvDark, TruckChrome: m.suvChrome,
     TruckTyres: m.suvDark, TruckRims: m.suvChrome, PalmTrunk: m.bark, PalmFronds: m.fronds,
   };
   const make = (name: keyof Props, count: number, place: (i: number) => THREE.Matrix4) => {

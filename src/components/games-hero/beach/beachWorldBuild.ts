@@ -260,7 +260,7 @@ export function buildCanopy() {
 // ---------------------------------------------------------------------------------------------
 
 export const BEACH_PROPS_URL = "/models/games/props.glb";
-export const TRUCK_BODY_PARTS = ["TruckBody", "TruckGlass", "TruckTrim", "TruckChrome", "TruckLamps"] as const;
+export const TRUCK_BODY_PARTS = ["TruckBody", "TruckGlass", "TruckTrim", "TruckChrome"] as const;
 export const TRUCK_WHEEL_PARTS = ["TruckTyres", "TruckRims"] as const;
 export const BEACH_PROP_NAMES = [...TRUCK_BODY_PARTS, ...TRUCK_WHEEL_PARTS, "Fountain", "PalmTrunk", "PalmFronds"] as const;
 
@@ -583,7 +583,6 @@ export interface BeachMaterials {
   suvGlass: THREE.MeshStandardMaterial;
   suvDark: THREE.MeshStandardMaterial;
   suvChrome: THREE.MeshStandardMaterial;
-  suvLamps: THREE.MeshStandardMaterial;
   bark: THREE.MeshStandardMaterial;
   fronds: THREE.MeshStandardMaterial;
   canvas: THREE.MeshStandardMaterial;
@@ -620,7 +619,6 @@ export function createBeachMaterials(time: TimeUniform, sway: { value: number },
       { scale: 6, albedoVariation: 0.1, bump: 0, grimeColor: dust, grimeAmount: 0.5, grimeFrom: 0, grimeTo: 0.45 }
     ),
     suvChrome: new THREE.MeshStandardMaterial({ name: "SuvChrome", color: linear(pal.chrome.color), roughness: pal.chrome.roughness, metalness: pal.chrome.metalness }),
-    suvLamps: new THREE.MeshStandardMaterial({ name: "SuvLamps", color: "#d9dcd6", roughness: 0.12, metalness: 0.35 }),
     bark: withPalmSway(
       withSurfaceDetail(new THREE.MeshStandardMaterial({ name: "PalmBark", color: linear(pal.bark.color), roughness: pal.bark.roughness }), {
         scale: 3, albedoVariation: 0.22, tint: "#5e4c3c", tintAmount: 0.55, bump: 0.004,

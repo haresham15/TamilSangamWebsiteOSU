@@ -205,7 +205,7 @@ tyre_profile = [(0.245, -0.1), (0.29, -0.125), (0.38, -0.142), (0.44, -0.13), (0
 def lug(a, z):
     if abs(z) > 0.131:
         return 1
-    k = int(round(a / TAU * 44)) + (2 if z > 0 else 0)
+    k = int(round(a / TAU * 32)) + (2 if z > 0 else 0)
     return 1.012 if k % 4 < 2 else 0.968
 
 
@@ -214,7 +214,7 @@ def spun(profile, segs, mod=None):
     return revolve(profile, 0, TAU, segs, mod).at(rot=(0, math.pi / 2, 0))
 
 
-tyre = spun(tyre_profile, 44, lug)
+tyre = spun(tyre_profile, 32, lug)
 rim = spun([(0.25, -0.09), (0.25, 0.085), (0.235, 0.1), (0.222, 0.085), (0.21, 0.01), (0.06, -0.01), (0.0, -0.01)], 24)
 spokes = [box(0.05, 0.062, 0.17, (0.045, 0, 0.14), 0.016, (0, 0.18, 0)).at(rot=(k * TAU / 6, 0, 0)) for k in range(6)]
 cap = spun([(0.075, 0.0), (0.07, 0.075), (0.045, 0.095), (0.0, 0.1)], 14)
@@ -274,7 +274,7 @@ for k in range(7):
     trunk.append(sway(sphere(0.125, 9, 6).at(scale=(1, 1, 1.18)).at(loc=(CROWN.x + math.sin(a) * r, CROWN.y - math.cos(a) * r, H - 0.24 - 0.1 * (k % 3))), 1.0))
 
 
-def frond(length, rise, droop, twist, pairs=24):
+def frond(length, rise, droop, twist, pairs=17):
     """Feather frond along -Y from the origin: keeled stem, split leaflets hanging off both sides."""
     stem = [Vector((0.05 * twist * math.sin(3 * t), -length * (t - 0.12 * droop * t**3), length * (rise * t - (rise * 0.55 + droop) * t**2.1))) for t in (k / 12 for k in range(13))]
     at = lambda t: stem[min(int(t * 12), 11)].lerp(stem[min(int(t * 12), 11) + 1], t * 12 - min(int(t * 12), 11))  # noqa: E731
@@ -291,7 +291,7 @@ def frond(length, rise, droop, twist, pairs=24):
             L = size * R(0.82, 1.12)
             sweep, sag = R(0.4, 0.62) + 0.5 * t, R(0.35, 0.75)
             d = Vector((s * math.cos(sweep), -math.sin(sweep), 0.22)).normalized()
-            wide = Vector((0, 1, 0.35)).normalized() * 0.034
+            wide = Vector((0, 1, 0.35)).normalized() * 0.045
             pts = [p + d * (L * u) + Vector((0, 0, -sag * L * u * u)) for u in (0.0, 0.42, 0.78, 1.0)]
             n = len(g.v)
             g.v += [pts[0] + wide * 0.35, pts[0] - wide * 0.35, pts[1] + wide, pts[1] - wide, pts[2] + wide * 0.7, pts[2] - wide * 0.7, pts[3]]
@@ -317,8 +317,7 @@ obs = [
     to_object("TruckBody", join(body), plain, 32, 1e-4),
     to_object("TruckGlass", join(glass), plain, 32, 1e-4),
     to_object("TruckTrim", join(trim), plain, 32),
-    to_object("TruckChrome", join(chrome), plain, 40),
-    to_object("TruckLamps", join(lamps), plain, 60),
+    to_object("TruckChrome", join(chrome + lamps), plain, 40),  # lamp lenses share the chrome draw
     to_object("TruckTyres", corner(tyre), plain, 30),
     to_object("TruckRims", corner(wheel), plain, 35),
     to_object("Fountain", stone, plain, 34, 1e-4),
@@ -330,10 +329,10 @@ export(obs, os.path.join(ROOT, "public/models/games/props.glb"))
 
 shot = args()
 if shot:
-    colors = dict(Body=(0.09, 0.11, 0.08), Glass=(0.02, 0.03, 0.035), Trim=(0.015, 0.015, 0.015), Chrome=(0.6, 0.6, 0.6), Lamps=(0.9, 0.88, 0.8), Tyres=(0.02, 0.02, 0.02), Rims=(0.45, 0.45, 0.45), Fountain=(0.5, 0.44, 0.33), Trunk=(0.2, 0.14, 0.09), Fronds=(0.08, 0.16, 0.04))
+    colors = dict(Body=(0.09, 0.11, 0.08), Glass=(0.02, 0.03, 0.035), Trim=(0.015, 0.015, 0.015), Chrome=(0.6, 0.6, 0.6), Tyres=(0.02, 0.02, 0.02), Rims=(0.45, 0.45, 0.45), Fountain=(0.5, 0.44, 0.33), Trunk=(0.2, 0.14, 0.09), Fronds=(0.08, 0.16, 0.04))
     for o in obs:
         key = next(k for k in colors if o.name.endswith(k))
-        o.data.materials[0] = flat_material(key, colors[key], 0.25 if key in ("Body", "Glass", "Chrome", "Rims", "Lamps") else 0.85)
+        o.data.materials[0] = flat_material(key, colors[key], 0.25 if key in ("Body", "Glass", "Chrome", "Rims") else 0.85)
         o.location = (-2.6, 0, 0) if o.name.startswith("Truck") else (1.0, 0, 0) if o.name == "Fountain" else (5.6, 3, 0)
         if o.name.startswith("Truck"):
             o.rotation_euler = (0, 0, 0.5)
