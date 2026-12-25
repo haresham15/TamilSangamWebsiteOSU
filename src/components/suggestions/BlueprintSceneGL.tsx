@@ -497,6 +497,26 @@ function WarRoom({
 
   const surfaces = useMemo(
     () => ({
+      // A pool of the water's colour on the paper: one small quad instead of a light every surface pays for.
+      glow: new THREE.ShaderMaterial({
+        uniforms: { uLevel: { value: 0 }, uColor: { value: new THREE.Color(PALETTE.water) } },
+        vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: /* glsl */ `
+          varying vec2 vUv;
+          uniform float uLevel;
+          uniform vec3 uColor;
+          void main() {
+            float d = length(vUv - 0.5) * 2.0;
+            float a = exp(-d * d * 4.5) * (1.0 - smoothstep(0.7, 1.0, d));
+            gl_FragColor = vec4(uColor * a * 0.3 * uLevel, 1.0);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
       table: createPaperMaterial("table", paperUniforms, { color: PALETTE.table, roughness: 0.7 }),
       sheet: createPaperMaterial("sheet", paperUniforms, { color: PALETTE.sheet, roughness: 0.86, sheet: { center: SHEET.center, half: SHEET.half } }),
       vellum: createPaperMaterial("vellum", paperUniforms, {
@@ -519,6 +539,7 @@ function WarRoom({
         const g = buildSheetGeometries();
         return { sheet: g.top, sheetEdge: g.edge };
       })(),
+      glow: new THREE.PlaneGeometry(3.6, 3.6).rotateX(-Math.PI / 2),
       vellum: new THREE.PlaneGeometry(VELLUM.half[0] * 2, VELLUM.half[1] * 2).rotateX(-Math.PI / 2),
     }),
     []
@@ -566,7 +587,7 @@ function WarRoom({
   const scene = useThree((s) => s.scene);
   const intro = useRef(0);
   const smoothP = useRef(0);
-  const waterLight = useRef<THREE.PointLight>(null);
+  const waterGlow = useRef<THREE.Mesh>(null);
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     intro.current += dt;
@@ -583,9 +604,9 @@ function WarRoom({
     const fill = fillAt(smoothP.current);
     const front = THREE.MathUtils.lerp(FILL_FROM, FILL_TO, fill);
     lineUniforms.uFill.value = front;
-    if (waterLight.current) {
-      waterLight.current.position.set(Math.min(front, VELLUM.center[0] + 0.4), 0.7, VELLUM.center[1] - 0.2);
-      waterLight.current.intensity = 9 * THREE.MathUtils.smoothstep(fill, 0, 0.12);
+    if (waterGlow.current) {
+      waterGlow.current.position.set(Math.min(front, VELLUM.center[0] + 0.4), VELLUM.y + 0.01, VELLUM.center[1] - 0.2);
+      (waterGlow.current.material as THREE.ShaderMaterial).uniforms.uLevel.value = THREE.MathUtils.smoothstep(fill, 0, 0.12);
     }
     const focus = camera.position.length();
     lineUniforms.uFocus.value = focus;
@@ -631,7 +652,7 @@ function WarRoom({
       <directionalLight position={[-14, 7, -12]} color={PALETTE.rim} intensity={0.35} userData={{ gradeRole: "rim" }} />
 
       {/* The water lights the paper beside it as it runs. */}
-      <pointLight ref={waterLight} color={PALETTE.water} intensity={0} distance={5} decay={2} />
+      <mesh ref={waterGlow} geometry={planes.glow} material={surfaces.glow} renderOrder={2} />
 
       <mesh geometry={planes.table} material={surfaces.table} position={[0, TABLE_Y, 0]} receiveShadow />
       <mesh geometry={planes.sheet} material={surfaces.sheet} position={[SHEET.center[0], 0, SHEET.center[1]]} receiveShadow />
