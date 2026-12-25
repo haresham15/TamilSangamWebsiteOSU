@@ -72,6 +72,18 @@ describe("gopuram art geometry", () => {
     expect(cameraBeat(1).exit).toBeCloseTo(1, 9);
   });
 
+  it("shows a medallion pattern at every hold and never moves it while lit", async () => {
+    const { patternBeat } = await import("./gopuramArt");
+    for (let k = 0; k < TALA_COUNT; k++) expect(patternBeat(0.16 * k + 0.08)).toEqual({ tala: k, level: 1 });
+    let prev = patternBeat(0);
+    for (let p = 0; p <= 1; p += 0.0005) {
+      const cur = patternBeat(p);
+      if (cur.tala !== prev.tala) expect(Math.max(cur.level, prev.level)).toBeLessThan(0.01);
+      prev = cur;
+    }
+    expect(patternBeat(1).level).toBe(0);
+  });
+
   it("places a kalasam on every crown socket", () => {
     expect(kalasamTransforms().length).toBe(crownTransforms().length * crownKalasamOffsets().length);
   });

@@ -57,7 +57,7 @@ export const CHAPTER_SPAN = 0.16;
 
 /**
  * Scroll → camera beat. `pos` is the tala the camera is held in front of (fractional while
- * travelling); the camera holds for ±30% of a chapter around each chapter's centre and
+ * travelling); the camera holds for ±33% of a chapter around each chapter's centre and
  * travels (eased) through the doorway in between. `exit` ramps 0 → 1 over p 0.80 → 1.
  */
 export function cameraBeat(p: number) {
@@ -67,9 +67,16 @@ export function cameraBeat(p: number) {
   else if (c >= TALA_COUNT - 1) pos = TALA_COUNT - 1;
   else {
     const k = Math.floor(c);
-    pos = k + smootherstep(clamp01((c - k - 0.3) / 0.4));
+    pos = k + smootherstep(clamp01((c - k - 0.33) / 0.34));
   }
   return { pos, exit: smootherstep(clamp01((p - 0.8) / 0.2)) };
+}
+
+/** The medallion pattern on terrace `tala`: 1 while the camera holds there, 0 as it moves on. */
+export function patternBeat(p: number) {
+  const { pos, exit } = cameraBeat(p);
+  const tala = Math.round(pos);
+  return { tala, level: (1 - smootherstep(clamp01(Math.abs(pos - tala) / 0.45))) * (1 - clamp01(exit * 3)) };
 }
 
 /** Gateway transforms: slight taper as the procession climbs; seeded yaw jitter. */

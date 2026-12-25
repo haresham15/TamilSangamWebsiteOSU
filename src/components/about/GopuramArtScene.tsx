@@ -26,6 +26,7 @@ import {
   OPENING_HALF,
   buildStoneworks,
   cameraBeat,
+  patternBeat,
   crownTransforms,
   kalasamGeometry,
   kalasamTransforms,
@@ -351,6 +352,66 @@ function Architecture({ shadows, lean }: { shadows: boolean; lean: boolean }) {
 // ---------------------------------------------------------------------------------------
 
 /** Five Brahma Mudi medallions: static prabha frames, knots turning with the scroll. */
+const PATTERN_FRAG = /* glsl */ `
+  varying vec2 vUv;
+  uniform float uLevel, uTurn;
+  float line(float d, float w) { return 1.0 - smoothstep(w - 0.01, w + 0.07, abs(d)); }
+  void main() {
+    vec2 q = (vUv - 0.5) * 2.0;
+    float r = length(q);
+    float a = atan(q.y, q.x);
+    // The Brahma Mudi knot: two strands weaving around each other, inside the flame ring.
+    float k = a - uTurn;
+    float wave = 0.17 * sin(k * 4.0);
+    float bars = max(line(r - 0.44 - wave, 0.03), line(r - 0.44 + wave, 0.03));
+    bars = max(bars, line(r - 0.78, 0.035));
+    bars = max(bars, smoothstep(0.62, 0.8, cos(a * 24.0)) * smoothstep(0.8, 0.83, r));
+    bars = max(bars, 1.0 - smoothstep(0.07, 0.1, r));
+    float pool = 1.0 - smoothstep(0.5, 1.0, r);
+    gl_FragColor = vec4(vec3(1.0, 0.42, 0.12) * pool * (1.0 - 0.94 * bars) * uLevel, 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }
+`;
+const PATTERN_VERT = /* glsl */ `
+  varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+`;
+
+/**
+ * Aayirathil Oruvan: the low sun throws each medallion's pattern on the paving ahead, marking the
+ * way. One mesh serves all five terraces; it moves on only while it is dark.
+ */
+function MedallionPattern({ scrollProgressRef }: { scrollProgressRef: React.RefObject<number> }) {
+  const ref = useRef<THREE.Mesh>(null);
+  const { geometry, material } = useMemo(
+    () => ({
+      geometry: new THREE.PlaneGeometry(5.6, 5.6).rotateX(-Math.PI / 2),
+      material: new THREE.ShaderMaterial({
+        vertexShader: PATTERN_VERT,
+        fragmentShader: PATTERN_FRAG,
+        uniforms: { uLevel: { value: 0 }, uTurn: { value: 0 } },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    }),
+    []
+  );
+  useDisposeOnUnmount(geometry, material);
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    if (dt <= 0 || !ref.current) return;
+    const p = scrollProgressRef.current ?? 0;
+    const { tala, level } = patternBeat(p);
+    material.uniforms.uLevel.value = 0.3 * level;
+    material.uniforms.uTurn.value = (tala * Math.PI) / 4 + p * Math.PI * 0.9;
+    // Slides in from the sun's side as it gains strength.
+    ref.current.position.set(1.8 * (1 - level), talaY(tala) + 0.1, talaZ(tala) + 2.6);
+  });
+  return <mesh ref={ref} geometry={geometry} material={material} renderOrder={4} frustumCulled={false} />;
+}
+
 function Medallions({ scrollProgressRef, shadows }: { scrollProgressRef: React.RefObject<number>; shadows: boolean }) {
   const frameRef = useRef<THREE.InstancedMesh>(null);
   const knotRef = useRef<THREE.InstancedMesh>(null);
@@ -427,7 +488,7 @@ function AscentCamera({ scrollProgressRef, isMobile, fov }: { scrollProgressRef:
     const travel = Math.sin(Math.PI * (pos - Math.floor(pos)));
     // While passing under a medallion, ease toward the far jamb so it clears the frame.
     const x = (isMobile ? 0 : -2.6 - travel * 0.7) * (1 - exit) + px;
-    const y = ground + eye + exit * 19 + py;
+    const y = ground + eye - travel * 0.35 * (1 - exit) + exit * 19 + py;
     target.pos.set(x, y, z);
     const lookZ = z - 14 - exit * 50;
     // Pitch down while climbing so the medallion overhead leaves the frame cleanly; on
@@ -475,6 +536,7 @@ export function GopuramArtScene({ scrollProgressRef, isMobile, mode, qualityLeve
         <TempleLight shadowSize={shadowSize} />
         <Architecture shadows={shadowSize > 0} lean={!tierA || isMobile} />
         <Medallions scrollProgressRef={scrollProgressRef} shadows={shadowSize > 0} />
+        <MedallionPattern scrollProgressRef={scrollProgressRef} />
         <IncenseAir full={tierA} />
         <GopuramWarmup />
       </Suspense>
