@@ -63,7 +63,11 @@ export function WindowReflections({ getWindowX }: { getWindowX: () => number }) 
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    if (dt > 0) material.uniforms.uLevel.value = rolling(getWindowX());
+    if (dt <= 0 || !ref.current) return;
+    const level = rolling(getWindowX());
+    material.uniforms.uLevel.value = level;
+    // Count, not visibility: the shader still compiles at load, so the first window never hitches.
+    ref.current.count = level > 0 ? WINDOW_X.length : 0;
   });
 
   return <instancedMesh ref={ref} args={[geometry, material, WINDOW_X.length]} frustumCulled={false} renderOrder={3} name="WindowReflections" />;
