@@ -39,6 +39,7 @@ const FRAGMENT = /* glsl */ `
   uniform float uTilt;
   uniform float uBreath;
   uniform float uAspect;
+  uniform float uPass;
   #include <fog_pars_fragment>
   void main() {
     // Head turns about the neck and the chest rises: bends the card, so nothing cross-fades.
@@ -57,6 +58,8 @@ const FRAGMENT = /* glsl */ `
     float front = smoothstep(0.45, 1.0, light.r);
     float back = smoothstep(0.30, 0.95, light.g);
     col += uFront * front * front + uBack * back * back;
+    // A lit window going by: the front edge flares and the folds surface for a moment.
+    col += uPass * (uFront * front * 1.9 + vec3(0.05, 0.025, 0.009) * light.b);
     gl_FragColor = vec4(col, smoothstep(0.02, 0.98, t.a));
     #include <fog_fragment>
     #include <tonemapping_fragment>
@@ -64,7 +67,7 @@ const FRAGMENT = /* glsl */ `
   }
 `;
 
-export function StationFigure({ kind, position, scale }: { kind: keyof typeof FIGURES; position: Vec3; scale: number }) {
+export function StationFigure({ kind, position, scale, passing }: { kind: keyof typeof FIGURES; position: Vec3; scale: number; /** 0..1 light of a passing train window, read each frame. */ passing?: () => number }) {
   const figure = FIGURES[kind];
   const ref = useRef<THREE.Mesh>(null);
   const time = useRef(0);
@@ -95,6 +98,7 @@ export function StationFigure({ kind, position, scale }: { kind: keyof typeof FI
           uNeck: { value: figure.neck },
           uTilt: { value: 0 },
           uBreath: { value: 0 },
+          uPass: { value: 0 },
           uAspect: { value: figure.size[0] / figure.size[1] },
         },
         vertexShader: VERTEX,
@@ -106,6 +110,7 @@ export function StationFigure({ kind, position, scale }: { kind: keyof typeof FI
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
+    if (dt > 0 && passing) material.uniforms.uPass.value = passing();
     if (dt <= 0 || still || !ref.current) return;
     const t = (time.current += dt);
     material.uniforms.uBreath.value = Math.sin(t * 1.5) * 0.012;

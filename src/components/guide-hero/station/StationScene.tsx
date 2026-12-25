@@ -16,6 +16,8 @@ import {
 import { RainStreaks } from "./RainStreaks";
 import { WindowAssembly } from "./WindowAssembly";
 import { StationFigure } from "./art/StationFigure";
+import { WindowReflections } from "./art/WindowReflections";
+import { rolling, windowGlow } from "./art/passingWindows";
 import { SdfSilhouette } from "./SdfSilhouette";
 import { useGuideStore } from "../store/guideStore";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
@@ -656,6 +658,7 @@ function TrainSet({ getProgress, art }: { getProgress: () => number; art: boolea
         <ArtCoaches />
         <WindowAssembly getProgress={getProgress} />
         <WindowSpill />
+        <WindowReflections getWindowX={() => trainRef.current?.position.x ?? 0} />
       </group>
     );
   }
@@ -682,11 +685,11 @@ function TrainSet({ getProgress, art }: { getProgress: () => number; art: boolea
  * When the train coach translates left along -x during departure (p = 0.35 to 0.85),
  * the standing man remains stationary on the platform watching the train depart.
  */
-function PlatformFigures({ art }: { art: boolean }) {
+function PlatformFigures({ art, getWindowX }: { art: boolean; getWindowX: () => number }) {
   if (art) {
     return (
       <group name="StationPlatformFigures">
-        <StationFigure kind="man" position={[-0.52, 1.32, 0.62]} scale={1.08} />
+        <StationFigure kind="man" position={[-0.52, 1.32, 0.62]} scale={1.08} passing={() => rolling(getWindowX()) * windowGlow(-0.52, getWindowX())} />
       </group>
     );
   }
@@ -786,7 +789,7 @@ export function StationScene({
         </>
       )}
 
-      <PlatformFigures art={isCinematic} />
+      <PlatformFigures art={isCinematic} getWindowX={getWindowX} />
       <TrainSet getProgress={readProgress} art={isCinematic} />
       <StationBoard getProgress={readProgress} board={board} />
     </>

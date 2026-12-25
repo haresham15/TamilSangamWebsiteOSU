@@ -74,8 +74,9 @@ export const GUIDE_RAIL_KEYFRAMES: readonly GuideRailKeyframe[] = [
   },
   {
     progress: 0.50,
-    position: [2.8, 3.5, 12.2],
-    lookAt: [0.0, 3.2, 0.0],
+    // Drifts after the departing train (toward -x) before the crane lifts.
+    position: [2.1, 3.4, 12.2],
+    lookAt: [-0.9, 3.1, 0.0],
     fov: 34,
     roll: 0.002,
     focusTarget: [0, 2.5, 0],
