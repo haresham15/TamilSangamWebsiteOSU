@@ -51,6 +51,8 @@ function BoardSceneWarmup() {
   return null;
 }
 
+import { CometOmen } from "./CometOmen";
+
 interface BoardHeroCanvasProps {
   onFinaleComplete?: () => void;
   bezel?: React.ReactNode;
@@ -201,6 +203,7 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
                   shadow-normalBias={0.02}
                   userData={{ gradeRole: "key" }}
                 />
+                <CometOmen />
                 {/* Air: haze sheets at three depths separate the colonnade into planes. */}
                 <HazeLayer position={[0, 1.3, 21.5]} size={[5, 3]} color="#c98a52" intensity={0.05} />
                 <HazeLayer position={[0, 1.6, 15]} size={[7, 4]} color="#c08850" intensity={0.055} />

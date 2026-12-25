@@ -102,7 +102,8 @@ export function CraneCameraRig({ scrollProgress, reducedMotion: reducedMotionPro
       camera.rotation.z = kinetics.velocityBank * 0.4;
     } else {
       // Cinematic elevation: Hermite smootherstep + dual-channel exponential damper
-      const smoothedP = smootherstep(p);
+      // Arrives a little early, so the walk ends in a pause before the tiger.
+      const smoothedP = smootherstep(p / 0.94);
       // Portrait: start a little nearer the crown (it is small in a tall frame), end at the
       // same sanctum framing as desktop.
       const portrait = state.viewport.aspect < 1;
@@ -113,7 +114,8 @@ export function CraneCameraRig({ scrollProgress, reducedMotion: reducedMotionPro
       const swayX = Math.sin(p * 6.0) * 0.10 + kinetics.smoothPointerX * 0.28;
 
       const craneDescend = p < 0.28 ? Math.pow(p / 0.28, 1.5) : 1.0;
-      const baseY = THREE.MathUtils.lerp(2.22, 1.62, craneDescend);
+      // Starts low enough to look across at the crown rather than down on it.
+      const baseY = THREE.MathUtils.lerp(1.96, 1.62, craneDescend);
       const swayY = baseY + Math.sin(p * 4.0) * 0.02 - kinetics.smoothPointerY * 0.14;
       targetPos.set(swayX, swayY, targetZ);
 

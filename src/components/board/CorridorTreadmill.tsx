@@ -6,6 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { TapestryPortrait } from "./TapestryPortrait";
 import { useStaticBatch } from "@/gl/useStaticBatch";
 import { CURRENT_BOARD } from "@/data/board";
+import { boardProgress, lampLevel } from "./CometOmen";
 import { useBoardHeroStore } from "@/store/boardHeroStore";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
 import { noise1D } from "./noise";
@@ -270,6 +271,8 @@ function LegacyCorridorLamps({ cinematic }: { cinematic: boolean }) {
  * patched into the stone, floor and silk materials (`withLampLight`), which skips the two
  * real ones so nothing is lit twice.
  */
+const LAMP_INTENSITY = 3.6;
+
 function ArtCorridorLamps({ lampLight }: { lampLight: LampLightUniforms }) {
   const brass = useHeroAsset("/models/board/sanctum.glb", ["sconce"]);
   const lamps = useMemo(() => lampPositions(), []);
@@ -344,6 +347,12 @@ function ArtCorridorLamps({ lampLight }: { lampLight: LampLightUniforms }) {
     pool.material.uniforms.uTime.value = time;
     reflection.material.uniforms.uTime.value = time;
     lampLight.uLampTime.value = time;
+    const level = lampLevel(boardProgress());
+    lampLight.uLampIntensity.value = LAMP_INTENSITY * level;
+    flame.material.uniforms.uHalo.value = 0.36 * level;
+    flame.material.uniforms.uGlow.value = 0.16 * level;
+    pool.material.uniforms.uIntensity.value = 0.14 * level;
+    reflection.material.uniforms.uIntensity.value = level;
 
     const pair = nearestLampPair(state.camera.position.z);
     for (let k = 0; k < pair.length; k++) {
@@ -548,7 +557,7 @@ export function CorridorTreadmill() {
   const lampLight = useMemo(
     () =>
       cinematic
-    ? createLampLightUniforms(lampPositions().map((l, i) => sconceLightPosition(l, i)), { intensity: 3.6, range: 6.2 })
+    ? createLampLightUniforms(lampPositions().map((l, i) => sconceLightPosition(l, i)), { intensity: LAMP_INTENSITY, range: 6.2 })
         : null,
     [cinematic]
   );

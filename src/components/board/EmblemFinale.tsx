@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useMemo, useState, type RefObject } from "rea
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import gsap from "gsap";
+import { boardProgress, lampLevel } from "./CometOmen";
 import { useBoardHeroStore } from "@/store/boardHeroStore";
 import { FinaleLamps, OilLamp } from "./OilLamp";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
@@ -121,6 +122,7 @@ function SanctumArt({
     const dt = Math.min(delta, 0.05);
     if (dt <= 0) return;
     assets.lampLight.uLampTime.value = clock.elapsedTime;
+    assets.lampLight.uLampIntensity.value = 2.2 * lampLevel(boardProgress());
   });
 
   return (
