@@ -5,7 +5,7 @@ import React from "react";
 import Link from "next/link";
 import { PillarData, ALL_PILLARS } from "@/data/pillars";
 import { soundEngine } from "@/lib/soundEngine";
-import { SplitText, BlurText, SpotlightCard, StarBorder, Magnet } from "@/components/ui/react-bits";
+import { SplitText, BlurText, Magnet } from "@/components/ui/react-bits";
 import { AatamMovementStudio } from "@/components/pillars/AatamMovementStudio";
 import { PaatamSonicJamDeck } from "@/components/pillars/PaatamSonicJamDeck";
 import { KondatamSeasonAlmanac } from "@/components/pillars/KondatamSeasonAlmanac";
@@ -13,21 +13,37 @@ import { SanthippumThinnaiNetwork } from "@/components/pillars/SanthippumThinnai
 import { KatralLivingAtelier } from "@/components/pillars/KatralLivingAtelier";
 import { PillarSiblingSwitcher } from "@/components/pillars/PillarSiblingSwitcher";
 import { OsuTamilPlaylistGateway } from "@/components/gateways/OsuTamilPlaylistGateway";
-import {
-  ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
-  Sparkles,
-  Volume2,
-  Calendar,
-  Compass,
-  ArrowRight,
-  Flame,
-} from "lucide-react";
+import { CulturalSection } from "@/components/ui/CulturalSection";
+import { CulturalCard } from "@/components/ui/CulturalCard";
+import { Eyebrow } from "@/components/muttram/Eyebrow";
+import { MuttramButton } from "@/components/muttram/MuttramButton";
+import { MixedText } from "@/components/ui/MixedText";
+import { Reveal } from "@/components/ui/Reveal";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
 
 interface PillarDetailViewProps {
   pillar: PillarData;
 }
+
+const CONTAINER = "mx-auto w-full max-w-7xl px-6 sm:px-10";
+const H2 = "font-serif text-[length:var(--text-title)] font-normal leading-[1.12] tracking-tight";
+const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark";
+
+/** Interactive module for a pillar, if it has one. */
+const MODULES: Record<string, React.ReactNode> = {
+  aatam: <AatamMovementStudio />,
+  paatam: (
+    <>
+      <PaatamSonicJamDeck />
+      <div className="mt-14 sm:mt-20">
+        <OsuTamilPlaylistGateway variant="light" />
+      </div>
+    </>
+  ),
+  kondatam: <KondatamSeasonAlmanac />,
+  santhippum: <SanthippumThinnaiNetwork />,
+  katral: <KatralLivingAtelier />,
+};
 
 export function PillarDetailView({ pillar }: PillarDetailViewProps) {
   const currentIndex = ALL_PILLARS.findIndex((p) => p.slug === pillar.slug);
@@ -39,323 +55,210 @@ export function PillarDetailView({ pillar }: PillarDetailViewProps) {
   };
 
   return (
-    <div className="w-full min-h-[100svh] bg-[#1C122B] text-[#FAF5ED] selection:bg-[#2BB5A8] selection:text-[#1C122B] pb-28">
-      {/* 1. TOP SUBPAGE ARCHITECTURAL BREADCRUMB BAR (Below Navbar) */}
-      <section
-        aria-label="Breadcrumb Bar"
-        className="w-full bg-[#1C122B] text-[#FAF5ED] border-b border-[#C79347]/30 pt-28 pb-4 px-4 sm:px-6 lg:px-8"
-      >
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
-          <Link
-            href="/#five-pillars"
-            className="inline-flex items-center gap-2 text-[#C79347] hover:text-[#FAF5ED] transition-colors group"
+    <div className="min-h-[100svh] w-full bg-bg-sangam-deep text-left text-ink-alabaster">
+      <CulturalSection variant="sangam-deep" className="overflow-hidden">
+        {/* 1. Breadcrumb bar, below the navbar */}
+        <nav aria-label="Breadcrumb Bar" className={`${CONTAINER} pt-24`}>
+          <div className="flex flex-col gap-x-6 border-b border-border-zari-muted pb-2 font-sans text-sm sm:flex-row sm:items-center sm:justify-between">
+            <Link href="/#five-pillars" className={`group inline-flex min-h-12 items-center gap-2 text-accent-zari transition-colors hover:text-ink-alabaster ${FOCUS}`}>
+              <ArrowLeft aria-hidden="true" className="size-4 transition-transform motion-safe:group-hover:-translate-x-1" />
+              <span>Return to The Five Pillars</span>
+            </Link>
+
+            <div className="flex items-center gap-4 text-ink-sand">
+              <Link
+                href={`/pillars/${prevPillar.slug}`}
+                className={`inline-flex min-h-12 min-w-12 items-center justify-center gap-1 transition-colors hover:text-ink-alabaster ${FOCUS}`}
+                title={`Previous: ${prevPillar.titleEn}`}
+              >
+                <ChevronLeft aria-hidden="true" className="size-4" />
+                <span>{prevPillar.number}</span>
+              </Link>
+              <span>|</span>
+              <span className="font-semibold tabular-nums text-ink-alabaster">PILLAR {pillar.number} OF 05</span>
+              <span>|</span>
+              <Link
+                href={`/pillars/${nextPillar.slug}`}
+                className={`inline-flex min-h-12 min-w-12 items-center justify-center gap-1 transition-colors hover:text-ink-alabaster ${FOCUS}`}
+                title={`Next: ${nextPillar.titleEn}`}
+              >
+                <span>{nextPillar.number}</span>
+                <ChevronRight aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </nav>
+
+        {/* 2. Editorial opening */}
+        <header className={`${CONTAINER} relative pb-20 pt-12 sm:pb-28 sm:pt-16`}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 right-0 select-none font-serif text-[length:var(--text-mark)] leading-none text-ink-alabaster/[0.04]"
           >
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-            <span>Return to The Five Pillars</span>
-          </Link>
-
-          <div className="flex items-center gap-4 text-[#CBBBA8]">
-            <Link
-              href={`/pillars/${prevPillar.slug}`}
-              className="hover:text-[#FAF5ED] inline-flex items-center gap-1 transition-colors"
-              title={`Previous: ${prevPillar.titleEn}`}
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-              <span>{prevPillar.number}</span>
-            </Link>
-
-            <span className="text-[#CBBBA8]">|</span>
-
-            <span className="text-[#FAF5ED] font-semibold">
-              PILLAR {pillar.number} OF 05
-            </span>
-
-            <span className="text-[#CBBBA8]">|</span>
-
-            <Link
-              href={`/pillars/${nextPillar.slug}`}
-              className="hover:text-[#FAF5ED] inline-flex items-center gap-1 transition-colors"
-              title={`Next: ${nextPillar.titleEn}`}
-            >
-              <span>{nextPillar.number}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. FULL-WIDTH EDITORIAL HERO (Royal Sangam Deep #1C122B) */}
-      <header className="relative w-full bg-[#1C122B] text-[#FAF5ED] overflow-hidden pt-12 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 border-b border-[#C79347]/30">
-        {/* Giant Architectural Background Numeral */}
-        <div
-          aria-hidden="true"
-          className="absolute -right-8 -bottom-10 sm:-bottom-16 font-serif text-[180px] sm:text-[280px] lg:text-[380px] font-bold text-[#FAF5ED]/[0.03] select-none pointer-events-none leading-none"
-        >
-          {pillar.number}
-        </div>
-
-        {/* Ambient Radial Hearth Glow */}
-        <div
-          aria-hidden="true"
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] rounded-full blur-[140px] pointer-events-none opacity-20"
-          style={{ backgroundColor: pillar.accentColor }}
-        />
-
-        <div className="relative max-w-6xl mx-auto space-y-8 sm:space-y-10">
-          {/* Eyebrow & Harmonic Note Badge */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-3">
-              <span className="font-serif text-lg font-bold text-[#C79347]">
-                {pillar.number}
-              </span>
-              <span className="text-xs text-[#CBBBA8] font-mono">/</span>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#CBBBA8]">
-                {pillar.categoryLabel}
-              </span>
-              <span className="hidden sm:inline text-xs text-[#CBBBA8] font-serif">
-                · {pillar.categoryLabelTa}
-              </span>
-            </div>
-
-            {/* Harmonic Sound Trigger */}
-            <button
-              type="button"
-              onClick={handlePlayRaga}
-              className="sangam-bracket inline-flex items-center gap-2 text-xs font-mono px-3 py-1.5 text-[#2BB5A8] hover:text-[#FAF5ED] transition-colors cursor-pointer"
-              title={`Play ${pillar.ragaNote} frequency`}
-            >
-              <Volume2 className="w-3.5 h-3.5" />
-              <span>Raga Mohanam: {pillar.ragaNote}</span>
-            </button>
+            {pillar.number}
           </div>
 
-          {/* Bilingual Monumental Titles */}
-          <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
-              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-[#FAF5ED]">
-                <SplitText text={pillar.titleEn} stagger={0.06} />
-              </h1>
-              <p
-                lang="ta"
-                className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#2BB5A8] font-semibold leading-relaxed tracking-normal"
-                style={{ letterSpacing: 0 }}
-              >
-                <BlurText text={pillar.titleTa} animateBy="words" delay={0.1} />
+          <div className="relative">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-ink-sand">
+                <span className="font-serif text-lg text-accent-zari">{pillar.number}</span>
+                <span className="text-xs">/</span>
+                <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em]">{pillar.categoryLabel}</span>
+                <span lang="ta" className="hidden font-tamil text-sm leading-[1.6] sm:inline">
+                  · {pillar.categoryLabelTa}
+                </span>
               </p>
+
+              <button
+                type="button"
+                onClick={handlePlayRaga}
+                className={`sangam-bracket inline-flex min-h-12 cursor-pointer items-center gap-2 px-4 font-sans text-sm text-brand-teal-dark transition-colors hover:text-ink-alabaster ${FOCUS}`}
+                title={`Play ${pillar.ragaNote} frequency`}
+              >
+                <Volume2 aria-hidden="true" className="size-4" />
+                <span>Raga Mohanam: {pillar.ragaNote}</span>
+              </button>
             </div>
 
-            <p className="font-serif text-xl sm:text-2xl lg:text-3xl text-[#CBBBA8] max-w-3xl leading-snug font-light">
-              {pillar.heroTagline}
+            <h1 className="mt-8 font-serif text-[length:var(--text-display)] font-normal leading-[1.04] tracking-tight text-ink-alabaster">
+              <SplitText text={pillar.titleEn} stagger={0.06} />
+            </h1>
+            <p lang="ta" className="mt-3 font-tamil text-2xl leading-[1.6] tracking-normal text-brand-teal-dark sm:text-4xl">
+              <BlurText text={pillar.titleTa} animateBy="words" delay={0.1} />
             </p>
-          </div>
+            <p className="mt-6 max-w-3xl font-serif text-xl leading-snug text-ink-sand sm:text-2xl lg:text-3xl">{pillar.heroTagline}</p>
 
-          {/* Manifesto Lead & Bilingual Context */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 border-t border-[#C79347]/30">
-            <div className="lg:col-span-7 space-y-4">
-              <p className="font-sans text-base sm:text-lg text-[#CBBBA8] leading-relaxed font-light">
-                {pillar.manifestoLead}
-              </p>
-            </div>
-
-            <div className="lg:col-span-5 p-5 border-l-2 border-[#C79347]/35 space-y-2">
-              <div className="flex items-center gap-2 text-[11px] font-mono text-[#C79347] uppercase tracking-wider">
-                <Flame className="w-3.5 h-3.5 text-[#C79347]" />
-                <span>திண்ணை மரபு · Campus Culture</span>
+            <div className="mt-12 grid grid-cols-1 gap-8 border-t border-border-zari-muted pt-8 lg:grid-cols-12 lg:gap-14">
+              <p className="font-sans text-base leading-relaxed text-ink-sand sm:text-lg lg:col-span-7">{pillar.manifestoLead}</p>
+              <div className="border-l-2 border-accent-zari pl-6 lg:col-span-5">
+                <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-accent-zari">
+                  <MixedText text="திண்ணை மரபு · Campus Culture" />
+                </p>
+                <p lang="ta" className="mt-3 font-tamil text-base leading-[1.8] tracking-normal text-ink-alabaster">
+                  {pillar.manifestoLeadTa}
+                </p>
               </div>
-              <p
-                lang="ta"
-                className="font-serif text-sm sm:text-base text-[#FAF5ED] leading-relaxed tracking-normal"
-                style={{ letterSpacing: 0 }}
-              >
-                {pillar.manifestoLeadTa}
-              </p>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
+      </CulturalSection>
 
-      {/* 3. FUTURE EVENTS INITIATIVE CALLOUT BANNER (Warm Sandstone & Terracotta) */}
-      <section className="w-full bg-[#F0E6D6] border-b border-[#DFD1BE] py-10 px-4 sm:px-6 lg:px-8 text-[#261A14]">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-[#DFD1BE] shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#0F766E]">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>Founding Cultural Blueprint · 2026–2027 Academic Year</span>
-              </div>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#261A14] font-normal leading-snug">
-                {pillar.openCallTitle}
-              </h2>
-              <p className="font-sans text-sm sm:text-base text-[#5E4C40] leading-relaxed">
-                {pillar.futureEventVision}
-              </p>
-            </div>
-
-            <Link
-              href={`/ideas?category=NEW+INITIATIVE&pillar=${pillar.slug}`}
-              className="inline-flex items-center gap-2 text-xs font-mono font-semibold px-5 py-3 rounded-xl bg-[#0F766E] text-[#FAF5ED] hover:bg-[#0B5C56] transition-all hover:scale-105 active:scale-95 shrink-0 shadow-sm"
-            >
-              <span>Submit a Proposal</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+      {/* 3. Open call: one statement and one action, set as a split instead of a floating card */}
+      <CulturalSection variant="sandstone" divider="korvai" aria-labelledby="open-call-title">
+        <div className={`${CONTAINER} grid gap-8 py-16 sm:py-24 md:grid-cols-12 md:gap-10`}>
+          <div className="md:col-span-7">
+            <Eyebrow as="p">Founding Cultural Blueprint · 2026–2027 Academic Year</Eyebrow>
+            <h2 id="open-call-title" className={`mt-4 text-ink-earth ${H2}`}>
+              {pillar.openCallTitle}
+            </h2>
           </div>
+          <Reveal className="flex flex-col items-start gap-6 md:col-span-5 md:pt-9">
+            <p className="font-sans text-base leading-relaxed text-ink-umber">{pillar.futureEventVision}</p>
+            <MuttramButton href={`/ideas?category=NEW+INITIATIVE&pillar=${pillar.slug}`}>
+              Submit a Proposal <ArrowRight aria-hidden="true" className="inline size-4 align-[-2px]" />
+            </MuttramButton>
+          </Reveal>
         </div>
-      </section>
+      </CulturalSection>
 
-      {/* 4. UNIQUE INTERACTIVE EXPERIENCE MODULE PER PILLAR */}
-      <main className="w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          {pillar.slug === "aatam" && <AatamMovementStudio />}
-          {pillar.slug === "paatam" && <PaatamSonicJamDeck />}
-          {pillar.slug === "kondatam" && <KondatamSeasonAlmanac />}
-          {pillar.slug === "santhippum" && <SanthippumThinnaiNetwork />}
-          {pillar.slug === "katral" && <KatralLivingAtelier />}
-          {pillar.slug === "paatam" && (
-            <div className="mt-14 sm:mt-20">
-              <OsuTamilPlaylistGateway variant="light" />
-            </div>
-          )}
-        </div>
-      </main>
+      {/* 4. Interactive module, for pillars that have one */}
+      {MODULES[pillar.slug] && <section className={`${CONTAINER} py-16 sm:py-24`}>{MODULES[pillar.slug]}</section>}
 
-      {/* 5. EVENT INTEGRATION BLUEPRINTS ("Bring This Pillar to Our Next Event") */}
-      <section className="w-full bg-[#FAF6F0] border-t border-b border-[#DFD1BE] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 text-[#261A14]">
-        <div className="max-w-6xl mx-auto space-y-10">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#0F766E]">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Student Action Roster · பங்கேற்பு வாய்ப்புகள்</span>
+      {/* 5. Event blueprints: a numbered sequence */}
+      <CulturalSection variant="ivory" aria-labelledby="blueprints-title">
+        <div className={`${CONTAINER} py-20 sm:py-28`}>
+          <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
+            <div className="md:col-span-7">
+              <Eyebrow as="p" tamil="பங்கேற்பு வாய்ப்புகள்">Student Action Roster</Eyebrow>
+              <h3 id="blueprints-title" className={`mt-4 text-ink-earth ${H2}`}>
+                Three Ways to Bring {pillar.titleEn} to Our Next Gathering
+              </h3>
             </div>
-            <h3 className="font-serif text-3xl sm:text-4xl text-[#261A14] font-normal leading-tight">
-              Three Ways to Bring {pillar.titleEn} to Our Next Gathering
-            </h3>
-            <p className="font-sans text-sm sm:text-base text-[#5E4C40] leading-relaxed">
+            <p className="font-sans text-base leading-relaxed text-ink-umber md:col-span-5">
               Every initiative at Ohio State Tamil Sangam is created by students. Here are three concrete blueprints you can propose, lead, or help coordinate.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ol className="mt-12 border-b border-border-warm sm:mt-16">
             {pillar.eventIntegrationBlueprints.map((blueprint, index) => (
-              <div
-                key={index}
-                className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#DFD1BE] flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow space-y-5"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F766E] px-2 py-0.5 rounded bg-[#E1F3F1] border border-[#0F766E]/30 font-semibold">
-                      {blueprint.timeframe}
-                    </span>
-                    <span className="text-xs font-mono text-[#5E4C40]">
-                      Role: {blueprint.role}
-                    </span>
-                  </div>
-
-                  <h4 className="font-serif text-xl text-[#261A14] font-medium leading-snug">
-                    {blueprint.title}
-                  </h4>
-
-                  <p className="font-sans text-xs sm:text-sm text-[#5E4C40] leading-relaxed">
-                    {blueprint.description}
-                  </p>
+              <Reveal as="li" key={index} className="ledger-row grid gap-x-10 gap-y-4 border-t border-border-warm py-9 sm:py-12 md:grid-cols-12">
+                <div className="flex items-baseline gap-5 md:col-span-3 md:block">
+                  <span aria-hidden="true" className="font-serif text-5xl leading-none text-brand-purple sm:text-6xl">
+                    {index + 1}
+                  </span>
+                  <span className="font-sans text-xs font-semibold uppercase leading-[1.6] tracking-[0.14em] text-brand-teal md:mt-5 md:block">
+                    {blueprint.timeframe}
+                  </span>
                 </div>
-
-                <Link
-                  href={`/ideas?category=EVENT+IDEA&pillar=${pillar.slug}&prompt=${encodeURIComponent(
-                    blueprint.proposalPrompt
-                  )}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#0F766E] hover:text-[#0B5C56] transition-colors pt-3 border-t border-[#DFD1BE]"
-                >
-                  <span>Pitch this for an upcoming event</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+                <div className="md:col-span-4">
+                  <h4 className="font-serif text-2xl font-normal leading-snug text-ink-earth sm:text-3xl">{blueprint.title}</h4>
+                  <p className="mt-3 font-sans text-sm text-ink-umber">Role: {blueprint.role}</p>
+                </div>
+                <div className="md:col-span-5">
+                  <p className="font-sans text-base leading-relaxed text-ink-umber">{blueprint.description}</p>
+                  <Link
+                    href={`/ideas?category=EVENT+IDEA&pillar=${pillar.slug}&prompt=${encodeURIComponent(blueprint.proposalPrompt)}`}
+                    className="group mt-3 inline-flex min-h-12 items-center gap-2 font-sans text-sm font-semibold text-brand-teal underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
+                  >
+                    <span>Pitch this for an upcoming event</span>
+                    <ArrowRight aria-hidden="true" className="size-4 transition-transform motion-safe:group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
-      </section>
+      </CulturalSection>
 
-      {/* 6. BESPOKE BOTTOM CONVERSION & ROUTING PORTAL */}
-      <section className="w-full bg-[#1C122B] text-[#FAF5ED] py-20 px-4 sm:px-6 lg:px-8 border-t border-[#C79347]/30">
-        <div className="max-w-6xl mx-auto space-y-12">
-          {/* Section Header */}
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#C79347]">
-              <Compass className="w-3.5 h-3.5" />
-              <span>Next Steps & Community Portal · தொடரவும்</span>
-            </div>
-            <h3 className="font-serif text-3xl sm:text-4xl text-[#FAF5ED] font-normal leading-tight">
+      {/* 6. Next steps: one lead destination, two quieter ones */}
+      <CulturalSection variant="sangam-deep" divider="korvai" aria-labelledby="next-steps-title">
+        <div className={`${CONTAINER} py-20 sm:py-28`}>
+          <div className="max-w-3xl">
+            <Eyebrow as="p" tone="dark" tamil="தொடரவும்">Next Steps &amp; Community Portal</Eyebrow>
+            <h3 id="next-steps-title" className={`mt-4 text-ink-alabaster ${H2}`}>
               Ready to Step Into {pillar.titleEn}?
             </h3>
-            <p className="font-sans text-sm sm:text-base text-[#CBBBA8] leading-relaxed">
+            <p className="mt-4 font-sans text-base leading-relaxed text-ink-sand">
               Connect with fellow Buckeyes, register your interest in our rosters, or contribute your vision for the year ahead.
             </p>
           </div>
 
-          {/* Primary Destination Card with StarBorder + Magnet */}
-          <div className="relative">
-            <StarBorder color="#C79347" speed="7s">
-              <div className="bg-[#271A3C] p-8 sm:p-12 rounded-2xl border border-[#C79347]/40 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                <div className="space-y-3 max-w-2xl">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#C79347] font-semibold">
-                    Primary Community Track
-                  </span>
-                  <h4 className="font-serif text-2xl sm:text-3xl text-[#FAF5ED] font-normal leading-snug">
-                    {pillar.primaryDestination.title}
-                  </h4>
-                  <p
-                    lang="ta"
-                    className="font-serif text-sm sm:text-base text-[#D4A36A] leading-relaxed tracking-normal"
-                    style={{ letterSpacing: 0 }}
-                  >
-                    {pillar.primaryDestination.titleTa}
-                  </p>
-                  <p className="font-sans text-sm sm:text-base text-[#CBBBA8] leading-relaxed">
-                    {pillar.primaryDestination.subtitle}
-                  </p>
-                </div>
-
-                <Magnet padding={50} magnetStrength={4}>
-                  <Link
-                    href={pillar.primaryDestination.href}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#2BB5A8] hover:bg-[#3ED0C2] text-[#1C122B] font-mono text-sm font-semibold tracking-wide shadow-xl transition-all hover:scale-105 active:scale-95 shrink-0"
-                  >
-                    <span>{pillar.primaryDestination.buttonLabel}</span>
-                  </Link>
-                </Magnet>
+          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <CulturalCard variant="pathirikai" className="flex flex-col items-start justify-between gap-10 p-8 sm:p-12 lg:col-span-7">
+              <div>
+                <Eyebrow as="p" tone="dark">Primary Community Track</Eyebrow>
+                <h4 className="mt-4 font-serif text-3xl font-normal leading-[1.15] text-ink-alabaster sm:text-4xl">{pillar.primaryDestination.title}</h4>
+                <p lang="ta" className="mt-3 font-tamil text-base leading-[1.6] tracking-normal text-accent-bronze-dark sm:text-lg">
+                  {pillar.primaryDestination.titleTa}
+                </p>
+                <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-ink-sand">{pillar.primaryDestination.subtitle}</p>
               </div>
-            </StarBorder>
-          </div>
+              <Magnet padding={50} magnetStrength={4}>
+                <MuttramButton href={pillar.primaryDestination.href} onDark size="lg">
+                  {pillar.primaryDestination.buttonLabel}
+                </MuttramButton>
+              </Magnet>
+            </CulturalCard>
 
-          {/* Secondary Destination Cards (2-Column Split) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-            {pillar.secondaryDestinations.map((dest, idx) => (
-              <SpotlightCard
-                key={idx}
-                className="bg-[#271A3C] p-7 sm:p-8 rounded-2xl border border-[#C79347]/30 flex flex-col justify-between hover:border-[#C79347]/60 transition-all space-y-4"
-                spotlightColor="rgba(212, 163, 106, 0.15)"
-              >
-                <div className="space-y-2">
-                  <h5 className="font-serif text-xl text-[#FAF5ED] font-normal">
-                    {dest.title}
-                  </h5>
-                  <p className="font-sans text-xs sm:text-sm text-[#CBBBA8] leading-relaxed">
-                    {dest.subtitle}
-                  </p>
-                </div>
-
-                <Link
-                  href={dest.href}
-                  className="inline-flex items-center gap-2 text-xs font-mono text-[#2BB5A8] hover:text-[#FAF5ED] transition-colors pt-3 border-t border-[#C79347]/20"
-                >
-                  <span>{dest.actionText}</span>
-                </Link>
-              </SpotlightCard>
-            ))}
+            <ul className="flex flex-col justify-center divide-y divide-border-zari-muted border-y border-border-zari-muted lg:col-span-5">
+              {pillar.secondaryDestinations.map((dest) => (
+                <Reveal as="li" key={dest.title} className="py-8">
+                  <h5 className="font-serif text-2xl font-normal leading-snug text-ink-alabaster">{dest.title}</h5>
+                  <p className="mt-2 font-sans text-base leading-relaxed text-ink-sand">{dest.subtitle}</p>
+                  <Link
+                    href={dest.href}
+                    className={`mt-2 inline-flex min-h-12 items-center font-sans text-sm font-semibold text-brand-teal-dark underline-offset-4 transition-colors hover:text-brand-teal-hover-dark hover:underline ${FOCUS}`}
+                  >
+                    {dest.actionText}
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </div>
-      </section>
+      </CulturalSection>
 
-      {/* 7. BOTTOM SIBLING PILLAR SWITCHER STRIP */}
+      {/* 7. Sibling pillar switcher */}
       <PillarSiblingSwitcher currentSlug={pillar.slug} />
     </div>
   );
