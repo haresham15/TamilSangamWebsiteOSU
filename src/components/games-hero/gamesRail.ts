@@ -127,6 +127,14 @@ export function blastWatts(p: number, index: number): number {
   return 24000 * Math.exp(-age / 0.035) + 9000 * Math.exp(-age * 2.8);
 }
 
+/** Glint on the lenses: x = band position across the frame, y = strength. Gone before the first hit. */
+export function lensGlint<T extends { x: number; y: number }>(p: number, out: T): T {
+  const t = clamp((p - 0.585) / 0.05);
+  out.x = lerp(0.25, 1.15, t);
+  out.y = 0.7 * Math.sin(Math.PI * t);
+  return out;
+}
+
 interface Vec3Out { x: number; y: number; z: number }
 
 /**

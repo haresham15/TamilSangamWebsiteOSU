@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import * as THREE from "three";
-import { FIREBALLS, blastEnergy, blastWatts, evaluateCameraRail, fireballThermal, heroProjection } from "@/components/games-hero/gamesRail";
+import { FIREBALLS, blastEnergy, blastWatts, evaluateCameraRail, fireballThermal, heroProjection, lensGlint } from "@/components/games-hero/gamesRail";
 
 it.each([375 / 812, 1.299, 1.3, 16 / 9, 2, 2.39, 32 / 9])(
   "locks the beach plate through focus, impact and reverse scroll at aspect %s",
@@ -74,4 +74,12 @@ describe("fireballThermal (py:571-573)", () => {
     const out = { cooling: 0, temperature: 0, heatGain: 0 };
     expect(fireballThermal(0.7, out)).toBe(out);
   });
+});
+
+it("sends one glint across the lenses and ends it before the first blast", () => {
+  const out = { x: 0, y: 0 };
+  expect(lensGlint(0.58, out).y).toBeCloseTo(0, 9);
+  expect(lensGlint(0.61, out).y).toBeCloseTo(0.7, 5);
+  expect(lensGlint(Math.min(...FIREBALLS.map((f) => f.hit)), out).y).toBeCloseTo(0, 9);
+  expect(blastEnergy(0.61, { x: 0, y: 1.65, z: 5.6 })).toBe(0);
 });

@@ -43,6 +43,8 @@ export const compositeFragment = /* glsl */ `
   uniform sampler2D uForeground;
   uniform sampler2D uLensMask;
   uniform float uForegroundOpacity;
+  uniform vec2 uGlint; // band position, strength
+  uniform float uFire;
   uniform float uLensPop;
   uniform vec2 uTexel;
   uniform float uFxaa;
@@ -141,6 +143,10 @@ export const compositeFragment = /* glsl */ `
       float rim = 4.0 * coverage * (1.0 - coverage);
       float sheen = (0.045 + 0.16 * smoothstep(0.35, 0.85, uv.y) + 0.13 * rim) * lensRaw;
       background = mix(background, sky, sheen);
+      // Jailer 2: a glint crosses the lenses just before the blast, then the glass burns orange.
+      float band = (uv.x + 0.22 * uv.y - uGlint.x) / 0.028;
+      background += vec3(1.0, 0.86, 0.62) * exp(-band * band) * uGlint.y * lensRaw;
+      background += vec3(1.0, 0.34, 0.07) * uFire * lensRaw * (0.12 + 0.5 * rim);
     }
 
     // Premultiplied alpha over-composite
@@ -259,6 +265,8 @@ export function createLayeredFocusTargets(
       uForeground: { value: foreground.texture },
       uLensMask: { value: mask.texture },
       uForegroundOpacity: { value: 0 },
+      uGlint: { value: new THREE.Vector2() },
+      uFire: { value: 0 },
       uLensPop: { value: 0 },
       uTexel: { value: new THREE.Vector2(1, 1) },
       uFxaa: { value: foreground.samples > 0 && background.samples > 0 ? 0 : 1 },

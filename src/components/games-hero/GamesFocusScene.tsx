@@ -10,7 +10,7 @@ import { EyeglassHandRig } from "./EyeglassHandRig";
 import { BeachWorld, type BeachQuality } from "./beach/BeachWorld";
 import { BlastFX } from "./beach/BlastFX";
 import { SUN_COLOR, SUN_DIRECTION, SUN_INTENSITY } from "./beach/beachWorldBuild";
-import { DESIGN_ASPECT, FIREBALLS, blastEnergy, evaluateCameraRail, evaluateFireball, evaluateForegroundRig, heroProjection } from "./gamesRail";
+import { DESIGN_ASPECT, FIREBALLS, blastEnergy, lensGlint, evaluateCameraRail, evaluateFireball, evaluateForegroundRig, heroProjection } from "./gamesRail";
 import { gamesDiagnosticsEnabled, GamesGpuTimer, GamesRenderDiagnostics, type GamesStage } from "./compositor/GamesRenderDiagnostics";
 
 import {
@@ -342,9 +342,9 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
       r.key.target.position.copy(rig.position);
       r.key.position.copy(rig.position).addScaledVector(SUN_DIRECTION, 0.7);
       r.key.target.updateMatrixWorld();
-      // The blasts light the hand with their full offline energy (the beach's point light is scaled separately).
+      // The blasts light the hand a little above their offline energy (the beach's point light is scaled separately).
       fireIntensity = blastEnergy(scrollP, rig.position, r.fireDirection);
-      r.fire.intensity = fireIntensity;
+      r.fire.intensity = fireIntensity * 1.35;
       // Never hidden: a changing light count would recompile the hand and glasses mid-scroll.
       if (fireIntensity > 0) {
         r.fire.target.position.copy(rig.position);
@@ -483,6 +483,8 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
         fg.pixelRatio = pixelRatio;
       }
       uniforms.uForegroundOpacity.value = foregroundOpacity;
+      lensGlint(scrollP, uniforms.uGlint.value as THREE.Vector2);
+      uniforms.uFire.value = 1 - Math.exp(-fireIntensity * 0.4);
       uniforms.uLensPop.value = THREE.MathUtils.smoothstep(scrollP, 0.52, 0.64);
       uniforms.uTexel.value.set(1 / frame.targetWidth, 1 / frame.targetHeight);
       uniforms.toneMappingExposure.value = cinematic ? LOOK_EXPOSURE : gl.toneMappingExposure;
