@@ -1,7 +1,8 @@
 // Averages the live canvas into a 16 x 9 grid at several scroll points: colour balance and
 // brightness as numbers, no screenshots. Also counts brightness swings for the flash limit.
 //   node scripts/hero-qa/samples.mjs <route> [p,p,...] [width] [height]
-// Env: BASE (default http://localhost:3000), SEL = hero scroll element (default: whole first stage).
+// Env: BASE (default http://localhost:3000), GRID=1 prints the cells, FLASH=0 skips the flash count,
+// Q = extra query string.
 import { chromium } from "playwright";
 const [route, stops = "0,0.3,0.6,0.8,1", w = "1440", h = "900"] = process.argv.slice(2);
 const BASE = process.env.BASE || "http://localhost:3000";
@@ -20,7 +21,7 @@ await page.addInitScript(() => {
   localStorage.setItem("sangam_lite_mode", "false");
   sessionStorage.setItem("sangam_boot_shown", "true");
 });
-await page.goto(BASE + route, { waitUntil: "domcontentloaded" });
+await page.goto(BASE + route + (process.env.Q || ""), { waitUntil: "domcontentloaded" });
 await page.waitForSelector("canvas", { timeout: 40000 });
 await page.waitForTimeout(12000);
 const grid = () =>
@@ -32,16 +33,21 @@ const grid = () =>
     g.drawImage(src, 0, 0, 16, 9);
     done([...g.getImageData(0, 0, 16, 9).data]);
   }))));
-const runway = await page.evaluate((sel) => {
-  // The hero's scroll length: its tallest sticky/pinned ancestor, less one screen.
-  const el = sel ? document.querySelector(sel) : null;
-  return el ? el.getBoundingClientRect().height - innerHeight : 0;
-}, process.env.SEL || "");
+// The hero's scroll length: the parent of its full-height sticky stage, less one screen.
+const [top, runway] = await page.evaluate(() => {
+  for (const el of document.querySelectorAll("main *")) {
+    if (getComputedStyle(el).position !== "sticky" || el.offsetHeight < innerHeight * 0.8) continue;
+    const r = el.parentElement.getBoundingClientRect();
+    if (r.height > innerHeight * 1.3) return [r.top + scrollY, r.height - innerHeight];
+  }
+  return [0, 0];
+});
 const at = async (p) => {
-  if (runway > 0) await page.evaluate((y) => window.scrollTo(0, y), p * runway);
-  else await page.evaluate((v) => window.__eventsHero?.setProgress(v), p);
+  if (await page.evaluate((v) => (window.__eventsHero ? (window.__eventsHero.setProgress(v), true) : false), p)) {}
+  else await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + p * runway);
   await page.waitForTimeout(2500);
 };
+console.log(`${route} ${w}x${h} runway ${Math.round(runway)}px`);
 for (const p of stops.split(",").map(Number)) {
   await at(p);
   const d = await grid();
@@ -61,6 +67,7 @@ for (const p of stops.split(",").map(Number)) {
   console.log(`p=${p} mean rgb ${sum.map((v) => v.toFixed(0)).join(",")} cold cells ${cold}/144`);
   if (process.env.GRID) console.log(rows.join("\n"));
 }
+if (process.env.FLASH !== "0") {
 // Ten seconds of whole-frame brightness at the climax: opposing swings above 10% (WCAG 2.3.1).
 await at(Number(process.env.FLASH_AT ?? 0.82));
 const lum = await page.evaluate(() => new Promise((done) => {
@@ -84,6 +91,7 @@ for (const v of lum) {
   else if (dir && Math.sign(v - ref) === dir) ref = v;
 }
 console.log(`brightness ${Math.min(...lum).toFixed(3)}-${Math.max(...lum).toFixed(3)} over 10 s, ${swings} swings over 10%`);
+}
 console.log("errors:", errors.length ? [...new Set(errors)].join("\n") : "none");
 await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 4000))]);
 process.exit(0);
