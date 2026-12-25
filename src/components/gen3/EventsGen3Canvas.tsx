@@ -87,6 +87,7 @@ export function EventsGen3Canvas({ progressRef }: { progressRef: React.RefObject
       )}
       {/* Vignette over the scene so the page copy holds at the edges. */}
       <div
+        data-hero-shade=""
         className="absolute inset-0 pointer-events-none z-10"
         style={{
           background: "radial-gradient(circle at center, transparent 40%, rgba(12,10,8,0.76) 100%)",

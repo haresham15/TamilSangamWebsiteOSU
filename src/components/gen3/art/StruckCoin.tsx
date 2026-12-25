@@ -52,7 +52,11 @@ export function StruckCoin({ position, radius }: { position: Vec3; radius: numbe
 
   const heat = useMemo(() => ({ uHeat: { value: 1 }, uHeatTime: { value: 0 } }), []);
   const chain = useMemo(() => buildChain(TRUSS_Y - 0.3, position[1] + radius), [position, radius]);
-  const chainMaterial = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3a2c22", metalness: 0.85, roughness: 0.42, envMapIntensity: 1.6 }), []);
+  const chainMaterial = useMemo(
+    // Same features as the chocolate, so both compile to one shader program.
+    () => withEdgeLight(new THREE.MeshStandardMaterial({ color: "#3a2c22", metalness: 0.85, roughness: 0.42, envMapIntensity: 1.6 }), { rimColor: "#ff9a50", rimStrength: 0.2, rimPower: 3 }),
+    []
+  );
   const material = useMemo(() => {
     const m = coin.material.clone();
     m.envMapIntensity = 2;
@@ -65,7 +69,7 @@ export function StruckCoin({ position, radius }: { position: Vec3; radius: numbe
   }, [coin, heat]);
   // The coin inside the wrapper: dark, wet-looking while the furnace heat is in it.
   const melted = useMemo(
-    () => withEdgeLight(new THREE.MeshStandardMaterial({ color: "#4a2210", metalness: 0, roughness: 0.2, envMapIntensity: 1.5, side: THREE.DoubleSide }), { rimColor: "#ff9a50", rimStrength: 0.35, rimPower: 3 }),
+    () => withEdgeLight(new THREE.MeshStandardMaterial({ color: "#4a2210", metalness: 0, roughness: 0.2, envMapIntensity: 1.5 }), { rimColor: "#ff9a50", rimStrength: 0.35, rimPower: 3 }),
     []
   );
   useDisposeOnUnmount(material, melted, chain, chainMaterial);

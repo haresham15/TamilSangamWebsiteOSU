@@ -224,8 +224,8 @@ export function LionBanner() {
   const { map, geometry, material } = useMemo(() => {
     const map = createBannerTexture(stencil.image as HTMLImageElement);
     const geometry = new THREE.PlaneGeometry(5.4, 5.4);
-    // Lit by the hall, plus a little of its own colour so it survives the haze in front of it.
-    const material = new THREE.MeshStandardMaterial({ map, alphaTest: 0.5, roughness: 0.95, emissive: "#ffffff", emissiveMap: map, emissiveIntensity: 0.5 });
+    // Unlit: flat cloth far behind the haze, and a full PBR shader would lengthen the first load.
+    const material = new THREE.MeshBasicMaterial({ map, alphaTest: 0.5, color: "#e0a890" });
     return { map, geometry, material };
   }, [stencil]);
   useDisposeOnUnmount(stencil, map, geometry, material);
@@ -236,7 +236,7 @@ export function LionBanner() {
 export function StackedGoods() {
   const { map, geometry, material } = useMemo(() => {
     const map = createGoodsTexture();
-    return { map, geometry: buildGoods(), material: new THREE.MeshStandardMaterial({ map, roughness: 0.86, envMapIntensity: 0.5, emissive: "#ff9a50", emissiveMap: map, emissiveIntensity: 0.3 }) };
+    return { map, geometry: buildGoods(), material: new THREE.MeshLambertMaterial({ map, color: "#b8ab98", emissive: "#ff9a50", emissiveMap: map, emissiveIntensity: 0.42 }) };
   }, []);
   useDisposeOnUnmount(map, geometry, material);
   return <mesh geometry={geometry} material={material} receiveShadow />;

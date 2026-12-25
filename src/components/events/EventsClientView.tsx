@@ -174,6 +174,9 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
         <div
           ref={heroOverlayRef}
           className="absolute inset-0 z-10 flex flex-col justify-end px-6 pb-20 text-[#F4F0FA] pointer-events-none transition-transform will-change-[transform,opacity]"
+          // Shade behind the copy only: it leaves with the headline, so the finale stays clear.
+          data-hero-shade="0.88"
+          style={{ background: "linear-gradient(to top, rgba(12,10,8,0.88), transparent 62%)" }}
         >
           <div role="heading" aria-level={2} className="font-display text-5xl sm:text-8xl">
             {locale === "ta" ? "நிகழ்வுகள்" : "Together, in celebration."}

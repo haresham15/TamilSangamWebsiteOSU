@@ -103,23 +103,30 @@ function SweepingBeam({ source, phase, lit = false }: { source: Vec3; phase: num
 /** The smoke clears as the doors part, so the snow shows through. */
 const warmAir = () => 1 - 0.8 * doorsOpen(getScrollProgress());
 
-/** Crimson from both sides, amber from the roof, and the one cold edge the open doors feed. */
+const SIDE: Vec3 = [9, 5, 1];
+const OUTSIDE = new THREE.Vector3(-3, 9, -14);
+const COLD = new THREE.Color(FORGE.coldEdge);
+
+/** Crimson from both sides, amber from the roof. The right side turns to snow light as the doors part. */
 function HallLight() {
   const left = useRef<THREE.DirectionalLight>(null);
-  const cold = useRef<THREE.DirectionalLight>(null);
+  const right = useRef<THREE.DirectionalLight>(null);
   useFlicker(left, 3.0, 11);
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     if (dt <= 0) return;
-    if (cold.current) cold.current.intensity = 0.15 + doorsOpen(getScrollProgress()) * 3.9;
+    if (!right.current) return;
+    // One light, two jobs: every extra one makes each lit shader slower to compile on a first visit.
+    const open = doorsOpen(getScrollProgress());
+    right.current.position.set(...SIDE).lerp(OUTSIDE, open);
+    right.current.color.set("#ff2a18").lerp(COLD, open);
+    right.current.intensity = 2.4 + 1.6 * open;
   });
   return (
     <>
-      <hemisphereLight args={["#d0742c", "#4a0a10", 0.75]} userData={{ gradeRole: "fill" }} />
+      <hemisphereLight args={["#d97a30", "#4a0a10", 1.15]} userData={{ gradeRole: "fill" }} />
       <directionalLight ref={left} position={[-9, 4, 3]} color={FORGE.crimson} intensity={3.0} />
-      <directionalLight position={[9, 5, 1]} color="#ff2a18" intensity={2.4} />
-      <directionalLight position={[2, 9, 13]} color="#ff9440" intensity={1.7} />
-      <directionalLight ref={cold} position={[-3, 9, -14]} color={FORGE.coldEdge} intensity={0.15} />
+      <directionalLight ref={right} position={SIDE} color="#ff2a18" intensity={2.4} />
     </>
   );
 }
@@ -150,7 +157,7 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
   );
   useDisposeOnUnmount(geometries, materials, wallTexture);
 
-  const crowd = useMemo(() => layoutCrowd(quality === 0 ? 0.9 : quality === 1 ? 0.75 : 0.6), [quality]);
+  const crowd = useMemo(() => layoutCrowd(quality === 0 ? 0.68 : quality === 1 ? 0.6 : 0.5), [quality]);
   const torches = useMemo<TorchSpot[]>(() => {
     const spots: TorchSpot[] = [];
     crowd.forEach((s, i) => {
@@ -217,10 +224,13 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       <PlanarReflectionPass reflection={reflection} fade={0.03} />
       <mesh geometry={geometries.walls} material={materials.wall} />
       <SnowDoors wall={materials.wall} />
-      <LionBanner />
-      <StackedGoods />
-      <LampStrings />
-      {quality < 2 && <HeadlightBeams />}
+      {/* Out of the floor's mirror pass: the crowd hides that floor, and it would draw all this twice. */}
+      <group userData={NO_REFLECT}>
+        <LionBanner />
+        <StackedGoods />
+        <LampStrings />
+        {quality < 2 && <HeadlightBeams />}
+      </group>
       {/* The hall steel only receives: its shadows fell off-frame and cost a full pass. */}
       <mesh geometry={geometries.steel} material={materials.steel} receiveShadow />
       <ContactShadows spots={contactSpots} softness={0.8} />
@@ -240,21 +250,23 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       <PhoneTorches spots={torches} />
       <SparkFountains emitters={GERBS} perEmitter={quality === 0 ? 320 : quality === 1 ? 200 : 120} />
 
+      <group userData={NO_REFLECT}>
       {/* Embers between the bursts; snow once the doors part. */}
       <Flurry position={[0, 3.6, 0]} box={[15, 7, 13]} flow={[0.1, 0.55, 0.05]} sway={0.28} count={quality === 0 ? 170 : 80} size={34} colors={[FORGE.amber, FORGE.gold]} intensity={2.4} seed={91} />
       <Flurry position={[0, 3.2, -2]} box={[15, 7, 17]} flow={[0.25, -0.7, 1.5]} sway={0.35} count={quality === 0 ? 420 : 200} size={40} colors={["#dcebff", "#9fc4ff"]} intensity={1.1} seed={37} amount={doorsOpen} />
 
       {/* Air: two smoke depths drifting against each other, crimson behind, amber on the floor. */}
       {/* Kit layers output colour·a with alpha a (≈ intensity² on screen), so values look high. */}
-      <HazeLayer position={[BACKLIGHT[0], BACKLIGHT[1], BACKLIGHT[2] + 0.9]} size={[13, 9]} color="#ff7420" intensity={0.36} level={warmAir} />
-      <HazeLayer position={[0, 6.4, -7.2]} size={[32, 14]} color="#b80c1c" intensity={0.62} flow={-3} level={warmAir} />
+      <HazeLayer position={[BACKLIGHT[0], BACKLIGHT[1], BACKLIGHT[2] + 0.9]} size={[12, 8]} color="#ff7420" intensity={0.36} level={warmAir} />
+      <HazeLayer position={[0, 6.6, -7.2]} size={[27, 10]} color="#b80c1c" intensity={0.62} flow={-3} level={warmAir} />
       {/* Lit air over the stage and crowd: fills the mid frame the beams cut through. */}
-      <HazeLayer position={[0, 4.8, -1.2]} size={[26, 9]} color="#d65a18" intensity={0.42} flow={-2} level={warmAir} />
-      <HazeLayer position={[0, 1.9, 3.4]} size={[26, 5]} color="#e8741c" intensity={0.36} flow={4} level={warmAir} />
+      <HazeLayer position={[0, 4.8, -1.2]} size={[23, 8]} color="#d65a18" intensity={0.42} flow={-2} level={warmAir} />
+      <HazeLayer position={[0, 1.9, 3.4]} size={[22, 4.5]} color="#e8741c" intensity={0.36} flow={4} level={warmAir} />
       <DustMotes position={[0, 3.2, -1]} size={[8, 5.5, 7]} count={quality === 0 ? 380 : 180} color="#ffb060" intensity={0.55} pointSize={22} drift={[0.015, 0.03, 0]} />
       {TRUSS_LAMPS.filter((_, i) => quality === 0 || i === 1 || i === 2).map(([x, y, z], i) => (
         <LightShaft key={i} from={[x, y - 0.05, z]} to={[x * 0.3, DECK_Y, -0.3]} width={0.42} spread={3.6} color="#ff9c44" intensity={0.36} />
       ))}
+      </group>
     </>
   );
 }
