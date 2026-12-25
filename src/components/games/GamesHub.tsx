@@ -400,26 +400,28 @@ export function GamesHub() {
             {/* CATEGORY 1: LOGIC & GEOMETRY · தர்க்கம் & வடிவியல்               */}
             {/* ============================================================== */}
             <div className="mb-14">
-              <div className="flex items-baseline justify-between pb-3 mb-6 border-b border-[rgba(212,163,106,0.2)]">
+              <div className="flex items-baseline justify-between pb-3 mb-6 border-b border-accent-bronze-dark/20">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#C79347] font-bold block mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-accent-zari font-bold block mb-1">
                     SECTION 01 · தர்க்க விளையாட்டுகள்
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-serif font-normal text-[#FAF5ED]">
+                  <h3 className="text-3xl sm:text-4xl font-serif font-normal text-ink-alabaster">
                     Logic & Geometry
-                    <span lang="ta" className="text-sm sm:text-base font-sans text-[#D4A36A] font-normal ml-2" style={{ letterSpacing: 0 }}>
+                    <span lang="ta" className="text-sm sm:text-base font-sans text-accent-bronze-dark font-normal ml-2" style={{ letterSpacing: 0 }}>
                       (புதிர் & கணிதம்)
                     </span>
                   </h3>
                 </div>
-                <span className="text-xs font-mono text-[#CBBBA8]/70 hidden sm:inline">
+                <span className="text-xs font-mono text-ink-sand/70 hidden sm:inline">
                   Deterministic Daily Grids
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {ARCADE_GAMES_CATALOG.filter((g) => g.category === "logic").map((game) => (
-                  <ArcadeGameCard key={game.slug} meta={game} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
+                {ARCADE_GAMES_CATALOG.filter((g) => g.category === "logic").map((game, i) => (
+                  <div key={game.slug} className={i % 3 === 0 ? "lg:col-span-7" : "lg:col-span-5"}>
+                    <ArcadeGameCard meta={game} />
+                  </div>
                 ))}
               </div>
             </div>
@@ -428,34 +430,35 @@ export function GamesHub() {
             {/* CATEGORY 2: WORDS & CULTURE · சொல் & பண்பாடு                   */}
             {/* ============================================================== */}
             <div className="mb-14">
-              <div className="flex items-baseline justify-between pb-3 mb-6 border-b border-[rgba(212,163,106,0.2)]">
+              <div className="flex items-baseline justify-between pb-3 mb-6 border-b border-accent-bronze-dark/20">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#C79347] font-bold block mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-accent-zari font-bold block mb-1">
                     SECTION 02 · சொல் புதிர்கள்
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-serif font-normal text-[#FAF5ED]">
+                  <h3 className="text-3xl sm:text-4xl font-serif font-normal text-ink-alabaster">
                     Words & Culture
-                    <span lang="ta" className="text-sm sm:text-base font-sans text-[#D4A36A] font-normal ml-2" style={{ letterSpacing: 0 }}>
+                    <span lang="ta" className="text-sm sm:text-base font-sans text-accent-bronze-dark font-normal ml-2" style={{ letterSpacing: 0 }}>
                       (சொல் & பண்பாடு)
                     </span>
                   </h3>
                 </div>
-                <span className="text-xs font-mono text-[#CBBBA8]/70 hidden sm:inline">
+                <span className="text-xs font-mono text-ink-sand/70 hidden sm:inline">
                   Tamil & Tanglish Lexicon
                 </span>
               </div>
 
               {/* Biweekly Flagship Originals (Sollu, Thodarbu, Aazham) */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-4 sm:mb-5">
                 {/* CARD 1: 01 SOLLU · சொல்லு */}
                 <FlagshipGameCard
+                  lead
                   gameKey="sollu"
                   titleEn="Sollu"
                   titleTa="சொல்லு"
                   eyebrowEn="The Cultural Wordle"
                   badgeText="BIWEEKLY"
                   accentColor="#C79347"
-                  hoverBorderColor="hover:border-[#C79347]"
+                  hoverBorderColor="hover:border-accent-zari"
                   description="Guess the secret 5-letter cultural word in 6 attempts. Featuring Tanglish cinema and classical Tamil Akshara editions."
                   thumbnail={<SolluThumbnail />}
                   actionText={`Play Edition ${currentEditionMeta.editionNo}`}
@@ -475,7 +478,7 @@ export function GamesHub() {
                   eyebrowEn="Cultural Connections"
                   badgeText="BIWEEKLY"
                   accentColor="#2BB5A8"
-                  hoverBorderColor="hover:border-[#2BB5A8]"
+                  hoverBorderColor="hover:border-brand-teal-dark"
                   description="Find four groups of four culturally connected items across cinema lore, Carnatic ragas, and traditions."
                   thumbnail={<ThodarpuThumbnail />}
                   actionText={`Play Edition ${currentEditionMeta.editionNo}`}
@@ -495,7 +498,7 @@ export function GamesHub() {
                   eyebrowEn="Rarest-Answer Trivia"
                   badgeText="7,000m DIVE"
                   accentColor="#C79347"
-                  hoverBorderColor="hover:border-[#C79347]"
+                  hoverBorderColor="hover:border-accent-zari"
                   description="7 cultural prompts under 25s. The rarest answer sinks you deeper toward the ancient Kumari Kandam seabed."
                   thumbnail={<AazhamThumbnail />}
                   actionText="Dive 7,000m"
@@ -509,9 +512,11 @@ export function GamesHub() {
               </div>
 
               {/* Daily Word Puzzles Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-                {ARCADE_GAMES_CATALOG.filter((g) => g.category === "words").map((game) => (
-                  <ArcadeGameCard key={game.slug} meta={game} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
+                {ARCADE_GAMES_CATALOG.filter((g) => g.category === "words").map((game, i) => (
+                  <div key={game.slug} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2 sm:last:col-span-2"}>
+                    <ArcadeGameCard meta={game} />
+                  </div>
                 ))}
               </div>
             </div>
@@ -522,24 +527,26 @@ export function GamesHub() {
             <div className="mb-10">
               <div className="flex items-baseline justify-between pb-3 mb-6 border-b border-[rgba(125,96,166,0.3)]">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#A6F0CF] font-bold block mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-action-primary font-bold block mb-1">
                     SECTION 03 · சினிமா & நிலவியல்
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-serif font-normal text-[#F4F0FA]">
+                  <h3 className="text-3xl sm:text-4xl font-serif font-normal text-text-primary">
                     Kollywood & Geography
                     <span lang="ta" className="text-sm sm:text-base font-sans text-[#E5B869] font-normal ml-2" style={{ letterSpacing: 0 }}>
                       (திரை & தமிழகம்)
                     </span>
                   </h3>
                 </div>
-                <span className="text-xs font-mono text-[#C4B7D7]/70 hidden sm:inline">
+                <span className="text-xs font-mono text-text-secondary/70 hidden sm:inline">
                   38 Districts & Kollywood Classics
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                {ARCADE_GAMES_CATALOG.filter((g) => g.category === "kollywood").map((game) => (
-                  <ArcadeGameCard key={game.slug} meta={game} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                {ARCADE_GAMES_CATALOG.filter((g) => g.category === "kollywood").map((game, i) => (
+                  <div key={game.slug} className={i === 0 ? "sm:col-span-2" : ""}>
+                    <ArcadeGameCard meta={game} />
+                  </div>
                 ))}
               </div>
             </div>
@@ -565,7 +572,7 @@ export function GamesHub() {
             <div className="flex items-center justify-between pb-6 mb-8 border-b border-[rgba(125,96,166,0.25)] select-none">
               <button
                 onClick={() => selectGame(null)}
-                className="inline-flex min-h-11 items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#F4F0FA]/75 hover:text-[#A6F0CF] active:scale-95 transition py-2 px-3.5 -ml-3.5 rounded-lg hover:bg-[#25173B] border border-transparent hover:border-[rgba(125,96,166,0.25)]"
+                className="inline-flex min-h-11 items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-text-primary/75 hover:text-action-primary active:scale-95 transition py-2 px-3.5 -ml-3.5 rounded-lg hover:bg-[#25173B] border border-transparent hover:border-[rgba(125,96,166,0.25)]"
               >
                 <ArrowLeft className="size-4 shrink-0" />
                 <span>
@@ -578,15 +585,15 @@ export function GamesHub() {
               </button>
 
               <div className="flex items-center gap-4 text-xs font-mono">
-                <span className="font-bold text-[#F4F0FA]">
+                <span className="font-bold text-text-primary">
                   {activeGame === "sollu"
                     ? "01 Sollu (சொல்லு)"
                     : activeGame === "thodarpu"
                     ? "02 Thodarpu (தொடர்பு)"
                     : "03 Aazham (ஆழம்)"}
-                  <span className="text-[#A6F0CF] ml-2">[{currentEditionMeta.editionNo}]</span>
+                  <span className="text-action-primary ml-2">[{currentEditionMeta.editionNo}]</span>
                 </span>
-                <span className="text-[#F4F0FA]/30 hidden sm:inline">|</span>
+                <span className="text-text-primary/30 hidden sm:inline">|</span>
                 <button
                   onClick={() =>
                     selectGame(
@@ -600,7 +607,7 @@ export function GamesHub() {
                   aria-label={`Next game: ${
                     activeGame === "sollu" ? "Thodarpu" : activeGame === "thodarpu" ? "Aazham" : "Sollu"
                   }`}
-                  className="tap-target inline-flex items-center justify-center gap-1 min-w-11 min-h-11 sm:min-w-0 sm:min-h-0 -my-2 sm:my-0 rounded-lg text-[#F4F0FA]/65 hover:text-[#A6F0CF] active:scale-95 font-semibold transition"
+                  className="tap-target inline-flex items-center justify-center gap-1 min-w-11 min-h-11 sm:min-w-0 sm:min-h-0 -my-2 sm:my-0 rounded-lg text-text-primary/65 hover:text-action-primary active:scale-95 font-semibold transition"
                 >
                   <span className="hidden sm:inline">
                     Next:{" "}
@@ -640,25 +647,25 @@ export function GamesHub() {
                 )
               ) : (
                 /* Locked Edition Teaser with Biweekly Countdown */
-                <div className="sangam-chamfer w-full max-w-md mx-auto p-8 bg-[#1c122b]/80 border border-[#A6F0CF]/30 text-center">
-                  <div className="size-14 mx-auto mb-4 bg-[#140C20] border border-[#A6F0CF]/25 text-[#A6F0CF] flex items-center justify-center">
+                <div className="sangam-chamfer w-full max-w-md mx-auto p-8 bg-bg-sangam-deep/80 border border-action-primary/30 text-center">
+                  <div className="size-14 mx-auto mb-4 bg-[#140C20] border border-action-primary/25 text-action-primary flex items-center justify-center">
                     <Lock className="size-7" />
                   </div>
 
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#A6F0CF] font-bold block mb-1">
+                  <span className="font-mono text-xs uppercase tracking-widest text-action-primary font-bold block mb-1">
                     LOCKED BIWEEKLY EDITION · எதிர்காலப் புதிர்
                   </span>
 
-                  <h3 className="font-serif text-2xl font-bold text-[#F4F0FA] mb-1">
+                  <h3 className="font-serif text-2xl font-bold text-text-primary mb-1">
                     {currentEditionMeta.editionNo} · {currentEditionMeta.periodEn}
                   </h3>
 
-                  <p lang="ta" className="font-tamil text-base text-[#F4F0FA]/80 mb-4 font-semibold">
+                  <p lang="ta" className="font-tamil text-base text-text-primary/80 mb-4 font-semibold">
                     {currentEditionMeta.periodTa}
                   </p>
 
-                  <div className="flex items-center justify-center gap-2 py-2.5 px-4 bg-[#140C20]/70 border border-accent-zari/25 mb-6 text-sm font-mono text-[#F4F0FA]">
-                    <Clock className="size-4 text-[#A6F0CF]" />
+                  <div className="flex items-center justify-center gap-2 py-2.5 px-4 bg-[#140C20]/70 border border-accent-zari/25 mb-6 text-sm font-mono text-text-primary">
+                    <Clock className="size-4 text-action-primary" />
                     <span>
                       Unlocks in {countdown.days}d {countdown.hours}h
                     </span>
@@ -666,7 +673,7 @@ export function GamesHub() {
 
                   <button
                     onClick={() => selectEdition(currentLiveId)}
-                    className="sangam-chamfer-sm w-full py-3 px-4 bg-[#140C20] hover:bg-[#A6F0CF] hover:text-[#140C20] text-[#F4F0FA] font-bold text-xs tracking-wider uppercase transition-colors cursor-pointer"
+                    className="sangam-chamfer-sm w-full py-3 px-4 bg-[#140C20] hover:bg-action-primary hover:text-[#140C20] text-text-primary font-bold text-xs tracking-wider uppercase transition-colors cursor-pointer"
                   >
                     Play Current Biweekly Edition ({liveEditionMeta.editionNo})
                   </button>
@@ -687,12 +694,12 @@ export function GamesHub() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="text-[#F4F0FA] max-w-xl w-full p-2 sm:p-4 relative max-h-[88vh] overflow-y-auto"
+                className="text-text-primary max-w-2xl w-full p-2 sm:p-4 relative max-h-[88vh] overflow-y-auto"
               >
                 <div className="flex items-start justify-between gap-4 pb-4">
                   <div>
                     <h3 className="font-serif text-2xl sm:text-3xl font-normal mb-1">How to Play The Sangam Arcade</h3>
-                    <p lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-sm text-[#A6F0CF] font-medium">விதிமுறைகள் மற்றும் வழிகாட்டி</p>
+                    <p lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-sm text-action-primary font-medium">விதிமுறைகள் மற்றும் வழிகாட்டி</p>
                   </div>
                   <button
                     type="button"
@@ -705,38 +712,38 @@ export function GamesHub() {
                 </div>
                 <div className="sangam-hairline mb-6" aria-hidden="true" />
 
-                <div className="space-y-6 text-xs sm:text-sm font-sans leading-relaxed text-[#F4F0FA]/85">
-                  <div className="border-b border-[rgba(125,96,166,0.25)] pb-4">
-                    <h4 className="font-bold text-sm text-[#A6F0CF] mb-1">
+                <div className="space-y-6 text-sm font-sans leading-relaxed text-text-primary/85">
+                  <div className="border-b border-accent-bronze-dark/25 pb-6">
+                    <h4 className="font-serif text-xl font-normal text-ink-alabaster mb-2">
                       Biweekly Release Schedule · இருவார அட்டவணை
                     </h4>
-                    <p className="text-xs text-[#F4F0FA]/80">
+                    <p className="text-sm text-text-primary/85">
                       A brand-new edition of Sollu and Thodarpu drops twice every month (on the <strong>1st</strong> and <strong>15th</strong> at 00:00 midnight). You can freely replay previous editions from the archive bar above.
                     </p>
                   </div>
 
-                  <div className="border-b border-[rgba(125,96,166,0.25)] pb-4">
-                    <h4 className="font-bold text-sm text-[#F4F0FA] mb-2">
+                  <div className="border-b border-accent-bronze-dark/25 pb-6">
+                    <h4 className="font-serif text-xl font-normal text-ink-alabaster mb-2">
                       01 Sollu (சொல்லு) · The Cultural Wordle
                     </h4>
                     <p className="mb-2">
                       Guess the secret 5-letter Tanglish word or variable-length Tamil Akshara word in 6 attempts.
                     </p>
-                    <ul className="list-disc pl-5 space-y-1 text-xs">
-                      <li><strong className="text-[#2E6F4E]">Green (🟩):</strong> Letter is in the word and in the correct spot.</li>
-                      <li><strong className="text-[#D49B27]">Yellow (🟨):</strong> Letter is in the word but in the wrong spot.</li>
-                      <li><strong className="text-[#3A332E]">Gray (⬛):</strong> Letter is not in the word in any spot.</li>
+                    <ul className="list-none border-l-2 border-accent-zari/50 pl-4 space-y-2 text-sm">
+                      <li><strong className="text-brand-teal-dark">Green (🟩):</strong> Letter is in the word and in the correct spot.</li>
+                      <li><strong className="text-accent-zari">Yellow (🟨):</strong> Letter is in the word but in the wrong spot.</li>
+                      <li><strong className="text-ink-sand">Gray (⬛):</strong> Letter is not in the word in any spot.</li>
                     </ul>
                   </div>
 
-                  <div className="border-b border-[rgba(125,96,166,0.25)] pb-4">
-                    <h4 className="font-bold text-sm text-[#F4F0FA] mb-2">
+                  <div className="border-b border-accent-bronze-dark/25 pb-6">
+                    <h4 className="font-serif text-xl font-normal text-ink-alabaster mb-2">
                       02 Thodarpu (தொடர்பு) · Cultural Connections
                     </h4>
                     <p className="mb-2">
                       Find 4 groups of 4 culturally connected tiles without making 4 mistakes.
                     </p>
-                    <ul className="list-disc pl-5 space-y-1 text-xs">
+                    <ul className="list-none border-l-2 border-accent-zari/50 pl-4 space-y-2 text-sm">
                       <li>Select 4 tiles and press <strong>Submit · சரிபார்</strong>.</li>
                       <li>Categories range in difficulty from <strong>Straightforward 🟨</strong>, <strong>Medium 🟩</strong>, <strong>Challenging 🟧</strong>, to <strong>Tricky 🟦</strong>.</li>
                       <li>Turn on <strong>Cultural Hints</strong> for non-spoiler definitions of classical instruments, dishes, and cinema lore.</li>
@@ -744,16 +751,16 @@ export function GamesHub() {
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-sm text-[#A6F0CF] mb-2">
+                    <h4 className="font-serif text-xl font-normal text-ink-alabaster mb-2">
                       03 Aazham (ஆழம்) · Rarest-Answer Trivia
                     </h4>
                     <p className="mb-2">
                       Answer 7 cultural prompts under a 25-second countdown. The rarer your valid answer, the deeper you sink toward Kumari Kandam (up to 7,000 meters).
                     </p>
-                    <ul className="list-disc pl-5 space-y-1 text-xs">
-                      <li><strong className="text-amber-400">Over-Smart Trap (15pt):</strong> Avoid the second most obvious answer everyone tries to be sneaky with!</li>
-                      <li><strong className="text-indigo-300">The Deep (60pt) & Sunken City (85pt):</strong> Rewards deep cultural literacy and regional Tamil heritage.</li>
-                      <li><strong className="text-[#A6F0CF]">Valampuri Pearl (100pt):</strong> Flawless deep cuts that plunge you +1,000 meters toward the seabed.</li>
+                    <ul className="list-none border-l-2 border-accent-zari/50 pl-4 space-y-2 text-sm">
+                      <li><strong className="text-accent-zari">Over-Smart Trap (15pt):</strong> Avoid the second most obvious answer everyone tries to be sneaky with!</li>
+                      <li><strong className="text-brand-lavender">The Deep (60pt) & Sunken City (85pt):</strong> Rewards deep cultural literacy and regional Tamil heritage.</li>
+                      <li><strong className="text-action-primary">Valampuri Pearl (100pt):</strong> Flawless deep cuts that plunge you +1,000 meters toward the seabed.</li>
                     </ul>
                   </div>
                 </div>
@@ -762,7 +769,7 @@ export function GamesHub() {
                 <div className="flex justify-end">
                   <button
                     onClick={() => setIsHelpOpen(false)}
-                    className="sangam-chamfer-sm px-6 py-2.5 bg-[#0F766E] hover:bg-[#0B5C56] text-[#FAF5ED] text-xs font-bold font-mono uppercase tracking-wider transition-colors cursor-pointer"
+                    className="sangam-chamfer-sm px-6 py-2.5 bg-brand-teal hover:bg-brand-teal-hover text-ink-alabaster text-xs font-bold font-mono uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     Got It · தொடங்குக
                   </button>
