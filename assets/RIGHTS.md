@@ -50,7 +50,7 @@
 
 ## 1d. Events Hero Assets (`public/models/events/coin.glb`, `public/events/crowd-atlas.webp`)
 
-- **Origin / Source**: Built by `scripts/blender/events_coin.py` and `scripts/blender/events_crowd.py`. The coin's lettering comes from the site's own `public/coin-face.svg`. The crowd is eight figures modelled from scratch; no scans, photographs or likenesses.
+- **Origin / Source**: Built by `scripts/blender/events_coin.py` and `scripts/blender/events_crowd.py`. The coin's lettering comes from the site's own `public/coin-face.svg`. The lion on its reverse and on the wall banner (`public/events/lion-stencil.webp`) is an original drawing in code (`scripts/blender/lion_relief.py`), made as a nod to the film *Leo*; it copies no film logo, still or poster. The crates' COFFEE and COCOA lettering is generic. The crowd is eight figures modelled from scratch; no scans, photographs or likenesses.
 - **License / Attribution**: Repository-authored.
 
 ## 1e. Guide Hero Assets (`public/models/guide/window.glb`, `public/guide/figure-man.webp`, `public/guide/figure-woman.webp`)

@@ -261,6 +261,38 @@ function backlightGantry(): Part[] {
   return parts;
 }
 
+/** Loading catwalks along both side walls: deck, stringers, posts and a two-bar rail. */
+export const CATWALK_Y = 3.3;
+const CATWALK_X = 9.9;
+const CATWALK_Z: [number, number] = [-8.5, 6.5];
+function catwalks(): Part[] {
+  const [z0, z1] = CATWALK_Z;
+  const mid = (z0 + z1) / 2;
+  const parts: Part[] = [];
+  for (const s of [-1, 1]) {
+    parts.push({ geometry: chamferedBox(1.5, 0.06, z1 - z0, 0.012), position: [s * CATWALK_X, CATWALK_Y - 0.03, mid] });
+    parts.push({ geometry: iBeamSection(z1 - z0, 0.24, 0.12), position: [s * (CATWALK_X - 0.7), CATWALK_Y - 0.18, mid] });
+    const rail = s * (CATWALK_X - 0.72);
+    for (const y of [0.55, 1.05]) parts.push(pipe(new THREE.Vector3(rail, CATWALK_Y + y, z0), new THREE.Vector3(rail, CATWALK_Y + y, z1), 0.022, 6));
+    for (let i = 0; i <= 10; i++) {
+      const z = z0 + ((z1 - z0) * i) / 10;
+      parts.push(pipe(new THREE.Vector3(rail, CATWALK_Y, z), new THREE.Vector3(rail, CATWALK_Y + 1.05, z), 0.02, 6));
+    }
+  }
+  return parts;
+}
+
+/** The coin's hanging chain: oval links, alternately turned, from its rim up to the truss. */
+export function buildChain(top: number, bottom: number) {
+  const pitch = 0.115;
+  const count = Math.ceil((top - bottom) / pitch);
+  const parts: Part[] = [];
+  for (let i = 0; i < count; i++) {
+    parts.push({ geometry: new THREE.TorusGeometry(0.05, 0.0135, 5, 10), position: [0, top - i * pitch, 0], rotation: [0, (i % 2) * (Math.PI / 2), 0], scale: [0.78, 1.45, 1] });
+  }
+  return mergeParts(parts);
+}
+
 /** Purlins along the hall, tying the roof trusses (the "rafters" the crane shot passes). */
 function purlins(): Part[] {
   const parts: Part[] = [];
@@ -283,7 +315,7 @@ export function buildSteelwork(quality: Quality = 0) {
     parts.push(...sideColumn(-COLUMN_X, z, quality), ...sideColumn(COLUMN_X, z, quality));
     parts.push(...roofTruss(z, quality));
   }
-  parts.push(...purlins(), ...lightingTruss(), ...backlightGantry());
+  parts.push(...purlins(), ...lightingTruss(), ...backlightGantry(), ...catwalks());
   const g = mergeParts(parts);
   return bakeVertexAO(g, { cavity: 1, edges: 1, ground: { y: 0, height: 1.2, strength: 0.6 }, smooth: 0 });
 }
@@ -379,8 +411,55 @@ export function buildWalls() {
   ]);
 }
 
+export type CrateLabel = "coffee" | "cocoa";
+export interface Crate {
+  x: number;
+  y: number;
+  z: number;
+  size: number;
+  turn: number;
+  label: CrateLabel;
+}
+const crate = (x: number, y: number, z: number, turn: number, label: CrateLabel, size = 1.1): Crate => ({ x, y, z, turn, label, size });
+/** Goods stacked at the edges of the floor, clear of the crowd's front rows. */
+export const CRATES: Crate[] = [
+  crate(-8.0, 0, 3.4, 0.22, "coffee"), crate(-6.8, 0, 3.0, -0.12, "cocoa"), crate(-7.5, 1.1, 3.2, 0.42, "cocoa", 0.95),
+  crate(8.1, 0, 3.6, -0.3, "cocoa"), crate(6.9, 0, 3.1, 0.1, "coffee"), crate(7.7, 1.1, 3.3, -0.12, "coffee", 0.95),
+  crate(-8.9, 0, 7.6, 0.35, "cocoa"), crate(8.9, 0, 7.9, -0.4, "coffee"),
+];
+/** Jute sacks slumped against the crates. */
+export const SACKS: { x: number; y: number; z: number; turn: number }[] = [
+  { x: -7.3, y: 0, z: 4.1, turn: 0.3 }, { x: -6.5, y: 0, z: 3.9, turn: -0.4 },
+  { x: 7.4, y: 0, z: 4.2, turn: -0.2 }, { x: 6.6, y: 0, z: 4.0, turn: 0.5 }, { x: 8.2, y: 0, z: 8.7, turn: 0.1 },
+];
+
+/**
+ * Crates and sacks as one geometry. The texture (createGoodsTexture) is four cells across:
+ * coffee side, cocoa side, bare slats, jute.
+ */
+export function buildGoods() {
+  const cell = (g: THREE.BufferGeometry, pick: (face: number) => number) => {
+    const uv = g.attributes.uv as THREE.BufferAttribute;
+    for (let i = 0; i < uv.count; i++) uv.setX(i, (pick(Math.floor(i / 4)) + 0.02 + THREE.MathUtils.clamp(uv.getX(i), 0, 1) * 0.96) / 4);
+    return g;
+  };
+  const parts: Part[] = CRATES.map((c) => ({
+    // BoxGeometry faces: +x -x +y -y +z -z, four vertices each. Lettering on the four sides.
+    geometry: cell(new THREE.BoxGeometry(c.size, c.size, c.size), (f) => (f === 2 || f === 3 ? 2 : c.label === "coffee" ? 0 : 1)),
+    position: [c.x, c.y + c.size / 2, c.z],
+    rotation: [0, c.turn, 0],
+  }));
+  for (const s of SACKS) {
+    const g = latheProfile([[0.02, 0], [0.3, 0.02], [0.37, 0.16], [0.36, 0.42], [0.26, 0.62], [0.1, 0.7], [0.15, 0.8], [0.02, 0.8]], { radialSegments: 18, capped: false });
+    parts.push({ geometry: cell(g, () => 3), position: [s.x, s.y, s.z], rotation: [0.05, s.turn, 0.07], scale: [1, 1, 0.8] });
+  }
+  return mergeParts(parts);
+}
+
 export interface CrowdSlot {
   x: number;
+  /** Height of the floor this person stands on (0 = hall floor). */
+  y: number;
   z: number;
   scale: number;
   phase: number;
@@ -407,13 +486,14 @@ export function layoutCrowd(density = 1, seed = 108): CrowdSlot[] {
   let row = 0;
   for (let z = STAGE_RADIUS + 0.9; z <= 13.5; z += rowStep, row++) {
     const offset = (row % 2) * colStep * 0.5;
-    const halfWidth = Math.min(10.2, 4.2 + (z - STAGE_RADIUS) * 0.65);
+    const halfWidth = Math.min(10.2, 5.4 + (z - STAGE_RADIUS) * 0.65);
     for (let x = -halfWidth + offset; x <= halfWidth; x += colStep) {
       const jx = x + (rand() - 0.5) * colStep * 0.6;
       const jz = z + (rand() - 0.5) * rowStep * 0.6;
       if (jz > AISLE_FROM_Z && Math.abs(jx) < AISLE_HALF_WIDTH) continue;
-      if (rand() < 0.06) continue; // gaps
-      slots.push({ x: jx, z: jz, scale: 0.94 + rand() * 0.14, phase: rand() * Math.PI * 2, speed: 0.92 + rand() * 0.16, kind: Math.floor(rand() * 8) });
+      if (blocked(jx, jz)) continue;
+      if (rand() < 0.06 && jz > STAGE_RADIUS + 3) continue; // gaps, but none against the stage
+      slots.push({ x: jx, y: 0, z: jz, scale: 0.94 + rand() * 0.14, phase: rand() * Math.PI * 2, speed: 0.92 + rand() * 0.16, kind: Math.floor(rand() * 8) });
     }
   }
   // Wings beside the stage.
@@ -424,10 +504,27 @@ export function layoutCrowd(density = 1, seed = 108): CrowdSlot[] {
         const jx = side * (x + (rand() - 0.5) * colStep * 0.5);
         const jz = z + (rand() - 0.5) * rowStep * 0.6;
         if (Math.hypot(jx, jz) < STAGE_RADIUS + 1.1) continue;
-        if (rand() < 0.1) continue;
-        slots.push({ x: jx, z: jz, scale: 0.94 + rand() * 0.14, phase: rand() * Math.PI * 2, speed: 0.92 + rand() * 0.16, kind: Math.floor(rand() * 8) });
+        if (blocked(jx, jz)) continue;
+        if (rand() < 0.05) continue;
+        slots.push({ x: jx, y: 0, z: jz, scale: 0.94 + rand() * 0.14, phase: rand() * Math.PI * 2, speed: 0.92 + rand() * 0.16, kind: Math.floor(rand() * 8) });
       }
     }
   }
-  return slots;
+  // A thinner row along each catwalk rail, and a few people up on the crates.
+  const above = (x: number, y: number, z: number) =>
+    slots.push({ x, y, z, scale: 0.94 + rand() * 0.14, phase: rand() * Math.PI * 2, speed: 0.92 + rand() * 0.16, kind: Math.floor(rand() * 8) });
+  for (const side of [-1, 1]) {
+    for (let z = CATWALK_Z[0] + 0.5; z < CATWALK_Z[1] - 0.3; z += colStep * 1.25) {
+      if (rand() < 0.18) continue;
+      above(side * (CATWALK_X - 0.35 + rand() * 0.25), CATWALK_Y, z + (rand() - 0.5) * 0.3);
+    }
+  }
+  for (const c of CRATES) if (c.y > 0 || c.z > 7) above(c.x + (rand() - 0.5) * 0.2, c.y + c.size, c.z);
+  // Drawn back to front for the camera, which always looks toward -Z.
+  return slots.sort((a, b) => a.z - b.z);
+}
+
+/** Floor taken up by crates and sacks. */
+function blocked(x: number, z: number) {
+  return CRATES.some((c) => c.y === 0 && Math.abs(x - c.x) < 0.9 && Math.abs(z - c.z) < 0.9) || SACKS.some((s) => Math.hypot(x - s.x, z - s.z) < 0.65);
 }

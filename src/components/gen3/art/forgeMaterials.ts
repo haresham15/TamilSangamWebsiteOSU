@@ -7,7 +7,7 @@ import { withSurfaceDetail } from "@/gl/art/surface";
 
 /** Blackened structural steel: oily dark body, rust blooming in creases, bright worn arrises. */
 export function createSteelMaterial() {
-  return withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#434957", roughness: 0.4, metalness: 0.76, envMapIntensity: 2.25 }), {
+  return withSurfaceDetail(new THREE.MeshStandardMaterial({ color: "#4b443f", roughness: 0.4, metalness: 0.76, envMapIntensity: 2.25 }), {
     scale: 4,
     albedoVariation: 0.26,
     tint: "#6b3418",
@@ -24,7 +24,7 @@ export function createSteelMaterial() {
     grimeAmount: 0.64,
     grimeFrom: 0,
     grimeTo: 1.4,
-    rimColor: "#7fa8dc",
+    rimColor: "#c8562a",
     rimStrength: 0.16,
     rimFrom: [-0.4, 0.8, -0.8],
   });
@@ -49,7 +49,7 @@ export function createFloorMaterial(reflection: PlanarReflection) {
 }
 
 /**
- * Corrugated sheet-steel wall panel, tiling horizontally (8 m per tile), 15 m tall: ribs,
+ * Brick below, corrugated sheet steel above, tiling horizontally (8 m per tile), 15 m tall: ribs,
  * lapped panel seams with rivet lines, rust runs from the seams, soot toward the roof.
  */
 export function createWallTexture(size = 1024) {
@@ -62,7 +62,7 @@ export function createWallTexture(size = 1024) {
   const rand = seeded(41);
   const k = size / 1024;
 
-  ctx.fillStyle = "#3a332d";
+  ctx.fillStyle = "#4a3024";
   ctx.fillRect(0, 0, size, size);
 
   // Corrugation: 64 ribs per tile, each shaded like a rounded profile.
@@ -78,9 +78,22 @@ export function createWallTexture(size = 1024) {
     ctx.fillRect(x, 0, pitch, size);
   }
 
+  // Brick up to 5 m, below the sheet steel (canvas bottom = floor).
+  const brickTop = size * (1 - 5 / 15);
+  const bw = (size / 8) * 0.4;
+  const bh = (size / 15) * 0.17;
+  ctx.fillStyle = "#1d100b";
+  ctx.fillRect(0, brickTop, size, size - brickTop);
+  for (let y = brickTop, r = 0; y < size; y += bh, r++) {
+    for (let x = (r % 2) * -0.5 * bw; x < size; x += bw) {
+      ctx.fillStyle = `hsl(${9 + rand() * 11} ${38 + rand() * 16}% ${17 + rand() * 11}%)`;
+      ctx.fillRect(x + k, y + k, bw - 2 * k, bh - 2 * k);
+    }
+  }
+
   // Horizontal laps every 3 m with rivet lines; slight colour shift per panel.
   const laps = 5;
-  for (let p = 0; p < laps; p++) {
+  for (let p = 0; p < 4; p++) {
     const y0 = (p * size) / laps;
     ctx.fillStyle = `rgba(${40 + rand() * 30},${28 + rand() * 18},${18 + rand() * 10},${0.15 + rand() * 0.15})`;
     ctx.fillRect(0, y0, size, size / laps);
@@ -103,7 +116,7 @@ export function createWallTexture(size = 1024) {
   // Rust runs from the laps and rivets.
   for (let i = 0; i < 140; i++) {
     const x = rand() * size;
-    const y0 = Math.floor(rand() * laps) * (size / laps) + 6 * k;
+    const y0 = Math.floor(rand() * 4) * (size / laps) + 6 * k;
     const len = (30 + rand() * 180) * k;
     const g = ctx.createLinearGradient(x, y0, x, y0 + len);
     g.addColorStop(0, `rgba(${120 + rand() * 50},${48 + rand() * 20},${14},${0.25 + rand() * 0.3})`);
@@ -146,7 +159,7 @@ export function createWallTexture(size = 1024) {
 export function createWallMaterial(map: THREE.Texture | null, anisotropy: number) {
   if (map) map.anisotropy = anisotropy;
   return withSurfaceDetail(
-    new THREE.MeshStandardMaterial({ color: "#8a7f74", map, roughness: 0.78, metalness: 0.35 }),
+    new THREE.MeshStandardMaterial({ color: "#b08a72", map, roughness: 0.82, metalness: 0.15 }),
     { scale: 1.2, albedoVariation: 0.2, roughnessVariation: 0.12, bump: 0 }
   );
 }
@@ -191,4 +204,109 @@ export function createHotSeamMaterial() {
 export function createLensMaterial() {
   const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.62, 0.3).multiplyScalar(2.6), toneMapped: false });
   return m;
+}
+
+function canvas2d(width: number, height: number) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  return { canvas, ctx: canvas.getContext("2d")! };
+}
+
+/** Faded crimson cloth with the coin's lion stencilled on it, frayed along the bottom. */
+export function createBannerTexture(lion: HTMLImageElement, size = 768) {
+  const { canvas, ctx } = canvas2d(size, size);
+  const rand = seeded(19);
+  // The stencil is white on black: turn its brightness into paint coverage.
+  const paint = canvas2d(size, size);
+  paint.ctx.drawImage(lion, size * 0.1, size * 0.05, size * 0.8, size * 0.8);
+  const px = paint.ctx.getImageData(0, 0, size, size);
+  for (let i = 0; i < px.data.length; i += 4) {
+    const v = px.data[i];
+    px.data.set([232, 158, 84, v * (0.62 + rand() * 0.2)], i);
+  }
+  paint.ctx.putImageData(px, 0, 0);
+
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(size, 0);
+  for (let i = 0; i <= 48; i++) ctx.lineTo(size * (1 - i / 48), size * (0.955 + rand() * 0.04));
+  ctx.closePath();
+  ctx.fillStyle = "#8a0b18";
+  ctx.fill();
+  ctx.globalCompositeOperation = "source-atop";
+  ctx.drawImage(paint.canvas, 0, 0);
+  // Hanging folds, soot from the roof, worn patches.
+  for (let i = 0; i < 9; i++) {
+    const x = (i + rand() * 0.5) * (size / 9);
+    const g = ctx.createLinearGradient(x, 0, x + size / 9, 0);
+    g.addColorStop(0, "rgba(0,0,0,0)");
+    g.addColorStop(0.5, `rgba(12,0,2,${0.22 + rand() * 0.2})`);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(x, 0, size / 9, size);
+  }
+  const soot = ctx.createLinearGradient(0, 0, 0, size);
+  soot.addColorStop(0, "rgba(6,2,2,0.6)");
+  soot.addColorStop(0.45, "rgba(6,2,2,0.05)");
+  soot.addColorStop(1, "rgba(6,2,2,0.45)");
+  ctx.fillStyle = soot;
+  ctx.fillRect(0, 0, size, size);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
+}
+
+/** Four cells for buildGoods(): COFFEE crate, COCOA crate, bare slats, jute sacking. */
+export function createGoodsTexture(cell = 256) {
+  const { canvas, ctx } = canvas2d(cell * 4, cell);
+  const rand = seeded(63);
+  const slats = (x0: number) => {
+    for (let i = 0; i < 6; i++) {
+      const y = (i * cell) / 6;
+      const l = 34 + rand() * 10;
+      ctx.fillStyle = `hsl(${24 + rand() * 6} 42% ${l}%)`;
+      ctx.fillRect(x0, y, cell, cell / 6);
+      for (let k = 0; k < 26; k++) {
+        ctx.fillStyle = `rgba(20,8,2,${rand() * 0.22})`;
+        ctx.fillRect(x0 + rand() * cell * 0.8, y + rand() * (cell / 6), cell * (0.1 + rand() * 0.4), 1);
+      }
+      ctx.fillStyle = "rgba(8,3,1,0.9)";
+      ctx.fillRect(x0, y, cell, 3);
+    }
+    // Corner battens with nail heads.
+    for (const x of [0, cell - 26]) {
+      ctx.fillStyle = "#4b2c15";
+      ctx.fillRect(x0 + x, 0, 26, cell);
+      ctx.fillStyle = "rgba(6,2,1,0.75)";
+      ctx.fillRect(x0 + (x ? x - 3 : 26), 0, 3, cell);
+      for (let i = 0; i < 6; i++) ctx.fillRect(x0 + x + 11, (i + 0.5) * (cell / 6) - 2, 4, 4);
+    }
+  };
+  ["COFFEE", "COCOA"].forEach((word, i) => {
+    slats(i * cell);
+    ctx.save();
+    ctx.translate((i + 0.5) * cell, cell * 0.5);
+    ctx.fillStyle = "rgba(24,8,3,0.88)";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `700 ${cell * 0.27}px Impact, "Arial Narrow", sans-serif`;
+    ctx.fillText(word, 0, 0, cell * 0.76);
+    ctx.fillRect(-cell * 0.34, -cell * 0.16, cell * 0.68, 4);
+    ctx.fillRect(-cell * 0.34, cell * 0.15, cell * 0.68, 4);
+    ctx.restore();
+  });
+  slats(cell * 2);
+  ctx.fillStyle = "#7d5a34";
+  ctx.fillRect(cell * 3, 0, cell, cell);
+  for (let i = 0; i < cell; i += 4) {
+    ctx.fillStyle = `rgba(35,18,6,${0.2 + rand() * 0.25})`;
+    ctx.fillRect(cell * 3, i, cell, 1.5);
+    ctx.fillRect(cell * 3 + i, 0, 1.5, cell);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
 }

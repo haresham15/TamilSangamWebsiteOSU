@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import * as THREE from "three";
-import { AISLE_FROM_Z, AISLE_HALF_WIDTH, DECK_Y, PLINTH_H, STAGE_RADIUS, buildStageDrum, buildSteelwork, buildWalls, layoutCrowd } from "./forgeGeometry";
+import { CATWALK_Y, CRATES, buildChain, buildGoods, AISLE_FROM_Z, AISLE_HALF_WIDTH, DECK_Y, PLINTH_H, STAGE_RADIUS, buildStageDrum, buildSteelwork, buildWalls, layoutCrowd } from "./forgeGeometry";
 
 function allFinite(g: THREE.BufferGeometry) {
   const a = g.attributes.position.array as Float32Array;
@@ -51,5 +51,28 @@ describe("Events forge arena geometry", () => {
       expect(Math.hypot(s.x, s.z)).toBeGreaterThan(STAGE_RADIUS + 0.5);
     }
     expect(layoutCrowd(0.7).length).toBeLessThan(a.length);
+    expect(a.map((s) => s.z)).toEqual(a.map((s) => s.z).sort((x, y) => x - y));
+  });
+
+  it("puts people on the catwalks and crates, and keeps the floor crowd out of the crates", () => {
+    const crowd = layoutCrowd(1);
+    const heights = new Set(crowd.map((s) => s.y));
+    expect(heights.has(CATWALK_Y)).toBe(true);
+    expect(crowd.filter((s) => s.y > 0 && s.y !== CATWALK_Y).length).toBeGreaterThan(2);
+    for (const s of crowd.filter((s) => s.y === 0)) {
+      for (const c of CRATES.filter((c) => c.y === 0)) expect(Math.abs(s.x - c.x) < 0.7 && Math.abs(s.z - c.z) < 0.7).toBe(false);
+    }
+  });
+
+  it("maps every crate and sack inside the goods texture and hangs the chain between its ends", () => {
+    const goods = buildGoods();
+    const uv = goods.attributes.uv.array as Float32Array;
+    for (let i = 0; i < uv.length; i += 2) expect(uv[i] >= 0 && uv[i] <= 1).toBe(true);
+    const chain = buildChain(7, 3);
+    chain.computeBoundingBox();
+    expect(chain.boundingBox!.max.y).toBeLessThan(7.12);
+    expect(chain.boundingBox!.min.y).toBeLessThan(3.1);
+    goods.dispose();
+    chain.dispose();
   });
 });

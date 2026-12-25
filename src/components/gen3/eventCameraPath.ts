@@ -17,9 +17,10 @@ export type CameraStop = { p: number; position: number[]; lookY: number };
  */
 export const FORGE_CAMERA_STOPS: CameraStop[] = [
   { p: 0, position: [0, 11.5, 21], lookY: 3.0 },
-  { p: 0.35, position: [2.6, 6.8, 16.5], lookY: 2.8 },
-  { p: 0.7, position: [-0.9, 2.3, 13.0], lookY: 2.6 },
-  { p: 0.86, position: [0, 2.1, 10.4], lookY: 2.8 },
+  { p: 0.3, position: [2.6, 5.8, 16.4], lookY: 2.7 },
+  // Down among the raised arms early, a slow creep, then the final push.
+  { p: 0.6, position: [-0.9, 2.2, 12.6], lookY: 2.65 },
+  { p: 0.8, position: [-0.1, 2.05, 11.2], lookY: 2.75 },
   { p: 1, position: [0, 2.5, 8.2], lookY: 3.2 },
 ];
 

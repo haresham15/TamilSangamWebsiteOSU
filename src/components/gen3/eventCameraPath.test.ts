@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import * as THREE from "three";
-import { updateEventCamera, EVENT_CAMERA_STOPS } from "./eventCameraPath";
+import { updateEventCamera, EVENT_CAMERA_STOPS, FORGE_CAMERA_STOPS } from "./eventCameraPath";
+import { COIN_POS, COIN_RADIUS } from "./art/forgeGeometry";
 import { createCinemaCameraDamper } from "@/lib/cinemaCameraDamper";
 
 describe("Hero 2 (Events) Camera Path & Damper Parity", () => {
@@ -75,5 +76,26 @@ describe("Hero 2 (Events) Camera Path & Damper Parity", () => {
       additionalRoll: roll,
     });
     expect(reducedResult.roll).toBe(0);
+  });
+});
+
+describe("Forge camera framing", () => {
+  it.each([[1440, 900], [375, 812]])("keeps the whole coin in frame for the full scroll at %ix%i", (w, h) => {
+    const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+    const look = new THREE.Vector3();
+    for (let p = 0; p <= 1.0001; p += 0.02) {
+      updateEventCamera(p, w < h, camera.position, look, true, FORGE_CAMERA_STOPS, 1.3);
+      camera.lookAt(look);
+      camera.updateMatrixWorld();
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const q = new THREE.Vector3(COIN_POS[0] + dx * COIN_RADIUS, COIN_POS[1] + dy * COIN_RADIUS, 0).project(camera);
+        expect(Math.max(Math.abs(q.x), Math.abs(q.y)), `p=${p.toFixed(2)}`).toBeLessThan(0.95);
+      }
+    }
+  });
+
+  it("starts and ends where the hero always has", () => {
+    expect(FORGE_CAMERA_STOPS[0].position).toEqual([0, 11.5, 21]);
+    expect(FORGE_CAMERA_STOPS.at(-1)!.position).toEqual([0, 2.5, 8.2]);
   });
 });

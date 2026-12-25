@@ -271,13 +271,17 @@ export interface HazeLayerProps {
   size?: [number, number];
   color?: THREE.ColorRepresentation;
   intensity?: number;
+  /** Drift speed; negative runs the other way. */
+  flow?: number;
+  /** Multiplies the intensity each frame, for haze that comes and goes. */
+  level?: () => number;
 }
 
 /**
  * A soft sheet of lit haze. Place two or three at different depths behind foreground
  * objects to separate the planes; fog alone only darkens with distance.
  */
-export function HazeLayer({ position, rotation = [0, 0, 0], size = [8, 4], color = "#c9a074", intensity = 0.08 }: HazeLayerProps) {
+export function HazeLayer({ position, rotation = [0, 0, 0], size = [8, 4], color = "#c9a074", intensity = 0.08, flow = 1, level }: HazeLayerProps) {
   const { geometry, material } = useMemo(() => {
     const geometry = new THREE.PlaneGeometry(size[0], size[1]);
     const material = new THREE.ShaderMaterial({
@@ -297,7 +301,8 @@ export function HazeLayer({ position, rotation = [0, 0, 0], size = [8, 4], color
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    material.uniforms.uTime.value += dt;
+    material.uniforms.uTime.value += dt * flow;
+    if (level) material.uniforms.uIntensity.value = intensity * level();
   });
 
   return <mesh geometry={geometry} material={material} position={position} rotation={rotation} renderOrder={4} userData={NO_REFLECT} />;

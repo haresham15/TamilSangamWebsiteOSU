@@ -10,6 +10,7 @@ import { createCinemaCameraDamper } from "@/lib/cinemaCameraDamper";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
 import { useReducedMotion } from "framer-motion";
 import { useLiteMode } from "@/context/LiteModeContext";
+import { DOORS_FROM, climax } from "./art/forgeMood";
 
 /**
  * LeoCameraRig (§Phase 1 Directive & Cinematic V2 Elevation)
@@ -24,6 +25,7 @@ export function LeoCameraRig() {
   const { set } = useThree();
   const reducedMotion = useReducedMotion();
   const { isLiteMode } = useLiteMode();
+  const lastP = useRef(0);
 
   const damperRef = useRef(
     createCinemaCameraDamper({
@@ -71,6 +73,14 @@ export function LeoCameraRig() {
       cam.position.copy(result.position);
       cam.lookAt(result.lookAt);
       cam.rotation.z = result.roll;
+
+      // One small knock as the scroll enters the final push; the fountains fire with it.
+      if (lastP.current < DOORS_FROM && rawP >= DOORS_FROM) climax.hit = 1;
+      lastP.current = rawP;
+      if (climax.hit > 0) {
+        climax.hit = Math.max(0, climax.hit - dt / 0.9);
+        if (!reducedMotion && !isLiteMode) cam.position.y += Math.sin((1 - climax.hit) * 30) * climax.hit ** 3 * 0.035;
+      }
     } else {
       // Baseline Shock-Absorber Lerp (§Phase 1)
       const dampFactor = 1.0 - Math.exp(-8.0 * dt);

@@ -67,3 +67,6 @@ graphify-out/cache/
 .visual-audit/
 visual-audit-screenshots/
 
+
+# Python bytecode from the Blender scripts
+__pycache__/

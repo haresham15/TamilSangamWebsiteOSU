@@ -2,12 +2,14 @@
 
 // Stage gerbs: two spark fountains at the front corners of the deck. Every spark is a
 // ballistic particle drawn as a velocity-aligned streak (motion blur at a 1/30 s shutter),
-// cooling from white through orange to red. One draw, animated on the GPU.
+// cooling from white through orange to red. The fountains fire together on every eighth beat and
+// smoulder in between. One draw, animated on the GPU.
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { seeded, type Vec3 } from "@/gl/art/geometry";
 import { useDisposeOnUnmount } from "@/gl/dispose";
+import { BURST_PERIOD, climax } from "./forgeMood";
 
 const VERT = /* glsl */ `
   attribute vec3 aOrigin;
@@ -15,6 +17,7 @@ const VERT = /* glsl */ `
   attribute vec4 aSeed; // phase, life, width, brightness
   uniform float uTime;
   uniform float uShutter;
+  uniform float uHit;
   varying float vAlong;
   varying float vAcross;
   varying float vAge;
@@ -24,15 +27,19 @@ const VERT = /* glsl */ `
     float life = aSeed.y;
     float t = mod(uTime + aSeed.x * life, life);
     float age = t / life;
+    // How hard the fountain was firing when this spark left it (constant over its flight).
+    float since = mod(uTime - t, ${BURST_PERIOD.toFixed(4)});
+    float burst = smoothstep(0.0, 0.05, since) * (1.0 - smoothstep(0.55, 1.5, since));
+    float power = 0.62 + 0.46 * burst;
     // Light air drag: velocity decays, so arcs droop like real sparks rather than parabolas.
     float k = 0.9;
     float decay = (1.0 - exp(-k * t)) / k;
-    vec3 p = aOrigin + aVel * decay + 0.5 * G * t * t;
+    vec3 p = aOrigin + aVel * power * decay + 0.5 * G * t * t;
     if (p.y < 0.02) {
       gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
       return;
     }
-    vec3 vel = aVel * (1.0 - k * decay) + G * t;
+    vec3 vel = aVel * power * (1.0 - k * decay) + G * t;
     // Streak in world space: from the spark back along its velocity, widened sideways
     // (perpendicular to both the streak and the view ray). Locals only: reading back a
     // written varying in the vertex stage broke the streak on ANGLE/D3D.
@@ -48,7 +55,7 @@ const VERT = /* glsl */ `
     vAcross = position.x * 2.0;
     vAge = age;
     // Hidden at respawn and once the spark reaches the floor.
-    vBright = aSeed.w * smoothstep(0.0, 0.04, age) * (1.0 - smoothstep(0.75, 1.0, age));
+    vBright = aSeed.w * (0.16 + 1.15 * burst + uHit * 0.8) * smoothstep(0.0, 0.04, age) * (1.0 - smoothstep(0.75, 1.0, age));
     vec4 mv = viewMatrix * vec4(wp, 1.0);
     gl_Position = projectionMatrix * mv;
   }
@@ -120,7 +127,7 @@ export function SparkFountains({ emitters, perEmitter }: { emitters: Vec3[]; per
     geometry.setAttribute("aSeed", new THREE.BufferAttribute(seed, 4));
     geometry.setIndex(new THREE.BufferAttribute(index, 1));
     const material = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uShutter: { value: 1 / 20 }, uIntensity: { value: 1.6 } },
+      uniforms: { uTime: { value: 0 }, uShutter: { value: 1 / 13 }, uHit: { value: 0 }, uIntensity: { value: 1.6 } },
       vertexShader: VERT,
       fragmentShader: FRAG,
       transparent: true,
@@ -140,6 +147,7 @@ export function SparkFountains({ emitters, perEmitter }: { emitters: Vec3[]; per
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     material.uniforms.uTime.value += dt;
+    material.uniforms.uHit.value = climax.hit;
   });
 
   return <primitive object={mesh} />;

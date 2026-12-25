@@ -4,7 +4,7 @@
 // modelled and lit in Blender (scripts/blender/events_crowd.py). The atlas stores light, not
 // colour: R is the stage backlight on hair, shoulders and arms, G the cool light from the roof,
 // so both stay adjustable here. Each instance varies its shoulders and height and may be
-// mirrored, so neighbours never match. 128 BPM bounce on the GPU.
+// mirrored, so neighbours never match. 130 BPM bounce on the GPU.
 import React, { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
@@ -12,6 +12,7 @@ import { seeded } from "@/gl/art/geometry";
 import { useTexture } from "@react-three/drei";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import type { CrowdSlot } from "./forgeGeometry";
+import { BEATS_PER_SECOND } from "./forgeMood";
 
 /** Number of pose cells in the atlas (4 × 2 cells of 256 × 512 px). */
 export const CROWD_POSES = 8;
@@ -60,8 +61,8 @@ function createCrowdMaterial(map: THREE.Texture, uniforms: Record<string, THREE.
         /* glsl */ `
         vec3 iPos = (modelMatrix * vec4(instanceMatrix[3].xyz, 1.0)).xyz;
         float s = length(instanceMatrix[1].xyz);
-        // 128 BPM: one bounce per beat (|sin| at half the beat frequency), not everyone jumps.
-        float hop = abs(sin(uTime * 6.702 * aCrowd.z + aCrowd.y)) * aCrowd.w;
+        // 130 BPM: one bounce per beat (|sin| at half the beat frequency), not everyone jumps.
+        float hop = abs(sin(uTime * ${(Math.PI * BEATS_PER_SECOND).toFixed(3)} * aCrowd.z + aCrowd.y)) * aCrowd.w;
         float sway = sin(uTime * 2.1 + aCrowd.y * 3.0) * 0.03;
         vec3 right = normalize(vec3(viewMatrix[0][0], 0.0, viewMatrix[2][0]));
         vec3 wp = iPos + right * (transformed.x * ${WIDTH.toFixed(3)} * aShape.x + sway) * s + vec3(0.0, (transformed.y * ${HEIGHT.toFixed(2)} * aShape.y + hop) * s, 0.0);
@@ -107,9 +108,9 @@ export function ArenaCrowd({ slots, rimStrength = 1 }: { slots: CrowdSlot[]; rim
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uRimColor: { value: new THREE.Color(1.15, 0.46, 0.14) },
-      uHazeColor: { value: new THREE.Color(0.06, 0.024, 0.008) },
-      uFillColor: { value: new THREE.Color(0.030, 0.052, 0.085) },
+      uRimColor: { value: new THREE.Color(1.5, 0.4, 0.05) },
+      uHazeColor: { value: new THREE.Color(0.085, 0.022, 0.008) },
+      uFillColor: { value: new THREE.Color(0.105, 0.02, 0.02) },
       uFocus: { value: 12 },
       uRim: { value: rimStrength },
     }),
@@ -143,7 +144,7 @@ export function ArenaCrowd({ slots, rimStrength = 1 }: { slots: CrowdSlot[]; rim
     if (!mesh) return;
     const m = new THREE.Matrix4();
     slots.forEach((s, i) => {
-      m.makeScale(s.scale, s.scale, s.scale).setPosition(s.x, 0, s.z);
+      m.makeScale(s.scale, s.scale, s.scale).setPosition(s.x, s.y, s.z);
       mesh.setMatrixAt(i, m);
     });
     mesh.instanceMatrix.needsUpdate = true;
