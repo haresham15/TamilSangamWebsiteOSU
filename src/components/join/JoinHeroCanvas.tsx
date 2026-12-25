@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PerspectiveCamera, Sky } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import type * as THREE from "three";
+import * as THREE from "three";
 import { SceneView as View } from "@/components/canvas/SceneView";
 import { useWarmup } from "@/components/gl/useWarmup";
 import { RendererLook } from "@/gl/grade/RendererLook";
@@ -367,6 +367,8 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
               rimColor="#ffb86e"
               rimIntensity={2.2}
               rimPosition={[12, 3, -1]}
+              // Nanban: the sun breaks through as the leaves part, and their shadow sweeps the path.
+              keyLevel={() => 0.62 + 0.6 * THREE.MathUtils.smoothstep(gateProgressRef.current ?? 0, 0.05, 0.75)}
             />
           ) : (
             <>

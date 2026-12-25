@@ -46,7 +46,8 @@ export function MorningAir({
     const dt = Math.min(delta, 0.05);
     if (dt <= 0 || !shaftGroup.current) return;
     const open = Math.min(Math.max(((gateProgressRef?.current ?? 0) - 0.2) / 0.6, 0), 1);
-    const gain = 0.55 + 0.45 * open;
+    // Peaks while the leaves are half open, then settles so the avenue stays clear.
+    const gain = 0.35 + 0.75 * open + 0.9 * Math.sin(Math.PI * open);
     shaftGroup.current.children.forEach((child, k) => {
       const mat = (child as THREE.Mesh).material as THREE.ShaderMaterial | undefined;
       const u = mat?.uniforms?.uIntensity;

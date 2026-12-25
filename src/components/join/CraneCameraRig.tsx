@@ -102,7 +102,10 @@ export function CraneCameraRig({ scrollProgressRef, lookLift = 0, fitWidth = fal
       craneRoll = Math.sin(gateT * Math.PI) * 0.0025;
     }
 
-    const targetPos = new THREE.Vector3(0, targetY, targetZ);
+    // Starts low and off to one side, and straightens as the gates part.
+    const aside = 1 - THREE.MathUtils.smoothstep(p, 0.12, 0.6);
+    const narrow = Math.min(1, (camera as THREE.PerspectiveCamera).aspect || 1);
+    const targetPos = new THREE.Vector3(-1.1 * aside * narrow, targetY - 0.55 * aside, targetZ);
     const targetLook = new THREE.Vector3(0, targetLookY, -6);
 
     const dampResult = damperRef.current.update(

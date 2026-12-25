@@ -3,6 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { useFrame } from "@react-three/fiber";
 
 type Vec3 = [number, number, number];
 
@@ -24,6 +25,8 @@ export interface LightRigProps {
   rimColor?: THREE.ColorRepresentation;
   rimIntensity?: number;
   rimPosition?: Vec3;
+  /** Multiplies the key each frame, for a sun that breaks through. */
+  keyLevel?: () => number;
 }
 
 /**
@@ -44,6 +47,7 @@ export function LightRig({
   rimColor = "#a8c4ff",
   rimIntensity = 1.2,
   rimPosition = [-3, 3, -5],
+  keyLevel,
 }: LightRigProps) {
   const key = useRef<THREE.DirectionalLight>(null);
 
@@ -63,6 +67,11 @@ export function LightRig({
     // Depends on the vector contents, not their identity.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [keyTarget[0], keyTarget[1], keyTarget[2], shadowExtent]);
+
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    if (dt > 0 && keyLevel && key.current) key.current.intensity = keyIntensity * keyLevel();
+  });
 
   return (
     <>
