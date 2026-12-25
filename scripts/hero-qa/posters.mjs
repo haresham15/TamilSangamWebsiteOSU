@@ -1,5 +1,5 @@
 // Regenerates hero static-fallback posters from the live scenes (tier A forced, UI hidden).
-// Usage: node posters.mjs <projectRoot> <home|board|guide|events|games> [--p=<progress>] [--out=<dir>]
+// Usage: node posters.mjs <projectRoot> <home|board|guide|events|games> [--p=<progress>] [--out=<dir>] [--only=<part of file name>]
 // Env: BASE (default http://localhost:3000). Run with MSYS_NO_PATHCONV=1 under Git Bash.
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -13,7 +13,9 @@ const BASE = process.env.BASE || "http://localhost:3000";
 
 // mode: how progress is applied. "events" = window.__eventsHero, "debug" = ?debug=p, "scroll" = fraction of page scroll.
 const HEROES = {
-  home: { route: "/", mode: "scroll", targets: [{ out: "public/home/home-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
+  // The Home opening is framed per aspect ratio (evalOpening), so it needs one still for each.
+  home: { route: "/", mode: "scroll", targets: [["", 1600, 900], ["-4x3", 1200, 900], ["-portrait", 1200, 1600], ["-phone", 390, 844, 2]]
+    .map(([name, w, h, scale]) => ({ out: `public/home/home-hero-poster${name}.webp`, w, h, scale, p: 0 })) },
   about: { route: "/about", mode: "scroll", targets: [{ out: "public/about/about-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   join: { route: "/join", mode: "scroll", targets: [{ out: "public/join/join-hero-poster.webp", w: 1600, h: 900, p: 0 }] },
   // HIDE_CSS blanks this page, so the UI is hidden by visibility only and the layout stays put.
@@ -36,9 +38,9 @@ const outDir = opt("out");
 const HIDE_CSS = "*{visibility:hidden!important} canvas{visibility:visible!important}";
 
 const browser = await chromium.launch({ args: ["--enable-webgl", "--ignore-gpu-blocklist", "--use-angle=d3d11"] });
-for (const t of cfg.targets) {
+const capture = async (t) => {
   const p = pOverride ?? t.p;
-  const ctx = await browser.newContext({ viewport: { width: t.w, height: t.h }, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ viewport: { width: t.w, height: t.h }, deviceScaleFactor: t.scale ?? 1 });
   await ctx.addInitScript(() => {
     localStorage.setItem("sangam_tier", "A");
     localStorage.setItem("sangam_lite_mode", "false");
@@ -64,5 +66,9 @@ for (const t of cfg.targets) {
   await sharp(png).webp({ quality: 80 }).toFile(dest);
   console.log(`${t.out} ${t.w}x${t.h} p=${p} ${old} -> ${fs.statSync(dest).size} bytes`);
   await ctx.close();
-}
-await browser.close();
+};
+// Two scenes at a time: each waits on its own settling, and more would starve the GPU.
+const queue = opt("only") ? cfg.targets.filter((t) => t.out.includes(opt("only"))) : [...cfg.targets];
+await Promise.all([0, 1].map(async () => { while (queue.length) await capture(queue.shift()); }));
+await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]);
+process.exit(0);

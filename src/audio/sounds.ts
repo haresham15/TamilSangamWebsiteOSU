@@ -6,7 +6,6 @@ import { soundEngine } from "@/lib/soundEngine";
 const elementCooldowns = new Map<string, number>();
 let lastPillarTime = 0;
 let lastShuffleTime = 0;
-let lastWhooshTime = 0;
 let lastSwishTime = 0;
 
 /**
@@ -83,15 +82,6 @@ export function playToggleTick() {
 
 export function playShutterSwell() {
   soundEngine.playWhoosh(0.45);
-}
-
-export function playCinematicWhoosh(gain = 0.5) {
-  if (typeof window === "undefined") return;
-  const now = performance.now();
-  if (now - lastWhooshTime < 200) return;
-  lastWhooshTime = now;
-
-  soundEngine.playWhoosh(gain);
 }
 
 export function playSilkSwish(gain = 0.35) {

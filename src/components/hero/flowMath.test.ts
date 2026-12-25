@@ -11,6 +11,8 @@ import {
   calcStrandFeed,
   calcPeelLift,
   evalCamera,
+  evalOpening,
+  OPENING_END,
   evalLaneRadius,
   evalWreathPoint,
   calcWreathLaneLength,
@@ -88,6 +90,22 @@ describe("flowMath — Core Analytic Primitives", () => {
     const leftLift = calcPeelLift(L, -0.05, L, -1);
     assert.ok(leftLift.x < 0, "Left hemisphere tail X curl must be negative outward");
     assert.equal(leftLift.z, activeLift.z, "Z lift must be symmetric across hemispheres");
+  });
+
+  it("evalOpening puts the kolam beside the title, then is exactly neutral once strands move", () => {
+    assert.ok(evalOpening(0, 1.6).shiftX > 0.15);
+    assert.equal(evalOpening(0, 1.6).shiftY, 0);
+    assert.equal(evalOpening(0, 0.46).shiftX, 0);
+    assert.ok(evalOpening(0, 0.46).shiftY > 0.1);
+    for (const aspect of [0.46, 0.75, 1.33, 1.78, 2.4]) {
+      let last = Infinity;
+      for (let p = 0; p <= OPENING_END; p += 0.005) {
+        const o = evalOpening(p, aspect);
+        assert.ok(o.shiftX + o.shiftY <= last, "eases one way only");
+        last = o.shiftX + o.shiftY;
+      }
+      for (const p of [OPENING_END, 0.3, 1]) assert.deepEqual(evalOpening(p, aspect), { shiftX: 0, shiftY: 0, pull: 1 });
+    }
   });
 
   it("evalCamera executes smooth vertical descent and level pitch settle", () => {

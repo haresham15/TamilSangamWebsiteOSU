@@ -133,6 +133,24 @@ export function evalCamera(
   return { camY, camZ, pitchDeg };
 }
 
+/** Scroll progress at which the opening composition has fully returned to centre (strands start at pA = 0.12). */
+export const OPENING_END = 0.12;
+
+/**
+ * Opening composition: in landscape the kolam sits left of centre and the page title takes the
+ * right side; in portrait it sits above the title. Eases to neutral by OPENING_END, so the peel,
+ * wreath and Kural never see it. A lens shift only: nothing in the world moves.
+ * @returns shiftX / shiftY as fractions of the frame (left and up are positive), and the
+ *          multiplier on the camera distance that lets the whole medallion fit its side.
+ */
+export function evalOpening(p: number, aspect: number): { shiftX: number; shiftY: number; pull: number } {
+  const k = 1 - smootherstep(p / OPENING_END);
+  if (k <= 0) return { shiftX: 0, shiftY: 0, pull: 1 };
+  const portrait = aspect < 1;
+  const pull = portrait ? Math.max(1.3, Math.min(1.9, 2.87 * aspect)) : Math.max(1.2, Math.min(1.75, 2.3 / aspect));
+  return { shiftX: portrait ? 0 : 0.22 * k, shiftY: portrait ? 0.26 * k : 0, pull: 1 + (pull - 1) * k };
+}
+
 /**
  * Wreath Lane Radius at angle theta (§7.6)
  * @param theta Angle along ring arc: theta in [PI, 2*PI - phiGap]

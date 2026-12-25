@@ -13,7 +13,7 @@ import { registerSystem } from "@/engine/masterTick";
 import { useBootStore } from "@/engine/bootStore";
 import { useWarmup } from "@/components/gl/useWarmup";
 import { HomeHeroPoster } from "./HomeHeroPoster";
-import { evalCamera, STRAND_COUNT, WREATH_CY, WREATH_R_IN } from "./flowMath";
+import { evalCamera, evalOpening, STRAND_COUNT, WREATH_CY, WREATH_R_IN } from "./flowMath";
 import {
   generatePulliLattice,
   generateStrandWaypoints,
@@ -43,7 +43,6 @@ import { ContactShadows } from "@/gl/art/ContactShadow";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { useShadowUpdates } from "@/gl/shadows";
 import { useRenderMode } from "@/components/providers/useRenderMode";
-import { playCinematicWhoosh } from "@/audio/sounds";
 import { useReducedMotion } from "framer-motion";
 import { createHeroKineticsTracker } from "@/lib/heroKinetics";
 import muktaFont from "../../../public/fonts/mukta-malar-tamil.json";
@@ -86,6 +85,7 @@ function HeroTruckCamera() {
     const p = isCinematic ? rawP : kinetics.smoothProgress;
 
     const { camY, camZ, pitchDeg } = evalCamera(p);
+    applyOpeningShift(state.camera as THREE.PerspectiveCamera, p, state.viewport.aspect);
 
     if (isCinematic) {
       // Workstream 1: Dual-Channel Camera Damper with C1 Hermite Portal Push
@@ -150,6 +150,8 @@ function HeroTruckCamera() {
         position: [state.camera.position.x, state.camera.position.y, state.camera.position.z],
         rotation: [state.camera.rotation.x, state.camera.rotation.y, state.camera.rotation.z],
         fov: (state.camera as THREE.PerspectiveCamera).fov,
+        // World to clip space, lens shift included (scripts/hero-qa/home-opening.mjs projects the kolam with it).
+        clip: state.camera.projectionMatrix.elements.concat(state.camera.matrixWorldInverse.elements),
         p,
       };
     }
@@ -172,6 +174,18 @@ function heroTiltDeg(p: number): number {
   return HERO_TILT_DEG + 20 * up * down;
 }
 
+/** Lens shift for the opening composition (kolam left of the title, or above it in portrait). */
+function applyOpeningShift(cam: THREE.PerspectiveCamera, p: number, aspect: number) {
+  const { shiftX, shiftY } = evalOpening(p, aspect);
+  const view = cam.view?.enabled ? cam.view : null;
+  if (!shiftX && !shiftY) {
+    if (view) cam.clearViewOffset();
+    return;
+  }
+  if (view && view.fullWidth === aspect && view.offsetX === shiftX * aspect && view.offsetY === shiftY) return;
+  cam.setViewOffset(aspect, 1, shiftX * aspect, shiftY, aspect, 1);
+}
+
 /** Camera push-through toward Act III, 0→1. Starts after the Kural has faded out. */
 function heroPushT(p: number): number {
   return Math.max(0, Math.min(1, (p - 0.86) / 0.12));
@@ -192,7 +206,7 @@ function heroCamDist(p: number, camZ: number, aspect: number): number {
   const t = Math.tan(THREE.MathUtils.degToRad(17.5));
   const fit = Math.max(WREATH_FRAME_HALF_H / t, WREATH_FRAME_HALF_W / (t * Math.max(aspect, 0.3)));
   const k = THREE.MathUtils.smoothstep(p, 0.42, 0.62);
-  return base + Math.max(0, fit - base) * k;
+  return base * evalOpening(p, aspect).pull + Math.max(0, fit - base) * k;
 }
 
 /**
@@ -670,163 +684,7 @@ function TubeKolam({ isMobile, tier }: { isMobile: boolean; tier: string }) {
 }
 
 /**
- * React Bits ScrollExpand Intro Title & Scroll Cue Overlay (p in [0.00, 0.12])
- * Renders the expanding visible black frame with thick solid black bezel borders,
- * the headline held over the frame that lifts away as the media takes over,
- * and the subtle scroll hint.
- */
-// Intro surround colour (warm espresso, same as the scene's darkest value).
-const INTRO_MATTE = HERO_SCENE_BG;
-
-function ScrollExpandIntroOverlay({ cinematic }: { cinematic: boolean }) {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLDivElement>(null);
-  const hintRef = useRef<HTMLDivElement>(null);
-  const hasTriggeredWhoosh = useRef(false);
-  const lastP = useRef(-1);
-  const hasInitialized = useRef(false);
-  const settledBeyondIntro = useRef(false);
-
-  useEffect(() => {
-    const EXPAND_END = 0.12;
-    const update = () => {
-      const p = heroDirectorState.scrubActive
-        ? heroDirectorState.scrubProgress
-        : heroScrollProgress.current;
-
-      // Short-circuit once settled past the intro band until scrolled back into view
-      if (p >= EXPAND_END && settledBeyondIntro.current) {
-        return;
-      }
-
-      // Skip redundant DOM mutations when progress is stationary
-      if (hasInitialized.current && Math.abs(p - lastP.current) < 0.00008) {
-        return;
-      }
-      lastP.current = p;
-      hasInitialized.current = true;
-      settledBeyondIntro.current = p >= EXPAND_END;
-
-      const expandT = Math.min(1, Math.max(0, p / EXPAND_END));
-      const easeE = expandT * expandT * (3 - 2 * expandT);
-      // The courtyard already shades its edges. Leave the outer powder strands visible.
-      const borderOpacity = (cinematic ? 0.43 : 1) * (1 - easeE);
-
-      // Cinematic sound whoosh on hero frame expansion
-      if (p > 0.015 && p < EXPAND_END && !hasTriggeredWhoosh.current) {
-        hasTriggeredWhoosh.current = true;
-        playCinematicWhoosh(0.55);
-      } else if (p <= 0.005) {
-        hasTriggeredWhoosh.current = false;
-      }
-
-      // Expanding Visible Black Frame with thick solid black bezel matte
-      if (frameRef.current) {
-        if (p >= EXPAND_END) {
-          frameRef.current.style.opacity = "0";
-          frameRef.current.style.visibility = "hidden";
-        } else {
-          frameRef.current.style.visibility = "visible";
-          const isMobile = window.innerWidth < 768;
-          const startW = isMobile ? 66 : 34;
-          const startH = isMobile ? 42 : 42;
-          const w = startW + (100 - startW) * easeE;
-          const h = startH + (100 - startH) * easeE;
-
-          // Feathered ellipse of light: no edge, the scene falls off into warm darkness. The
-          // gradient is painted once per breakpoint and grown with a compositor-only scale, so
-          // scrolling the intro never repaints a full-screen gradient.
-          if (frameRef.current.dataset.matte !== String(isMobile)) {
-            frameRef.current.dataset.matte = String(isMobile);
-            frameRef.current.style.background = `radial-gradient(ellipse ${startW * 0.78}vw ${startH * 0.78}vh at 50% 50%, ${INTRO_MATTE}00 0%, ${INTRO_MATTE}00 42%, ${INTRO_MATTE}a6 78%, ${INTRO_MATTE}e0 100%)`;
-          }
-          frameRef.current.style.transform = `scale(${w / startW}, ${h / startH})`;
-          frameRef.current.style.opacity = `${borderOpacity}`;
-        }
-      }
-
-      // Title lifts and fades as scroll begins
-      if (titleRef.current) {
-        if (p >= EXPAND_END) {
-          titleRef.current.style.opacity = "0";
-          titleRef.current.style.visibility = "hidden";
-          titleRef.current.style.pointerEvents = "none";
-        } else {
-          titleRef.current.style.visibility = "visible";
-          const out = Math.min(1, Math.max(0, (p - 0.01) / 0.07));
-          const easeOut = out * out * (3 - 2 * out);
-          titleRef.current.style.opacity = `${1 - easeOut}`;
-          titleRef.current.style.transform = `translate3d(0, ${-28 * easeOut}px, 0)`;
-        }
-      }
-
-      // Hint fades immediately on scroll
-      if (hintRef.current) {
-        if (p >= 0.065) {
-          hintRef.current.style.opacity = "0";
-          hintRef.current.style.visibility = "hidden";
-          hintRef.current.style.pointerEvents = "none";
-        } else {
-          hintRef.current.style.visibility = "visible";
-          const gone = Math.min(1, Math.max(0, (p - 0.01) / 0.05));
-          const easeGone = gone * gone * (3 - 2 * gone);
-          hintRef.current.style.opacity = `${1 - easeGone}`;
-          hintRef.current.style.transform = `translate3d(0, ${10 * easeGone}px, 0)`;
-        }
-      }
-    };
-
-    update();
-    return registerSystem({ order: 42, step: update });
-  }, [cinematic]);
-
-  return (
-    <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden select-none">
-      {/* Expanding Visible Black Frame with Thick Black Bezel Matte */}
-      <div
-        ref={frameRef}
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `radial-gradient(ellipse 26vw 33vh at 50% 50%, ${INTRO_MATTE}00 0%, ${INTRO_MATTE}00 42%, ${INTRO_MATTE}a6 78%, ${INTRO_MATTE}e0 100%)`,
-          willChange: "transform, opacity",
-        }}
-      />
-
-      {/* Title held at upper portion above the frame, positioned cleanly below navbar */}
-      <div
-        ref={titleRef}
-        className="absolute top-0 left-0 right-0 pt-20 sm:pt-24 text-center transition-opacity"
-        style={{ willChange: "opacity, transform" }}
-      >
-        <span className="block font-space-mono text-[9px] sm:text-xs tracking-[0.26em] text-[#D4FFEA] uppercase [text-shadow:0_0_6px_#2A1A14,0_0_14px_#2A1A14]">
-          THE OHIO STATE UNIVERSITY
-        </span>
-        <h1 className="font-anek-tamil text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] mt-1 sm:mt-1.5">
-          <span className="sr-only">OSU </span>TAMIL SANGAM
-          <span className="sr-only"> (ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்) — Official Tamil Student Organization at The Ohio State University</span>
-        </h1>
-      </div>
-
-      {/* Scroll Hint held at bottom (bottom-16 on mobile to clear floating utility dock) */}
-      <div
-        ref={hintRef}
-        className="absolute bottom-16 sm:bottom-8 left-0 right-0 text-center px-4 transition-opacity"
-        style={{ willChange: "opacity, transform" }}
-      >
-        <p className="font-space-mono text-[11px] sm:text-xs tracking-[0.22em] text-[#FFF6E6] uppercase [text-shadow:0_0_6px_#2A1A14,0_0_14px_#2A1A14]">
-          SCROLL TO ENTER ·{" "}
-          <span lang="ta" className="tracking-normal normal-case">
-            கீழே உருட்டவும்
-          </span>{" "}
-          &darr;
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/**
- * 3D Golden "அ" Emblem Component (§MASTER DIRECTIVE & ScrollExpand)
+ * 3D Golden "அ" Emblem Component (§MASTER DIRECTIVE)
  * High-fidelity single-glyph Tamil letter "அ" from Mukta Malar font,
  * suspended stationary in the central void at [0, 0, 0.05].
  * - Monumental scale 1.35x per user request for full-screen edge-to-edge immersion.
@@ -1046,8 +904,11 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
     const yNear = cam.position.y + camH * Math.tan(cam.rotation.x - halfFov);
     const yFar = cam.position.y + camH * Math.tan(Math.min(1.45, cam.rotation.x + halfFov));
     const aimDist = camH / Math.cos(cam.rotation.x);
-    stone.uniforms.uViewCenter.value.set(cam.position.x, (yNear + yFar) * 0.5);
-    stone.uniforms.uViewHalf.value.set(aimDist * Math.tan(halfFov) * aspect * 1.15, (yFar - yNear) * 0.5);
+    // The opening lens shift slides the visible stone sideways (landscape) or down it (portrait).
+    const { shiftX, shiftY } = evalOpening(p, aspect);
+    const halfW = aimDist * Math.tan(halfFov) * aspect;
+    stone.uniforms.uViewCenter.value.set(cam.position.x + shiftX * 2 * halfW, (yNear + yFar) * 0.5 - shiftY * (yFar - yNear));
+    stone.uniforms.uViewHalf.value.set(halfW * 1.15, (yFar - yNear) * 0.5);
     stone.uniforms.uP.value = p;
     waterTime.value += dt;
 
@@ -1055,7 +916,8 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
     if (key) {
       // Shadow frustum from the scripted camera (no pointer parallax), centred on the aim point.
       const tilt = THREE.MathUtils.degToRad(heroTiltDeg(p));
-      const dist = heroCamDist(p, camZ, aspect);
+      // The opening pull-back only adds plain stone around the kolam, so it does not widen the shadow map.
+      const dist = heroCamDist(p, camZ, aspect) / evalOpening(p, aspect).pull;
       const h = dist * Math.cos(tilt);
       const back = dist * Math.sin(tilt);
       const farRel = h * Math.tan(tilt + THREE.MathUtils.degToRad(17.5)) - back;
@@ -1345,9 +1207,6 @@ export function DigitalKolamHero() {
           <HomeHeroPoster signalReady={false} />
         </div>
       )}
-
-      {/* React Bits ScrollExpand Title & Hint DOM Overlay */}
-      {mounted && <ScrollExpandIntroOverlay cinematic={cinematic} />}
 
       {/* Tier C / Lite Mode / reduced-motion SVG Fallback (§PRD 10) */}
       {mounted && !isWebglEnabled && (

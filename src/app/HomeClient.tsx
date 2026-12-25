@@ -8,6 +8,7 @@ import { SplitText } from "gsap/SplitText";
 import { useAudio } from "@/context/AudioContext";
 import dynamic from "next/dynamic";
 import { HomeHeroPoster } from "@/components/hero/HomeHeroPoster";
+import { HomeHeroTitle } from "@/components/hero/HomeHeroTitle";
 
 const DigitalKolamHero = dynamic(
   () => import("@/components/hero/DigitalKolamHero").then((mod) => mod.DigitalKolamHero),
@@ -108,6 +109,7 @@ export function HomeClient() {
   const pinnedWrapperRef = useRef<HTMLDivElement>(null);
   const pinnedViewportRef = useRef<HTMLDivElement>(null);
   const stageContentRef = useRef<HTMLDivElement>(null);
+  const heroTitleRef = useRef<HTMLDivElement>(null);
   const actIIKuralRef = useRef<HTMLDivElement>(null);
   const kuralTamilRef = useRef<HTMLQuoteElement>(null);
   const kuralEnglishRef = useRef<HTMLParagraphElement>(null);
@@ -266,6 +268,11 @@ export function HomeClient() {
         }
       });
 
+      // ACT I: the title lifts away before the kolam is back at centre (OPENING_END, 0.12).
+      if (heroTitleRef.current) {
+        tl.to(heroTitleRef.current, { autoAlpha: 0, y: -28, duration: 0.06, ease: "power1.inOut" }, 0.01);
+      }
+
       // =========================================================================
       // ACT II: 0.45 -> 0.88 Scroll (§PRD 9: KURAL TIERS INSIDE WREATH)
       // 3-Tier Staggered Reveal for Kural 81 centered inside wreath cradle
@@ -410,7 +417,7 @@ export function HomeClient() {
         ref={pinnedWrapperRef}
         data-hero-pinned="home"
         id="act-i-viewport-wrapper"
-        className={`relative w-full bg-hero-dusk-home ${staticHero ? "h-[100svh]" : "h-[260svh]"}`}
+        className={`hero-runway relative w-full bg-hero-dusk-home ${staticHero ? "h-[100svh]" : "h-[260svh]"}`}
       >
         {/* Sticky 100svh Viewport Container */}
         <div
@@ -420,6 +427,7 @@ export function HomeClient() {
           <div ref={stageContentRef} className="relative w-full h-full">
           {/* Act I: WebGL Canvas Layer (Digital Kolam + 3D Emblem) */}
           <DigitalKolamHero />
+          <HomeHeroTitle ref={heroTitleRef} />
 
           {/* Act II: Centered Poetic Inscription (Kural 81) in Pure Negative Space (§MASTER DIRECTIVE) */}
           <div

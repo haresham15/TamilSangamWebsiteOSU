@@ -33,15 +33,12 @@ export function HomeHeroPoster({
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden select-none pointer-events-none" style={{ backgroundColor: HERO_SCENE_BG }}>
-      {/* Full-bleed in landscape; a 16:9 band in portrait. The mask feathers the band's own
-          edges so the still never reads as a card. */}
-      <div
-        className="absolute inset-0 portrait:inset-x-0 portrait:inset-y-auto portrait:top-1/2 portrait:-translate-y-1/2 portrait:aspect-video"
-        style={{
-          maskImage: "radial-gradient(ellipse 60% 50% at 50% 50%, #000 45%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(ellipse 60% 50% at 50% 50%, #000 45%, transparent 100%)",
-        }}
-      >
+      {/* One still per framing of the opening, so the kolam lands where the live scene draws it and
+          clears the title. object-position is the kolam's centre in each still. */}
+      <picture>
+        <source media="(max-aspect-ratio: 3/5)" srcSet="/home/home-hero-poster-phone.webp" />
+        <source media="(orientation: portrait)" srcSet="/home/home-hero-poster-portrait.webp" />
+        <source media="(max-aspect-ratio: 3/2)" srcSet="/home/home-hero-poster-4x3.webp" />
         <Image
           ref={posterRef}
           src="/home/home-hero-poster.webp"
@@ -49,14 +46,16 @@ export function HomeHeroPoster({
           aria-hidden="true"
           fill
           sizes="100vw"
-          priority
-          // Already a 77 KB WebP; served as-is so a re-rendered poster is never shadowed by a cached resize.
+          // No preload: it would fetch the landscape still on phones as well.
+          loading="eager"
+          fetchPriority="high"
+          // Already a small WebP; served as-is so a re-rendered poster is never shadowed by a cached resize.
           unoptimized
           onLoad={markPosterReady}
           onError={markPosterReady}
-          className="object-cover object-center"
+          className="object-cover landscape:object-[28%_50%] portrait:object-[50%_24%]"
         />
-      </div>
+      </picture>
       {/* The letter in the still is decorative; keep it in the accessibility tree as text. */}
       <span className="sr-only" lang="ta">
         அ
