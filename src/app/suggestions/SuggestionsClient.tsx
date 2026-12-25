@@ -23,6 +23,7 @@ import { audioLayer } from "@/utils/audioLayer";
 import { OrganicRouteGateway } from "@/components/muttram/OrganicRouteGateway";
 import { MuttramButton } from "@/components/muttram/MuttramButton";
 import { EditorialSheetHandoff } from "@/components/ui/EditorialSheetHandoff";
+import { Reveal } from "@/components/ui/Reveal";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { CulturalCard } from "@/components/ui/CulturalCard";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
@@ -394,11 +395,11 @@ export function SuggestionsClient() {
                     </div>
 
                     {/* Question 02: Category Selection */}
-                    <fieldset className="space-y-3">
-                      <legend className="block font-sans text-sm font-semibold text-ink-earth">
+                    <fieldset className="space-y-3 border-t border-border-warm pt-8">
+                      <legend className="float-left mb-3 block w-full font-sans text-sm font-semibold text-ink-earth">
                         Proposal category
                       </legend>
-                      <div className="flex flex-wrap gap-2.5">
+                      <div className="clear-both flex flex-wrap gap-2.5">
                         {categories.map((cat) => {
                           const active = selectedCategory === cat;
                           return (
@@ -423,7 +424,7 @@ export function SuggestionsClient() {
                       </div>
                     </fieldset>
 
-                    <div className="grid gap-8 sm:grid-cols-2 sm:gap-6">
+                    <div className="grid gap-8 border-t border-border-warm pt-8 sm:grid-cols-2 sm:gap-6">
                       {/* Question 03: Name (Optional) */}
                       <div className="space-y-2">
                         <label htmlFor="terminal-user-name" className="block font-sans text-sm font-semibold text-ink-earth">
@@ -538,20 +539,22 @@ export function SuggestionsClient() {
                 </p>
               </div>
 
-              <ul className="mt-12 grid gap-5 md:grid-cols-3">
-                {ARAM_PILLARS.map((pillar, i) => (
-                  <CulturalCard key={pillar.titleEn} as="li" variant="light" className="p-6">
-                    <span aria-hidden="true" className="font-serif text-2xl text-brand-purple">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-3 font-serif text-xl font-normal leading-snug text-ink-earth">{pillar.titleEn}</h3>
-                    <p lang="ta" className="mt-1 font-tamil text-sm leading-[1.6] text-brand-purple">
-                      {pillar.titleTa}
-                    </p>
-                    <p className="mt-3 font-sans text-sm leading-relaxed text-ink-umber">{pillar.desc}</p>
-                  </CulturalCard>
-                ))}
-              </ul>
+              <ol className="mt-12 sm:mt-16">
+            {ARAM_PILLARS.map((pillar, i) => (
+              <Reveal as="li" key={pillar.titleEn} className="ledger-row grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-3 border-t border-accent-bronze/30 py-9 md:grid-cols-12 md:gap-x-10 md:py-11">
+                <span aria-hidden="true" className="font-serif text-5xl leading-none text-brand-purple md:col-span-2 md:text-6xl">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="md:col-span-5">
+                  <h3 className="font-serif text-2xl font-normal leading-snug text-ink-earth sm:text-3xl">{pillar.titleEn}</h3>
+                  <p lang="ta" className="mt-1 font-tamil text-base leading-[1.6] text-brand-purple">
+                    {pillar.titleTa}
+                  </p>
+                </div>
+                <p className="col-start-2 font-sans text-base leading-relaxed text-ink-umber md:col-span-5 md:col-start-auto">{pillar.desc}</p>
+              </Reveal>
+            ))}
+          </ol>
 
               <div className="mt-10 flex flex-col items-start gap-4 border-t border-accent-bronze/30 pt-8 sm:flex-row sm:items-center sm:justify-between">
                 <p className="font-sans text-sm font-medium text-ink-umber">
