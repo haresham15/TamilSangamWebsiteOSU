@@ -10,6 +10,7 @@ import { Eyebrow } from "@/components/muttram/Eyebrow";
 import { OrganicRouteGateway } from "@/components/muttram/OrganicRouteGateway";
 import { EditorialSheetHandoff } from "@/components/ui/EditorialSheetHandoff";
 import { CulturalSection } from "@/components/ui/CulturalSection";
+import { Reveal } from "@/components/ui/Reveal";
 import { CulturalCard } from "@/components/ui/CulturalCard";
 import { ThirukkuralExplorer } from "@/components/gateways/ThirukkuralExplorer";
 import { SITE_CONFIG } from "@/data/siteConfig";
@@ -115,7 +116,7 @@ export function AboutClient() {
             </div>
 
             <div className="md:col-span-7 space-y-12">
-              <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light leading-snug text-ink-earth">
+              <p className="font-serif text-3xl font-light leading-[1.2] text-ink-earth sm:text-4xl lg:text-[3.25rem]">
                 OSU Tamil Sangam started in 2021 because Tamil students at Ohio State wanted a place to{" "}
                 <span className="text-brand-purple">find each other</span>, share home-cooked food, and feel a little closer to home.
               </p>
@@ -146,7 +147,7 @@ export function AboutClient() {
               <Eyebrow tamil="வரலாற்றுப் பாதை">Historical Path</Eyebrow>
               <h2
                 id="about-journey-heading"
-                className="font-serif text-3xl sm:text-5xl font-normal leading-[1.12] tracking-tight text-ink-earth"
+                className="font-serif text-[length:var(--text-title)] font-normal leading-[1.12] tracking-tight text-ink-earth"
               >
                 Our Story at Ohio State
               </h2>
@@ -159,12 +160,15 @@ export function AboutClient() {
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute top-3 bottom-3 left-[7px] md:left-[calc(9rem+7px)] w-0.5 bg-accent-bronze/45"
-              />
+              >
+                {/* The rail fills with zari as the milestones pass (CSS scroll timeline; full where unsupported). */}
+                <span className="rail-draw absolute inset-0 bg-accent-zari" />
+              </span>
               {timelineMilestones.map((item) => (
-                <li key={item.year} className="relative pl-10 md:pl-0 md:grid md:grid-cols-[9rem_1fr]">
+                <li key={item.year} className="milestone relative pl-10 md:pl-0 md:grid md:grid-cols-[9rem_1fr]">
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 md:left-[9rem] top-3 size-4 rounded-full border-2 border-accent-zari bg-bg-sandstone"
+                    className="milestone-dot absolute left-0 md:left-[9rem] top-3 size-4 rounded-full border-2 border-accent-zari bg-bg-sandstone"
                   />
                   <p className="font-serif text-4xl md:text-5xl font-light leading-none text-brand-purple md:pr-8 md:pt-1 md:text-right">
                     {item.year}
@@ -225,15 +229,16 @@ export function AboutClient() {
 
             <ol className="mt-12 sm:mt-16 border-y border-border-warm divide-y divide-border-warm">
               {partners.map((partner, idx) => (
-                <li
+                <Reveal
+                  as="li"
                   key={partner.name}
-                  className="grid grid-cols-[3rem_1fr] md:grid-cols-12 gap-x-4 gap-y-3 md:gap-x-8 py-8 sm:py-10 items-baseline"
+                  className="ledger-row grid grid-cols-[3rem_1fr] md:grid-cols-12 gap-x-4 gap-y-3 md:gap-x-8 py-8 sm:py-10 items-baseline"
                 >
                   <span aria-hidden="true" className="font-serif text-3xl leading-none text-brand-purple md:col-span-1">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div className="md:col-span-5 space-y-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
+                    <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-teal">
                       <span className="w-1.5 h-1.5 rotate-45 bg-brand-teal" aria-hidden="true" />
                       {partner.type}
                     </span>
@@ -244,7 +249,7 @@ export function AboutClient() {
                   <p className="col-start-2 md:col-start-auto md:col-span-6 font-sans text-base leading-relaxed text-ink-umber">
                     {partner.collaboration}
                   </p>
-                </li>
+                </Reveal>
               ))}
             </ol>
           </div>
