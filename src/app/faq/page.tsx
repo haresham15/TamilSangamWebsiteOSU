@@ -68,7 +68,7 @@ export default function FaqPage() {
               <Eyebrow as="p" tamil="வினா-விடை">Questions &amp; Answers</Eyebrow>
               <h1
                 id="faq-title"
-                className="mt-4 font-serif text-4xl sm:text-6xl font-normal leading-[1.08] tracking-tight text-ink-earth"
+                className="mt-4 font-serif text-[length:var(--text-title)] font-normal leading-[1.08] tracking-tight text-ink-earth"
               >
                 Frequently Asked Questions
               </h1>
@@ -121,7 +121,7 @@ export default function FaqPage() {
         <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-28">
           <h2
             id="faq-next-title"
-            className="max-w-3xl font-serif text-3xl sm:text-5xl leading-[1.12] tracking-tight text-ink-alabaster"
+            className="max-w-3xl font-serif text-[length:var(--text-title)] leading-[1.1] tracking-tight text-ink-alabaster"
           >
             Ready to join our Buckeye family?
           </h2>
@@ -129,13 +129,13 @@ export default function FaqPage() {
             Membership is 100% free with zero dues. Open to all students regardless of language or background.
           </p>
 
-          <ul role="list" className="mt-10 flex flex-col gap-8 border-t border-border-zari-muted pt-8 sm:flex-row sm:gap-16">
-            {QUICK_LINKS.map((link) => (
+          <ul role="list" className="mt-10 flex flex-col gap-8 border-t border-border-zari-muted pt-8 sm:flex-row sm:items-end sm:gap-16">
+            {QUICK_LINKS.map((link, i) => (
               <li key={link.href}>
                 <Eyebrow as="p" tone="dark">{link.eyebrow}</Eyebrow>
                 <Link
                   href={link.href}
-                  className={`group mt-2 inline-flex min-h-12 items-center gap-3 rounded-sm font-serif text-2xl sm:text-3xl text-brand-teal-dark hover:underline underline-offset-[6px] focus-visible:ring-brand-teal-dark focus-visible:ring-offset-bg-sangam-deep ${LINK_FOCUS}`}
+                  className={`group mt-2 inline-flex min-h-12 items-center gap-3 rounded-sm font-serif ${i === 0 ? "text-3xl sm:text-5xl" : "text-2xl"} text-brand-teal-dark hover:underline underline-offset-[6px] focus-visible:ring-brand-teal-dark focus-visible:ring-offset-bg-sangam-deep ${LINK_FOCUS}`}
                 >
                   <span>{link.label}</span>
                   <ArrowRight

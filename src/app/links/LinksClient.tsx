@@ -171,10 +171,10 @@ function LinkCard({ href, external = false, icon: Icon, category, label, labelTa
               </span>
             )}
           </span>
-          <span className="mt-0.5 block truncate font-serif text-base font-medium text-ink-earth transition-colors group-hover:text-brand-purple">
+          <span className="mt-0.5 block font-serif text-lg font-medium leading-snug text-ink-earth transition-colors group-hover:text-brand-purple">
             {title}
           </span>
-          <span className="mt-0.5 block truncate font-sans text-xs text-ink-umber">{description}</span>
+          <span className="mt-0.5 block font-sans text-sm leading-relaxed text-ink-umber">{description}</span>
         </span>
       </span>
       <TrailIcon

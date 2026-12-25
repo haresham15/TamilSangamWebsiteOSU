@@ -25,7 +25,7 @@ export default function PrivacyPage() {
             Anonymous FAQ popularity
           </h1>
           <div className="mt-10 space-y-6 font-sans text-base leading-8 text-ink-umber">
-            <p>
+            <p className="font-serif text-xl leading-relaxed text-ink-earth sm:text-2xl">
               When you intentionally open an FAQ, select it on the departure board, or submit a matching search, the site may add one anonymous aggregate count for that FAQ.
             </p>
             <p>

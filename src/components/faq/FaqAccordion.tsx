@@ -87,7 +87,7 @@ export function FaqAccordion({
             key={faq.id}
             onMouseEnter={onInspect ? () => onInspect(faq) : undefined}
             className={`border-l-[3px] pl-4 sm:pl-6 transition-[border-color] duration-200 motion-reduce:transition-none ${
-              isOpen ? t.bar : "border-l-transparent"
+              isOpen ? t.bar : "border-l-transparent hover:border-l-accent-zari focus-within:border-l-accent-zari"
             }`}
           >
             <Heading className="m-0">

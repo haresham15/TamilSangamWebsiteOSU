@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Music2, Radio } from "lucide-react";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import { PathirikaiFormFrame } from "@/components/ui/PathirikaiFormFrame";
+import { Reveal } from "@/components/ui/Reveal";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { CulturalCard } from "@/components/ui/CulturalCard";
 import { EditorialBackgroundCanvas } from "@/components/ui/EditorialBackgroundCanvas";
@@ -146,7 +147,7 @@ export function DancePerformanceSpace({
             <Eyebrow tamil="பிரிவுகள்">Choose your stage</Eyebrow>
             <h2
               id="dance-categories-title"
-              className="mt-4 font-serif text-3xl font-normal leading-[1.12] tracking-tight text-ink-earth sm:text-5xl"
+              className="mt-4 font-serif text-3xl font-normal leading-[1.1] tracking-tight text-ink-earth sm:text-[length:var(--text-title)]"
             >
               Featured Performance Categories
             </h2>
@@ -160,15 +161,15 @@ export function DancePerformanceSpace({
           </div>
 
           <ul className="grid gap-5 sm:grid-cols-2 md:col-span-7">
-            {PERFORMANCE_TRACKS.map((track) => (
-              <CulturalCard key={track.title} as="li" variant="light" topStripe={track.stripe} className="flex flex-col p-6">
+            {PERFORMANCE_TRACKS.map((track, i) => (
+              <CulturalCard key={track.title} as="li" variant="light" topStripe={track.stripe} className={`flex flex-col p-6 ${i === 0 || (i === PERFORMANCE_TRACKS.length - 1 && i % 2 === 1) ? "sm:col-span-2 sm:p-8" : ""}`}>
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple">
                     {track.tone}
                   </span>
                   <Music2 className="h-4 w-4 shrink-0 text-accent-bronze" aria-hidden="true" />
                 </div>
-                <h3 className="font-serif text-xl font-normal text-ink-earth">{track.title}</h3>
+                <h3 className={`font-serif font-normal leading-snug text-ink-earth ${i === 0 ? "text-2xl sm:text-4xl" : "text-xl"}`}>{track.title}</h3>
                 <p lang="ta" className="mt-1 font-tamil text-sm leading-[1.6] text-brand-purple">
                   {track.tamilTitle}
                 </p>
@@ -192,7 +193,7 @@ export function DancePerformanceSpace({
             <Eyebrow>Register</Eyebrow>
             <h2
               id="dance-form-title"
-              className="mt-4 font-serif text-3xl font-normal leading-[1.12] tracking-tight text-ink-earth sm:text-5xl"
+              className="mt-4 font-serif text-3xl font-normal leading-[1.1] tracking-tight text-ink-earth sm:text-[length:var(--text-title)]"
             >
               Sign-up &amp; performance form
             </h2>
@@ -217,21 +218,21 @@ export function DancePerformanceSpace({
             <Eyebrow tone="peacock">Before you audition</Eyebrow>
             <h2
               id="dance-faq-title"
-              className="mt-4 font-serif text-3xl font-normal leading-[1.12] tracking-tight text-ink-alabaster sm:text-5xl"
+              className="mt-4 font-serif text-3xl font-normal leading-[1.1] tracking-tight text-ink-alabaster sm:text-[length:var(--text-title)]"
             >
               Dancer FAQ &amp; Rehearsal Guidelines
             </h2>
           </div>
 
-          <ol className="divide-y divide-border-zari-muted border-y border-border-zari-muted">
+          <ol className="border-b border-border-zari-muted">
             {DANCER_FAQ.map((item, i) => (
-              <li key={item.title} className="grid gap-2 py-7 md:grid-cols-12 md:gap-8">
-                <span aria-hidden="true" className="font-serif text-2xl text-brand-lavender md:col-span-1">
+              <Reveal as="li" key={item.title} className="ledger-row border-t border-border-zari-muted grid gap-2 py-8 md:grid-cols-12 md:gap-8">
+                <span aria-hidden="true" className="font-serif text-4xl leading-none text-brand-lavender md:col-span-1">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="font-serif text-xl font-normal text-ink-alabaster md:col-span-4">{item.title}</h3>
+                <h3 className="font-serif text-2xl font-normal leading-snug text-ink-alabaster md:col-span-4">{item.title}</h3>
                 <p className="font-sans text-base leading-relaxed text-ink-sand md:col-span-7">{item.body}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
 
