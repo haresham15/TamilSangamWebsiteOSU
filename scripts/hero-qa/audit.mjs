@@ -29,7 +29,7 @@ const PAGES = rest.length ? rest : ["/", "/about", "/board", "/guide", "/initiat
   "/games", "/games/sol-vettai", "/games/naanku-sorkal", "/links", "/faq", "/dance", "/privacy", "/pillars/culture-arts", "/pillars/community-brotherhood", "/pillars/impact-innovation", "/no-such-page"];
 // Pages that draw a WebGL hero need time to load it; the rest settle quickly.
 const HEAVY = /^\/$|^\/(about|board|guide|join|suggestions|events|games)$/;
-const LIMITS = { cls: 0.05, small: 0, tap: 0, contrast: 0, lang: 0, overflow: 0, errors: 0 };
+const LIMITS = { cls: 0.05, small: 0, tap: 0, contrast: 0, lang: 0, overflow: 0, stuck: 0, errors: 0 };
 
 const measure = () => {
   const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
@@ -97,7 +97,7 @@ const content = () => {
   const copy = root.cloneNode(true);
   copy.querySelectorAll("script,style,noscript").forEach((e) => e.remove());
   const w = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT), words = [];
-  while (w.nextNode()) words.push(...w.currentNode.textContent.split(/\s+/).filter(Boolean));
+  while (w.nextNode()) words.push(...w.currentNode.textContent.replace(/[()·❖]/g, " ").split(/\s+/).filter(Boolean));
   return { words, headings: [...copy.querySelectorAll("h1,h2,h3,h4")].map((h) => `${h.tagName} ${h.textContent.trim().replace(/\s+/g, " ").slice(0, 80)}`) };
 };
 
@@ -121,11 +121,11 @@ async function run({ route, width, lite }) {
   try {
     await page.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
     await page.waitForTimeout(heavy ? 4500 : 1200);
-    if (lite) {
-      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
-      await page.waitForTimeout(300);
-    }
+    const walk = () => page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * 0.8) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+    if (lite) { await walk(); await page.waitForTimeout(300); }
     const m = await page.evaluate(measure);
+    if (!lite) { await walk(); await page.waitForTimeout(300); }
+    m.stuck = await page.evaluate(() => document.querySelectorAll('[data-reveal="wait"]').length); // reveals that never opened
     const shifts = await page.evaluate(() => window.__shifts);
     rows.push({ key, ...m, cls: shifts.reduce((s, x) => s + x.v, 0), shifts: shifts.filter((x) => x.v > 0.005), errors, content: lite && width > 500 ? await page.evaluate(content) : undefined });
   } catch (e) {
