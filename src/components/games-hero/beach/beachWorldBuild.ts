@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { heroFxEnabled } from "@/config/heroCinematicFlags";
 import { withCaustics } from "@/gl/art/caustics";
-import { chamferedBox, latheProfile, mergeParts, roundedBox, seeded, type Part, type Vec3 } from "@/gl/art/geometry";
+import { chamferedBox, latheProfile, mergeParts, roundedBox, seeded, type Part } from "@/gl/art/geometry";
 import { bakeVertexAO } from "@/gl/art/vertexAO";
 import { createSurfaceMaterial, withSurfaceDetail } from "@/gl/art/surface";
 import {
@@ -12,15 +12,12 @@ import {
   BREACH_RUBBLE,
   BREACH_XS,
   FENCE,
-  FOUNTAIN,
   GROUND,
   GROUND_TOP,
   OCEAN,
   OCEAN_TOP,
   PALETTE,
   PALMS,
-  PALM_FROND,
-  PALM_TRUNK,
   PARASOL,
   RETAINING_WALL,
   SUN_STRENGTH,
@@ -30,6 +27,7 @@ import {
   fencePicketXs,
   type RGB,
 } from "./beachLayout";
+import { FIREBALLS } from "../gamesRail";
 
 const lerp = THREE.MathUtils.lerp;
 const linear = (c: RGB) => new THREE.Color().setRGB(c[0], c[1], c[2]);
@@ -175,7 +173,7 @@ export function buildPlaster() {
   return bakeVertexAO(mergeParts(parts), { cavity: 1, edges: 1 });
 }
 
-/** Limestone: breach masonry, rubble, copings, fountain and parasol pole. One draw. */
+/** Limestone: breach masonry, rubble, copings and parasol pole. One draw. */
 export function buildStone() {
   const rand = seeded(3187);
   const r = () => rand() * 2 - 1;
@@ -213,16 +211,6 @@ export function buildStone() {
   for (const x of FENCE.piers.xs) {
     parts.push({ geometry: chamferedBox(...pc.size, pc.bevel), position: [x, pc.y, FENCE.z] });
   }
-  const f = FOUNTAIN;
-  parts.push({ geometry: roundedBox(...f.plinth.size, f.plinth.bevel, 2), position: [f.x, f.plinth.y, f.z] });
-  f.stones.forEach((s, i) => {
-    parts.push({
-      geometry: new THREE.SphereGeometry(1, 28, 14),
-      position: [f.x, s.y, f.z],
-      rotation: [0, i * 0.7, 0],
-      scale: [s.r, f.stoneHalfHeight, s.r],
-    });
-  });
   parts.push({
     geometry: new THREE.CylinderGeometry(PARASOL.poleRadius * 0.85, PARASOL.poleRadius, PARASOL.poleHeight + 0.25, 12),
     position: [PARASOL.x, (PARASOL.poleHeight + 0.25) / 2, PARASOL.z],
@@ -267,261 +255,75 @@ export function buildCanopy() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// SUVs: three unbranded 4x4s, nose to camera, merged per material (4 draws in all).
+// Blender props (scripts/blender/games_props.py): one truck, one fountain, one palm, each at the
+// origin and drawn instanced from beachLayout. Geometry only; the materials below dress them.
 // ---------------------------------------------------------------------------------------------
 
-interface SuvParts {
-  body: Part[];
-  glass: Part[];
-  dark: Part[];
-  chrome: Part[];
-}
+export const BEACH_PROPS_URL = "/models/games/props.glb";
+export const TRUCK_BODY_PARTS = ["TruckBody", "TruckGlass", "TruckTrim", "TruckChrome", "TruckLamps"] as const;
+export const TRUCK_WHEEL_PARTS = ["TruckTyres", "TruckRims"] as const;
+export const BEACH_PROP_NAMES = [...TRUCK_BODY_PARTS, ...TRUCK_WHEEL_PARTS, "Fountain", "PalmTrunk", "PalmFronds"] as const;
 
-/** Side profile of the cabin (z, y), extruded across the car. The windscreen is raked. */
-const CABIN_PROFILE: [number, number][] = [[0.95, 1.3], [0.62, 2.12], [-1.42, 2.12], [-1.5, 1.3]];
-const CABIN_HALF = 0.86;
-const CABIN_BEVEL = 0.07;
-
-function cabinGeometry() {
-  const shape = new THREE.Shape(CABIN_PROFILE.map(([z, y]) => new THREE.Vector2(z, y)));
-  const g = new THREE.ExtrudeGeometry(shape, {
-    depth: CABIN_HALF * 2,
-    bevelEnabled: true,
-    bevelThickness: CABIN_BEVEL,
-    bevelSize: CABIN_BEVEL,
-    bevelSegments: 3,
-    curveSegments: 1,
-  });
-  g.translate(0, 0, -CABIN_HALF);
-  g.rotateY(-Math.PI / 2);
-  return g;
-}
-
-function tireGeometry() {
-  return latheProfile(
-    [[0.25, -0.115], [0.4, -0.13], [0.45, -0.118], [0.47, -0.065], [0.47, 0.065], [0.45, 0.118], [0.4, 0.13], [0.25, 0.115]],
-    { radialSegments: 22, capped: false }
-  );
-}
-
-function suvParts(): SuvParts {
-  const body: Part[] = [];
-  const glass: Part[] = [];
-  const dark: Part[] = [];
-  const chrome: Part[] = [];
-
-  // Bodywork: tub, wheel-arch flares, bonnet bulge, cabin, mirrors.
-  body.push({ geometry: roundedBox(2.04, 0.78, 4.3, 0.14, 3), position: [0, 0.93, 0] });
-  for (const z of [-1.3, 1.3]) body.push({ geometry: roundedBox(2.22, 0.26, 1.15, 0.1, 2), position: [0, 0.86, z] });
-  body.push({ geometry: roundedBox(1.86, 0.14, 1.7, 0.06, 2), position: [0, 1.35, 1.2] });
-  body.push({ geometry: cabinGeometry() });
-  for (const s of [-1, 1]) {
-    body.push({ geometry: roundedBox(0.12, 0.16, 0.25, 0.04, 2), position: [s * 1.12, 1.6, 0.62] });
-    dark.push({ geometry: roundedBox(0.18, 0.04, 0.05, 0.015, 1), position: [s * 1.0, 1.58, 0.62] });
-  }
-
-  // Glazing: raked windscreen sits on the cabin's front face; side glass with a body B-pillar.
-  const [[zb, yb], [zt, yt]] = CABIN_PROFILE;
-  const rake = Math.atan2(zb - zt, yt - yb);
-  const nz = Math.cos(rake);
-  const ny = Math.sin(rake);
-  const t = 0.55;
-  const off = CABIN_BEVEL + 0.012;
-  glass.push({
-    geometry: roundedBox(1.6, 0.66, 0.02, 0.008, 1),
-    position: [0, lerp(yb, yt, t) + ny * off, lerp(zb, zt, t) + nz * off],
-    rotation: [-rake, 0, 0],
-  });
-  const sideX = CABIN_HALF + CABIN_BEVEL + 0.006;
-  for (const s of [-1, 1]) {
-    glass.push({ geometry: roundedBox(0.02, 0.5, 1.8, 0.008, 1), position: [s * sideX, 1.78, -0.45] });
-    body.push({ geometry: roundedBox(0.03, 0.54, 0.11, 0.01, 1), position: [s * (sideX + 0.008), 1.78, -0.42] });
-  }
-
-  // Nose: dark grille panel with chrome bars, headlamp housings and reflectors, bumper, skid plate.
-  dark.push({ geometry: roundedBox(1.12, 0.32, 0.05, 0.015, 1), position: [0, 0.97, 2.155] });
-  for (let i = 0; i < 8; i++) chrome.push({ geometry: roundedBox(0.045, 0.24, 0.03, 0.01, 1), position: [(i - 3.5) * 0.14, 0.97, 2.18] });
-  for (const s of [-1, 1]) {
-    dark.push({ geometry: roundedBox(0.42, 0.22, 0.05, 0.02, 1), position: [s * 0.78, 1.02, 2.155] });
-    chrome.push({ geometry: roundedBox(0.34, 0.15, 0.03, 0.012, 1), position: [s * 0.78, 1.02, 2.18] });
-  }
-  dark.push({ geometry: roundedBox(2.25, 0.22, 0.26, 0.05, 2), position: [0, 0.63, 2.2] });
-  dark.push({ geometry: roundedBox(1.5, 0.12, 0.5, 0.03, 1), position: [0, 0.42, 1.95] });
-
-  // Running gear: chassis, running boards, tyres, rims, hubs; roof rails.
-  dark.push({ geometry: new THREE.BoxGeometry(1.76, 0.3, 3.5), position: [0, 0.5, 0] });
-  for (const s of [-1, 1]) {
-    dark.push({ geometry: roundedBox(0.18, 0.05, 1.4, 0.015, 1), position: [s * 1.06, 0.5, 0] });
-    for (const z of [-1.3, 1.3]) {
-      dark.push({ geometry: tireGeometry(), position: [s * 1.03, 0.47, z], rotation: [0, 0, Math.PI / 2] });
-      chrome.push({ geometry: new THREE.CylinderGeometry(0.25, 0.25, 0.05, 18), position: [s * 1.13, 0.47, z], rotation: [0, 0, Math.PI / 2] });
-      chrome.push({ geometry: new THREE.CylinderGeometry(0.07, 0.09, 0.05, 10), position: [s * 1.17, 0.47, z], rotation: [0, 0, -s * Math.PI / 2] });
-    }
-    dark.push({ geometry: roundedBox(0.045, 0.045, 1.85, 0.012, 1), position: [s * 0.7, 2.255, -0.28] });
-    for (const z of [-1.1, 0.55]) dark.push({ geometry: new THREE.BoxGeometry(0.04, 0.07, 0.05), position: [s * 0.7, 2.21, z] });
-  }
-  return { body, glass, dark, chrome };
-}
-
-export interface SuvGeometries {
-  body: THREE.BufferGeometry;
-  glass: THREE.BufferGeometry;
-  dark: THREE.BufferGeometry;
-  chrome: THREE.BufferGeometry;
-}
-
-/** All three SUVs, merged per material. A small seeded yaw keeps them from reading as clones. */
-export function buildSuvs(): SuvGeometries {
-  const rand = seeded(4211);
-  const suvs = SUV_XS.map((x) => ({
-    parts: suvParts(),
-    position: [x, GROUND_TOP, SUV_Z] as Vec3,
-    rotation: [0, (rand() * 2 - 1) * 0.03, 0] as Vec3,
-  }));
-  const merge = (key: keyof SuvParts) =>
-    mergeParts(suvs.map(({ parts, position, rotation }) => ({ geometry: mergeParts(parts[key]), position, rotation })));
-  const body = bakeVertexAO(merge("body"), { cavity: 1, edges: 1, ground: { y: 0.5, height: 0.35, strength: 0.4 } });
-  return { body, glass: merge("glass"), dark: merge("dark"), chrome: merge("chrome") };
-}
-
-// ---------------------------------------------------------------------------------------------
-// Palms. `uv` carries sway data (x = per-palm phase, y = 0–1 up the trunk, 1–2 out along a frond),
-// so trunks and fronds bend together in the vertex shader. No textures read the uv.
-// ---------------------------------------------------------------------------------------------
-
-function palmPhase(seed: number) {
-  return seed * 1.7;
-}
-
-function trunkCurve(p: (typeof PALMS)[number]) {
-  return new THREE.CatmullRomCurve3([
-    new THREE.Vector3(p.x, GROUND_TOP, p.z),
-    new THREE.Vector3(p.x + PALM_TRUNK.mid.dx, p.height * PALM_TRUNK.mid.yFrac, p.z + PALM_TRUNK.mid.dz),
-    new THREE.Vector3(p.x + PALM_TRUNK.top.dx, p.height, p.z + PALM_TRUNK.top.dz),
-  ]);
-}
-
-/** Tapered, ring-scarred trunks plus coconuts. One bark draw. */
-export function buildTrunks() {
-  const parts: Part[] = [];
-  const centre = new THREE.Vector3();
-  const tubular = 28;
-  const radial = 8;
-  for (const palm of PALMS) {
-    const curve = trunkCurve(palm);
-    const tube = new THREE.TubeGeometry(curve, tubular, PALM_TRUNK.radius, radial, false);
-    const pos = tube.attributes.position as THREE.BufferAttribute;
-    const uv = tube.attributes.uv as THREE.BufferAttribute;
-    for (let i = 0; i <= tubular; i++) {
-      const t = i / tubular;
-      curve.getPointAt(t, centre);
-      const radius = 0.2 - 0.075 * t + 0.11 * Math.exp(-t * 22) + 0.008 * Math.sin(t * palm.height * 9);
-      const k = radius / PALM_TRUNK.radius;
-      for (let j = 0; j <= radial; j++) {
-        const v = i * (radial + 1) + j;
-        pos.setXYZ(v, centre.x + (pos.getX(v) - centre.x) * k, centre.y + (pos.getY(v) - centre.y) * k, centre.z + (pos.getZ(v) - centre.z) * k);
-        uv.setXY(v, palmPhase(palm.seed), t);
-      }
-    }
-    tube.computeVertexNormals();
-    parts.push({ geometry: tube });
-    const top = curve.getPointAt(1);
-    for (let c = 0; c < 5; c++) {
-      const a = (c / 5) * Math.PI * 2 + palm.seed;
-      const nut = new THREE.SphereGeometry(0.12, 8, 6);
-      const nutUv = nut.attributes.uv as THREE.BufferAttribute;
-      for (let v = 0; v < nutUv.count; v++) nutUv.setXY(v, palmPhase(palm.seed), 1);
-      parts.push({ geometry: nut, position: [top.x + Math.cos(a) * 0.2, top.y - 0.28, top.z + Math.sin(a) * 0.2] });
-    }
-  }
-  return mergeParts(parts);
-}
-
-/** Pinnate fronds: rachis ribbons with tapered leaflet pairs (port of py:340-363). One draw. */
-export function buildFronds() {
-  const f = PALM_FROND;
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const stem = Array.from({ length: f.samples }, () => new THREE.Vector3());
-  const base = new THREE.Vector3();
-  const tip = new THREE.Vector3();
-  const bend = new THREE.Vector3();
-  const push = (v: THREE.Vector3, phase: number, along: number) => {
-    positions.push(v.x, v.y, v.z);
-    uvs.push(phase, 1 + along);
-  };
-  for (const palm of PALMS) {
-    const rand = seeded(palm.seed * 7919);
-    const phase = palmPhase(palm.seed);
-    const crown = trunkCurve(palm).getPointAt(1);
-    for (let k = 0; k < f.count; k++) {
-      const angle = (k * Math.PI * 2) / f.count + (rand() * 2 - 1) * f.angleJitter;
-      const extent = lerp(f.extent[0], f.extent[1], rand());
-      const ca = Math.cos(angle);
-      const sa = Math.sin(angle);
-      for (let j = 0; j < f.samples; j++) {
-        const t = j / (f.samples - 1);
-        stem[j].set(crown.x + ca * extent * t, crown.y + Math.sin(t * Math.PI) * f.arch - f.droop * t * t, crown.z + sa * extent * t);
-      }
-      // Rachis: a narrow ribbon, wide side up.
-      for (let j = 0; j < f.samples - 1; j++) {
-        const t0 = j / (f.samples - 1);
-        const t1 = (j + 1) / (f.samples - 1);
-        const w0 = f.rachisRadius * 1.6 * (1 - 0.6 * t0);
-        const w1 = f.rachisRadius * 1.6 * (1 - 0.6 * t1);
-        const a0 = stem[j];
-        const a1 = stem[j + 1];
-        const quad = [
-          [a0.x - sa * w0, a0.y, a0.z + ca * w0, t0], [a1.x - sa * w1, a1.y, a1.z + ca * w1, t1], [a1.x + sa * w1, a1.y, a1.z - ca * w1, t1],
-          [a0.x - sa * w0, a0.y, a0.z + ca * w0, t0], [a1.x + sa * w1, a1.y, a1.z - ca * w1, t1], [a0.x + sa * w0, a0.y, a0.z - ca * w0, t0],
-        ];
-        for (const [x, y, z, a] of quad) {
-          positions.push(x, y, z);
-          uvs.push(phase, 1 + a);
-        }
-      }
-      // Leaflets: kite-shaped pairs, longest mid-frond, drooping (py:348-358).
-      for (let j = 1; j <= f.leaflets; j++) {
-        const t = j / (f.samples - 1);
-        base.copy(stem[j]);
-        for (const side of [-1, 1]) {
-          const spread = f.spread * Math.sin(t * Math.PI) * lerp(f.spreadJitter[0], f.spreadJitter[1], rand());
-          const drop = f.leafletDrop[0] + rand() * (f.leafletDrop[1] - f.leafletDrop[0]);
-          tip.set(base.x - sa * side * spread + ca * spread * 0.35, base.y - drop, base.z + ca * side * spread + sa * spread * 0.35);
-          bend.copy(base).lerp(tip, 0.55);
-          bend.y += f.bendLift;
-          const w = f.leafletHalfWidth * 1.5;
-          const tx = ca * w;
-          const tz = sa * w;
-          const tipAlong = Math.min(1, t + 0.04);
-          push(base, phase, t);
-          bend.x += tx; bend.z += tz;
-          push(bend, phase, t + 0.02);
-          push(tip, phase, tipAlong);
-          push(base, phase, t);
-          push(tip, phase, tipAlong);
-          bend.x -= 2 * tx; bend.z -= 2 * tz;
-          push(bend, phase, t + 0.02);
-        }
-      }
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  g.computeVertexNormals();
-  // Lean the face normals toward the sky: a crown is lit as a canopy, not as scattered cards.
-  const n = g.attributes.normal as THREE.BufferAttribute;
+/** Adds what the file does not carry. Safe to repeat: the decoded file stays cached between visits. */
+export function prepareBeachProps(geometry: Record<(typeof BEACH_PROP_NAMES)[number], THREE.BufferGeometry>) {
+  if (geometry.TruckBody.attributes.aCavity) return;
+  bakeVertexAO(geometry.TruckBody, { cavity: 1, edges: 1, ground: { y: 0.45, height: 0.35, strength: 0.4 } });
+  bakeVertexAO(geometry.Fountain, { cavity: 1, edges: 1, ground: { y: 0, height: 0.35, strength: 0.55 } });
+  // Lean the leaf normals toward the sky: a crown is lit as a canopy, not as scattered cards.
+  const n = geometry.PalmFronds.attributes.normal as THREE.BufferAttribute;
   for (let i = 0; i < n.count; i++) {
-    let x = n.getX(i);
-    let y = n.getY(i);
-    let z = n.getZ(i);
-    if (y < 0) { x = -x; y = -y; z = -z; }
-    const l = Math.hypot(x * 0.6, y * 0.6 + 0.4, z * 0.6) || 1;
-    n.setXYZ(i, (x * 0.6) / l, (y * 0.6 + 0.4) / l, (z * 0.6) / l);
+    const flip = n.getY(i) < 0 ? -0.6 : 0.6;
+    const x = n.getX(i) * flip;
+    const y = n.getY(i) * flip + 0.4;
+    const z = n.getZ(i) * flip;
+    const l = Math.hypot(x, y, z) || 1;
+    n.setXYZ(i, x / l, y / l, z / l);
   }
-  g.computeBoundingSphere();
-  return g;
+}
+
+const UP = new THREE.Vector3(0, 1, 0);
+const instance = new THREE.Matrix4();
+const rock = new THREE.Matrix4();
+const rockAngles = new THREE.Euler();
+const spot = new THREE.Vector3();
+const turn = new THREE.Quaternion();
+const size = new THREE.Vector3();
+
+/** Damped swing after a hit, in scroll progress: 0 before it, about three swings, then still. */
+export function blastSwing(p: number, hit: number, rate: number, swings: number) {
+  const age = p - hit;
+  return age <= 0 ? 0 : Math.exp(-age * rate) * Math.sin(age * swings * Math.PI * 2);
+}
+
+/** Parks truck `i`; `p` rocks the body on its springs when its missile lands (wheels pass none). */
+export function truckMatrix(i: number, p?: number) {
+  spot.set(SUV_XS[i], GROUND_TOP, SUV_Z);
+  // A small fixed yaw keeps the three from reading as clones.
+  turn.setFromAxisAngle(UP, [0.03, -0.022, 0.014][i]);
+  instance.compose(spot, turn, size.setScalar(1));
+  if (p === undefined) return instance;
+  const swing = blastSwing(p, FIREBALLS[i].hit, 16, 18);
+  // Pitch and roll about the axle height, so the body moves and the wheels stay planted.
+  rockAngles.set(-0.05 * swing, 0, 0.035 * swing * (i === 2 ? -1 : 1));
+  rock.makeRotationFromEuler(rockAngles).setPosition(0, 0.04 * swing, 0);
+  return instance.multiply(rock);
+}
+
+/** Palm `i`: the 8 m model scaled to its height and turned so no two crowns match. */
+export function palmMatrix(i: number) {
+  const palm = PALMS[i];
+  turn.setFromAxisAngle(UP, palm.seed * 2.1);
+  return instance.compose(spot.set(palm.x, GROUND_TOP, palm.z), turn, size.setScalar(palm.height / 8));
+}
+
+/** How hard the blast wind pushes the palms at progress `p` (0 = calm): a shove, then a sway back. */
+export function blastGust(p: number) {
+  let gust = 0;
+  for (const { hit } of FIREBALLS) {
+    const age = p - hit;
+    if (age > 0) gust += (1 - Math.exp(-age * 60)) * Math.exp(-age * 11) * (1 + 0.45 * Math.sin(age * 90));
+  }
+  return gust;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -717,33 +519,39 @@ export function createOceanMaterial(time: TimeUniform) {
   return material;
 }
 
-/** Wind sway for palms: trunks bend from the base, fronds flutter toward their tips. */
-function withPalmSway<T extends THREE.MeshStandardMaterial>(material: T, time: TimeUniform, amount: { value: number }) {
+/** Wind sway for palms: trunks bend from the base, fronds flutter toward their tips, and the blast shoves both away. */
+function withPalmSway<T extends THREE.MeshStandardMaterial>(material: T, time: TimeUniform, amount: { value: number }, gust: { value: number }) {
   const previous = material.onBeforeCompile;
   const previousKey = material.customProgramCacheKey();
   material.onBeforeCompile = (shader, renderer) => {
     previous.call(material, shader, renderer);
-    shader.uniforms.uTime = time;
-    shader.uniforms.uSway = amount;
+    Object.assign(shader.uniforms, { uTime: time, uSway: amount, uGust: gust });
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nuniform float uTime;\nuniform float uSway;")
+      .replace("#include <common>", "#include <common>\nuniform float uTime;\nuniform float uSway;\nuniform float uGust;")
       .replace(
         "#include <begin_vertex>",
         /* glsl */ `#include <begin_vertex>
         {
+          // Instanced: work in world directions, then turn the offset back into the palm's own space.
+          vec3 palmAt = instanceMatrix[3].xyz;
           float trunkW = clamp(uv.y, 0.0, 1.0);
           trunkW *= trunkW;
           float frondW = max(uv.y - 1.0, 0.0);
-          float ph = uv.x;
-          float gust = sin(uTime * 0.85 + ph) + 0.35 * sin(uTime * 2.05 + ph * 1.7);
-          float flutter = sin(uTime * 2.9 + ph * 3.1 + frondW * 4.0);
-          transformed.x += uSway * (0.12 * trunkW * gust + 0.06 * frondW * gust);
-          transformed.z += uSway * 0.04 * trunkW * gust;
-          transformed.y += uSway * 0.05 * frondW * frondW * flutter;
+          float ph = palmAt.x * 0.7;
+          float leaf = dot(position.xz, vec2(1.7, 2.3));
+          float wind = sin(uTime * 0.85 + ph) + 0.35 * sin(uTime * 2.05 + ph * 1.7);
+          float flutter = sin(uTime * 2.9 + leaf + frondW * 4.0);
+          vec3 push = uSway * vec3(0.12 * trunkW * wind + 0.06 * frondW * wind, 0.05 * frondW * frondW * flutter, 0.04 * trunkW * wind);
+          vec3 away = normalize(vec3(palmAt.x - 0.5, 0.0, palmAt.z + 31.0));
+          float reach = uGust * 14.0 / (6.0 + distance(palmAt.xz, vec2(0.5, -31.0)));
+          push += away * reach * (0.3 * trunkW + 0.5 * frondW);
+          push.y += reach * frondW * 0.22 * sin(leaf + reach * 3.0);
+          mat3 turn = mat3(instanceMatrix);
+          transformed += (push * turn) / dot(turn[0], turn[0]);
         }`
       );
   };
-  material.customProgramCacheKey = () => `${previousKey}|palm-sway`;
+  material.customProgramCacheKey = () => `${previousKey}|palm-sway-2`;
   return material;
 }
 
@@ -775,6 +583,7 @@ export interface BeachMaterials {
   suvGlass: THREE.MeshStandardMaterial;
   suvDark: THREE.MeshStandardMaterial;
   suvChrome: THREE.MeshStandardMaterial;
+  suvLamps: THREE.MeshStandardMaterial;
   bark: THREE.MeshStandardMaterial;
   fronds: THREE.MeshStandardMaterial;
   canvas: THREE.MeshStandardMaterial;
@@ -783,7 +592,7 @@ export interface BeachMaterials {
   sky: THREE.ShaderMaterial;
 }
 
-export function createBeachMaterials(time: TimeUniform, sway: { value: number }, detail: boolean): BeachMaterials {
+export function createBeachMaterials(time: TimeUniform, sway: { value: number }, gust: { value: number }, detail: boolean): BeachMaterials {
   const pal = PALETTE;
   const dust = "#7d6a52";
   return {
@@ -811,12 +620,14 @@ export function createBeachMaterials(time: TimeUniform, sway: { value: number },
       { scale: 6, albedoVariation: 0.1, bump: 0, grimeColor: dust, grimeAmount: 0.5, grimeFrom: 0, grimeTo: 0.45 }
     ),
     suvChrome: new THREE.MeshStandardMaterial({ name: "SuvChrome", color: linear(pal.chrome.color), roughness: pal.chrome.roughness, metalness: pal.chrome.metalness }),
+    suvLamps: new THREE.MeshStandardMaterial({ name: "SuvLamps", color: "#d9dcd6", roughness: 0.12, metalness: 0.35 }),
     bark: withPalmSway(
       withSurfaceDetail(new THREE.MeshStandardMaterial({ name: "PalmBark", color: linear(pal.bark.color), roughness: pal.bark.roughness }), {
         scale: 3, albedoVariation: 0.22, tint: "#5e4c3c", tintAmount: 0.55, bump: 0.004,
       }),
       time,
-      sway
+      sway,
+      gust
     ),
     fronds: withPalmSway(
       withSurfaceDetail(
@@ -824,7 +635,8 @@ export function createBeachMaterials(time: TimeUniform, sway: { value: number },
         { scale: 1.5, albedoVariation: 0.28, tint: "#b8b860", tintAmount: 0.45, roughnessVariation: 0.1, bump: 0 }
       ),
       time,
-      sway
+      sway,
+      gust
     ),
     canvas: new THREE.MeshStandardMaterial({ name: "ParasolCanvas", color: linear(pal.canvas.color), roughness: pal.canvas.roughness, side: THREE.DoubleSide }),
     sand: createSandMaterial(detail, time),

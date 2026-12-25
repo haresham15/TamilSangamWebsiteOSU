@@ -8,6 +8,7 @@ import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
 import { useLenis } from "@/components/providers/MotionProvider";
 import { registerSystem, scroll as masterScroll } from "@/engine/masterTick";
 import { GamesFocusScene, gamesBeachQuality } from "./GamesFocusScene";
+import { BeachPropsGate } from "./beach/BeachWorld";
 import { gamesDiagnosticsEnabled, type GamesRenderDiagnostics } from "./compositor/GamesRenderDiagnostics";
 import { getDebugScrollProgress } from "./gamesRail";
 import { getGamesExitOpacity, mapGamesScrollProgress } from "./gamesScroll";
@@ -283,7 +284,7 @@ export function GamesHeroCanvas() {
 
   // Scroll updates keep the scene mounted; its frame callbacks read the continuous progress ref.
   const scene = useMemo(() => active && loaded && hand && <SceneView index={2} visible={!hidden} className={styles.view}>
-    <Suspense fallback={null}><GamesFocusScene progressRef={progressRef} hand={hand} quality={quality} frozen={debug !== null} stageRef={frame} onReady={onReady} onUnsupported={onUnsupported} diagnosticsRef={diagnostics} /></Suspense>
+    <Suspense fallback={null}><BeachPropsGate><GamesFocusScene progressRef={progressRef} hand={hand} quality={quality} frozen={debug !== null} stageRef={frame} onReady={onReady} onUnsupported={onUnsupported} diagnosticsRef={diagnostics} /></BeachPropsGate></Suspense>
   </SceneView>, [active, loaded, hand, hidden, onReady, onUnsupported, quality, debug]);
 
   return (

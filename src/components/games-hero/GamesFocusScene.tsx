@@ -541,7 +541,7 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
   return (
     <>
       {createPortal(<>
-        <BeachWorld quality={quality} frozen={frozen} />
+        <BeachWorld quality={quality} progressRef={progressRef} frozen={frozen} />
         <BlastFX progressRef={progressRef} quality={quality} />
       </>, resources.backgroundScene, { camera: resources.backgroundCamera })}
       {createPortal(<>

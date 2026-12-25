@@ -100,6 +100,7 @@ function LabRig({ stats, hud }: { stats: LabStats; hud: React.RefObject<HTMLPreE
 export function BeachLabCanvas() {
   const [{ quality, frozen }] = useState(readParams);
   const hud = useRef<HTMLPreElement>(null);
+  const progressRef = useRef(0); // no blast in the lab: the props stay at rest
   const stats = useMemo<LabStats>(() => ({ calls: 0, triangles: 0, frames: 0 }), []);
 
   useEffect(() => {
@@ -126,7 +127,7 @@ export function BeachLabCanvas() {
         }}
       >
         <LabRig stats={stats} hud={hud} />
-        <BeachWorld quality={quality} frozen={frozen} />
+        <BeachWorld quality={quality} progressRef={progressRef} frozen={frozen} />
       </Canvas>
       <pre ref={hud} className="pointer-events-none absolute bottom-2 left-2 m-0 font-mono text-xs text-white/80" aria-live="off" />
     </main>
