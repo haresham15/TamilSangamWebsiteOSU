@@ -215,7 +215,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
             <div
               role="group"
               aria-label="Event display view mode"
-              className="inline-flex w-fit items-center rounded-full border border-border-warm bg-surface-card-light p-1 shadow-[0_6px_18px_rgba(91,44,134,0.09)]"
+              className="sangam-chamfer inline-flex w-fit items-center border border-border-warm bg-surface-card-light p-1 shadow-[0_6px_18px_rgba(91,44,134,0.09)]"
             >
               <button
                 type="button"

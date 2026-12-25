@@ -111,7 +111,7 @@ export function DancePerformanceSpace({
 
           <div className="max-w-3xl">
             <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-accent-zari/45 bg-gradient-to-r from-accent-kumkum/30 to-accent-zari/15 px-3.5 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-alabaster">
+              <span className="sangam-chamfer-sm inline-flex items-center gap-2 border border-accent-zari/45 bg-gradient-to-r from-accent-kumkum/30 to-accent-zari/15 px-3.5 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-alabaster">
                 <Radio className="h-3.5 w-3.5 text-accent-kumkum-dark" aria-hidden="true" />
                 <span>Open auditions &amp; registration</span>
               </span>

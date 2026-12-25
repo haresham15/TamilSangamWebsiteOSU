@@ -141,7 +141,7 @@ export function DiveHeader({
 
       {/* 3. RIGHT ODOMETER DEPTH & SOUND TOGGLE */}
       <div className="flex items-center gap-3 shrink-0">
-        <div className="flex items-baseline gap-1 bg-black/40 border border-white/10 px-3 py-1 rounded-md text-white font-mono shadow-inner">
+        <div className="flex items-baseline gap-1 bg-[#0B1620]/65 border border-white/10 px-3 py-1 rounded-md text-white font-mono shadow-inner">
           <span className="text-xs text-white/40 uppercase tracking-wider mr-1 hidden sm:inline">
             DEPTH
           </span>

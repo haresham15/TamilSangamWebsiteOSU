@@ -33,7 +33,6 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { OrganicRouteGateway } from "@/components/muttram/OrganicRouteGateway";
 import { NextFlagshipGathering } from "@/components/home/NextFlagshipGathering";
 import { EditorialSheetHandoff } from "@/components/ui/EditorialSheetHandoff";
-import { FadeImage } from "@/components/ui/FadeImage";
 import { KorvaiDivider } from "@/components/ui/CulturalDividers";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
@@ -49,8 +48,6 @@ interface LivingPillar {
   tamilSubtitle: string;
   description: string;
   href: string;
-  image: string;
-  imageAlt: string;
   badge: string;
   actionLabel: string;
 }
@@ -64,8 +61,6 @@ const LIVING_PILLARS: LivingPillar[] = [
     description:
       "Tamil workshops, acoustic jams & film nights.",
     href: "/about",
-    image: "/events/namma-deepavali-2026/photo-01.jpg",
-    imageAlt: "Tamil Sangam cultural celebration and community gathering at Ohio State",
     badge: "CULTURE",
     actionLabel: "About Us ↗",
   },
@@ -77,8 +72,6 @@ const LIVING_PILLARS: LivingPillar[] = [
     description:
       "Diwali, Pongal, street food nights & South Oval picnics.",
     href: "/events",
-    image: "/events/streetside-sapad/photo-01.jpg",
-    imageAlt: "Students sharing South Indian food together",
     badge: "EVENTS",
     actionLabel: "See Events ↗",
   },
@@ -90,8 +83,6 @@ const LIVING_PILLARS: LivingPillar[] = [
     description:
       "Upperclassman advice, volunteering & campus hangouts.",
     href: "/join",
-    image: "/events/berry-cute-picnic/picnic-01.jpg",
-    imageAlt: "Buckeyes sharing laughs and bonding together during a Sangam gathering",
     badge: "COMMUNITY",
     actionLabel: "Join Us ↗",
   },
@@ -588,35 +579,28 @@ export function HomeClient() {
                       onMouseEnter={() => audioLayer.playTapeClack()}
                       className="group block py-8 sm:py-10 px-4 sm:px-6 transition-colors duration-state hover:bg-[radial-gradient(ellipse_at_center,rgba(199,147,71,0.08),transparent_70%)] focus-visible:bg-surface-card-dark/35"
                     >
-                      <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10">
-                        <div className="flex items-start gap-5 transition-transform duration-panel ease-out motion-safe:group-hover:translate-x-3">
-                          <span className="font-space-mono text-sm sm:text-base font-semibold text-accent-zari group-hover:text-brand-teal-dark transition-colors duration-state">
-                            {pillar.num} ·
-                          </span>
-                          <div>
-                            <div className="flex items-baseline gap-3 flex-wrap">
-                              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-ink-alabaster group-hover:text-accent-zari transition-colors duration-state">
-                                {pillar.title}
-                              </h3>
-                              <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-base text-accent-zari">
-                                {pillar.tamilSubtitle}
-                              </span>
-                            </div>
-                            <p className="mt-2 font-body text-base text-ink-sand leading-relaxed max-w-2xl">
-                              {pillar.description}
-                            </p>
-                            <div className="mt-4 flex items-center gap-1.5 font-space-mono text-xs text-ink-sand group-hover:text-brand-teal-dark transition-colors">
-                              <span className="hidden sm:inline">Explore</span>
-                              <span aria-hidden="true" className="text-sm font-mono transition-transform duration-panel motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
-                                ↗
-                              </span>
-                            </div>
+                      <div className="flex items-start gap-5 transition-transform duration-panel ease-out motion-safe:group-hover:translate-x-3">
+                        <span className="font-space-mono text-sm sm:text-base font-semibold text-accent-zari group-hover:text-brand-teal-dark transition-colors duration-state">
+                          {pillar.num} ·
+                        </span>
+                        <div>
+                          <div className="flex items-baseline gap-3 flex-wrap">
+                            <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-ink-alabaster group-hover:text-accent-zari transition-colors duration-state">
+                              {pillar.title}
+                            </h3>
+                            <span lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-base text-accent-zari">
+                              {pillar.tamilSubtitle}
+                            </span>
                           </div>
-                        </div>
-
-                        {/* A sliver at rest, the whole photo on hover or focus; always open on touch and in Lite. */}
-                        <div className="photo-door relative aspect-[3/2] w-full overflow-hidden bg-surface-card-dark sm:w-60 lg:w-80">
-                          <FadeImage src={pillar.image} alt={pillar.imageAlt} fill className="object-cover" sizes="(max-width: 640px) 100vw, 320px" />
+                          <p className="mt-2 font-body text-base text-ink-sand leading-relaxed max-w-2xl">
+                            {pillar.description}
+                          </p>
+                          <div className="mt-4 flex items-center gap-1.5 font-space-mono text-xs text-ink-sand group-hover:text-brand-teal-dark transition-colors">
+                            <span className="hidden sm:inline">Explore</span>
+                            <span aria-hidden="true" className="text-sm font-mono transition-transform duration-panel motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
+                              ↗
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </Link>

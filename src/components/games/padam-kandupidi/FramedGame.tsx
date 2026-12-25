@@ -218,7 +218,7 @@ export function FramedGame() {
           }}
         >
           {/* Top 35mm Film Sprocket Strip */}
-          <div className="h-5 w-full bg-black/50 border-b border-white/10 px-3 flex items-center justify-between" aria-hidden="true">
+          <div className="h-5 w-full bg-[#120A1E]/80 border-b border-white/10 px-3 flex items-center justify-between" aria-hidden="true">
             <div className="flex gap-2">
               {Array.from({ length: 8 }).map((_, i) => (
                 <span key={i} className="w-2.5 h-1.5 rounded-[2px] bg-white/20" />
@@ -332,7 +332,7 @@ export function FramedGame() {
           </div>
 
           {/* Bottom 35mm Film Sprocket Strip */}
-          <div className="h-5 w-full bg-black/50 border-t border-white/10 px-3 flex items-center justify-between" aria-hidden="true">
+          <div className="h-5 w-full bg-[#120A1E]/80 border-t border-white/10 px-3 flex items-center justify-between" aria-hidden="true">
             <span className="text-xs font-mono tracking-widest text-[#C4B7D7]/60">
               KOLLYWOOD ARCHIVE
             </span>

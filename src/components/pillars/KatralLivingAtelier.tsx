@@ -190,7 +190,7 @@ export function KatralLivingAtelier() {
                 {/* Header Tag & Audio Button */}
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                    className={`sangam-chamfer-sm text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 border ${
                       isSelected
                         ? "bg-[#2BB5A8]/20 text-[#2BB5A8] border-[#2BB5A8]/40"
                         : "bg-[#1C122B]/5 text-[#CBBBA8] border-[#C79347]/20"

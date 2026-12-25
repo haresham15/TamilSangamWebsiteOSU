@@ -70,7 +70,7 @@ export const SubscribePopover: React.FC<SubscribePopoverProps> = ({
           playClick();
           setIsOpen(!isOpen);
         }}
-        className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-surface-card-light hover:bg-brand-purple-soft text-brand-purple border border-brand-purple/40 hover:border-brand-purple text-sm font-sans font-medium transition-colors cursor-pointer min-h-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory"
+        className="sangam-chamfer inline-flex items-center gap-2 px-5 py-2 bg-surface-card-light hover:bg-brand-purple-soft text-brand-purple border border-brand-purple/40 hover:border-brand-purple text-sm font-sans font-medium transition-colors cursor-pointer min-h-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory"
       >
         <CalendarPlus className="w-4 h-4 text-brand-teal" aria-hidden="true" />
         <span lang={locale === "ta" ? "ta" : undefined}>

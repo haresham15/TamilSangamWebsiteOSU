@@ -56,7 +56,7 @@ export default function FaqPage() {
           <nav aria-label="Breadcrumb" className="mb-8">
             <Link
               href="/"
-              className={`inline-flex min-h-12 items-center gap-2 rounded-full font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4 focus-visible:ring-brand-teal focus-visible:ring-offset-bg-sandstone ${LINK_FOCUS}`}
+              className={`inline-flex min-h-12 items-center gap-2 font-sans text-sm font-semibold text-brand-teal hover:underline underline-offset-4 focus-visible:ring-brand-teal focus-visible:ring-offset-bg-sandstone ${LINK_FOCUS}`}
             >
               <ArrowLeft aria-hidden="true" className="size-4" />
               <span>Back to Home</span>

@@ -169,7 +169,7 @@ export function FlagshipGameCard({
 
                 <div className="flex items-center gap-2">
                   <span
-                    className="text-xs font-bold uppercase px-2 py-0.5 rounded-full"
+                    className="sangam-chamfer-sm text-xs font-bold uppercase px-2.5 py-0.5"
                     style={{ color: accentColor, backgroundColor: `${accentColor}15` }}
                   >
                     Flagship

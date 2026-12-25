@@ -342,7 +342,7 @@ function BoardDiagnostics() {
       <span className="text-[#a89078]">Finale Fired:</span>
       <span
         className={`font-bold uppercase ${
-          finaleFired ? "text-emerald-400" : "text-zinc-500"
+          finaleFired ? "text-emerald-400" : "text-[#a89078]/70"
         }`}
       >
         {finaleFired ? "TRUE" : "FALSE"}

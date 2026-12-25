@@ -1361,12 +1361,6 @@ input, textarea {
   border-width: 0 1px 1px 0;
 }
 
-/* A photo that rests as a sliver and opens on hover or focus. Touch, Lite and reduced motion get it open. */
-@media (hover: hover) and (pointer: fine) and (min-width: 640px) and (prefers-reduced-motion: no-preference) {
-  html:not(.sangam-fallback) .photo-door { clip-path: inset(0 0 0 86%); transition: clip-path 600ms cubic-bezier(0.16, 1, 0.3, 1); }
-  html:not(.sangam-fallback) .group:is(:hover, :focus-visible) .photo-door { clip-path: inset(0); }
-}
-
 /* Ledger rows: a zari rule draws along the top edge of the row in focus. */
 .ledger-row { position: relative; }
 .ledger-row::before {

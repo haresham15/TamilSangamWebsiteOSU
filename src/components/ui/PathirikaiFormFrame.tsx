@@ -50,7 +50,7 @@ export function PathirikaiFormFrame({
           href={formUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-full px-2 font-sans text-sm font-semibold text-brand-teal-dark underline-offset-4 transition-colors hover:text-brand-teal-hover-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+          className="inline-flex min-h-12 shrink-0 items-center gap-1.5 px-2 font-sans text-sm font-semibold text-brand-teal-dark underline-offset-4 transition-colors hover:text-brand-teal-hover-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
         >
           <span>Open in new tab</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

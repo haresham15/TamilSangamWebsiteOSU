@@ -165,17 +165,17 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
 
           {/* Quick Metrics Strip */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
-            <span className="px-3 py-1 rounded-md bg-black/40 border border-[#00F5D4]/40 text-[#00F5D4] flex items-center gap-1.5">
+            <span className="sangam-chamfer-sm px-3 py-1 bg-[#0B1620]/65 border border-[#5EEAD4]/40 text-[#5EEAD4] flex items-center gap-1.5">
               <Sparkles className="size-3" />
               <span>Valampuri (100pt): {valampuriCount}</span>
             </span>
 
-            <span className="px-3 py-1 rounded-md bg-black/40 border border-amber-500/40 text-amber-300 flex items-center gap-1.5">
+            <span className="sangam-chamfer-sm px-3 py-1 bg-[#0B1620]/65 border border-amber-500/40 text-amber-300 flex items-center gap-1.5">
               <AlertTriangle className="size-3 text-amber-400" />
               <span>Traps Hit: {trapsHit}</span>
             </span>
 
-            <span className="px-3 py-1 rounded-md bg-black/40 border border-white/15 text-white/70 flex items-center gap-1.5">
+            <span className="sangam-chamfer-sm px-3 py-1 bg-[#0B1620]/65 border border-white/15 text-white/75 flex items-center gap-1.5">
               <Anchor className="size-3 text-[#DFB968]" />
               <span>Success: {roundResults.filter((r) => r.tier > 0).length} / 7</span>
             </span>
@@ -257,7 +257,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
 
                   {tierMeta ? (
                     <span
-                      className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border"
+                      className="sangam-chamfer-sm px-2.5 py-0.5 text-xs font-mono font-bold border"
                       style={{
                         backgroundColor: `${tierMeta.badgeColor}22`,
                         borderColor: `${tierMeta.badgeColor}66`,
@@ -267,7 +267,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
                       {tierMeta.nameEn} (+{tierMeta.depthMeters}m)
                     </span>
                   ) : (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-950/60 border border-rose-500/40 text-rose-300">
+                    <span className="sangam-chamfer-sm px-2.5 py-0.5 text-xs font-mono font-bold bg-rose-950/60 border border-rose-500/40 text-rose-300">
                       Timeout (0m)
                     </span>
                   )}
@@ -287,7 +287,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
                 </div>
 
                 {/* Answer Lock Row */}
-                <div className="p-3 rounded-lg bg-black/30 border border-white/[0.06] text-xs font-mono flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="p-3 rounded-lg bg-[#0B1620]/50 border border-white/[0.06] text-xs font-mono flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <span className="text-white/40 mr-2">Your Answer:</span>
                     <span className="font-bold text-white">
@@ -321,7 +321,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
 
                 {/* Obvious Trap vs Valampuri Deep Cuts */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono pt-1">
-                  <div className="p-2 rounded-md bg-black/25 border border-white/[0.05]">
+                  <div className="p-2 rounded-md bg-[#0B1620]/40 border border-white/[0.05]">
                     <span className="text-amber-400 font-bold block mb-0.5">
                       The Obvious Trap (15pt):
                     </span>
@@ -335,7 +335,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
                     </span>
                   </div>
 
-                  <div className="p-2 rounded-md bg-black/25 border border-white/[0.05]">
+                  <div className="p-2 rounded-md bg-[#0B1620]/40 border border-white/[0.05]">
                     <span className="text-[#5EEAD4] font-bold block mb-0.5">
                       Valampuri Deep Cuts (85–100pt):
                     </span>

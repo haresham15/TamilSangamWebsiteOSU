@@ -146,7 +146,7 @@ export const MonthGrid: React.FC<MonthGridProps> = ({
           <button
             type="button"
             onClick={handleToday}
-            className="min-h-12 px-4 text-xs font-sans font-semibold uppercase tracking-[0.14em] rounded-full border border-brand-purple/40 text-brand-purple hover:bg-brand-purple-soft hover:border-brand-purple transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory"
+            className="sangam-chamfer min-h-12 px-4 text-xs font-sans font-semibold uppercase tracking-[0.14em] border border-brand-purple/40 text-brand-purple hover:bg-brand-purple-soft hover:border-brand-purple transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory"
           >
             {locale === "ta" ? (
               <span lang="ta" className="font-tamil normal-case tracking-normal leading-[1.6]">இன்று</span>

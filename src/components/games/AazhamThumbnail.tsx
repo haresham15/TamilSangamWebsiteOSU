@@ -27,11 +27,11 @@ export function AazhamThumbnail() {
 
       {/* Header Depth Gauge Indicator */}
       <div className="relative z-10 flex items-center justify-between text-xs font-mono text-[#A6F0CF]">
-        <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#140C20]/80 border border-[#A6F0CF]/30">
+        <span className="sangam-chamfer-sm flex items-center gap-1.5 px-2.5 py-0.5 bg-[#140C20]/80 border border-[#A6F0CF]/30">
           <Anchor className="size-3 text-[#A6F0CF]" />
           <span>0m ➔ 7,000m</span>
         </span>
-        <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-300">
+        <span className="sangam-chamfer-sm flex items-center gap-1 px-2.5 py-0.5 bg-emerald-950/60 border border-emerald-500/40 text-emerald-300">
           <Sparkles className="size-2.5 text-[#A6F0CF]" />
           <span>Valampuri 100pt</span>
         </span>

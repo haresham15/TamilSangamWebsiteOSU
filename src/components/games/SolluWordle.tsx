@@ -598,7 +598,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
               initial={{ opacity: 0, y: -4, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -4, scale: 0.95 }}
-              className="bg-[#A6F0CF] text-[#140C20] px-3.5 py-1 rounded-full text-xs font-semibold shadow-md flex items-center gap-1.5"
+              className="sangam-chamfer-sm bg-[#A6F0CF] text-[#140C20] px-3.5 py-1 text-xs font-semibold shadow-md flex items-center gap-1.5"
             >
               <span>{errorMessage}</span>
             </motion.div>

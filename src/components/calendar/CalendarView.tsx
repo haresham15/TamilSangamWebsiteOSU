@@ -61,7 +61,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         <SubscribePopover subscribeUrl={subscribeUrl} webcalUrl={webcalUrl} />
 
         {isMock && (
-          <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-accent-zari/15 text-ink-earth border border-accent-zari/50">
+          <span className="sangam-chamfer-sm font-sans text-xs font-semibold uppercase tracking-[0.14em] px-3 py-1 bg-accent-zari/15 text-ink-earth border border-accent-zari/50">
             Dev Mock Mode (No API Key Required)
           </span>
         )}
@@ -84,7 +84,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               href={SITE_CONFIG.groupMeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-1.5 px-4 rounded-full bg-brand-teal text-ink-alabaster text-sm font-sans font-medium hover:bg-brand-teal-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+              className="sangam-chamfer inline-flex min-h-12 items-center gap-1.5 px-4 bg-brand-teal text-ink-alabaster text-sm font-sans font-medium hover:bg-brand-teal-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
             >
               <MessageSquare className="w-4 h-4" aria-hidden="true" />
               <span>Join GroupMe</span>
@@ -93,7 +93,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               href={SITE_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-1.5 px-4 rounded-full border border-brand-purple/45 text-brand-purple text-sm font-sans font-medium hover:bg-brand-purple-soft hover:border-brand-purple transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
+              className="sangam-chamfer inline-flex min-h-12 items-center gap-1.5 px-4 border border-brand-purple/45 text-brand-purple text-sm font-sans font-medium hover:bg-brand-purple-soft hover:border-brand-purple transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2"
             >
               <span>Instagram</span>
             </a>

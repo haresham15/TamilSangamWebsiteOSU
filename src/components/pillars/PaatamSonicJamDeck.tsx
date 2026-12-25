@@ -119,7 +119,7 @@ export function PaatamSonicJamDeck() {
             <button
               type="button"
               onClick={handleStrumChord}
-              className="px-5 py-2.5 bg-[#1C122B] text-[#C79347] hover:text-[#FAF5ED] text-xs font-mono uppercase tracking-wider font-semibold rounded-full cursor-pointer transition-colors"
+              className="sangam-chamfer px-5 py-2.5 bg-[#1C122B] text-[#C79347] hover:text-[#FAF5ED] text-xs font-mono uppercase tracking-wider font-semibold cursor-pointer transition-colors"
             >
               Strum Vaaranam Chord ♪
             </button>
@@ -232,7 +232,7 @@ export function PaatamSonicJamDeck() {
                       {era.highlights.map((track) => (
                         <span
                           key={track}
-                          className="px-2.5 py-1 rounded-full text-xs font-mono bg-[#271A3C] text-[#FAF5ED] border border-[#C79347]/20"
+                          className="sangam-chamfer-sm px-2.5 py-1 text-xs font-mono bg-[#271A3C] text-[#FAF5ED] border border-[#C79347]/20"
                         >
                           {track}
                         </span>

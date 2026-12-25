@@ -64,9 +64,9 @@ export function ThirukkuralAudioButton({
   // Sizing: compact circular buttons by default, pill if label requested
   const sizeClasses = showLabel
     ? {
-        sm: "h-7 px-2.5 text-xs gap-1.5 rounded-full",
-        md: "h-8 px-3 text-xs gap-2 rounded-full",
-        lg: "h-9 px-3.5 text-xs sm:text-sm gap-2.5 rounded-full",
+        sm: "sangam-chamfer-sm h-7 px-2.5 text-xs gap-1.5",
+        md: "sangam-chamfer-sm h-8 px-3 text-xs gap-2",
+        lg: "sangam-chamfer-sm h-9 px-3.5 text-xs sm:text-sm gap-2.5",
       }[size]
     : {
         sm: "w-7 h-7 rounded-full",

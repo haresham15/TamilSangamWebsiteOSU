@@ -157,7 +157,7 @@ export function KondatamSeasonAlmanac() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#C79347]/20 pb-6">
           <div className="space-y-1">
             <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-[#271A3C] text-[#FAF5ED]">
+              <span className="sangam-chamfer-sm px-3 py-1 text-xs font-mono font-semibold uppercase tracking-wider bg-[#271A3C] text-[#FAF5ED]">
                 {activeSeason.tamilMonth}
               </span>
               <span className="text-xs font-mono text-[#CBBBA8] uppercase tracking-widest">
@@ -172,7 +172,7 @@ export function KondatamSeasonAlmanac() {
           <Link
             href={`/ideas?category=EVENT+IDEA&pillar=kondatam&prompt=${encodeURIComponent(activeSeason.prompt)}`}
             onClick={() => audioLayer.playTapeClack()}
-            className="px-6 py-3 bg-[#0F766E] text-[#FAF5ED] font-sans text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#0B5C56] transition flex items-center gap-2 w-fit shadow-md cursor-pointer"
+            className="sangam-chamfer px-6 py-3 bg-[#0F766E] text-[#FAF5ED] font-sans text-xs font-semibold uppercase tracking-wider hover:bg-[#0B5C56] transition flex items-center gap-2 w-fit shadow-md cursor-pointer"
           >
             <span>Pitch an Idea for this Season</span>
             <ArrowRight className="w-3.5 h-3.5" />
