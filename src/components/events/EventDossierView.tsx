@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Download, Calendar, Clock, MapPin, Shirt, Music2 } from "lucide-react";
 import type { SangamEvent } from "@/data/events";
@@ -20,6 +20,8 @@ import { MuttramButton } from "@/components/muttram/MuttramButton";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 import { SITE_CONFIG } from "@/data/siteConfig";
 
+const noSubscribe = () => () => {};
+
 interface EventDossierViewProps {
   event: SangamEvent;
   photos: string[];
@@ -36,6 +38,8 @@ export function EventDossierView({ event, photos }: EventDossierViewProps) {
   const { playClick } = useAudio();
   const reducedMotion = useReducedMotion();
   const { isLiteMode } = useLiteMode();
+  // Both settings are browser-only. The first client render must repeat the server's, then switch.
+  const still = useSyncExternalStore(noSubscribe, () => Boolean(reducedMotion) || isLiteMode, () => false);
   const [downloadFeedback, setDownloadFeedback] = useState(false);
 
   const displayTitle = locale === "ta" ? event.titleTa : event.titleEn;
@@ -108,69 +112,69 @@ END:VCALENDAR`;
         {/* ============================================================ */}
         {/* HEADER SECTION: ReactBits SplitText & Broadsheet Colophon   */}
         {/* ============================================================ */}
-        <header className="border-b border-[#C79347]/30 pb-16 mb-20">
+        <header className="border-b border-accent-zari/30 pb-16 mb-20">
           {/* Metadata Flags (Naked typography with divider dots) */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono tracking-widest text-[#FAF5ED]/75 uppercase mb-6">
-            <span className="text-[#C79347] font-semibold">{event.academicYear}</span>
-            <span className="text-[#FAF5ED]/30">/</span>
-            <span>{event.tamilDate}</span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono tracking-widest text-ink-alabaster/75 uppercase mb-6">
+            <span className="text-accent-zari font-semibold">{event.academicYear}</span>
+            <span aria-hidden="true" className="text-ink-sand">/</span>
+            <span lang="ta" className="font-tamil normal-case tracking-normal">{event.tamilDate}</span>
             {event.status === "upcoming" && (
               <>
-                <span className="text-[#FAF5ED]/30">/</span>
-                <span className="text-[#2BB5A8] font-semibold">UPCOMING GATHERING</span>
+                <span aria-hidden="true" className="text-ink-sand">/</span>
+                <span className="text-brand-teal-dark font-semibold">UPCOMING GATHERING</span>
               </>
             )}
           </div>
 
           {/* Primary Massive Event Title with ReactBits SplitText */}
-          <h1 lang={locale === "ta" ? "ta" : "en"} className={`text-5xl sm:text-7xl lg:text-8xl font-serif text-[#FAF5ED] mb-4 ${locale === "ta" ? "tracking-normal leading-relaxed" : "tracking-tight leading-[1.05]"}`}>
-            {reducedMotion || isLiteMode ? displayTitle : <SplitText text={displayTitle} />}
+          <h1 lang={locale === "ta" ? "ta" : "en"} className={`text-5xl sm:text-7xl lg:text-8xl font-serif text-ink-alabaster mb-4 ${locale === "ta" ? "tracking-normal leading-relaxed" : "tracking-tight leading-[1.05]"}`}>
+            {still ? displayTitle : <SplitText text={displayTitle} />}
           </h1>
 
           {/* Bilingual Secondary Subheading */}
-          <p lang={locale === "ta" ? "en" : "ta"} className="text-xl sm:text-2xl font-serif text-[#D4A36A] italic leading-relaxed mb-8">
+          <p lang={locale === "ta" ? "en" : "ta"} className="text-xl sm:text-2xl font-serif text-accent-bronze-dark italic leading-relaxed mb-8">
             {secondaryTitle}
           </p>
 
           {/* Editorial Tagline */}
-          <p lang={locale === "ta" ? "ta" : "en"} className="text-lg sm:text-xl text-[#FAF5ED]/90 font-sans font-light max-w-3xl leading-relaxed mb-10">
+          <p lang={locale === "ta" ? "ta" : "en"} className="text-lg sm:text-xl text-ink-alabaster/90 font-sans font-light max-w-3xl leading-relaxed mb-10">
             {displayTagline}
           </p>
 
           {/* Fast Spec Bar (Zero cards: pure typographic table layout) */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-[#C79347]/30 text-xs font-sans">
+          <div className="grid grid-cols-2 md:grid-cols-[1.4fr_1fr_1.6fr_1fr] gap-x-8 gap-y-6 pt-8 border-t border-accent-zari/30 text-xs font-sans">
             <div>
-              <span className="block font-mono uppercase tracking-wider text-[#CBBBA8] mb-1">
+              <span className="block font-mono uppercase tracking-wider text-ink-sand mb-1">
                 DATE
               </span>
-              <p className="font-medium text-[#FAF5ED] text-sm flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#2BB5A8]" />
+              <p className="font-serif text-ink-alabaster text-lg sm:text-xl leading-snug flex items-center gap-2">
+                <Calendar className="w-4 h-4 shrink-0 text-brand-teal-dark" />
                 {event.date}
               </p>
             </div>
             <div>
-              <span className="block font-mono uppercase tracking-wider text-[#CBBBA8] mb-1">
+              <span className="block font-mono uppercase tracking-wider text-ink-sand mb-1">
                 TIME
               </span>
-              <p className="font-medium text-[#FAF5ED] text-sm flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#2BB5A8]" />
+              <p className="font-serif text-ink-alabaster text-lg sm:text-xl leading-snug flex items-center gap-2">
+                <Clock className="w-4 h-4 shrink-0 text-brand-teal-dark" />
                 {event.time}
               </p>
             </div>
             <div>
-              <span className="block font-mono uppercase tracking-wider text-[#CBBBA8] mb-1">
+              <span className="block font-mono uppercase tracking-wider text-ink-sand mb-1">
                 LOCATION
               </span>
-              <p className="font-medium text-[#FAF5ED] text-sm flex items-start gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#2BB5A8] shrink-0 mt-0.5" />
+              <p className="font-serif text-ink-alabaster text-lg sm:text-xl leading-snug flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-brand-teal-dark shrink-0 mt-1" />
                 <span>{event.location}</span>
               </p>
             </div>
             <div>
-              <span className="block font-mono uppercase tracking-wider text-[#CBBBA8] mb-1">
+              <span className="block font-mono uppercase tracking-wider text-ink-sand mb-1">
                 ADMISSION
               </span>
-              <p className="font-serif text-[#FAF5ED] text-base">{event.price}</p>
+              <p className="font-serif text-ink-alabaster text-lg sm:text-xl leading-snug">{event.price}</p>
             </div>
           </div>
         </header>
@@ -187,7 +191,7 @@ END:VCALENDAR`;
             </h2>
             <p
               lang={locale === "ta" ? "ta" : "en"}
-              className={`text-xl text-ink-earth sm:text-2xl ${locale === "ta" ? "font-tamil leading-[1.7]" : "font-serif leading-relaxed"}`}
+              className={`text-2xl text-ink-earth sm:text-3xl ${locale === "ta" ? "font-tamil leading-[1.7]" : "font-serif leading-snug"}`}
             >
               {displayDescription}
             </p>
@@ -215,9 +219,9 @@ END:VCALENDAR`;
                 </span>
               </h3>
 
-              <ol className="mt-6 divide-y divide-border-warm border-y border-border-warm">
+              <ol className="mt-6 border-b border-border-warm">
                 {event.schedule.map((slot, idx) => (
-                  <li key={idx} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-4 sm:grid-cols-[8rem_1fr]">
+                  <li key={idx} className="ledger-row border-t border-border-warm grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-4 sm:grid-cols-[8rem_1fr]">
                     <span className="font-sans text-sm font-semibold tabular-nums text-brand-purple">{slot.time}</span>
                     <span
                       lang={locale === "ta" ? "ta" : "en"}

@@ -23,13 +23,10 @@ export function SplitText({
   duration = 0.55,
   stagger = 0.025,
 }: SplitTextProps) {
-  // Split text into grapheme clusters safely (preserving Tamil vowel signs & pulli)
-  const letters = useMemo(() => {
-    if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
-      const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-      return Array.from(segmenter.segment(text), (s) => s.segment);
-    }
-    return Array.from(text);
+  // Words stay whole when the title wraps; letters are grapheme clusters, so Tamil vowel signs never detach.
+  const words = useMemo(() => {
+    const segmenter = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+    return text.split(" ").map((word) => (segmenter ? Array.from(segmenter.segment(word), (s) => s.segment) : Array.from(word)));
   }, [text]);
 
   const containerVariants: Variants = {
@@ -70,27 +67,23 @@ export function SplitText({
       animate="visible"
       style={{ perspective: 1000 }}
     >
-      {letters.map((char, index) => {
-        // Render whitespace without breaking word boundaries
-        if (char === " ") {
-          return (
-            <span key={index} className="inline-block">
-              &nbsp;
-            </span>
-          );
-        }
-
-        return (
-          <motion.span
-            key={index}
-            variants={letterVariants}
-            className="inline-block transform-gpu will-change-transform"
-            style={{ transformOrigin: "bottom center" }}
-          >
-            {char}
-          </motion.span>
-        );
-      })}
+      {words.map((letters, w) => (
+        <React.Fragment key={w}>
+          {w > 0 && " "}
+          <span className="inline-block">
+            {letters.map((char, i) => (
+              <motion.span
+                key={i}
+                variants={letterVariants}
+                className="inline-block transform-gpu will-change-transform"
+                style={{ transformOrigin: "bottom center" }}
+              >
+                {char}
+              </motion.span>
+            ))}
+          </span>
+        </React.Fragment>
+      ))}
     </motion.span>
   );
 }
