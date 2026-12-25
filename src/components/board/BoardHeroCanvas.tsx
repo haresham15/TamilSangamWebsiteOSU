@@ -138,10 +138,10 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
   return (
     <div
       ref={sectionRef}
-      className={`relative w-full ${
+      className={`hero-runway hero-runway-fixed relative w-full ${
         reducedMotion ? "h-[85svh]" : "h-[260svh]"
       } overflow-visible bg-transparent`}
-      style={{ minHeight: reducedMotion ? "85svh" : "100svh" }}
+      style={{ "--runway": reducedMotion ? "85svh" : "100svh", "--still": "85svh" } as React.CSSProperties}
     >
       <div
         ref={canvasContainerRef}

@@ -244,19 +244,19 @@ export function BoardClient() {
           {/* Unboxed stats ledger */}
           <dl
             aria-label="Tamil Sangam at a glance"
-            className="grid grid-cols-2 md:grid-cols-4 border-y border-border-warm divide-border-warm md:divide-x"
+            className="grid grid-cols-3 border-y border-border-warm md:grid-cols-[1.9fr_1fr_1fr_1fr] md:divide-x md:divide-border-warm"
           >
             {stats.map((stat, i) => (
               <div
                 key={stat.label}
-                className={`flex flex-col-reverse gap-1 py-6 md:px-6 md:first:pl-0 ${
-                  i < 2 ? "border-b border-border-warm md:border-b-0" : ""
-                } ${i % 2 === 1 ? "pl-6 border-l border-border-warm md:border-l-0" : ""}`}
+                className={`flex flex-col-reverse justify-start gap-2 py-6 md:px-6 md:py-10 md:first:pl-0 ${
+                  i === 0 ? "col-span-3 border-b border-border-warm md:col-span-1 md:border-b-0" : ""
+                } ${i > 1 ? "border-l border-border-warm pl-4 md:border-l-0" : ""}`}
               >
                 <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] leading-[1.6] text-ink-umber">
                   {stat.label}
                 </dt>
-                <dd className="font-serif text-4xl sm:text-5xl font-light leading-none text-brand-purple">{stat.value}</dd>
+                <dd className={`font-serif font-light tabular-nums leading-none text-brand-purple ${i === 0 ? "text-8xl sm:text-9xl" : "text-4xl sm:text-5xl"}`}>{stat.value}</dd>
               </div>
             ))}
           </dl>
@@ -303,7 +303,7 @@ export function BoardClient() {
                     transition={{ duration: reduceMotion ? 0 : 0.22 }}
                     className="space-y-4"
                   >
-                    <OfficerPortraitMedia member={hoveredMember} index={currentIndex} className="h-64 sm:h-72" />
+                    <OfficerPortraitMedia member={hoveredMember} index={currentIndex} className="h-80 xl:h-96" />
 
                     <div className="space-y-2 pt-1">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -404,12 +404,14 @@ export function BoardClient() {
                 return (
                   <li
                     key={member.id}
-                    className={`overflow-hidden rounded-xl border border-l-[3px] transition-[background-color,border-color,box-shadow] duration-200 ${
+                    className={`officer-row relative border border-l-[3px] transition-[background-color,border-color,box-shadow] duration-200 ${
                       isSelected
                         ? "border-border-warm border-l-brand-purple bg-brand-purple-soft shadow-[0_10px_30px_rgba(91,44,134,0.09)]"
                         : "border-border-warm border-l-transparent bg-surface-card-light hover:border-l-brand-purple/40"
                     }`}
                   >
+                    {/* Ties the row to the profile card beside it. */}
+                    <span aria-hidden="true" data-on={isSelected} className="officer-link pointer-events-none absolute right-full top-1/2 hidden h-px w-14 bg-accent-zari lg:block" />
                     <button
                       type="button"
                       data-officer-id={member.id}
@@ -427,7 +429,7 @@ export function BoardClient() {
                           setExpandedMobileId(member.id);
                         }
                       }}
-                      className="flex w-full scroll-mt-32 items-start gap-4 sm:gap-6 rounded-xl p-5 sm:p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
+                      className="flex w-full scroll-mt-32 items-start gap-4 sm:gap-6 p-5 sm:p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
                     >
                       <div
                         className={`relative size-14 sm:size-16 shrink-0 overflow-hidden rounded-xl border transition-colors duration-200 ${
@@ -451,13 +453,12 @@ export function BoardClient() {
                           <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple">
                             {member.roleEn}
                           </span>
-                          {isSelected && (
-                            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
+                          {/* Always takes its place, so choosing an officer never moves the rows. */}
+                            <span aria-hidden={!isSelected} className={`${isSelected ? "" : "invisible"} inline-flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-teal`}>
                               <span aria-hidden="true" className="w-1.5 h-1.5 rotate-45 bg-brand-teal" />
                               <span className="hidden sm:inline">Viewing profile</span>
                               <span className="sm:hidden">Active</span>
                             </span>
-                          )}
                         </div>
 
                         <span className="mt-2 block font-serif text-2xl sm:text-4xl font-normal leading-tight text-ink-earth">
@@ -474,7 +475,7 @@ export function BoardClient() {
 
                         <span
                           lang={locale === "ta" ? "ta" : undefined}
-                          className={`mt-2.5 block max-w-xl text-xs sm:text-sm text-ink-umber line-clamp-2 ${
+                          className={`mt-2.5 block max-w-xl text-sm text-ink-umber line-clamp-2 ${
                             locale === "ta" ? "font-tamil leading-[1.7]" : "leading-relaxed"
                           }`}
                         >
