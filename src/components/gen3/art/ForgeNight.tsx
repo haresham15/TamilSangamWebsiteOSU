@@ -95,7 +95,8 @@ export function LampStrings() {
   }, []);
   useDisposeOnUnmount(points, wires, material, wireMaterial);
   useFrame(({ gl }, delta) => {
-    material.uniforms.uTime.value += Math.min(delta, 0.05);
+    const dt = Math.min(delta, 0.05);
+    material.uniforms.uTime.value += dt;
     material.uniforms.uPixelRatio.value = gl.getPixelRatio();
   });
   return (
@@ -204,8 +205,9 @@ export function Flurry({ position, box, flow, sway, count, size, colors, intensi
   }, [count]);
   useDisposeOnUnmount(geometry, material);
   useFrame(({ gl }, delta) => {
+    const dt = Math.min(delta, 0.05);
     const u = material.uniforms;
-    u.uTime.value += Math.min(delta, 0.05);
+    u.uTime.value += dt;
     u.uPixelRatio.value = gl.getPixelRatio();
     if (!amount) return;
     u.uAmount.value = amount(getScrollProgress());
@@ -277,7 +279,9 @@ export function SnowDoors({ wall }: { wall: THREE.Material }) {
     return { leaf, view, material };
   }, []);
   useDisposeOnUnmount(leaf, view, material);
-  useFrame(() => {
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    if (dt <= 0) return;
     const open = doorsOpen(getScrollProgress());
     if (!left.current || !right.current || !outside.current) return;
     left.current.position.x = -DOOR_W / 2 - open * DOOR_W * 0.96;
@@ -298,7 +302,8 @@ export function SnowDoors({ wall }: { wall: THREE.Material }) {
 export function useFlicker(ref: React.RefObject<THREE.Light | null>, base: number, seed: number) {
   const t = useRef(0);
   useFrame((_, delta) => {
-    t.current += Math.min(delta, 0.05);
+    const dt = Math.min(delta, 0.05);
+    t.current += dt;
     if (ref.current) ref.current.intensity = base * lampFlicker(t.current, seed);
   });
 }

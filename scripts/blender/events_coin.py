@@ -242,7 +242,7 @@ bpy.data.objects.remove(ob_u)
 ob = to_object("coin", coin, export_material("events_coin", images))
 choc = chocolate()
 check([ob, choc], 16000)
-export([ob, choc], os.path.join(ROOT, "public/models/events/coin.glb"))
+export([ob, choc], os.path.join(ROOT, "public/models/events/coin.glb"), quality=74)
 shot = args()
 if shot:
     choc.parent = ob

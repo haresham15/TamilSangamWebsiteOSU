@@ -108,7 +108,9 @@ function HallLight() {
   const left = useRef<THREE.DirectionalLight>(null);
   const cold = useRef<THREE.DirectionalLight>(null);
   useFlicker(left, 3.0, 11);
-  useFrame(() => {
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    if (dt <= 0) return;
     if (cold.current) cold.current.intensity = 0.15 + doorsOpen(getScrollProgress()) * 3.9;
   });
   return (
