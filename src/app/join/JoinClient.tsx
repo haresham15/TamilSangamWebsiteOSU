@@ -316,7 +316,7 @@ export function JoinClient() {
                     key={opt.id}
                     as="li"
                     variant="light"
-                    className={isSelected ? "border-brand-purple! shadow-[0_10px_30px_rgba(91,44,134,0.14)]" : ""}
+                    className={isSelected ? "track-on overflow-visible! border-brand-purple! bg-brand-purple-soft!" : ""}
                   >
                     <button
                       type="button"
@@ -325,11 +325,11 @@ export function JoinClient() {
                       className="group flex h-full min-h-[132px] w-full cursor-pointer flex-col justify-between gap-4 p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
                     >
                       <span className="flex items-center justify-between gap-2">
-                        <span className="bg-brand-purple-soft p-2 text-brand-purple">
+                        <span className={`p-2 transition-colors duration-200 ${isSelected ? "bg-brand-purple text-ink-alabaster" : "bg-brand-purple-soft text-brand-purple"}`}>
                           <opt.icon className="h-5 w-5" aria-hidden="true" />
                         </span>
                         {isSelected && (
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
+                          <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.1em] text-brand-teal">
                             <span className="w-1.5 h-1.5 rotate-45 bg-brand-teal" aria-hidden="true" />
                             Active track
                           </span>
@@ -429,7 +429,7 @@ export function JoinClient() {
                     )}
 
                     {/* Selected Track Ribbon */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-warm pb-4">
+                    <div key={selectedTrackLabel} className="panel-swap flex flex-wrap items-center justify-between gap-3 border-l-[3px] border-l-brand-purple bg-brand-purple-soft px-4 py-2">
                       <p className="flex items-center gap-2 font-sans text-sm text-ink-earth">
                         <Sparkles className="size-4 shrink-0 text-brand-purple" aria-hidden="true" />
                         <span>

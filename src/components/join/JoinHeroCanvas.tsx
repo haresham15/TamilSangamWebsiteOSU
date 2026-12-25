@@ -292,10 +292,10 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
   return (
     <div
       ref={pinWrapperRef}
-      className={`relative w-full ${
+      className={`hero-runway hero-runway-fixed relative w-full ${
         reducedMotion ? "h-[85svh]" : "h-[230svh]"
       } overflow-visible bg-transparent`}
-      style={{ minHeight: reducedMotion ? "85svh" : "100svh" }}
+      style={{ "--runway": reducedMotion ? "85svh" : "100svh", "--still": "85svh" } as React.CSSProperties}
     >
       <div className={`${reducedMotion ? "relative h-full" : "sticky top-0 h-[100svh]"} w-full overflow-hidden`}>
       {/* ================================================================= */}
