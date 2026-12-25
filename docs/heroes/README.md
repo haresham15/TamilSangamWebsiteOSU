@@ -139,14 +139,14 @@ Every mounted hero (Home, Events, About, Board, Guide, Suggestions, Join, Games)
 
 | Hero | Component root | Grade | Static fallback | Draw calls (desktop, graded) |
 |---|---|---|---|---|
-| Home | `src/components/hero/` | kolam-hearth | `public/home/home-hero-poster.webp` | 24 |
+| Home | `src/components/hero/` | kolam-hearth | `public/home/home-hero-poster*.webp` (one per aspect ratio) | 27 |
 | Events | `src/components/gen3/` | leo-forge | `public/events/events-hero-poster.webp` | 43 |
 | About | `src/components/about/` | chola-gopuram | typographic spread | 23 |
 | Board | `src/components/board/` | darbar-torch | `public/board/board-hero-poster.webp` | 42 |
 | Guide | `src/components/guide-hero/` | alaipayuthey-bluehour | `public/guide/guide-hero-poster.webp` | 47–49 |
 | Suggestions | `src/components/suggestions/` | kaththi-blueprint | `BlueprintSVG` | 27 |
 | Join | `src/components/join/` | ungraded (additive haze washed out under the grade) | `public/join/join-hero-poster.webp` | 44 |
-| Games | `src/components/games-hero/` | own focus compositor | DOM poster | 24 |
+| Games | `src/components/games-hero/` (props: `public/models/games/props.glb`, built by `scripts/blender/games_props.py`) | own focus compositor | `public/games/posters/` | 37 |
 
 Draw calls were measured on the dev server. Frame-time budgets still need a run on an idle machine against a production build.
 
