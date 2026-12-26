@@ -14,7 +14,7 @@ let hasClientBootCompleted = false;
 // Heroes that paint their poster over the stage until their scene has compiled. For these the
 // curtain does not need to hide shader compilation, so phones get a short wait instead of a
 // multi-second scroll lock. Other heroes keep the full wait so their stage is never shown empty.
-const SCENES_WITH_COMPILE_COVER = new Set(["home-kolam", "guide-station"]);
+const SCENES_WITH_COMPILE_COVER = new Set(["home-kolam", "guide-station", "events-arena", "board-corridor", "join-morning-gates", "about-gopuram"]);
 const DESKTOP_SCENE_WAIT_MS = 3500;
 const DESKTOP_CEILING_MS = 4500;
 const TOUCH_SCENE_WAIT_MS = 1200;

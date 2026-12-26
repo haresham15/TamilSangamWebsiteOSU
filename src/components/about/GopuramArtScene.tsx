@@ -16,7 +16,7 @@ import { StudioRig, useStudioReflections, type StudioStrip } from "@/gl/art/Stud
 import { preloadHeroAsset, useHeroAsset } from "@/gl/art/heroAsset";
 import { DustMotes, HazeLayer } from "@/gl/art/Atmosphere";
 import { ContactShadows, type ContactSpot } from "@/gl/art/ContactShadow";
-import { useWarmup } from "@/components/gl/useWarmup";
+import { SceneHold, useWarmup } from "@/components/gl/useWarmup";
 import type { RenderMode } from "@/components/providers/useRenderMode";
 import { createCinemaCameraDamper } from "@/lib/cinemaCameraDamper";
 import { createHeroKineticsTracker } from "@/lib/heroKinetics";
@@ -525,6 +525,7 @@ export function GopuramArtScene({ scrollProgressRef, isMobile, mode, qualityLeve
   const shadowSize = tierA ? (qualityLevel === 0 && !isMobile ? 2048 : 1024) : 0;
   return (
     <>
+      <SceneHold />
       <AscentCamera scrollProgressRef={scrollProgressRef} isMobile={isMobile} fov={isMobile ? 62 : 48} />
       <color attach="background" args={[SKY.zenith]} />
       <fogExp2 attach="fog" args={[FOG, 0.008]} />

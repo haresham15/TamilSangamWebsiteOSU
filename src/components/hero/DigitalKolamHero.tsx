@@ -11,7 +11,7 @@ import { heroScrollProgress, heroDirectorState } from "@/engine/heroScrollStore"
 import { governor } from "@/engine/governor";
 import { registerSystem } from "@/engine/masterTick";
 import { useBootStore } from "@/engine/bootStore";
-import { useWarmup } from "@/components/gl/useWarmup";
+import { SceneHold, useWarmup } from "@/components/gl/useWarmup";
 import { HomeHeroPoster } from "./HomeHeroPoster";
 import { evalCamera, evalOpening, STRAND_COUNT, WREATH_CY, WREATH_R_IN } from "./flowMath";
 import {
@@ -1125,6 +1125,7 @@ export function DigitalKolamHero() {
         >
           <color attach="background" args={[cinematic ? HERO_SCENE_BG : "#050201"]} />
           <fogExp2 attach="fog" args={[cinematic ? HERO_SCENE_BG : "#050201", 0.03]} />
+          <SceneHold />
           <HeroTruckCamera />
 
           {cinematic ? (

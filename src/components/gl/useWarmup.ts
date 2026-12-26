@@ -1,23 +1,50 @@
 // src/components/gl/useWarmup.ts
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { useThree } from "@react-three/fiber";
 import type * as THREE from "three";
 import { useBootStore } from "@/engine/bootStore";
 import { getMasterSimTime } from "@/engine/masterTick";
 import { getRendererClock, rendererAdvance } from "@/engine/renderer";
+import { nextFrames, warmScene } from "@/gl/warmScene";
+
+/** Longest wait for the environment and the grade before compiling without them. */
+const SETTLE_WAIT_MS = 6000;
+
+/** Before the next frame, not after paint: one early draw would build every shader in that frame. */
+function useSceneHold() {
+  const scene = useThree((s) => s.scene);
+  useLayoutEffect(() => {
+    scene.visible = false;
+    return () => {
+      scene.visible = true;
+    };
+  }, [scene]);
+}
+
+/**
+ * For scenes with parts outside the Suspense boundary that holds their warm-up: those parts mount first,
+ * and would build their shaders again each time a light or the environment arrives. Put this beside them.
+ */
+export function SceneHold() {
+  useSceneHold();
+  return null;
+}
 
 /**
  * useWarmup (§6.3)
  * Non-blocking asynchronous shader compilation & texture pre-warming inside a View.
- * - Compiles shaders against production lights, fog, and tone mapping
+ * - Keeps the scene undrawn until its shaders are ready, so scrolling never waits for a compile
+ * - Compiles shaders against production lights, fog, environment and the target the grade draws to
  * - Uploads textures into WebGL via gl.initTexture to eliminate first-render stutter
  * - Records compilation duration in bootStore for debug HUD monitoring
  * - Marks the scene as ready for route transitions and the boot slate
  */
 export function useWarmup(sceneId: string) {
   const { gl, scene, camera } = useThree();
+
+  useSceneHold();
 
   useEffect(() => {
     let live = true;
@@ -34,6 +61,10 @@ export function useWarmup(sceneId: string) {
         }
       }
 
+      // The environment is baked on the scene's first frames, and the grade picks its target once its
+      // table has loaded. Both change every lit shader, so compiling before them is wasted.
+      await nextFrames(3);
+      while (live && (scene.userData.gradePending || scene.userData.environmentPending) && performance.now() - startTime < SETTLE_WAIT_MS) await nextFrames(1);
       if (!live) return;
 
       try {
@@ -71,11 +102,14 @@ export function useWarmup(sceneId: string) {
         });
 
         // Asynchronous compilation walks all scene objects (§6.3)
-        if (typeof gl.compileAsync === "function") {
-          await gl.compileAsync(scene, camera);
-        } else {
-          gl.compile(scene, camera);
-        }
+        // A graded scene and a floor reflection both draw to a linear target; an ungraded scene draws to
+        // the canvas. An ungraded scene with a reflecting floor needs both sets.
+        const { gradeLinear, reflects } = scene.userData;
+        if (gradeLinear || reflects) await warmScene(gl, scene, camera, true);
+        if (!live) return;
+        if (!gradeLinear) await warmScene(gl, scene, camera, false);
+        if (!live) return;
+        scene.visible = true;
 
         // Flush at least 2 completed rAF renders of the compiled scene before unveiling
         await new Promise<void>((resolve) => {
@@ -114,6 +148,7 @@ export function useWarmup(sceneId: string) {
         console.warn(`[useWarmup] Error during warm-up of scene "${sceneId}":`, err);
         // Guarantee markReady is called even on failure so the transition is never hung
         if (live) {
+          scene.visible = true;
           useBootStore.getState().markReady(sceneId, 0);
         }
       }

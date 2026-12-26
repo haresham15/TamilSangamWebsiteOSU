@@ -6,6 +6,7 @@
 import React, { Component, type ErrorInfo, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useRenderMode } from "@/components/providers/useRenderMode";
 import { useBootStore } from "@/engine/bootStore";
+import { HeroPosterCover } from "@/components/gl/HeroPosterCover";
 
 const EventsHeroView = React.lazy(() => import("./EventsHeroView"));
 
@@ -83,6 +84,7 @@ export function EventsGen3Canvas({ progressRef }: { progressRef: React.RefObject
           <React.Suspense fallback={null}>
             <EventsHeroView progressRef={progressRef} onError={onError} />
           </React.Suspense>
+          <HeroPosterCover sceneId="events-arena" src="/events/events-hero-poster.webp" />
         </ShellErrorBoundary>
       )}
       {/* Vignette over the scene so the page copy holds at the edges. */}

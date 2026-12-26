@@ -4,9 +4,9 @@
 // key = sodium lamps under the canopy and the warm window (sources in frame), fill = dim
 // cool blue-hour sky, rim = cool light from the station mouth. The board hangs in the hall
 // against a luminous sky and throws a warm pool onto the wet far platform.
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { createPortal, useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useShadowUpdates } from "@/gl/shadows";
 import { applyInstanceTransforms, jitterTransforms, type Transform } from "@/gl/art/geometry";
 import { createSurfaceMaterial } from "@/gl/art/surface";
@@ -330,33 +330,6 @@ export interface StationArtSetProps {
   getDensity: () => number;
 }
 
-/**
- * Submit the detached set's shaders before its first draw. Attaching on the next frame
- * avoids compileAsync polling invalid program handles on ANGLE.
- * Children render through a portal, so anything that needs the real scene (environment,
- * lights) must stay outside.
- */
-function DeferredCompile({ children }: { children: React.ReactNode }) {
-  const gl = useThree((s) => s.gl);
-  const camera = useThree((s) => s.camera);
-  const scene = useThree((s) => s.scene);
-  const holder = useMemo(() => new THREE.Group(), []);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let id = requestAnimationFrame(() => {
-      gl.compile(holder, camera, scene);
-      id = requestAnimationFrame(() => setReady(true));
-    });
-    return () => cancelAnimationFrame(id);
-  }, [gl, camera, scene, holder]);
-  return (
-    <>
-      {createPortal(children, holder)}
-      {ready && <primitive object={holder} />}
-    </>
-  );
-}
-
 /** Static set + atmosphere. The coaches live in the train group (see ArtCoaches). */
 export function StationArtSet({ rainCount, crowdCount, animate, getWindowX, getDensity }: StationArtSetProps) {
   return (
@@ -364,7 +337,6 @@ export function StationArtSet({ rainCount, crowdCount, animate, getWindowX, getD
       <StationEnvironment />
       <StationLights />
       <StationKey getWindowX={getWindowX} />
-      <DeferredCompile>
       <PlatformSet />
       <CanopySet />
       <HallSet />
@@ -381,7 +353,6 @@ export function StationArtSet({ rainCount, crowdCount, animate, getWindowX, getD
       <HazeLayer position={[0, 14, -13]} size={[44, 22]} color="#4e7aa6" intensity={0.09} />
       <HazeLayer position={[0, 3.5, -12]} size={[56, 9]} color="#3a5c80" intensity={0.06} />
       <HazeLayer position={[0, 19, 2]} rotation={[0.5, 0, 0]} size={[44, 14]} color="#2c4766" intensity={0.035} />
-      </DeferredCompile>
     </>
   );
 }

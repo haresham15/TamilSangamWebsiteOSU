@@ -8,6 +8,7 @@ import { HeroScrollStage, useHeroStageVisibility } from "@/components/canvas/Her
 import { registerSystem } from "@/engine/masterTick";
 import { PronounceableQuote } from "@/components/ui/PronounceableQuote";
 import { useBootStore } from "@/engine/bootStore";
+import { HeroPosterCover } from "@/components/gl/HeroPosterCover";
 
 // The 3D ascent is code-split: static mode (Tier C, Lite, reduced motion) never loads it.
 const GopuramCanvas = dynamic(() => import("./GopuramCanvas"), { ssr: false, loading: () => null });
@@ -300,6 +301,8 @@ function GopuramScene({
         qualityLevel={qualityLevel}
         onSceneError={onSceneError}
       />
+
+      <HeroPosterCover sceneId="about-gopuram" src="/about/about-hero-poster.webp" />
 
       {/* Reading scrim: copy sits over the left pier on desktop and the terrace on mobile. */}
       <div

@@ -15,7 +15,8 @@ import { CholaCrown3D } from "./CholaCrown3D";
 import { CholaCrownArt } from "./CholaCrownArt";
 import { DustMotes, HazeLayer } from "@/gl/art/Atmosphere";
 import { Terminal } from "lucide-react";
-import { useWarmup } from "@/components/gl/useWarmup";
+import { SceneHold, useWarmup } from "@/components/gl/useWarmup";
+import { HeroPosterCover } from "@/components/gl/HeroPosterCover";
 import { useBootStore } from "@/engine/bootStore";
 
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
@@ -176,6 +177,7 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
             grade={{ hero: "board", profile: "darbar-torch" }}
             onSceneError={() => setSceneFailed(true)}
           >
+            <SceneHold />
             <PerspectiveCamera makeDefault position={[0, 2.22, 30]} fov={32} near={0.05} far={100} />
             <color attach="background" args={["#120A06"]} />
             {/* World-Space FogExp2 per §2 & §5 Table */}
@@ -275,6 +277,7 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
             </Suspense>
           </View>
           )}
+          {!reducedMotion && <HeroPosterCover sceneId="board-corridor" src="/board/board-hero-poster.webp" />}
 
           {/* Optical Post-Processing: CSS Vignette Overlay (§1, Spike S3) */}
           <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(20,10,5,0.45)_100%)]" />

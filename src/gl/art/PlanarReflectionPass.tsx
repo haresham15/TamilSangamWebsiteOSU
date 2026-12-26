@@ -1,8 +1,8 @@
 // src/gl/art/PlanarReflectionPass.tsx
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { heroFxEnabled } from "@/config/heroCinematicFlags";
 import { useRenderMode } from "@/components/providers/useRenderMode";
@@ -44,6 +44,13 @@ export function PlanarReflectionPass({ reflection, normal = [0, 1, 0], height = 
     });
     return { target, camera: new THREE.PerspectiveCamera(), hidden: [] as THREE.Object3D[], odd: false, clear: new THREE.Color() };
   }, []);
+  const scene = useThree((s) => s.scene);
+  useLayoutEffect(() => {
+    scene.userData.reflects = on; // useWarmup builds the shaders this pass needs
+    return () => {
+      scene.userData.reflects = false;
+    };
+  }, [scene, on]);
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(...normal), -height), [normal, height]);
   useEffect(
     () => () => {

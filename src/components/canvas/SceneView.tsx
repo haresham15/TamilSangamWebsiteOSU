@@ -1,6 +1,7 @@
 "use client";
 
-import React, { ComponentProps, useEffect, useId, useState, useSyncExternalStore } from "react";
+import React, { ComponentProps, useEffect, useId, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { useThree } from "@react-three/fiber";
 import { View } from "@react-three/drei";
 import { SceneRegistrar } from "@/director/wireframe";
 import { governor } from "@/engine/governor";
@@ -39,6 +40,15 @@ const hdrSnapshot = () => {
   return gl ? supportsHdrTargets(gl) : false;
 };
 const hdrServer = () => false;
+
+/** Tells useWarmup where this scene will be drawn, so it builds the right shaders. */
+function GradeTarget({ linear, pending }: { linear: boolean; pending: boolean }) {
+  const scene = useThree((s) => s.scene);
+  useLayoutEffect(() => {
+    Object.assign(scene.userData, { gradeLinear: linear, gradePending: pending });
+  }, [scene, linear, pending]);
+  return null;
+}
 
 export function SceneView({ children, index = 2, visible = true, grade, onSceneError, ...props }: SceneViewProps) {
   const [element, setElement] = useState<HTMLElement | null>(null);
@@ -93,6 +103,7 @@ export function SceneView({ children, index = 2, visible = true, grade, onSceneE
       visible={active && gradeMode !== "full"}
     >
       <SceneRegistrar />
+      <GradeTarget linear={gradeMode === "full"} pending={gradeWanted && renderMode === "A" && hdr && !lut} />
       <SceneErrorBoundary label={grade?.hero ?? "SceneView"} onError={onSceneError}>
         {children}
         {grade && gradeMode && (

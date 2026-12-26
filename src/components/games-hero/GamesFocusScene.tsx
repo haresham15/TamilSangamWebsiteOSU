@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createPortal, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useTier } from "@/components/providers/TierProvider";
 import { isHeroCinematicEnabled } from "@/config/heroCinematicFlags";
 import { qualityGovernor, renderScaleFor } from "@/engine/qualityGovernor";
+import { nextFrames, warmPmrem, warmScene } from "@/gl/warmScene";
 import { EyeglassHandRig } from "./EyeglassHandRig";
 import { BeachWorld, type BeachQuality } from "./beach/BeachWorld";
 import { BlastFX } from "./beach/BlastFX";
-import { SUN_COLOR, SUN_DIRECTION, SUN_INTENSITY } from "./beach/beachWorldBuild";
+import { ENVIRONMENT_SIZE, SUN_COLOR, SUN_DIRECTION, SUN_INTENSITY } from "./beach/beachWorldBuild";
 import { DESIGN_ASPECT, FIREBALLS, blastEnergy, lensGlint, evaluateCameraRail, evaluateFireball, evaluateForegroundRig, heroProjection } from "./gamesRail";
 import { gamesDiagnosticsEnabled, GamesGpuTimer, GamesRenderDiagnostics, type GamesStage } from "./compositor/GamesRenderDiagnostics";
 
@@ -39,8 +40,11 @@ const SHADOW_WARMUP_FRAMES = 4;
  * (the renderer prefilters it itself inside the foreground pass; a PMREM baked from React render time came
  * out black on the shared canvas).
  */
+/** Width of the equirect probe; three bakes it at a quarter of this. */
+const PROBE_WIDTH = 128;
+
 function createDaylightProbe() {
-  const width = 128;
+  const width = PROBE_WIDTH;
   const height = 64;
   const data = new Float32Array(width * height * 4);
   // Scene-linear radiance of the dusk around the hand: blue overhead, a burning horizon to the left.
@@ -263,6 +267,48 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
     cache.background.texture = null;
     warmup.current = SHADOW_WARMUP_FRAMES;
   }, [resources, cache]);
+  // Nothing is drawn until both layers' shaders are ready; the hero's still covers the wait. Drawing sooner
+  // makes the first frame wait for every compile, which froze a first visit for seconds.
+  const shadersReady = useRef(false);
+  const viewScene = useThree((state) => state.scene);
+  const viewCamera = useThree((state) => state.camera);
+  useLayoutEffect(() => {
+    viewScene.visible = false; // holds the composite, which is a slow shader of its own
+    return () => { viewScene.visible = true; };
+  }, [viewScene, resources]);
+  // The beach mounts once the environment shader is built: it bakes its sky as it mounts.
+  const [bakeReady, setBakeReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    const warm = [ENVIRONMENT_SIZE, PROBE_WIDTH / 4].map((cube) => warmPmrem(gl, cube));
+    void Promise.all(warm.map((w) => w.ready)).then(() => { if (live) setBakeReady(true); });
+    return () => {
+      live = false;
+      for (const w of warm) w.release();
+    };
+  }, [gl]);
+  useEffect(() => {
+    let live = true;
+    shadersReady.current = false;
+    if (!bakeReady) return;
+    void (async () => {
+      await nextFrames(3); // BeachWorld sets the beach's fog and environment on its first frames
+      if (!live) return;
+      try {
+        await Promise.all([
+          warmScene(gl, resources.backgroundScene, resources.backgroundCamera, true),
+          warmScene(gl, resources.foregroundScene, resources.foregroundCamera, true),
+          warmScene(gl, viewScene, viewCamera, false),
+        ]);
+      } catch (error) {
+        console.warn("[GamesHero] shader warm-up failed, drawing without it:", error);
+      }
+      if (!live) return;
+      shadersReady.current = true;
+      viewScene.visible = true;
+    })();
+    return () => { live = false; };
+  }, [gl, resources, bakeReady, viewScene, viewCamera]);
   // Without renderable float colour buffers the beach would clip at 1.0 before tone mapping (grey, banded sky):
   // hand over to the poster stills instead.
   useEffect(() => {
@@ -326,7 +372,7 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
     if (!Number.isFinite(dt)) return;
     const scrollP = progressRef.current;
     visibleDraw.current = false;
-    if (!pose.visible || document.hidden) return;
+    if (!pose.visible || document.hidden || !shadersReady.current) return;
     const { width, height, viewAspect } = pose;
     visibleDraw.current = true;
     drawnProgress.current = scrollP;
@@ -543,8 +589,10 @@ export function GamesFocusScene({ progressRef, hand, quality: requestedQuality, 
   return (
     <>
       {createPortal(<>
-        <BeachWorld quality={quality} progressRef={progressRef} frozen={frozen} />
-        <BlastFX progressRef={progressRef} quality={quality} />
+        {bakeReady && <>
+          <BeachWorld quality={quality} progressRef={progressRef} frozen={frozen} />
+          <BlastFX progressRef={progressRef} quality={quality} />
+        </>}
       </>, resources.backgroundScene, { camera: resources.backgroundCamera })}
       {createPortal(<>
         {!cinematic && <>

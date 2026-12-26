@@ -141,13 +141,16 @@ export function createSkyMaterial(bake = false) {
   });
 }
 
+/** PMREM cube size of the baked sky. */
+export const ENVIRONMENT_SIZE = 128;
+
 /** Bakes the sky (with a sand floor) into a small PMREM for reflections and sky fill. */
 export function bakeSkyEnvironment(gl: THREE.WebGLRenderer, dome: THREE.BufferGeometry) {
   const scene = new THREE.Scene();
   const material = createSkyMaterial(true);
   scene.add(new THREE.Mesh(dome, material));
   const pmrem = new THREE.PMREMGenerator(gl);
-  const target = pmrem.fromScene(scene, 0, 0.1, 10, { size: 128 });
+  const target = pmrem.fromScene(scene, 0, 0.1, 10, { size: ENVIRONMENT_SIZE });
   pmrem.dispose();
   material.dispose();
   return target;

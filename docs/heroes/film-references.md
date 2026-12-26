@@ -42,8 +42,14 @@ Cut to stay inside it: smaller smoke layers and a thinner crowd (68% of the firs
 merged into others, no floor reflection of the banner, crates, bulbs and particles, and a glow quad instead of a
 point light on Suggestions.
 
-**Known:** on a first visit Events compiles its shaders after load, which can freeze it once. That took about 3.7 s
-before this work and 4.2 s after it. The other heroes checked (Board, About, Suggestions) stay under 0.4 s.
+## First visit
+
+Heroes used to freeze while their shaders were built inside the first drawn frames. Measured with the browser's shader
+cache off: Games 13.9 s, Join 8.4 s, Board 8.0 s, Events 4.7 s, Home 3.8 s. Each scene now stays undrawn, behind its
+still, until its shaders are ready (`src/gl/warmScene.ts`, `useWarmup`). Those waits are gone. What is left is loading
+work: pauses of up to about a second and a half, longest on Guide, which builds its station geometry on the page.
+
+`scripts/hero-qa/freeze.mjs` lists every pause on a first visit.
 
 ## Sources
 

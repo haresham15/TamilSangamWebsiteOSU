@@ -7,7 +7,8 @@ import { PerspectiveCamera, Sky } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { SceneView as View } from "@/components/canvas/SceneView";
-import { useWarmup } from "@/components/gl/useWarmup";
+import { SceneHold, useWarmup } from "@/components/gl/useWarmup";
+import { HeroPosterCover } from "@/components/gl/HeroPosterCover";
 import { RendererLook } from "@/gl/grade/RendererLook";
 import { useBootStore } from "@/engine/bootStore";
 import { useLocale } from "@/context/LocaleContext";
@@ -334,6 +335,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
         // nanban-morning): still veiled the hall into haze and drew the shafts as dashed
         // dark streaks, so the hero stays ungraded.
         <View className="w-full h-full pointer-events-auto" index={2} onSceneError={() => setSceneFailed(true)}>
+          <SceneHold />
           {artPass && <RendererLook />}
           <PerspectiveCamera makeDefault position={[0, 2.4, 12.2]} fov={44} near={0.05} far={100} />
 
@@ -434,6 +436,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
           </Suspense>
         </View>
         )}
+        {!isStatic && <HeroPosterCover sceneId="join-morning-gates" src="/join/join-hero-poster.webp" />}
 
         {/* Optical Post-Processing: CSS Vignette Overlay (§1, Spike S3) */}
         <div

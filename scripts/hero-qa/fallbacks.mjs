@@ -39,8 +39,12 @@ await Promise.all(Object.entries(CASES).map(async ([name, c]) => {
   await page.goto(BASE + hero.route, { waitUntil: "domcontentloaded" });
   if (asked) await asked;
   // Heroes that load behind a poster cover get time to lift it.
-  if (!c.poster) await page.waitForFunction((p) => performance.now() > 4000 && ![...document.images].some((i) => i.currentSrc.includes(p) && i.checkVisibility({ opacityProperty: true })), hero.poster, { timeout: 40000 }).catch(() => {});
+  const lifted = () => page.waitForFunction((p) => performance.now() > 4000 && ![...document.images].some((i) => i.currentSrc.includes(p) && i.checkVisibility({ opacityProperty: true })), hero.poster, { timeout: 40000 }).catch(() => {});
+  if (!c.poster) await lifted();
+  // A busy machine can take longer than any fixed wait to show the still.
+  if (c.poster) await page.waitForFunction(({ poster, selector }) => [...document.querySelectorAll(selector ?? "img, [style*='background-image']")].some((el) => (selector || `${el.currentSrc || el.src || ""}${el.style.backgroundImage}`.includes(poster)) && el.checkVisibility({ opacityProperty: true, visibilityProperty: true })), hero, { timeout: 25000 }).catch(() => {});
   await page.waitForTimeout(5000);
+  if (!c.poster) await lifted(); // the still may not have been in the page yet the first time
   const seen = await page.evaluate(({ poster, selector }) => {
     const visible = [...document.querySelectorAll(selector ?? "img, [style*='background-image']")].some((el) => {
       const src = `${el.currentSrc || el.src || ""}${el.style.backgroundImage}`;
