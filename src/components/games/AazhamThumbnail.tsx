@@ -66,7 +66,7 @@ export function AazhamThumbnail() {
           {/* Bottom: 100pt Valampuri Pearl Pearl Tile */}
           <motion.div
             whileHover={{ y: -2 }}
-            className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#A6F0CF] text-[#140C20] text-xs font-mono shadow-[0_0_15px_rgba(166,240,207,0.3)] font-bold"
+            className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#A6F0CF] text-[#140C20] text-xs font-mono font-bold"
           >
             <span className="flex items-center gap-1 text-xs uppercase tracking-wider">
               <Compass className="size-3" />

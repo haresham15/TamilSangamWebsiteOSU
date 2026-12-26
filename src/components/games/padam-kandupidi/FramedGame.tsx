@@ -197,7 +197,7 @@ export function FramedGame() {
                 onClick={() => isUnlocked && setActiveFrame(frameNum)}
                 className={`tap-target h-7 flex-1 rounded-lg text-xs font-mono font-bold transition cursor-pointer border ${
                   isCurrent
-                    ? "bg-[#A6F0CF] text-[#140C20] border-[#A6F0CF] shadow-[0_0_10px_rgba(166,240,207,0.4)]"
+                    ? "bg-[#A6F0CF] text-[#140C20] border-[#A6F0CF]"
                     : isUnlocked
                     ? "bg-[#25173B] text-[#E5B869] border-[#E5B869]/50 hover:bg-[#32204D]"
                     : "bg-[#1B112B] text-[#C4B7D7]/30 border-white/5 cursor-not-allowed"

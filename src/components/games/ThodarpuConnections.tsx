@@ -465,7 +465,7 @@ export function ThodarpuConnections({ editionKey, onSolved }: ThodarpuConnection
               {copiedShare ? (
                 <>
                   <Check className="size-4 text-emerald-400" />
-                  <span>Copied to Clipboard!</span>
+                  <span>Copied to clipboard</span>
                 </>
               ) : (
                 <>

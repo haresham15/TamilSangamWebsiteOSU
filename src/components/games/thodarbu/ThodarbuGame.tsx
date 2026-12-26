@@ -221,7 +221,7 @@ export function ThodarbuGame() {
                 className={`p-3.5 sm:p-4 rounded-xl border transition duration-300 flex items-center justify-between ${
                   isRevealed
                     ? isLatest
-                      ? "bg-[#25173B] border-[#A6F0CF]/60 shadow-[0_0_15px_rgba(166,240,207,0.1)]"
+                      ? "bg-[#25173B] border-[#A6F0CF]/60"
                       : "bg-[#1E142E] border-[rgba(125,96,166,0.35)] text-[#F4F0FA]"
                     : "bg-[#140C20]/50 border-dashed border-[rgba(125,96,166,0.2)] text-[#C4B7D7]"
                 }`}

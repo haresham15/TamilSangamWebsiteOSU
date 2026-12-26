@@ -504,7 +504,7 @@ export function HomeClient() {
                 {/* Architectural Backdrop: Oversized Centered Tamil Glyph (த) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 top-44 -translate-x-1/2 select-none font-noto-serif-tamil text-[clamp(16rem,36vw,44rem)] font-bold text-accent-zari opacity-[0.05] leading-none md:drop-shadow-[0_0_60px_rgba(199,147,71,0.2)] transition-transform duration-reveal ease-out"
+                  className="pointer-events-none absolute left-1/2 top-44 -translate-x-1/2 select-none font-noto-serif-tamil text-[clamp(16rem,36vw,44rem)] font-bold text-accent-zari opacity-[0.05] leading-none transition-transform duration-reveal ease-out"
                 >
                   த
                 </div>

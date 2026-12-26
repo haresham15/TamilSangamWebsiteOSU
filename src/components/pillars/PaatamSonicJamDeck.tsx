@@ -148,7 +148,7 @@ export function PaatamSonicJamDeck() {
                   <div
                     className={`w-full transition-[height,background-color,box-shadow] duration-press ${
                       isPlaying
-                        ? "h-[3px] bg-[#2BB5A8] shadow-[0_0_12px_#2BB5A8]"
+                        ? "h-[3px] bg-[#2BB5A8]"
                         : "h-[1.5px] bg-[#C79347]/40 group-hover:bg-[#C79347] group-hover:h-[2px]"
                     }`}
                   />

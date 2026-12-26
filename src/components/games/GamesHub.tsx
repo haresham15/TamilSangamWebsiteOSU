@@ -374,7 +374,7 @@ export function GamesHub() {
                   isSelectedComplete ? (
                     <span className="inline-flex items-center gap-1 text-brand-teal-dark font-bold">
                       <Check className="size-3.5" />
-                      <span>Edition Solved!</span>
+                      <span>Edition solved</span>
                     </span>
                   ) : isCurrentLive ? (
                     <span className="inline-flex items-center gap-1.5 text-accent-zari font-bold">
@@ -758,7 +758,7 @@ export function GamesHub() {
                       Answer 7 cultural prompts under a 25-second countdown. The rarer your valid answer, the deeper you sink toward Kumari Kandam (up to 7,000 meters).
                     </p>
                     <ul className="list-none border-l-2 border-accent-zari/50 pl-4 space-y-2 text-sm">
-                      <li><strong className="text-accent-zari">Over-Smart Trap (15pt):</strong> Avoid the second most obvious answer everyone tries to be sneaky with!</li>
+                      <li><strong className="text-accent-zari">Over-Smart Trap (15pt):</strong> Avoid the second most obvious answer everyone tries to be sneaky with.</li>
                       <li><strong className="text-brand-lavender">The Deep (60pt) & Sunken City (85pt):</strong> Rewards deep cultural literacy and regional Tamil heritage.</li>
                       <li><strong className="text-action-primary">Valampuri Pearl (100pt):</strong> Flawless deep cuts that plunge you +1,000 meters toward the seabed.</li>
                     </ul>

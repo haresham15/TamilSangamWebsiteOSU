@@ -382,10 +382,10 @@ export function TangoGame() {
                     } ${isViolated ? "ring-2 ring-red-500 bg-red-950/40" : ""}`}
                   >
                     {cell === "S" && (
-                      <Sun className="w-6 h-6 sm:w-7 sm:h-7 text-[#E5B869] drop-shadow-[0_0_8px_rgba(229,184,105,0.6)]" />
+                      <Sun className="w-6 h-6 sm:w-7 sm:h-7 text-[#E5B869]" />
                     )}
                     {cell === "M" && (
-                      <Moon className="w-6 h-6 sm:w-7 sm:h-7 text-[#7DD3FC] drop-shadow-[0_0_8px_rgba(125,211,252,0.6)]" />
+                      <Moon className="w-6 h-6 sm:w-7 sm:h-7 text-[#7DD3FC]" />
                     )}
 
                     {/* Horizontal constraint badge on right edge */}

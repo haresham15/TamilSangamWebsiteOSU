@@ -326,13 +326,13 @@ export function StrandsGame() {
 
                 if (foundType === "spangram") {
                   tileStyle =
-                    "bg-[#E5B869] text-[#140C20] font-black border-[#FDE047] shadow-[0_0_12px_rgba(229,184,105,0.4)]";
+                    "bg-[#E5B869] text-[#140C20] font-black border-[#FDE047]";
                 } else if (foundType === "theme") {
                   tileStyle =
-                    "bg-[#38BDF8] text-[#0A0612] font-black border-[#7DD3FC] shadow-[0_0_12px_rgba(56,189,248,0.3)]";
+                    "bg-[#38BDF8] text-[#0A0612] font-black border-[#7DD3FC]";
                 } else if (isSelected) {
                   tileStyle =
-                    "bg-[#A6F0CF] text-[#140C20] font-bold border-[#34D399] scale-95 shadow-[0_0_10px_#A6F0CF]";
+                    "bg-[#A6F0CF] text-[#140C20] font-bold border-[#34D399] scale-95";
                 } else if (isHinted) {
                   tileStyle =
                     "bg-[#341F50] text-[#E5B869] border-[#E5B869] ring-2 ring-[#E5B869]/50";
@@ -367,7 +367,7 @@ export function StrandsGame() {
             disabled={hintCharge < 3}
             className={`tap-target px-3 py-1.5 rounded-xl border flex items-center gap-1.5 transition ${
               hintCharge >= 3
-                ? "bg-[#E5B869] text-[#140C20] font-bold border-[#FDE047] shadow-[0_0_12px_rgba(229,184,105,0.4)]"
+                ? "bg-[#E5B869] text-[#140C20] font-bold border-[#FDE047]"
                 : "bg-[#25173B] text-[#C4B7D7]/40 border-[rgba(125,96,166,0.2)] opacity-60"
             }`}
           >

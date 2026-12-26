@@ -176,7 +176,7 @@ export function SonarInput({
               disabled={disabled || !hasContent}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md border font-mono text-xs uppercase tracking-wider transition duration-200 ${
                 hasContent
-                  ? "bg-[#DFB968]/20 border-[#DFB968]/70 text-[#DFB968] shadow-[0_0_12px_rgba(223,185,104,0.3)] cursor-pointer"
+                  ? "bg-[#DFB968]/20 border-[#DFB968]/70 text-[#DFB968] cursor-pointer"
                   : "bg-white/[0.04] border-white/10 text-white/30 cursor-not-allowed"
               }`}
             >

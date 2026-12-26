@@ -346,7 +346,7 @@ export function QuordleGame() {
                 key={bIdx}
                 className={`p-2 rounded-xl bg-[#1B112B] border transition ${
                   board.isSolved
-                    ? "border-[#10B981]/50 shadow-[0_0_15px_rgba(16,185,129,0.1)]"
+                    ? "border-[#10B981]/50"
                     : "border-[rgba(125,96,166,0.35)]"
                 } ${isHiddenOnMobile ? "hidden sm:block" : "block"}`}
               >

@@ -294,7 +294,7 @@ export function HeardleGame() {
                   style={{ height: `${hPct}%` }}
                   className={`flex-1 rounded-full transition-[height,background-color,box-shadow] duration-100 ${
                     isWaveActive
-                      ? "bg-[#A6F0CF] shadow-[0_0_8px_#A6F0CF]"
+                      ? "bg-[#A6F0CF]"
                       : i / 32 <= (step + 1) / 6
                       ? "bg-[#E5B869]/50"
                       : "bg-[#25173B]"
@@ -322,7 +322,7 @@ export function HeardleGame() {
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? "Pause song snippet" : "Play song snippet"}
-              className="w-14 h-14 rounded-full bg-[#A6F0CF] text-[#140C20] shadow-[0_0_20px_rgba(166,240,207,0.4)] flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer"
+              className="w-14 h-14 rounded-full bg-[#A6F0CF] text-[#140C20] flex items-center justify-center active:scale-95 transition cursor-pointer"
             >
               {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-0.5" />}
             </button>

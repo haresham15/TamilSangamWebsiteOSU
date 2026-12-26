@@ -270,7 +270,7 @@ export function SpellingBeeGame() {
           {/* Center Button (Gold) */}
           <button
             onClick={() => handleLetterClick(honeycomb.centerLetter)}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-[#E5B869] text-[#140C20] font-mono font-black text-2xl sm:text-3xl shadow-[0_0_25px_rgba(229,184,105,0.4)] hover:scale-105 active:scale-95 transition flex items-center justify-center z-10"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-[#E5B869] text-[#140C20] font-mono font-semibold text-2xl sm:text-3xl active:scale-95 transition flex items-center justify-center z-10"
           >
             {honeycomb.centerLetter}
           </button>
@@ -289,7 +289,7 @@ export function SpellingBeeGame() {
                 style={{
                   transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
                 }}
-                className="absolute top-1/2 left-1/2 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#25173B] border border-[rgba(125,96,166,0.5)] text-[#F4F0FA] font-mono font-bold text-xl sm:text-2xl shadow-lg hover:bg-[#342052] hover:border-[#A6F0CF]/50 hover:scale-105 active:scale-95 transition flex items-center justify-center"
+                className="absolute top-1/2 left-1/2 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#25173B] border border-[rgba(125,96,166,0.5)] text-[#F4F0FA] font-mono font-bold text-xl sm:text-2xl shadow-lg hover:bg-[#342052] hover:border-[#A6F0CF]/50 active:scale-95 transition flex items-center justify-center"
               >
                 {letter}
               </button>

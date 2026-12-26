@@ -63,7 +63,7 @@ export const WatermarkGlyph = memo(function WatermarkGlyph({
       : theme === "zari"
       ? "text-[#D4A36A]"
       : theme === "mint"
-      ? "text-[#9A6B3E] drop-shadow-[0_0_12px_rgba(154,107,62,0.25)]"
+      ? "text-[#9A6B3E]"
       : theme === "light"
       ? "text-[#9A6B3E]"
       : "text-[#FAF5ED] mix-blend-plus-lighter";

@@ -628,9 +628,9 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
 
                 let bgClass = "bg-[#140C20] border-2 border-[rgba(125,96,166,0.25)] text-[#F4F0FA]";
                 if (status === "correct") {
-                  bgClass = "bg-[#2D8A68] border-2 border-[#3EAA82] text-white shadow-[0_0_12px_rgba(45,138,104,0.4)]";
+                  bgClass = "bg-[#2D8A68] border-2 border-[#3EAA82] text-white";
                 } else if (status === "present") {
-                  bgClass = "bg-[#D49B27] border-2 border-[#E8B342] text-white shadow-[0_0_12px_rgba(212,155,39,0.35)]";
+                  bgClass = "bg-[#D49B27] border-2 border-[#E8B342] text-white";
                 } else if (status === "absent") {
                   bgClass = "bg-[#25173B]/90 border-2 border-[rgba(125,96,166,0.35)] text-[#C4B7D7]/60";
                 } else if (char) {
@@ -752,7 +752,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
                 {copiedShare ? (
                   <>
                     <Check className="size-3.5 text-emerald-900" />
-                    <span>Copied Score!</span>
+                    <span>Score copied</span>
                   </>
                 ) : (
                   <>
@@ -815,10 +815,10 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
                   "bg-[#25173B] hover:bg-[#341F50] text-[#F4F0FA] border border-[rgba(125,96,166,0.35)] shadow-xs";
                 if (status === "correct") {
                   bgClass =
-                    "bg-[#2D8A68] hover:bg-[#359B76] text-white border border-[#3EAA82] font-bold shadow-[0_0_12px_rgba(45,138,104,0.4)]";
+                    "bg-[#2D8A68] hover:bg-[#359B76] text-white border border-[#3EAA82] font-bold";
                 } else if (status === "present") {
                   bgClass =
-                    "bg-[#D49B27] hover:bg-[#E2A932] text-white border border-[#E8B342] font-bold shadow-[0_0_12px_rgba(212,155,39,0.35)]";
+                    "bg-[#D49B27] hover:bg-[#E2A932] text-white border border-[#E8B342] font-bold";
                 } else if (status === "absent") {
                   bgClass = "bg-[#140C20]/80 text-[#C4B7D7]/40 border border-transparent";
                 } else if (isAction) {
@@ -858,10 +858,10 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
                 "bg-[#1C122C] hover:bg-[#2D1B47] text-[#F4F0FA] border border-[rgba(125,96,166,0.35)] shadow-xs";
               if (status === "correct") {
                 bgClass =
-                  "bg-[#2D8A68] text-white border border-[#3EAA82] font-bold shadow-[0_0_12px_rgba(45,138,104,0.4)]";
+                  "bg-[#2D8A68] text-white border border-[#3EAA82] font-bold";
               } else if (status === "present") {
                 bgClass =
-                  "bg-[#D49B27] text-white border border-[#E8B342] font-bold shadow-[0_0_12px_rgba(212,155,39,0.35)]";
+                  "bg-[#D49B27] text-white border border-[#E8B342] font-bold";
               } else if (status === "absent") {
                 bgClass = "bg-[#140C20]/80 text-[#C4B7D7]/40 border border-transparent";
               }
@@ -888,7 +888,7 @@ export function SolluWordle({ editionKey, onSolved }: SolluWordleProps) {
             </button>
             <button
               onClick={handleSubmit}
-              className="px-6 py-2.5 rounded-xl bg-[#A6F0CF] hover:bg-[#85E2B8] text-[#140C20] font-mono text-xs font-bold active:scale-95 transition-colors shadow-[0_0_16px_rgba(166,240,207,0.3)]"
+              className="px-6 py-2.5 rounded-xl bg-[#A6F0CF] hover:bg-[#85E2B8] text-[#140C20] font-mono text-xs font-bold active:scale-95 transition-colors"
             >
               சரிபார் (SUBMIT) ↵
             </button>

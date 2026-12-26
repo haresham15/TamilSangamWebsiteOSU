@@ -52,7 +52,7 @@ export const SikkuKolamToggle: React.FC<SikkuKolamToggleProps> = ({
       className={`group relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-[border-color,background-color,box-shadow] duration-state select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2BB5A8] ${
         isOpen
           ? isDarkHero
-            ? "border-[#C79347]/40 bg-[#C79347]/20 text-[#FAF5ED] shadow-[0_0_12px_rgba(199,147,71,0.3)]"
+            ? "border-[#C79347]/40 bg-[#C79347]/20 text-[#FAF5ED]"
             : "border-[rgba(212,163,106,0.35)] bg-[#1C122B] text-[#C79347] shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
           : isDarkHero
           ? "border-[rgba(212,163,106,0.35)] bg-[#1C122B]/70 hover:border-[#C79347]/60 hover:bg-[#25173B]/80 text-[#FAF5ED]"

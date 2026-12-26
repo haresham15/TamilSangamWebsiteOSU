@@ -329,7 +329,7 @@ export function KolamPathGame() {
                   <div
                     className={`rounded-full transition-[width,height,background-color,box-shadow] duration-200 ${
                       isVisited
-                        ? "w-3 h-3 bg-[#A6F0CF] shadow-[0_0_8px_#A6F0CF]"
+                        ? "w-3 h-3 bg-[#A6F0CF]"
                         : "w-2 h-2 bg-[#C4B7D7]/40"
                     }`}
                   />
@@ -339,7 +339,7 @@ export function KolamPathGame() {
                     <div
                       className={`absolute w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold transition ${
                         isVisited
-                          ? "bg-[#10B981] text-[#0A0612] shadow-[0_0_12px_#34D399]"
+                          ? "bg-[#10B981] text-[#0A0612]"
                           : "bg-[#25173B] text-[#E5B869] border border-[#E5B869]/60"
                       }`}
                     >

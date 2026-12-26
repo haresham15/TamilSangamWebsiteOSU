@@ -277,7 +277,7 @@ export function EnPuthirGame() {
             onClick={() => setUseTamilNumerals((t) => !t)}
             className={`tap-target px-3 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2 border transition ${
               useTamilNumerals
-                ? "bg-[#E5B869]/20 text-[#E5B869] border-[#E5B869]/50 shadow-[0_0_12px_rgba(229,184,105,0.2)]"
+                ? "bg-[#E5B869]/20 text-[#E5B869] border-[#E5B869]/50"
                 : "bg-[#25173B] text-[#C4B7D7] border-[rgba(125,96,166,0.35)] hover:text-[#F4F0FA]"
             }`}
           >

@@ -45,19 +45,19 @@ export function ThirukkuralAudioButton({
   // Subtle, curated OKLCH/Courtyard-aligned tone variants
   const toneClasses = {
     gold: speaking
-      ? "bg-[#C79347]/25 text-[#C79347] border-[#C79347]/50 shadow-[0_0_12px_rgba(199,147,71,0.35)] ring-1 ring-[#C79347]/50"
+      ? "bg-[#C79347]/25 text-[#C79347] border-[#C79347]/50 ring-1 ring-[#C79347]/50"
       : "bg-[#C79347]/10 text-[#C79347] border-[#C79347]/35 hover:bg-[#C79347]/20 hover:border-[#C79347]/50 shadow-sm",
     light: speaking
-      ? "bg-[#0F766E]/20 text-[#0F766E] border-[#0F766E]/40 shadow-[0_0_10px_rgba(15,118,110,0.25)] ring-1 ring-[#0F766E]/50"
+      ? "bg-[#0F766E]/20 text-[#0F766E] border-[#0F766E]/40 ring-1 ring-[#0F766E]/50"
       : "bg-[#0F766E]/10 text-[#0F766E] border-[#0F766E]/30 hover:bg-[#0F766E]/20 hover:border-[#0F766E]/50 shadow-sm",
     sandstone: speaking
-      ? "bg-[#9A6B3E]/20 text-[#9A6B3E] border-[#9A6B3E]/40 shadow-[0_0_10px_rgba(154,107,62,0.25)] ring-1 ring-[#9A6B3E]/50"
+      ? "bg-[#9A6B3E]/20 text-[#9A6B3E] border-[#9A6B3E]/40 ring-1 ring-[#9A6B3E]/50"
       : "bg-[#9A6B3E]/10 text-[#9A6B3E] border-[#9A6B3E]/30 hover:bg-[#9A6B3E]/20 hover:border-[#9A6B3E]/50 shadow-sm",
     bronze: speaking
-      ? "bg-[#D4A36A]/25 text-[#D4A36A] border-[#D4A36A]/50 shadow-[0_0_12px_rgba(212,163,106,0.35)] ring-1 ring-[#D4A36A]/50"
+      ? "bg-[#D4A36A]/25 text-[#D4A36A] border-[#D4A36A]/50 ring-1 ring-[#D4A36A]/50"
       : "bg-[#D4A36A]/10 text-[#D4A36A] border-[#D4A36A]/35 hover:bg-[#D4A36A]/20 hover:border-[#D4A36A]/50 shadow-sm",
     dark: speaking
-      ? "bg-[#C79347]/25 text-[#FAF5ED] border-[#C79347]/70 shadow-[0_0_12px_rgba(199,147,71,0.35)] ring-1 ring-[#C79347]/50"
+      ? "bg-[#C79347]/25 text-[#FAF5ED] border-[#C79347]/70 ring-1 ring-[#C79347]/50"
       : "bg-white/[0.08] text-[#CBBBA8] border-white/20 hover:bg-white/[0.16] hover:border-white/40 hover:text-[#FAF5ED] shadow-sm",
   }[tone];
 
@@ -133,7 +133,7 @@ export function KaraokeTamilText({
   activeCharIndex,
   isSpeaking,
   className = "",
-  highlightClass = "text-[#C79347] font-bold drop-shadow-[0_0_12px_rgba(199,147,71,0.85)] scale-105",
+  highlightClass = "text-[#C79347] font-bold scale-105",
 }: {
   text: string;
   activeCharIndex: number | null;
@@ -235,8 +235,8 @@ export function PronounceableQuote({
 
   const speakingRingClasses = speaking
     ? tone === "dark"
-      ? "ring-1.5 ring-amber-400/60 shadow-[0_0_18px_rgba(245,158,11,0.2)]"
-      : "ring-1.5 ring-[#F26BB5]/60 shadow-[0_0_16px_rgba(242,107,181,0.25)]"
+      ? "ring-1.5 ring-amber-400/60"
+      : "ring-1.5 ring-[#F26BB5]/60"
     : "hover:ring-1 hover:ring-current/15";
 
   return (

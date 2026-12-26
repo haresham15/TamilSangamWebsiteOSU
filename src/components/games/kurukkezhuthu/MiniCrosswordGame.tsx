@@ -357,7 +357,7 @@ export function MiniCrosswordGame() {
                   onClick={() => handleCellClick(r, c)}
                   className={`relative flex items-center justify-center rounded-lg font-mono font-bold text-lg sm:text-xl cursor-pointer transition-colors ${
                     isSelected
-                      ? "bg-[#A6F0CF] text-[#140C20] shadow-[0_0_12px_rgba(166,240,207,0.5)]"
+                      ? "bg-[#A6F0CF] text-[#140C20]"
                       : isInActiveClue
                       ? "bg-[#2D1B47] text-[#F4F0FA] border border-[rgba(166,240,207,0.3)]"
                       : "bg-[#1E142E] text-[#F4F0FA] border border-[rgba(125,96,166,0.3)] hover:bg-[#25173B]"

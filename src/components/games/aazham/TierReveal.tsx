@@ -26,9 +26,9 @@ export function TierReveal({ result, sampleAnswers }: TierRevealProps) {
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className={`w-full rounded-xl p-5 sm:p-6 backdrop-blur-md border shadow-2xl flex flex-col items-center text-center select-none ${
         result.tier === 100
-          ? "bg-[#00F5D4]/15 border-[#00F5D4]/80 shadow-[0_0_30px_rgba(0,245,212,0.25)]"
+          ? "bg-[#00F5D4]/15 border-[#00F5D4]/80"
           : result.tier === 85
-          ? "bg-[#DFB968]/15 border-[#DFB968]/70 shadow-[0_0_25px_rgba(223,185,104,0.2)]"
+          ? "bg-[#DFB968]/15 border-[#DFB968]/70"
           : result.tier === 15
           ? "bg-amber-950/60 border-amber-500/70 text-amber-200"
           : !isTimeout
@@ -41,7 +41,7 @@ export function TierReveal({ result, sampleAnswers }: TierRevealProps) {
           {/* Top Stamp Label */}
           <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-widest font-bold">
             {result.tier === 100 ? (
-              <span className="flex items-center gap-1.5 text-[#00F5D4] drop-shadow-[0_0_8px_#00F5D4]">
+              <span className="flex items-center gap-1.5 text-[#00F5D4]">
                 <Sparkles className="size-3.5" />
                 <span>VALAMPURI PEARL · KODI-IL ONNU (+1,000m)</span>
               </span>

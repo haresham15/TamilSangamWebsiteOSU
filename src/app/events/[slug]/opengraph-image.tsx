@@ -203,7 +203,7 @@ export default async function Image({
                 fontFamily: "monospace",
               }}
             >
-              📅 {event.date} {event.time ? `· ${event.time}` : ""}
+              {event.date} {event.time ? `· ${event.time}` : ""}
             </span>
             <span
               style={{
@@ -213,7 +213,7 @@ export default async function Image({
                 letterSpacing: "0.08em",
               }}
             >
-              📍 {event.location}, The Ohio State University
+              {event.location}, The Ohio State University
             </span>
           </div>
 

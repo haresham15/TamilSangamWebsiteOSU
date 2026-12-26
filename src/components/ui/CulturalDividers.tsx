@@ -102,7 +102,7 @@ export function LotusDivider({
 
   const motifColor =
     tone === "dark"
-      ? "text-[#D4A36A] drop-shadow-[0_0_8px_rgba(212,163,106,0.4)]"
+      ? "text-[#D4A36A]"
       : "text-[#9A6B3E] drop-shadow-[0_1px_3px_rgba(91,44,134,0.12)]";
 
   return (

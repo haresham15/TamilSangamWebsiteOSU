@@ -92,7 +92,7 @@ export function DailyGauntletStrip() {
           ) : (
             <div className="inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs font-bold text-[#10B981]">
               <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
-              <span>All 12 Solved! Daily Master</span>
+              <span>All 12 solved, Daily Master</span>
             </div>
           )}
         </div>

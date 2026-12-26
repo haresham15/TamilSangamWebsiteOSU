@@ -185,12 +185,12 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={handleShare}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#5EEAD4] text-[#02080C] hover:bg-[#4dd2bd] font-mono font-bold text-xs uppercase tracking-wider transition shadow-[0_0_20px_rgba(94,234,212,0.3)] cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#5EEAD4] text-[#02080C] hover:bg-[#4dd2bd] font-mono font-bold text-xs uppercase tracking-wider transition cursor-pointer"
             >
               {copied ? (
                 <>
                   <Check className="size-4" />
-                  <span>Dossier Copied!</span>
+                  <span>Dossier copied</span>
                 </>
               ) : (
                 <>
@@ -306,7 +306,7 @@ https://tamil-sangam-website-osu.vercel.app/games?game=aazham&edition=${edition.
                   {result?.trapTriggered && (
                     <span className="text-amber-400 flex items-center gap-1 font-bold">
                       <AlertTriangle className="size-3" />
-                      <span>Fell into the Over-Smart Trap!</span>
+                      <span>Fell into the Over-Smart Trap</span>
                     </span>
                   )}
                 </div>

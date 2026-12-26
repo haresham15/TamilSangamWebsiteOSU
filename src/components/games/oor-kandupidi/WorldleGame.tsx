@@ -194,7 +194,7 @@ export function WorldleGame() {
       <div className="w-full max-w-md mx-auto flex flex-col items-center">
         {/* District Vector Silhouette Card */}
         <div className="sangam-chamfer relative w-48 h-48 sm:w-56 sm:h-56 mb-4 p-4 bg-[#1B112B]/80 border border-[rgba(166,240,207,0.28)] flex items-center justify-center overflow-hidden">
-          <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_15px_rgba(166,240,207,0.4)]">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
             <path
               d={targetDistrict.svgPath}
               fill={isWon ? "#A6F0CF" : "#25173B"}
@@ -332,7 +332,7 @@ export function WorldleGame() {
               <div className="flex items-center gap-3 shrink-0">
                 <span className="text-[#C4B7D7]">{g.distanceKm} km</span>
                 <span className="text-[#A6F0CF] font-bold">
-                  {g.distanceKm === 0 ? "🎯" : `${g.bearing.arrow}`}
+                  {g.distanceKm === 0 ? "✓" : `${g.bearing.arrow}`}
                 </span>
                 <div className="w-14 sm:w-16 h-2 rounded-full bg-[#140C20] overflow-hidden">
                   <div
