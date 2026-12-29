@@ -56,7 +56,7 @@ test.describe("iPhone / Mobile Scroll & UX Audit", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const wrapper = page.locator("#act-i-viewport-wrapper");
     await expect(wrapper).toBeVisible();
-    await expect(wrapper.locator("> div").first()).toHaveCSS("position", "sticky");
+    await expect(wrapper.locator("> .sticky")).toHaveCSS("position", "sticky");
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
 
     // Scroll partway through the hero and simulate iOS toolbar resize

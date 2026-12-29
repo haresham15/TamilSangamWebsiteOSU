@@ -53,6 +53,7 @@ function BoardSceneWarmup() {
 }
 
 import { CometOmen } from "./CometOmen";
+import { HeroHoldShade, HeroRunwayMarker } from "@/components/canvas/HeroHold";
 
 interface BoardHeroCanvasProps {
   onFinaleComplete?: () => void;
@@ -61,6 +62,7 @@ interface BoardHeroCanvasProps {
 
 export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const markerRef = useRef<HTMLDivElement>(null);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
   const goldOverlayRef = useRef<HTMLDivElement>(null);
   const staticPosterRef = useRef<HTMLImageElement>(null);
@@ -100,7 +102,7 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
-        trigger: sectionRef.current,
+        trigger: markerRef.current,
         start: "top top",
         end: "bottom bottom",
         scrub: true,
@@ -142,10 +144,11 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
     <div
       ref={sectionRef}
       className={`hero-runway hero-runway-fixed relative w-full ${
-        reducedMotion ? "h-[85svh]" : "h-[260svh]"
+        reducedMotion ? "h-[85svh]" : "hero-hold [--story:260svh]"
       } overflow-visible bg-transparent`}
       style={{ "--runway": reducedMotion ? "85svh" : "100svh", "--still": "85svh" } as React.CSSProperties}
     >
+      {!reducedMotion && <HeroRunwayMarker ref={markerRef} />}
       <div
         ref={canvasContainerRef}
         className={`${
@@ -302,6 +305,7 @@ export function BoardHeroCanvas({ onFinaleComplete, bezel }: BoardHeroCanvasProp
             committee roster below.
           </p>
         </div>
+        {!reducedMotion && <HeroHoldShade />}
       </div>
       <div className="absolute inset-x-0 bottom-0 z-20">{bezel}</div>
     </div>

@@ -37,7 +37,7 @@ for (const hero of heroes) {
   // Loaded = two seconds without a new program.
   await page.waitForFunction(() => window.__links.length > 3 && performance.now() - window.__links.at(-1).t - window.__links.at(-1).ms > 2000, null, { timeout: 60000, polling: 250 });
   const start = await page.evaluate(() => performance.now());
-  const height = await page.evaluate((s) => (document.querySelector(s)?.offsetHeight ?? innerHeight) - innerHeight, STAGE);
+  const height = await page.evaluate((s) => ((document.querySelector("[data-hero-runway]") ?? document.querySelector(s))?.offsetHeight ?? innerHeight) - innerHeight, STAGE);
   for (let i = 1; i <= 12; i++) {
     await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), (height * i) / 12);
     await page.waitForTimeout(400);

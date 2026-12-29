@@ -10,7 +10,6 @@ import { escapeIcsText, foldIcsLine } from "@/lib/calendar/ics";
 import { extractTamilText } from "@/lib/tamilSpeech";
 import {
   getGamesCaptionWeights,
-  getGamesExitOpacity,
   mapGamesScrollProgress,
 } from "@/components/games-hero/gamesScroll";
 import { createCinemaCameraDamper } from "@/lib/cinemaCameraDamper";
@@ -138,25 +137,6 @@ describe("Property Tests: Bug History & Implicit Invariants", () => {
           const sum = weights.reduce((acc, w) => acc + w, 0);
           expect(sum).toBeCloseTo(1, 8);
         }),
-        { numRuns: 500 },
-      );
-    });
-
-    it("getGamesExitOpacity is monotonic and bounded in [0, 1]", () => {
-      fc.assert(
-        fc.property(
-          fc.double({ min: -1, max: 2, noNaN: true }),
-          fc.double({ min: -1, max: 2, noNaN: true }),
-          (a, b) => {
-            const lo = Math.min(a, b);
-            const hi = Math.max(a, b);
-            const oLo = getGamesExitOpacity(lo);
-            const oHi = getGamesExitOpacity(hi);
-            expect(oLo).toBeGreaterThanOrEqual(0);
-            expect(oHi).toBeLessThanOrEqual(1);
-            expect(oLo).toBeLessThanOrEqual(oHi);
-          },
-        ),
         { numRuns: 500 },
       );
     });

@@ -27,7 +27,3 @@ export function getGamesCaptionWeights(progress: number): number[] {
   const transitions = [0.22, 0.52, 0.85].map(boundary => ease((progress - boundary + 0.025) / 0.05));
   return [1 - transitions[0], transitions[0] - transitions[1], transitions[1] - transitions[2], transitions[2]];
 }
-
-export function getGamesExitOpacity(progress: number): number {
-  return ease((progress - 0.94) / 0.06);
-}

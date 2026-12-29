@@ -10,6 +10,8 @@ interface HeroKolamLoaderProps {
   runway?: string;
   /** Height of that hero's still version (Lite, reduced motion). */
   still?: string;
+  /** The live hero is held for one more screen under the content sheet (HeroHold.tsx); match it. */
+  hold?: boolean;
   className?: string;
 }
 
@@ -22,13 +24,14 @@ export function HeroKolamLoader({
   route,
   runway,
   still = "100svh",
+  hold = false,
   className = "",
 }: HeroKolamLoaderProps) {
   return (
     <div
       data-hero-loader="true"
-      className={`hero-runway relative w-full bg-[var(--color-bg,#140C20)] text-[#FAF5ED] select-none ${className}`}
-      style={{ ...(runway && { "--runway": runway }), "--still": still } as React.CSSProperties}
+      className={`hero-runway ${hold ? "hero-hold" : ""} relative w-full bg-[var(--color-bg,#140C20)] text-[#FAF5ED] select-none ${className}`}
+      style={{ ...(runway && { "--runway": runway }), "--still": still, ...(hold && { "--story": "var(--runway)" }) } as React.CSSProperties}
       aria-label="Loading cultural stage"
     >
       <div className="sticky top-0 flex h-[min(100svh,var(--runway,100svh))] items-center justify-center overflow-hidden">

@@ -31,7 +31,7 @@ const BoardHeroCanvas = dynamic(
   () => import("@/components/board/BoardHeroCanvas").then((m) => m.BoardHeroCanvas),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/board" runway="260svh" still="85svh" />,
+    loading: () => <HeroKolamLoader route="/board" hold runway="260svh" still="85svh" />,
   }
 );
 

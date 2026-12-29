@@ -21,6 +21,7 @@ const DigitalKolamHero = dynamic(
 );
 import { SilkHoverPillars } from "@/components/home/SilkHoverPillars";
 import { HeritageTextureOverlay } from "@/components/ui/HeritageTextureOverlay";
+import { HeroHoldShade, HeroRunwayMarker } from "@/components/canvas/HeroHold";
 import { setHeroScrollProgress } from "@/engine/heroScrollStore";
 import { motion } from "framer-motion";
 import CountUp from "@/components/CountUp";
@@ -102,7 +103,7 @@ export function HomeClient() {
 
   const pinnedWrapperRef = useRef<HTMLDivElement>(null);
   const pinnedViewportRef = useRef<HTMLDivElement>(null);
-  const stageContentRef = useRef<HTMLDivElement>(null);
+  const runwayMarkerRef = useRef<HTMLDivElement>(null);
   const heroTitleRef = useRef<HTMLDivElement>(null);
   const actIIKuralRef = useRef<HTMLDivElement>(null);
   const kuralTamilRef = useRef<HTMLQuoteElement>(null);
@@ -185,7 +186,6 @@ export function HomeClient() {
 
     const wrapper = pinnedWrapperRef.current;
     const viewport = pinnedViewportRef.current;
-    const stageContent = stageContentRef.current;
     const kural = actIIKuralRef.current;
     const tamil = kuralTamilRef.current;
     const english = kuralEnglishRef.current;
@@ -205,7 +205,7 @@ export function HomeClient() {
       // 1. Master Sticky Scroll Timeline: CSS sticky pins the 100svh viewport while ScrollTrigger scrubs Acts I & II
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: wrapper,
+          trigger: runwayMarkerRef.current,
           start: "top top",
           end: "bottom bottom",
           invalidateOnRefresh: true,
@@ -239,22 +239,6 @@ export function HomeClient() {
           if (kural) kural.removeAttribute("inert");
         }
 
-        // Seamless Recessive Stage Push for Act II -> Act III Threshold Handoff (applied to inner stage so sticky stays untouched)
-        if (stageContent) {
-          if (scrubbedP > 0.84) {
-            const raw = (scrubbedP - 0.84) / 0.16;
-            const t = Math.min(1, Math.max(0, raw));
-            const e = t * t * (3 - 2 * t);
-            const scale = 1 - 0.04 * e;
-            const y = -4 * e;
-            const opacity = 1 - 0.65 * e;
-            stageContent.style.transform = `scale(${scale.toFixed(3)}) translateY(${y.toFixed(2)}svh)`;
-            stageContent.style.opacity = opacity.toFixed(3);
-          } else {
-            stageContent.style.transform = "";
-            stageContent.style.opacity = "";
-          }
-        }
       });
 
       // ACT I: the title lifts away before the kolam is back at centre (OPENING_END, 0.12).
@@ -391,14 +375,15 @@ export function HomeClient() {
         ref={pinnedWrapperRef}
         data-hero-pinned="home"
         id="act-i-viewport-wrapper"
-        className={`hero-runway relative w-full bg-hero-dusk-home ${staticHero ? "h-[100svh]" : "h-[260svh]"}`}
+        className={`hero-runway relative w-full bg-hero-dusk-home ${staticHero ? "h-[100svh]" : "hero-hold [--story:260svh]"}`}
       >
+        {!staticHero && <HeroRunwayMarker ref={runwayMarkerRef} />}
         {/* Sticky 100svh Viewport Container */}
         <div
           ref={pinnedViewportRef}
           className="sticky top-0 z-[2] w-full h-[100svh] overflow-hidden bg-transparent text-white"
         >
-          <div ref={stageContentRef} className="relative w-full h-full">
+          <div className="relative w-full h-full">
           {/* Act I: WebGL Canvas Layer (Digital Kolam + 3D Emblem) */}
           <DigitalKolamHero />
           <HomeHeroTitle ref={heroTitleRef} />
@@ -472,6 +457,7 @@ export function HomeClient() {
             </div>
           </div>
           </div>
+          {!staticHero && <HeroHoldShade />}
         </div>
       </div>
 
@@ -485,7 +471,6 @@ export function HomeClient() {
         badge="OSU TAMIL SANGAM"
         sublabel="COLUMBUS, OH"
         overlapHero={true}
-        seam="full"
         surface="sangam-deep"
         overflowClass="overflow-x-clip"
       >

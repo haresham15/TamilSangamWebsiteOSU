@@ -11,7 +11,7 @@ const GamesHeroCanvas = dynamic(
   () => import("@/components/games-hero/GamesHeroCanvas").then((m) => m.GamesHeroCanvas),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/games" className="[--runway:260svh] max-md:[--runway:210svh]" />,
+    loading: () => <HeroKolamLoader route="/games" hold className="[--runway:260svh] max-md:[--runway:210svh]" />,
   }
 );
 
@@ -35,7 +35,6 @@ export function GamesClient() {
           sublabel="BIWEEKLY TAMIL GAMES"
           className="rounded-t-[28px] text-[#F4F0FA]"
           overlapHero={false}
-          seam="full"
           overflowClass="overflow-x-clip"
         >
           <GamesHub />

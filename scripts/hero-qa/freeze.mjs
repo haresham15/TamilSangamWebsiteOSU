@@ -36,7 +36,7 @@ for (const hero of heroes) {
       el ??= stage();
       if (document.querySelector("[data-hero-poster-cover='on']")) cover = performance.now();
       const t = performance.now() - began;
-      if (el && t > 1500) scrollTo({ top: (el.parentElement.offsetHeight - innerHeight) * 0.9 * (0.5 - 0.5 * Math.cos((t - 1500) / 1200)), behavior: "instant" });
+      if (el && t > 1500) scrollTo({ top: ((document.querySelector("[data-hero-runway]") ?? el.parentElement).offsetHeight - innerHeight) * 0.9 * (0.5 - 0.5 * Math.cos((t - 1500) / 1200)), behavior: "instant" });
     }
     return { slow: window.__slow, links: window.__links, cover: Math.round(cover) };
   }, SECONDS);

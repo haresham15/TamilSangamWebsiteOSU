@@ -43,7 +43,7 @@ async function meanDifference(a: Buffer, b: Buffer) {
 }
 
 /** Page chrome hidden so only the hero composite is compared. */
-const HIDE_CHROME = `nav, header, footer, [class*="skip"], [class*="intro"], [class*="exitWash"], [data-cursor], [class*="cursor" i], [class*="chat" i] { visibility: hidden !important; }`;
+const HIDE_CHROME = `nav, header, footer, [class*="skip"], [class*="intro"], [data-cursor], [class*="cursor" i], [class*="chat" i] { visibility: hidden !important; }`;
 
 for (const mode of ["lite", "reduced-motion", "save-data", "cold-hash"] as const) {
   test(`${mode}: static visit downloads no hand and no retired plates`, async ({ browser, baseURL }) => {
@@ -230,7 +230,7 @@ test("native wheel advances and reverses the cinematic sequence", async ({ page 
   await expect(page.locator(hero)).toHaveAttribute("data-media-state", "ready", { timeout: 40000 });
   const requested = () => page.locator(hero).evaluate(element => Number((element as HTMLElement).dataset.requestedProgress));
   const displayed = () => page.locator(hero).evaluate(element => Number((element as HTMLElement).dataset.mediaProgress));
-  const distance = await page.locator("#games-hero-stage").evaluate(element => element.getBoundingClientRect().height - innerHeight);
+  const distance = await page.locator("#games-hero-stage [data-hero-runway]").evaluate(element => element.getBoundingClientRect().height - innerHeight);
   await page.mouse.move(956, 400);
   await page.mouse.wheel(0, distance * 0.25);
   await expect.poll(requested).toBeGreaterThan(0.2);
@@ -260,19 +260,17 @@ test("scrolling back after Skip to Arcade resumes the cinematic sequence", async
   await expect.poll(() => page.locator(hero).evaluate(element => Number((element as HTMLElement).dataset.mediaProgress)), { timeout: 20000 }).toBeGreaterThan(0.2);
 });
 
-test("debug calibration and final paper fade remain continuous", async ({ page }, testInfo) => {
+test("debug calibration stays continuous and the last frame is left clear", async ({ page }) => {
   test.setTimeout(90000);
   await page.setViewportSize({ width: 1912, height: 800 });
   await openGames(page, "/games?debug=0.10");
   await expect(page.locator(hero)).toHaveAttribute("data-media-state", "ready", { timeout: 40000 });
-  for (const progress of [0.22, 0.52, 0.85]) {
+  for (const progress of [0.22, 0.52, 0.85, 0.97]) {
     await setProgress(page, progress);
     await expect(page.locator(hero)).toHaveAttribute("data-media-progress", progress.toFixed(3), { timeout: 20000 });
   }
-  await setProgress(page, 0.97);
-  const exitWash = page.locator(`${hero} [class*="exitWash"]`);
-  await expect.poll(() => exitWash.evaluate(element => Number(getComputedStyle(element).opacity))).toBeCloseTo(0.5, 2);
-  await page.screenshot({ path: testInfo.outputPath("outro-transition.png") });
+  // The arcade sheet covers this frame while it is held, so nothing may fade it out first.
+  await expect(page.locator(`${hero} [class*="exitWash"]`)).toHaveCount(0);
 });
 
 test("arcade follows normal document flow and ordinary scrolling", async ({ page }) => {
@@ -284,7 +282,7 @@ test("arcade follows normal document flow and ordinary scrolling", async ({ page
   await expect(arcade).toHaveCSS("transform", "none");
   await expect(arcade).toHaveCSS("margin-top", "0px");
   const layout = await page.evaluate(() => {
-    const hero = document.querySelector('[data-hero-canvas="games"]')!.parentElement!.getBoundingClientRect();
+    const hero = document.querySelector("#games-hero-stage [data-hero-runway]")!.getBoundingClientRect();
     const arcade = document.querySelector("#arcade")!.getBoundingClientRect();
     return { heroBottom: hero.bottom + scrollY, arcadeTop: arcade.top + scrollY };
   });

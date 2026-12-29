@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getGamesCaptionWeights, getGamesExitOpacity, mapGamesScrollProgress } from "../games-hero/gamesScroll";
+import { getGamesCaptionWeights, mapGamesScrollProgress } from "../games-hero/gamesScroll";
 
 describe("Games slow-motion scroll pacing", () => {
   it.each([[0, 0], [0.2, 0.25], [0.5, 0.55], [0.8, 0.85], [1, 1]])(
@@ -59,11 +59,4 @@ describe("Games caption transitions", () => {
       expect(weights.every(value => value >= 0 && value <= 1)).toBe(true);
     }
   });
-});
-
-it("blends the settled exit into arcade paper after the last reference frame", () => {
-  expect(getGamesExitOpacity(0.93)).toBe(0);
-  expect(getGamesExitOpacity(0.94)).toBe(0);
-  expect(getGamesExitOpacity(0.97)).toBeCloseTo(0.5, 8);
-  expect(getGamesExitOpacity(1)).toBe(1);
 });

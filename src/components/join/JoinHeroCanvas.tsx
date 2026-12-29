@@ -3,6 +3,7 @@
 import React, { Suspense, useState, useEffect, useRef, useMemo } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { HeroHoldShade, HeroRunwayMarker } from "@/components/canvas/HeroHold";
 import { PerspectiveCamera, Sky } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -144,6 +145,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
   const { locale } = useLocale();
 
   const pinWrapperRef = useRef<HTMLDivElement>(null);
+  const markerRef = useRef<HTMLDivElement>(null);
 
   // One quality source (TierProvider + Lite + reduced motion + adaptive governor).
   const { mode } = useRenderMode();
@@ -228,7 +230,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
-        trigger: pinWrapperRef.current,
+        trigger: markerRef.current,
         start: "top top",
         end: "bottom bottom",
         scrub: true, // Direct 1:1 read of scroll
@@ -295,10 +297,11 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
     <div
       ref={pinWrapperRef}
       className={`hero-runway hero-runway-fixed relative w-full ${
-        reducedMotion ? "h-[85svh]" : "h-[230svh]"
+        reducedMotion ? "h-[85svh]" : "hero-hold [--story:230svh]"
       } overflow-visible bg-transparent`}
       style={{ "--runway": reducedMotion ? "85svh" : "100svh", "--still": "85svh" } as React.CSSProperties}
     >
+      {!reducedMotion && <HeroRunwayMarker ref={markerRef} />}
       <div className={`${reducedMotion ? "relative h-full" : "sticky top-0 h-[100svh]"} w-full overflow-hidden`}>
       {/* ================================================================= */}
       {/* 1. PERSISTENT SKIP LINK & RUNNING HEADER CONSOLE (p=0 to p=1)      */}
@@ -447,6 +450,7 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
           className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(20,10,5,0.45)_100%)] transition-opacity will-change-[opacity]"
         />
       </div>
+      {!reducedMotion && <HeroHoldShade />}
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { HERO_GRADE_PROFILES, type HeroGradeProfileName } from "./gradeConfig";
 import { GradeRig, type ViewportRect } from "./gradeTargets";
+import { coveredRows, heldMarker } from "@/gl/heldCover";
 import { applySangamLook } from "./sangamLook";
 import { heroFxEnabled } from "@/config/heroCinematicFlags";
 import { aoOnFor, bloomMipsFor, qualityGovernor, renderScaleFor, type QualityLevel } from "@/engine/qualityGovernor";
@@ -23,7 +24,7 @@ interface GradePassProps {
   index: number;
 }
 
-const view: ViewportRect = { left: 0, bottom: 0, width: 0, height: 0 };
+const view: ViewportRect = { left: 0, bottom: 0, width: 0, height: 0, hidden: 0 };
 const tintColor = new THREE.Color();
 
 /**
@@ -40,6 +41,7 @@ export function GradePass({ element, active, mode, profile, lut, index }: GradeP
   const [fx] = useState(heroFxEnabled);
   const time = useRef(0);
   const scene = useThree((s) => s.scene);
+  const marker = useMemo(() => heldMarker(element), [element]);
 
   // Tier B draws straight to the canvas, so the renderer itself applies the look there.
   const gl = useThree((s) => s.gl);
@@ -87,6 +89,7 @@ export function GradePass({ element, active, mode, profile, lut, index }: GradeP
       view.bottom = canvasRect.bottom - rect.bottom;
       view.width = rect.width;
       view.height = rect.height;
+      view.hidden = coveredRows(marker, rect);
 
       if (mode === "overlay") {
         rig.renderOverlay(state.gl, view, settings);

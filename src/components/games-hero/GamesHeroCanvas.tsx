@@ -13,7 +13,8 @@ import { BEACH_PROPS_URL } from "./beach/beachWorldBuild";
 import { preloadHeroAsset } from "@/gl/art/heroAsset";
 import { gamesDiagnosticsEnabled, type GamesRenderDiagnostics } from "./compositor/GamesRenderDiagnostics";
 import { getDebugScrollProgress } from "./gamesRail";
-import { getGamesExitOpacity, mapGamesScrollProgress } from "./gamesScroll";
+import { HeroHoldShade, HeroRunwayMarker } from "@/components/canvas/HeroHold";
+import { mapGamesScrollProgress } from "./gamesScroll";
 import { disposeForeground, loadForeground } from "./handAsset";
 import { GAMES_POSTERS, posterBeatAt, posterUrl } from "./gamesPosters";
 import { useBootStore } from "@/engine/bootStore";
@@ -22,11 +23,11 @@ import styles from "./gamesHero.module.css";
 const beatAt = posterBeatAt;
 
 export function GamesHeroCanvas() {
-  const runway = useRef<HTMLElement>(null);
+  /** The scrolled story; the held screen after it belongs to the arcade sheet. */
+  const runway = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const intro = useRef<HTMLDivElement>(null);
-  const wash = useRef<HTMLDivElement>(null);
   const [hand, setHand] = useState<Group | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -67,6 +68,7 @@ export function GamesHeroCanvas() {
   const staticRef = useRef(staticMode);
   const skipping = useRef(false);
   const [inView, setInView] = useState(true);
+  const held = !staticMode && debug === null;
   const active = !staticMode && !exited && inView;
   const ready = active && loaded && drawn && Boolean(hand);
   const posterIndex = staticMode ? still : exited ? 3 : beat;
@@ -83,7 +85,6 @@ export function GamesHeroCanvas() {
     const isStatic = staticRef.current;
     const visual = exitedRef.current || pastHeroRef.current ? 1 : value;
     if (intro.current) intro.current.style.opacity = isStatic ? "1" : String(Math.max(0, 1 - visual / 0.08));
-    if (wash.current) wash.current.style.opacity = isStatic || exitedRef.current ? "0" : String(getGamesExitOpacity(value));
     const nextBeat = beatAt(value);
     if (nextBeat !== beatRef.current) {
       beatRef.current = nextBeat;
@@ -156,9 +157,9 @@ export function GamesHeroCanvas() {
     const observer = new IntersectionObserver(([entry]) => {
       setInView(entry.isIntersecting);
     }, { rootMargin: "200px 0px" });
-    observer.observe(stage.current);
+    observer.observe(runway.current ?? stage.current);
     return () => observer.disconnect();
-  }, []);
+  }, [held]);
 
   // Critically damped follow of the scroll target; caches runway geometry so per-frame ticks never force layout reflow.
   useEffect(() => {
@@ -291,7 +292,8 @@ export function GamesHeroCanvas() {
   </SceneView>, [active, loaded, hand, hidden, onReady, onUnsupported, quality, debug]);
 
   return (
-    <section ref={runway} className={styles.runway} data-static={staticMode || debug !== null} data-cover={cover} aria-label="Beach Blast">
+    <section className={`${styles.runway} ${held ? "hero-hold" : ""}`} data-static={!held} data-cover={cover} aria-label="Beach Blast">
+      {held && <HeroRunwayMarker ref={runway} />}
       <div ref={stage} className={styles.stage} data-hero-canvas="games" data-media-state={staticMode ? "static" : ready ? "ready" : "loading"}>
         <a href="#arcade" className={styles.skip} onClick={(event) => { event.preventDefault(); skip(); }}>
           Skip to Arcade <span aria-hidden="true">↓</span>
@@ -319,7 +321,7 @@ export function GamesHeroCanvas() {
             </div>
           )}
         </div>
-        <div ref={wash} className={styles.exitWash} aria-hidden="true" />
+        {held && <HeroHoldShade />}
       </div>
     </section>
   );

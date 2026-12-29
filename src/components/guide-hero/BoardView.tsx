@@ -65,12 +65,12 @@ export default function BoardView({ sequenceElement, onSceneError, ...boardProps
       ([entry]) => governor.request("guide-station", entry.isIntersecting ? 2 : 0),
       { threshold: 0.01 }
     );
-    observer.observe(element);
+    observer.observe(sequenceElement.current ?? element);
     return () => {
       observer.disconnect();
       governor.request("guide-station", 0);
     };
-  }, []);
+  }, [sequenceElement]);
 
   return (
     <div ref={containerRef} className="absolute inset-0 h-full w-full pointer-events-none">

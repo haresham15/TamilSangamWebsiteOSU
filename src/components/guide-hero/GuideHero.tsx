@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { useRenderMode } from "@/components/providers/useRenderMode";
+import { HeroHoldShade, HeroRunwayMarker } from "@/components/canvas/HeroHold";
 import { registerSystem } from "@/engine/masterTick";
 import { useGuideStore } from "./store/guideStore";
 import { GuideHeroPoster } from "./GuideHeroPoster";
@@ -36,6 +37,7 @@ export function GuideHero({
 }: GuideHeroProps) {
   const { mode } = useRenderMode();
   const runwayRef = useRef<HTMLElement>(null);
+  const markerRef = useRef<HTMLDivElement>(null);
   const stickyViewportRef = useRef<HTMLDivElement>(null);
   const handoffGradientRef = useRef<HTMLDivElement>(null);
 
@@ -150,10 +152,11 @@ export function GuideHero({
       ref={runwayRef}
       id={id}
       aria-label="Sangam Junction Departure Board Introduction"
-      className="relative w-full h-[360svh] max-md:h-[280svh] bg-transparent select-none"
+      className={`relative w-full bg-transparent select-none [--story:360svh] max-md:[--story:280svh] ${isFallback ? "h-(--story)" : "hero-hold"}`}
       suppressHydrationWarning
     >
-      {/* Sticky 100svh viewport that stays locked for the entire 360svh runway */}
+      {!isFallback && <HeroRunwayMarker ref={markerRef} />}
+      {/* Sticky 100svh viewport that stays locked for the 360svh runway and the hold */}
       <div
         ref={stickyViewportRef}
         className="sticky top-0 left-0 h-[100svh] w-full overflow-hidden bg-transparent m-0 p-0"
@@ -170,7 +173,7 @@ export function GuideHero({
         />
 
         {/* Tracked 3D View scene */}
-        {show3d && <BoardView sequenceElement={runwayRef} onSceneError={() => setSceneFailed(true)} {...board} />}
+        {show3d && <BoardView sequenceElement={markerRef} onSceneError={() => setSceneFailed(true)} {...board} />}
       </div>
 
       {/* A second pinned layer: the sticky viewport above is its own stacking context, which the
@@ -200,6 +203,7 @@ export function GuideHero({
             Skip to Guide ↓
           </button>
         </div>
+        {!isFallback && <HeroHoldShade />}
       </div>
     </section>
   );

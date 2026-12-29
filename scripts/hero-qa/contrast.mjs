@@ -21,7 +21,7 @@ for (const [width, height] of [[1440, 900], [375, 812]]) {
   for (const p of [0.02, 0.2, 0.4, 0.55]) {
     await page.evaluate((f) => {
       const stage = [...document.querySelectorAll("main *")].find((e) => getComputedStyle(e).position === "sticky" && e.offsetHeight > innerHeight * 0.8);
-      scrollTo({ top: f * (stage.parentElement.offsetHeight - innerHeight), behavior: "instant" });
+      scrollTo({ top: f * ((document.querySelector("[data-hero-runway]") ?? stage.parentElement).offsetHeight - innerHeight), behavior: "instant" });
     }, p);
     await page.waitForTimeout(2200);
     const rows = await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => {

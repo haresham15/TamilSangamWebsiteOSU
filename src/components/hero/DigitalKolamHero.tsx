@@ -1121,14 +1121,17 @@ export function DigitalKolamHero() {
     let inView = true;
     const stop = registerSystem({
       order: 50,
-      step: () => governor.request("home-hero", inView && heroScrollProgress.current < 0.95 ? 2 : 0),
+      step: () => governor.request("home-hero", inView ? 2 : 0),
     });
     const observer = new IntersectionObserver((entries) => {
       const entry = entries[entries.length - 1];
       inView = entry.isIntersecting;
       if (!inView) governor.request("home-hero", 0);
     });
-    if (viewportRef.current) observer.observe(viewportRef.current);
+    // Drawn until the content sheet has covered the held frame.
+    const viewport = viewportRef.current;
+    const target = viewport?.closest(".hero-hold")?.querySelector("[data-hero-runway]") ?? viewport;
+    if (target) observer.observe(target);
     return () => {
       stop();
       observer.disconnect();

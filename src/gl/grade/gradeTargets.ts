@@ -22,6 +22,8 @@ export interface ViewportRect {
   bottom: number;
   width: number;
   height: number;
+  /** Bottom rows covered by the content sheet: not worth shading (0 = all visible). */
+  hidden: number;
 }
 
 export function supportsHdrTargets(gl: THREE.WebGLRenderer): boolean {
@@ -239,6 +241,10 @@ export class GradeRig {
     gl.setScissorTest(false);
     gl.setClearColor(0x000000, 0);
     gl.autoClear = true;
+    // Rows under the content sheet keep their last pixels, so bloom near its edge does not change.
+    const hiddenRows = Math.floor((h * view.hidden) / view.height);
+    sceneTarget.scissorTest = hiddenRows > 0;
+    sceneTarget.scissor.set(0, hiddenRows, w, h - hiddenRows);
     gl.setRenderTarget(sceneTarget);
     gl.render(scene, camera);
     gl.autoClear = false;
@@ -309,7 +315,7 @@ export class GradeRig {
     this.quad.material = this.compositeMat;
     gl.setRenderTarget(null);
     gl.setViewport(view.left, view.bottom, view.width, view.height);
-    gl.setScissor(view.left, view.bottom, view.width, view.height);
+    gl.setScissor(view.left, view.bottom + view.hidden, view.width, view.height - view.hidden);
     gl.setScissorTest(true);
     gl.render(this.quad, this.camera);
     gl.setScissorTest(false);

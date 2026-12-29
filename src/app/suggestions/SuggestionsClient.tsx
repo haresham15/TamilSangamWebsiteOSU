@@ -254,7 +254,7 @@ export function SuggestionsClient() {
 
       {/* =========================================================================
           I · THE IDEAS HEARTH: proposal form (editorial split on ivory)
-          Glides up over the blueprint stage (p = 0.82 -> 1.00)
+          Rises over the held blueprint stage (HeroHold.tsx)
           ========================================================================= */}
       <EditorialSheetHandoff
         id="the-ideas-form"

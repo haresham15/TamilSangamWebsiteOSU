@@ -43,7 +43,7 @@ async function check([width, height]) {
     return { min: L[24], mid: L[1200], p99: L[2376] };
   }, a.title);
   const contrast = (0.92 + 0.05) / (lum.p99 + 0.05);
-  const scrollTo = async (p) => { await page.evaluate((v) => { const w = document.querySelector('[data-hero-pinned="home"]'); const y = v * (w.offsetHeight - innerHeight); (window.__lenis ? window.__lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y)); }, p); await page.waitForTimeout(1500); };
+  const scrollTo = async (p) => { await page.evaluate((v) => { const w = document.querySelector('[data-hero-pinned="home"] [data-hero-runway]'); const y = v * (w.offsetHeight - innerHeight); (window.__lenis ? window.__lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y)); }, p); await page.waitForTimeout(1500); };
   await scrollTo(0.14); const b = await read();
   await scrollTo(0); const c = await read();
   const n = (v) => v.map((x) => Math.round(x)).join(",");

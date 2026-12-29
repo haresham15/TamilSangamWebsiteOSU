@@ -4,12 +4,6 @@ import React from "react";
 import { EditorialBackgroundCanvas } from "@/components/ui/EditorialBackgroundCanvas";
 import { ThresholdSeam } from "@/components/ui/ThresholdSeam";
 
-export type SeamMode = "full" | "knot" | "none";
-
-export function resolveSeamVariant(seam: SeamMode | undefined, overlapHero: boolean): SeamMode {
-  return seam ?? (overlapHero ? "full" : "knot");
-}
-
 export interface EditorialSheetHandoffProps {
   children: React.ReactNode;
   id?: string;
@@ -21,15 +15,12 @@ export interface EditorialSheetHandoffProps {
   backgroundCanvasVariant?: "light" | "espresso";
   overlapHero?: boolean;
   surface?: "sandstone" | "ivory" | "sangam-deep" | "peacock-deep";
-  seam?: SeamMode;
 }
 
 /**
  * EditorialSheetHandoff
- * AWWWARDS SOTD Architectural Sheet Over-Scroll Container.
- * Glides up physically over the pinned 3D hero stage (p = 0.84 -> 1.00)
- * with a 28px rounded top corner, warm ambient shadow, 1px antique zari rule,
- * and the tactile Living Chola Monograph & Pulli Architectural Background System.
+ * The page below a hero. It rises over a held 3D hero (HeroHold.tsx) for one full screen, led by the
+ * ThresholdSeam layers. Over a still hero it is a plain sheet: rounded top, soft shadow, zari border.
  */
 export function EditorialSheetHandoff({
   children,
@@ -42,13 +33,10 @@ export function EditorialSheetHandoff({
   backgroundCanvasVariant,
   overlapHero = true,
   surface = "sangam-deep",
-  seam,
 }: EditorialSheetHandoffProps) {
-  const seamMode = resolveSeamVariant(seam, overlapHero);
-  const hasSeam = seamMode !== "none";
   const overlapStyles = overlapHero
-    ? `-mt-[10svh] md:-mt-[12svh] rounded-t-[28px] shadow-[0_-8px_36px_rgba(0,0,0,0.35),0_-24px_60px_rgba(28,18,43,0.65)]${hasSeam ? "" : " border-t border-accent-zari/50"}`
-    : `mt-0 shadow-[0_-4px_24px_rgba(0,0,0,0.25)]${hasSeam ? "" : " border-t border-accent-zari/35"}`;
+    ? `-mt-[10svh] md:-mt-[12svh] rounded-t-[28px] shadow-[0_-8px_36px_rgba(0,0,0,0.35),0_-24px_60px_rgba(28,18,43,0.65)]`
+    : `mt-0 shadow-[0_-4px_24px_rgba(0,0,0,0.25)]`;
 
   const surfaceClasses = {
     sandstone: "bg-bg-sandstone text-ink-earth texture-khadi",
@@ -64,7 +52,7 @@ export function EditorialSheetHandoff({
       data-surface-variant={surface}
       className={`relative z-20 w-full ${surfaceClasses} ${overlapStyles} ${overflowClass} ${className}`.trim()}
     >
-      {hasSeam && <ThresholdSeam surface={surface} variant={seamMode === "knot" ? "knot" : "full"} />}
+      <ThresholdSeam surface={surface} />
 
       {/* Living Chola Monograph & Pulli Background Layer */}
       {showBackgroundCanvas && (

@@ -103,7 +103,7 @@ const JoinHeroCanvas = dynamic(
   () => import("@/components/join/JoinHeroCanvas").then((m) => m.JoinHeroCanvas),
   {
     ssr: false,
-    loading: () => <HeroKolamLoader route="/join" runway="230svh" still="85svh" />,
+    loading: () => <HeroKolamLoader route="/join" hold runway="230svh" still="85svh" />,
   }
 );
 
@@ -272,14 +272,14 @@ export function JoinClient() {
       <div
         id="nanban-gates-hero"
         data-hero-container="true"
-        className="w-full min-h-[100dvh] relative z-10 bg-transparent"
+        className="w-full relative z-10 bg-transparent"
       >
         <JoinHeroCanvas />
       </div>
 
       {/* =========================================================================
           BAND 1 · SANDSTONE: GUESTBOOK HEADER + "FIND YOUR FIT" TRACK ROUTER
-          Glides up over the morning campus gates (p = 0.84 -> 1.00)
+          Rises over the held campus gates (HeroHold.tsx)
           ========================================================================= */}
       <EditorialSheetHandoff
         id="membership-form"

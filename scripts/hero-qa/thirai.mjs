@@ -78,7 +78,7 @@ async function capture(hero, view, tier, grade) {
     const firstDraw = await page.evaluate(() => performance.now());
     await page.waitForTimeout(live ? 2600 : 1100);
     const stats = await page.evaluate(() => {
-      const stage = document.querySelector("[data-hero-stage], [data-hero-pinned], #board-hero-trigger, #nanban-gates-hero, #games-hero-stage, #guide-station-hero");
+      const stage = document.querySelector("[data-hero-runway]") ?? document.querySelector("[data-hero-stage], [data-hero-pinned], #board-hero-trigger, #nanban-gates-hero, #games-hero-stage, #guide-station-hero");
       const gl = window.__r3fRenderer;
       return { ...window.vitals, distance: stage?.offsetHeight - innerHeight, overflow: document.documentElement.scrollWidth - innerWidth,
         transferBytes: performance.getEntriesByType("resource").reduce((n,e) => n + e.transferSize, 0),

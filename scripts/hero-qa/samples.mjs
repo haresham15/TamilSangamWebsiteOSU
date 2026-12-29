@@ -35,6 +35,8 @@ const grid = () =>
   }))));
 // The hero's scroll length: the parent of its full-height sticky stage, less one screen.
 const [top, runway] = await page.evaluate(() => {
+  const story = document.querySelector("[data-hero-runway]")?.getBoundingClientRect();
+  if (story) return [story.top + scrollY, story.height - innerHeight];
   for (const el of document.querySelectorAll("main *")) {
     if (getComputedStyle(el).position !== "sticky" || el.offsetHeight < innerHeight * 0.8) continue;
     const r = el.parentElement.getBoundingClientRect();

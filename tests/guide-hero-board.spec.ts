@@ -130,7 +130,7 @@ test.describe("guide split-flap regression contracts", () => {
     await page.goto("/guide", { waitUntil: "domcontentloaded", timeout: 20_000 });
     await expect.poll(() => page.evaluate(() => window.__guideStationCamera?.progress ?? -1), { timeout: 20_000 }).toBeGreaterThanOrEqual(0);
 
-    const { heroTop, scrollSpan } = await page.locator("#guide-station-hero").evaluate((element) => ({
+    const { heroTop, scrollSpan } = await page.locator("#guide-station-hero [data-hero-runway]").evaluate((element) => ({
       heroTop: element.getBoundingClientRect().top + window.scrollY,
       scrollSpan: element.getBoundingClientRect().height - window.innerHeight,
     }));

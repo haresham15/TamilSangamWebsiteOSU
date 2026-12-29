@@ -36,6 +36,9 @@ html {
 .hero-runway { min-height: var(--runway, 100svh); }
 html.sangam-fallback .hero-runway { height: auto !important; min-height: var(--still, 100svh) !important; }
 html.sangam-fallback .hero-runway-fixed { height: var(--still) !important; }
+/* A live hero is held for one more screen while the content sheet rises over it (HeroHold.tsx). */
+.hero-hold { height: calc(var(--story) + 100svh); margin-bottom: -100svh; }
+html.sangam-fallback .hero-hold { height: var(--story); margin-bottom: 0; }
 html.sangam-fallback [data-hero-loader] > div { max-height: var(--still, 100svh); }
 html.sangam-fallback .hero-runway > [data-hero-viewport] { position: relative; height: auto; min-height: 100svh; }
 html.sangam-fallback .hero-runway > [data-hero-viewport] > div { min-height: 100svh; }
@@ -1435,83 +1438,86 @@ input, textarea {
   }
 }
 
-/* Vaasal threshold seam: default state is fully drawn (SSR, Lite, reduced motion, no support). */
-.threshold-seam__strand {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.threshold-seam__dot {
-  opacity: 1;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.threshold-seam__rule {
-  background-image: linear-gradient(to right, transparent, color-mix(in oklch, var(--color-accent-zari) 70%, transparent));
-  transform: scaleX(1);
-}
-.threshold-seam__rule--l {
-  transform-origin: right center;
-}
-.threshold-seam__rule--r {
-  transform-origin: left center;
-  background-image: linear-gradient(to left, transparent, color-mix(in oklch, var(--color-accent-zari) 70%, transparent));
+/* Hero-to-content edge. Default (SSR, Lite, reduced motion, no scroll timelines): the sheet's straight zari border. */
+.threshold-seam__layer { display: none; }
+.threshold-seam__border {
+  --zari-line: color-mix(in oklch, var(--color-accent-zari) 80%, transparent);
+  background:
+    linear-gradient(var(--zari-line), var(--zari-line)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--zari-line), var(--zari-line)) 0 100% / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, var(--zari-line) 0 2px, transparent 2px 7px) 0 50% / 100% 4px no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    html:not(.sangam-fallback) .threshold-seam {
-      timeline-scope: --vaasal;
+    html:not(.sangam-fallback) .hero-hold { timeline-scope: --hero-cover; }
+    html:not(.sangam-fallback) .hero-hold__cover { view-timeline: --hero-cover block; }
+    html:not(.sangam-fallback) .hero-hold__shade {
+      animation: heroHoldShade linear both;
+      animation-timeline: --hero-cover;
+      animation-range: entry 0% entry 100%;
     }
-    html:not(.sangam-fallback) .threshold-seam__anchor {
-      view-timeline-name: --vaasal;
-      view-timeline-axis: block;
+
+    /* The layers draw the sheet's edge, so its own corners, shadow and haze would show as a box behind them. */
+    html:not(.sangam-fallback) [data-editorial-sheet]:has(> .threshold-seam) { border-radius: 0; box-shadow: none; }
+    html:not(.sangam-fallback) .threshold-seam { timeline-scope: --sheet-rise; }
+    html:not(.sangam-fallback) .threshold-seam__haze { display: none; }
+    html:not(.sangam-fallback) .threshold-seam__anchor { view-timeline: --sheet-rise block; }
+    html:not(.sangam-fallback) .threshold-seam__layer {
+      display: block;
+      position: absolute;
+      left: 0;
+      bottom: calc(100% - 1px);
+      width: 100%;
+      height: min(14svh, 22vw, 150px);
+      transform-origin: 50% 100%;
+      animation: leafRiseA linear both;
+      animation-timeline: --sheet-rise;
+      animation-range: entry 0% entry 100%;
     }
-    html:not(.sangam-fallback) .threshold-seam__dot,
-    html:not(.sangam-fallback) .threshold-seam__strand,
-    html:not(.sangam-fallback) .threshold-seam__rule {
-      animation-timeline: --vaasal;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-    }
-    /* The crest is gone before it would slide under the fixed header. */
-    html:not(.sangam-fallback) .threshold-seam__crest {
-      animation: vaasalCrest linear both;
-      animation-timeline: --vaasal;
-      animation-range: cover 70% cover 80%;
-    }
-    html:not(.sangam-fallback) .threshold-seam__dot {
-      animation-name: vaasalDot;
-      animation-range: cover 14% cover 26%;
-    }
-    html:not(.sangam-fallback) .threshold-seam__strand {
-      animation-name: vaasalStrand;
-      animation-range: cover 22% cover 42%;
-    }
-    html:not(.sangam-fallback) .threshold-seam__rule {
-      animation-name: vaasalRule;
-      animation-range: cover 34% cover 50%;
+    html:not(.sangam-fallback) .threshold-seam__layer--leaf-b { animation-name: leafRiseB; }
+    html:not(.sangam-fallback) .threshold-seam__layer--silk { animation-name: silkRise; }
+    html:not(.sangam-fallback) .threshold-seam__border {
+      mask-image: none;
+      animation: zariSettle linear both;
+      animation-timeline: --sheet-rise;
+      animation-range: entry 78% entry 92%;
     }
   }
 }
 
-@keyframes vaasalCrest {
-  from { opacity: 1; }
-  to { opacity: 0; }
+.threshold-seam__layer--leaf-a { color: var(--color-accent-bronze); }
+.threshold-seam__layer--leaf-b { color: color-mix(in oklch, var(--color-bg-sandstone) 72%, var(--color-accent-bronze)); }
+.threshold-seam__layer--silk { color: var(--seam-surface); }
+.threshold-seam__etch,
+.threshold-seam__zari { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.threshold-seam__etch { stroke: color-mix(in oklch, var(--color-ink-earth) 45%, transparent); }
+.threshold-seam__zari { stroke: var(--color-accent-zari); }
+.threshold-seam__zari--ticks { stroke-width: 4; stroke-dasharray: 2 5; }
+
+@keyframes heroHoldShade {
+  to { opacity: 0.5; }
 }
 
-@keyframes vaasalDot {
-  from { opacity: 0; transform: scale(0.4); }
-  to { opacity: 1; transform: scale(1); }
+/* The leaves fan up first and close one after the other; the silk pulls straight last. */
+@keyframes leafRiseA {
+  0% { transform: scaleY(0); animation-timing-function: ease-out; }
+  30% { transform: scaleY(1); animation-timing-function: ease-in-out; }
+  76%, 100% { transform: scaleY(0); }
 }
-
-@keyframes vaasalStrand {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+@keyframes leafRiseB {
+  0% { transform: scaleY(0); animation-timing-function: ease-out; }
+  38% { transform: scaleY(0.94); animation-timing-function: ease-in-out; }
+  84%, 100% { transform: scaleY(0); }
 }
-
-@keyframes vaasalRule {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+@keyframes silkRise {
+  0% { transform: scaleY(0); animation-timing-function: ease-out; }
+  42% { transform: scaleY(0.66); animation-timing-function: ease-in-out; }
+  92%, 100% { transform: scaleY(0); }
+}
+@keyframes zariSettle {
+  from { opacity: 0; }
 }
 
 @keyframes kolamRotateSlow {
