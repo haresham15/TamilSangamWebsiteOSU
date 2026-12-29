@@ -233,7 +233,7 @@ export function PillarDetailView({ pillar }: PillarDetailViewProps) {
                 </p>
                 <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-ink-sand">{pillar.primaryDestination.subtitle}</p>
               </div>
-              <Magnet padding={50} magnetStrength={4}>
+              <Magnet padding={50} magnetStrength={4} maxOffset={6}>
                 <MuttramButton href={pillar.primaryDestination.href} onDark size="lg">
                   {pillar.primaryDestination.buttonLabel}
                 </MuttramButton>

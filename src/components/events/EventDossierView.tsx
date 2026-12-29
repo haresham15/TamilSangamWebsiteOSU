@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useSyncExternalStore } from "react";
+import React, { ViewTransition, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Download, Calendar, Clock, MapPin, Shirt, Music2 } from "lucide-react";
 import type { SangamEvent } from "@/data/events";
@@ -40,6 +40,8 @@ export function EventDossierView({ event, photos }: EventDossierViewProps) {
   const { isLiteMode } = useLiteMode();
   // Both settings are browser-only. The first client render must repeat the server's, then switch.
   const still = useSyncExternalStore(noSubscribe, () => Boolean(reducedMotion) || isLiteMode, () => false);
+  // The title is already travelling here from the last page, so it does not also spell itself out.
+  const [morphed] = useState(() => typeof document !== "undefined" && document.documentElement.hasAttribute("data-morphing"));
   const [downloadFeedback, setDownloadFeedback] = useState(false);
 
   const displayTitle = locale === "ta" ? event.titleTa : event.titleEn;
@@ -127,9 +129,11 @@ END:VCALENDAR`;
           </div>
 
           {/* Primary Massive Event Title with ReactBits SplitText */}
-          <h1 lang={locale === "ta" ? "ta" : "en"} className={`text-5xl sm:text-7xl lg:text-8xl font-serif text-ink-alabaster mb-4 ${locale === "ta" ? "tracking-normal leading-relaxed" : "tracking-tight leading-[1.05]"}`}>
-            {still ? displayTitle : <SplitText text={displayTitle} />}
-          </h1>
+          <ViewTransition name={`event-title-${event.slug}`} share="title-morph" enter="auto" default="none">
+            <h1 lang={locale === "ta" ? "ta" : "en"} className={`text-5xl sm:text-7xl lg:text-8xl font-serif text-ink-alabaster mb-4 ${locale === "ta" ? "tracking-normal leading-relaxed" : "tracking-tight leading-[1.05]"}`}>
+              {still || morphed ? displayTitle : <SplitText text={displayTitle} />}
+            </h1>
+          </ViewTransition>
 
           {/* Bilingual Secondary Subheading */}
           <p lang={locale === "ta" ? "en" : "ta"} className="text-xl sm:text-2xl font-serif text-accent-bronze-dark italic leading-relaxed mb-8">
@@ -147,8 +151,8 @@ END:VCALENDAR`;
               <span className="block font-mono uppercase tracking-wider text-ink-sand mb-1">
                 DATE
               </span>
-              <p className="font-serif text-ink-alabaster text-lg sm:text-xl leading-snug flex items-center gap-2">
-                <Calendar className="w-4 h-4 shrink-0 text-brand-teal-dark" />
+              <p className="font-serif text-ink-alabaster text-lg sm:text-xl leading-snug flex items-start gap-2">
+                <Calendar aria-hidden="true" className="mt-1 w-4 h-4 shrink-0 text-brand-teal-dark" />
                 {event.date}
               </p>
             </div>
@@ -156,8 +160,8 @@ END:VCALENDAR`;
               <span className="block font-mono uppercase tracking-wider text-ink-sand mb-1">
                 TIME
               </span>
-              <p className="font-serif text-ink-alabaster text-lg sm:text-xl leading-snug flex items-center gap-2">
-                <Clock className="w-4 h-4 shrink-0 text-brand-teal-dark" />
+              <p className="font-serif text-ink-alabaster text-lg sm:text-xl leading-snug flex items-start gap-2">
+                <Clock aria-hidden="true" className="mt-1 w-4 h-4 shrink-0 text-brand-teal-dark" />
                 {event.time}
               </p>
             </div>
@@ -255,7 +259,7 @@ END:VCALENDAR`;
                     className="inline-flex min-h-12 items-center gap-1.5 px-2 font-sans text-sm font-semibold text-brand-teal hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
                   >
                     <Music2 className="h-4 w-4" aria-hidden="true" />
-                    Dance / stage sign-ups ↗
+                    Dance with us →
                   </Link>
                 )}
               </div>
@@ -283,8 +287,8 @@ END:VCALENDAR`;
               <PathirikaiFormFrame
                 titleEn="Official Sign-Up & Registration Form"
                 titleTa="நிகழ்வுப் பதிவு படிவம்"
-                formUrl={event.interestFormUrl || "https://docs.google.com/forms/d/e/1FAIpQLSes22yw_nxw1WnmTWIbgWFXsri0v-P7FB_wqkvI8XxE1epgfA/viewform"}
-                embedSrc="https://docs.google.com/forms/d/e/1FAIpQLSes22yw_nxw1WnmTWIbgWFXsri0v-P7FB_wqkvI8XxE1epgfA/viewform?embedded=true"
+                formUrl={event.interestFormUrl!}
+                embedSrc={`${event.interestFormUrl}?embedded=true`}
                 minHeight="720px"
               />
             </div>

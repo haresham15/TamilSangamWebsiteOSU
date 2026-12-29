@@ -11,7 +11,8 @@
 
 import { getLedgerStore } from "./ledgerStore";
 
-export type MembershipTrack = "general" | "performer" | "committee";
+export const MEMBERSHIP_TRACKS = ["general", "performer", "committee", "fireside"] as const;
+export type MembershipTrack = (typeof MEMBERSHIP_TRACKS)[number];
 
 export interface GuestbookSubmission {
   name: string;
@@ -54,6 +55,11 @@ const TRACK_LABELS: Record<MembershipTrack, { title: string; badge: string; desc
     title: "Working Council",
     badge: "WORKING COUNCIL",
     desc: "Festival organizing, media trailers, and catering",
+  },
+  fireside: {
+    title: "Fireside Coffee Chat",
+    badge: "FIRESIDE CHAT",
+    desc: "1-on-1 chats with upperclassmen and alumni mentors",
   },
 };
 

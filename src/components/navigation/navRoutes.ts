@@ -68,3 +68,49 @@ export const NAV_ROUTES: NavRoute[] = [
   ...PRIMARY_NAV_ROUTES,
   ...SECONDARY_NAV_ROUTES,
 ];
+
+/** Extra links under the primary row in the drawer. */
+export const DRAWER_EXTRA_ROUTES: NavRoute[] = [
+  { href: "/events#photo-archives", en: "Gallery", ta: "படங்கள்" },
+  { href: "/dance", en: "Dance", ta: "நடனம்" },
+  { href: "/faq", en: "FAQ", ta: "கேள்வி-பதில்" },
+];
+
+export interface RouteLabel {
+  en: string;
+  ta?: string;
+}
+
+/** Pages that are not in the menu but still name themselves in the header. */
+const PAGE_LABELS: Record<string, RouteLabel> = {
+  "/join": { en: "Join", ta: "இணையுங்கள்" },
+  "/dance": { en: "Dance", ta: "நடனம்" },
+  "/privacy": { en: "Privacy" },
+  "/ideas": { en: "Ideas", ta: "கருத்துகள்" },
+  "/initiatives": { en: "Initiatives", ta: "முன்னெடுப்புகள்" },
+  "/pillars": { en: "Pillars" },
+};
+
+const NEUTRAL_LABEL: RouteLabel = { en: "Tamil Sangam", ta: "தமிழ் சங்கம்" };
+
+const cleanPath = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
+
+/** The menu route for a path, or null when the path has no menu entry. Never falls back to Home. */
+export function getActiveRoute(pathname: string): NavRoute | null {
+  const path = cleanPath(pathname);
+  const exact = NAV_ROUTES.find((r) => r.href === path);
+  if (exact) return exact;
+  return (
+    NAV_ROUTES.filter((r) => r.href !== "/" && path.startsWith(`${r.href}/`)).sort(
+      (a, b) => b.href.length - a.href.length
+    )[0] ?? null
+  );
+}
+
+/** Header label for any path. Unknown paths get the site name. */
+export function getRouteLabel(pathname: string): RouteLabel {
+  const route = getActiveRoute(pathname);
+  if (route) return { en: route.en, ta: route.ta };
+  const path = cleanPath(pathname);
+  return PAGE_LABELS[path] ?? PAGE_LABELS[`/${path.split("/")[1]}`] ?? NEUTRAL_LABEL;
+}

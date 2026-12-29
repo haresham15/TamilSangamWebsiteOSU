@@ -49,7 +49,7 @@ export const EVENTS: SangamEvent[] = [
     descriptionEn:
       "Tamil Sangam, Kannada Sangam, and Mallu Society co-hosted Diwali 2026 on November 15th at The Ohio State University. The evening featured student dance showcases, South Indian sweets, live music, and campus celebration.",
     descriptionTa:
-      "ஓஹையோ ஸ்டேட் பல்கலைக்கழகத்தில் தமிழ் சங்கம், கன்னட சங்கம், மற்றும் மல்லு சொசைட்டி இணைந்து நடத்திய தீபாவளி 2026! நடன நிகழ்ச்சிகள், சுவையான உணவு, மற்றும் கலாச்சாரக் கொண்டாட்டங்கள்.",
+      "ஓஹியோ ஸ்டேட் பல்கலைக்கழகத்தில் தமிழ் சங்கம், கன்னட சங்கம், மற்றும் மல்லு சொசைட்டி இணைந்து நடத்திய தீபாவளி 2026! நடன நிகழ்ச்சிகள், சுவையான உணவு, மற்றும் கலாச்சாரக் கொண்டாட்டங்கள்.",
     dressCodeEn: "Festive Traditional (Veshti, Saree, Kurta) or Smart Casual",
     dressCodeTa: "பாரம்பரிய ஆடைகள் அல்லது விருப்ப உடை",
     schedule: [

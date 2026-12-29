@@ -174,7 +174,7 @@ export default async function Image() {
                 lineHeight: 1.4,
               }}
             >
-              Play daily biweekly word puzzles created by OSU Tamil Sangam. Guess the 5-letter Tamil/Tanglish word, group cultural clue tiles, and share your streaks.
+              12 daily puzzles, plus 3 flagship editions on the 1st and 15th, by OSU Tamil Sangam. Guess the 5-letter Tamil/Tanglish word, group cultural clue tiles, and share your streaks.
             </p>
           </div>
 

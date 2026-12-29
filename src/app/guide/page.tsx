@@ -26,7 +26,7 @@ export const metadata: Metadata = buildMetadata({
  * Server Component for /guide:
  * Retrieves server-ranked popular FAQs at SSR time and passes initialPopularRanking
  * to the client hero and console, eliminating loading layout shift.
- * Embeds SSR semantic <h1> for instant indexing by Googlebot.
+ * The visible, server-rendered <h1> lives in GuideHero.
  */
 export default function UserGuideAndFaqPage() {
   const popularData = getPopularFaqs();
@@ -40,9 +40,6 @@ export default function UserGuideAndFaqPage() {
       <BreadcrumbJsonLd items={breadcrumbs} />
       <GuideDirectoryJsonLd />
       {/* Semantic SSR H1 for Search Engine Crawlers & Screen Readers */}
-      <h1 className="sr-only">
-        Student Guide &amp; Frequently Asked Questions — OSU Tamil Sangam at The Ohio State University
-      </h1>
       <GuideClient initialPopularRanking={popularData.ranked} />
     </>
   );

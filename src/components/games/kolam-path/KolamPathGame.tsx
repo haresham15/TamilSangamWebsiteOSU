@@ -375,17 +375,20 @@ export function KolamPathGame() {
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeDasharray={isWon ? "none" : "none"}
+              // Solved: the finished kolam draws itself once more, start to end.
+              key={isWon ? "won" : "drawing"}
+              pathLength={isWon ? 1 : undefined}
+              className={isWon ? "line-draw" : undefined}
             />
             {/* Active Chalk Tip Glow */}
             {playerPath.length > 0 && !isWon && (
               <circle
                 cx={(playerPath[playerPath.length - 1].col + 0.5) * (100 / puzzle.gridSize)}
                 cy={(playerPath[playerPath.length - 1].row + 0.5) * (100 / puzzle.gridSize)}
-                r="3.5"
-                fill="#A6F0CF"
-                stroke="#FFFFFF"
-                strokeWidth="1"
+                r="5.5"
+                fill="none"
+                stroke="#A6F0CF"
+                strokeWidth="1.2"
               />
             )}
           </svg>

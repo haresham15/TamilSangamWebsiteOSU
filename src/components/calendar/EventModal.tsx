@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { ViewTransition } from "react";
 import Link from "next/link";
 import { Calendar, Clock, MapPin, Download, ExternalLink, ArrowRight } from "lucide-react";
 import { CalendarEvent } from "@/lib/calendar/types";
@@ -47,7 +47,15 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
       tone="ivory"
       size="md"
       eyebrow="Gathering"
-      title={title}
+      title={
+        event?.slug ? (
+          <ViewTransition name={`event-title-${event.slug}`} share="title-morph" default="none">
+            <span className="block">{title}</span>
+          </ViewTransition>
+        ) : (
+          title
+        )
+      }
       tamilTitle={locale === "ta" ? undefined : altTitle}
       closeLabel={locale === "ta" ? "மூடு" : "Close event details"}
     >
@@ -110,7 +118,9 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
             {event.slug && (
               <Link
                 href={`/events/${event.slug}`}
-                onClick={close}
+                data-morph
+                // Stays open: its title travels to the event page, which then replaces it.
+                onClick={playClick}
                 className="inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-brand-teal underline-offset-4 transition-colors hover:underline"
               >
                 <span>{locale === "ta" ? "ஆவணம் பார்க்க" : "Open event page"}</span>

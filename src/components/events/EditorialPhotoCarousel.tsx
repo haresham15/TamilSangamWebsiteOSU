@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useMemo } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import { FadeImage } from "@/components/ui/FadeImage";
 import Link from "next/link";
 import { GALLERY_ALBUMS } from "@/data/gallery";
@@ -19,6 +19,29 @@ export function EditorialPhotoCarousel() {
 
   const [activeAlbumSlug, setActiveAlbumSlug] = useState<string>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  // The strip leans up to 2 degrees with scroll speed and settles when it stops.
+  useEffect(() => {
+    const track = scrollTrackRef.current;
+    if (!track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let lastX = track.scrollLeft;
+    let lastTime = 0;
+    let settle = 0;
+    const onScroll = (e: Event) => {
+      const elapsed = e.timeStamp - lastTime;
+      const speed = elapsed > 0 && elapsed < 100 ? (track.scrollLeft - lastX) / elapsed : 0;
+      lastX = track.scrollLeft;
+      lastTime = e.timeStamp;
+      track.style.setProperty("--film-skew", `${Math.max(-2, Math.min(2, -speed * 0.8)).toFixed(2)}deg`);
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => track.style.setProperty("--film-skew", "0deg"), 90);
+    };
+    track.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(settle);
+      track.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   // Filtered photos based on album selection
   const photos = useMemo(() => {
@@ -182,16 +205,19 @@ export function EditorialPhotoCarousel() {
         role="region"
         tabIndex={0}
         aria-label="Scrollable photo collection. Use left and right arrow keys to explore."
-        className="mt-8 overflow-x-auto scroll-smooth rounded-2xl pb-4 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+        className="mt-8 snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl pb-4 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
         style={{ scrollbarWidth: "none" }}
       >
-        <ul className="flex snap-x snap-mandatory gap-5">
+        <ul className="filmstrip flex gap-5">
           {photos.map((photo, index) => (
             <CulturalCard
               key={photo.id || index}
               as="li"
               variant="dark"
-              className="group w-[280px] flex-none snap-start focus-within:border-brand-teal-dark sm:w-[340px] md:w-[380px]"
+              // A fast swipe always stops at the first photo of the next event.
+              className={`group w-[280px] flex-none snap-start focus-within:border-brand-teal-dark sm:w-[340px] md:w-[380px] ${
+                index > 0 && photo.eventDate !== photos[index - 1].eventDate ? "snap-always" : ""
+              }`}
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-card-dark">
                 <FadeImage

@@ -294,9 +294,9 @@ export function BlueprintSVG({
             y="18"
             fill="#55CCA2"
             fontFamily="monospace"
-            fontSize="10"
+            fontSize="9"
             fontWeight="bold"
-            letterSpacing="1"
+            letterSpacing="0.5"
           >
             OSU TAMIL SANGAM · ARCHITECTURAL SCHEMATIC
           </text>

@@ -36,6 +36,12 @@ const TRACK_DETAILS: Record<MembershipTrack, { name: string; tag: string; desc: 
     desc: "Festival organizing, media trailers, stage production, catering logistics, and design.",
     nextStep: "You will receive an onboarding invite to our executive team sync with President Meenakshi Varadarajan.",
   },
+  fireside: {
+    name: "Fireside Coffee Chat",
+    tag: "FIRESIDE CHAT TRACK",
+    desc: "1-on-1 chats with upperclassmen and alumni mentors",
+    nextStep: "Say hello in the GroupMe so an officer can set up a chat with you.",
+  },
 };
 
 // =========================================================================

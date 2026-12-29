@@ -5,8 +5,6 @@ import * as THREE from "three";
 import { chamferedBox, latheProfile, mergeParts, type Part } from "@/gl/art/geometry";
 
 export const PIER_X = 3.85;
-/** Top of the ball finial; the mortarboard prop sits here (CampusProps). */
-export const PIER_FINIAL_TOP = 5.91;
 
 /** Brick perimeter pier body (brick only), base at y = 0. */
 export function buildBrickPierBody(height = 2.6) {

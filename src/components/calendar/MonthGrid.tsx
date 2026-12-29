@@ -14,7 +14,7 @@ import {
 } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CalendarEvent } from "@/lib/calendar/types";
-import { getNewYorkDateKey, formatEventTimeET } from "@/lib/calendar/parse";
+import { getNewYorkDateKey, getNewYorkMonth, formatEventTimeET } from "@/lib/calendar/parse";
 import { useLocale } from "@/context/LocaleContext";
 import { useAudio } from "@/context/AudioContext";
 import { audioLayer } from "@/utils/audioLayer";
@@ -124,7 +124,7 @@ export const MonthGrid: React.FC<MonthGridProps> = ({
 
   const handleToday = () => {
     playClick();
-    onMonthChange(new Date());
+    onMonthChange(getNewYorkMonth());
   };
 
   // State for day popover when > 2 events
@@ -146,7 +146,7 @@ export const MonthGrid: React.FC<MonthGridProps> = ({
           <button
             type="button"
             onClick={handleToday}
-            className="sangam-chamfer min-h-12 px-4 text-xs font-sans font-semibold uppercase tracking-[0.14em] border border-brand-purple/40 text-brand-purple hover:bg-brand-purple-soft hover:border-brand-purple transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory"
+            className="min-h-12 px-4 text-xs font-sans font-semibold uppercase tracking-[0.14em] border border-brand-purple/40 text-brand-purple hover:bg-brand-purple-soft hover:border-brand-purple transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 focus-visible:ring-offset-bg-ivory"
           >
             {locale === "ta" ? (
               <span lang="ta" className="font-tamil normal-case tracking-normal leading-[1.6]">இன்று</span>

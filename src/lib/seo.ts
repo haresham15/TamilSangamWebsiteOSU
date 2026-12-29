@@ -17,17 +17,17 @@ export const SITE_URL = rawSiteUrl.replace(/\/$/, "");
 export const SEO_ENTITY = {
   name: "OSU Tamil Sangam",
   legalName: "Tamil Sangam at The Ohio State University",
-  tamilName: "ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்",
+  tamilName: "ஓஹியோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்",
   alternateNames: [
     "Tamil Sangam at Ohio State",
     "Ohio State Tamil Sangam",
     "The Ohio State University Tamil Sangam",
     "OSU TS",
-    "ஒஹையோ மாநிலப் பல்கலைக்கழகம் தமிழ் சங்கம்",
+    "ஓஹியோ மாநிலப் பல்கலைக்கழகம் தமிழ் சங்கம்",
     "Tamil Sangam at OSU",
     "Tamil Sangam Ohio State University",
     "Tamil Student Association OSU",
-    "ஓஹையோ பல்கலைக்கழக தமிழ் சங்கம்",
+    "ஓஹியோ பல்கலைக்கழக தமிழ் சங்கம்",
     "TS",
   ],
   email: "osutamilsangam@gmail.com",
@@ -87,8 +87,8 @@ export const DEFAULT_KEYWORDS = [
   "The Ohio State University",
   "Columbus Ohio",
   "Aatam Paatam Kondatam",
-  "ஒஹையோ மாநிலப் பல்கலைக்கழகம் தமிழ் சங்கம்",
-  "ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்",
+  "ஓஹியோ மாநிலப் பல்கலைக்கழகம் தமிழ் சங்கம்",
+  "ஓஹியோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்",
 ];
 
 export const DEFAULT_ROBOTS: NonNullable<Metadata["robots"]> = {
@@ -243,9 +243,9 @@ export const ROUTE_METADATA = {
     path: "/guide",
   },
   dance: {
-    title: "Dance Troupe Auditions & Sign-Ups | OSU Tamil Sangam",
+    title: "Dance Team & Performances | OSU Tamil Sangam",
     description:
-      "Sign up for OSU Tamil Sangam dance sets: Kuthu, Gaana, classical, and Kollywood choreography for campus shows. 100% free.",
+      "Dance with OSU Tamil Sangam: Kuthu, Gaana, classical, and Kollywood sets at Ohio State. See the Diwali 2026 recap and tell us if you want to perform next semester.",
     path: "/dance",
   },
   ideas: {
@@ -279,9 +279,9 @@ export const ROUTE_METADATA = {
     path: "/links",
   },
   privacy: {
-    title: "Privacy Policy & Zero-Tracker Commitment | OSU Tamil Sangam",
+    title: "Privacy Policy | OSU Tamil Sangam",
     description:
-      "Read OSU Tamil Sangam's privacy disclosure detailing anonymous aggregate FAQ telemetry, zero tracking cookies, and commitment to student privacy.",
+      "What OSU Tamil Sangam collects through its join form, newsletter, suggestions, games, and Ask Nanba chat, where it goes, and how to have it deleted.",
     path: "/privacy",
   },
   faq: {

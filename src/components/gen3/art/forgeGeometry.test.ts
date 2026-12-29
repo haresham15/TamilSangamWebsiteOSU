@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import * as THREE from "three";
-import { CATWALK_Y, CRATES, buildChain, buildGoods, AISLE_FROM_Z, AISLE_HALF_WIDTH, DECK_Y, PLINTH_H, STAGE_RADIUS, buildStageDrum, buildSteelwork, buildWalls, layoutCrowd } from "./forgeGeometry";
+import { CATWALK_Y, SPEAKERS, STAGE_PROPS, TOWERS, buildChain, buildStageGear, AISLE_FROM_Z, AISLE_HALF_WIDTH, DECK_Y, PLINTH_H, STAGE_RADIUS, buildStageDrum, buildSteelwork, buildWalls, layoutCrowd } from "./forgeGeometry";
 
 function allFinite(g: THREE.BufferGeometry) {
   const a = g.attributes.position.array as Float32Array;
@@ -54,18 +54,19 @@ describe("Events forge arena geometry", () => {
     expect(a.map((s) => s.z)).toEqual(a.map((s) => s.z).sort((x, y) => x - y));
   });
 
-  it("puts people on the catwalks and crates, and keeps the floor crowd out of the crates", () => {
+  it("puts people on the floor and catwalks only, clear of the speakers, towers, drums and lamps", () => {
     const crowd = layoutCrowd(1);
     const heights = new Set(crowd.map((s) => s.y));
     expect(heights.has(CATWALK_Y)).toBe(true);
-    expect(crowd.filter((s) => s.y > 0 && s.y !== CATWALK_Y).length).toBeGreaterThan(2);
+    expect(crowd.filter((s) => s.y > 0 && s.y !== CATWALK_Y)).toEqual([]);
     for (const s of crowd.filter((s) => s.y === 0)) {
-      for (const c of CRATES.filter((c) => c.y === 0)) expect(Math.abs(s.x - c.x) < 0.7 && Math.abs(s.z - c.z) < 0.7).toBe(false);
+      for (const c of [...SPEAKERS.filter((c) => c.y === 0), ...TOWERS]) expect(Math.abs(s.x - c.x) < 0.7 && Math.abs(s.z - c.z) < 0.7).toBe(false);
+      for (const c of STAGE_PROPS) expect(Math.hypot(s.x - c.x, s.z - c.z)).toBeGreaterThan(0.6);
     }
   });
 
-  it("maps every crate and sack inside the goods texture and hangs the chain between its ends", () => {
-    const goods = buildGoods();
+  it("maps every piece of stage gear inside its texture and hangs the chain between its ends", () => {
+    const goods = buildStageGear();
     const uv = goods.attributes.uv.array as Float32Array;
     for (let i = 0; i < uv.length; i += 2) expect(uv[i] >= 0 && uv[i] <= 1).toBe(true);
     const chain = buildChain(7, 3);

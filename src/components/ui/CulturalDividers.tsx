@@ -86,7 +86,7 @@ export interface LotusDividerProps {
 
 /**
  * LotusDivider (Intra-Section Cultural Flourish)
- * Centered delicate 16px hand-drawn Pulli Kolam knot / Lotus flourish flanked
+ * Centered sikku kolam that draws itself when it scrolls into view, flanked
  * by tapered bronze-to-transparent hairline strokes (PRD §4.1).
  */
 export function LotusDivider({
@@ -120,31 +120,25 @@ export function LotusDivider({
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       />
 
-      {/* Centered Cultural Kolam Knot / Lotus Flourish */}
+      {/* Sikku kolam: two closed loops woven around five pulli, drawn as one line each */}
       <div className={`mx-4 sm:mx-6 shrink-0 flex items-center justify-center ${motifColor}`}>
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-5 h-5"
-        >
-          {/* 4-petal central lotus diamond */}
-          <path
-            d="M12 2 C13 7 17 11 22 12 C17 13 13 17 12 22 C11 17 7 13 2 12 C7 11 11 7 12 2 Z"
-            fill="currentColor"
-            fillOpacity="0.25"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
-          {/* Inner 4-dot Pulli constellation */}
-          <circle cx="12" cy="7" r="1" fill="currentColor" />
-          <circle cx="17" cy="12" r="1" fill="currentColor" />
-          <circle cx="12" cy="17" r="1" fill="currentColor" />
-          <circle cx="7" cy="12" r="1" fill="currentColor" />
-          <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+        <svg viewBox="0 0 48 48" fill="none" className="h-12 w-12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+          {[
+            "M24 15 C32 1 47 16 33 24 C47 32 32 47 24 33 C16 47 1 32 15 24 C1 16 16 1 24 15 Z",
+            "M24 4 C27 14 34 21 44 24 C34 27 27 34 24 44 C21 34 14 27 4 24 C14 21 21 14 24 4 Z",
+          ].map((d, i) => (
+            <motion.path
+              key={d}
+              d={d}
+              initial={reduced ? false : { pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1], delay: i * 0.25 }}
+            />
+          ))}
+          {[[24, 24], [24, 12], [36, 24], [24, 36], [12, 24]].map(([cx, cy]) => (
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="1.3" fill="currentColor" stroke="none" />
+          ))}
         </svg>
       </div>
 

@@ -62,7 +62,7 @@ export function InitiativesClient() {
             </div>
             <p className={`text-base text-ink-sand sm:text-lg md:col-span-5 ${body}`} {...tamil}>
               {ta
-                ? "ஆட்டம், பாட்டம், கொண்டாட்டம் என்ற மூன்று தூண்களின் வழியே ஒஹையோ வளாகத்தில் மாணவர்கள் இணைந்து கலைகள், நல்ல உணவு மற்றும் நட்பை முன்னெடுத்துச் செல்கிறோம்."
+                ? "ஆட்டம், பாட்டம், கொண்டாட்டம் என்ற மூன்று தூண்களின் வழியே ஓஹியோ வளாகத்தில் மாணவர்கள் இணைந்து கலைகள், நல்ல உணவு மற்றும் நட்பை முன்னெடுத்துச் செல்கிறோம்."
                 : "Centered on Aatam (Dance), Paatam (Music), and Kondatam (Celebration), we bring students together for dance, live music, food, and campus hangouts."}
             </p>
           </div>
@@ -152,10 +152,10 @@ export function InitiativesClient() {
               </div>
 
               <div className="flex flex-wrap items-center gap-4">
-                <MuttramButton href="/join#performer" onClick={playClick} onDark>
-                  Audition / Interest Form <ArrowRight aria-hidden="true" className="inline size-4 align-[-2px]" />
+                <MuttramButton href="/join?track=performer" onClick={playClick} onDark>
+                  Dance interest form <ArrowRight aria-hidden="true" className="inline size-4 align-[-2px]" />
                 </MuttramButton>
-                <MuttramButton href="/gallery" onClick={playClick} variant="secondary" onDark>
+                <MuttramButton href="/events#photo-archives" onClick={playClick} variant="secondary" onDark>
                   View Performance Photos
                 </MuttramButton>
               </div>

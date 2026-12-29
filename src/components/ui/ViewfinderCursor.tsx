@@ -37,6 +37,12 @@ export function ViewfinderCursor() {
     let currentY = -100;
     let isVisible = false;
     let rafId = 0;
+    let idleId = 0;
+    // Half the resting ring. Closer than this to an edge it reads as a clipped circle.
+    const EDGE = 36;
+    const hideRing = () => {
+      if (ringPosRef.current) ringPosRef.current.style.opacity = "0";
+    };
 
     const ensureTick = () => {
       if (!rafId && isVisible && !document.hidden) {
@@ -76,7 +82,11 @@ export function ViewfinderCursor() {
           ringPosRef.current.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
         }
       }
-      if (ringPosRef.current) ringPosRef.current.style.opacity = "1";
+      const nearEdge =
+        targetX < EDGE || targetY < EDGE || targetX > window.innerWidth - EDGE || targetY > window.innerHeight - EDGE;
+      if (ringPosRef.current) ringPosRef.current.style.opacity = nearEdge ? "0" : "1";
+      window.clearTimeout(idleId);
+      idleId = window.setTimeout(hideRing, 2000);
       if (dotPosRef.current) dotPosRef.current.style.opacity = "1";
 
       // Contextual hover detection via e.target.closest(...)
@@ -157,6 +167,7 @@ export function ViewfinderCursor() {
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("mouseleave", onPointerLeaveWindow);
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.clearTimeout(idleId);
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
@@ -179,7 +190,7 @@ export function ViewfinderCursor() {
       <div
         ref={ringPosRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] will-change-transform opacity-0 select-none"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] will-change-transform opacity-0 transition-opacity duration-200 select-none"
         style={{ transform: "translate3d(-100px, -100px, 0)" }}
       >
         <div

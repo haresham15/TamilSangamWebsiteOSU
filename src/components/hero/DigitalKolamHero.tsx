@@ -37,6 +37,7 @@ import { createDabGeometry, createDabMaterial } from "./powderDabs";
 import { NO_REFLECT, PlanarReflectionPass } from "@/gl/art/PlanarReflectionPass";
 import { createPlanarReflection } from "@/gl/art/planarReflection";
 import { withEdgeLight } from "@/gl/art/surface";
+import { soundEngine } from "@/lib/soundEngine";
 import { seeded } from "@/gl/art/geometry";
 import { DustMotes as ArtDustMotes } from "@/gl/art/Atmosphere";
 import { ContactShadows } from "@/gl/art/ContactShadow";
@@ -863,6 +864,7 @@ const THRESHOLD_STRIPS: StudioStrip[] = [
 
 const FLOOR_NORMAL = [0, 0, 1] as const;
 const KEY_OFFSET = new THREE.Vector3(-7.0, 6.0, 4.4); // low raking dawn sun, upper left (~25° above the stone)
+const POOL_INTENSITY = 12;
 const RIM_OFFSET = new THREE.Vector3(6.0, -5.0, 1.6); // cool grazing rim from lower right
 
 /**
@@ -875,6 +877,7 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
   const rigRef = useRef<THREE.Group>(null);
   const keyRef = useRef<THREE.DirectionalLight>(null);
   const rimRef = useRef<THREE.DirectionalLight>(null);
+  const poolRef = useRef<THREE.PointLight>(null);
   const [keyTarget] = useState(() => new THREE.Object3D());
   const [reflection] = useState(createPlanarReflection);
   const [waterTime] = useState(() => ({ value: 0 }));
@@ -883,12 +886,31 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
   useDisposeOnUnmount(floorGeometry, stone.material);
   const invalidateShadows = useShadowUpdates({ mode: "onChange" });
   const last = useRef({ p: -1, ext: 0, frame: 0, reveal: 0 });
+  const cursor = useRef({ x: 0, y: 0 });
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      cursor.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      cursor.current.y = 1 - (e.clientY / window.innerHeight) * 2;
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
 
   useSafeFrame((state, dt) => {
     const p = heroDirectorState.scrubActive ? heroDirectorState.scrubProgress : heroScrollProgress.current;
     const cam = state.camera as THREE.PerspectiveCamera;
     const l = last.current;
     l.frame++;
+
+    // The warm pool leans toward the cursor. It casts no shadow, so nothing is re-rendered for it.
+    if (poolRef.current) {
+      const ease = 1 - Math.exp(-4 * dt);
+      poolRef.current.position.x += (cursor.current.x * 1.4 - poolRef.current.position.x) * ease;
+      poolRef.current.position.y += (0.4 + cursor.current.y * 0.8 - poolRef.current.position.y) * ease;
+      // With sound on, the pool swells with the tambura and the bells.
+      poolRef.current.intensity = POOL_INTENSITY * (1 + 2.4 * soundEngine.getLevel());
+    }
 
     // Scripted camera height (no pointer parallax) keeps the shadow frustum still on mouse move.
     const { camY, camZ } = evalCamera(p);
@@ -998,7 +1020,7 @@ function ThresholdStage({ mode }: { mode: "A" | "B" }) {
           toward mint and the fill toward purple, which turns this stone olive. */}
       <hemisphereLight args={["#8fa0bd", "#4a3528", 0.75]} position={[0, 0, 1]} />
       {/* Golden-hour pool: warm glow centred on the glyph, falling off toward the frame edges. */}
-      <pointLight position={[0, 0.4, 3.2]} color="#ffb060" intensity={12} distance={9} decay={2} />
+      <pointLight ref={poolRef} position={[0, 0.4, 3.2]} color="#ffb060" intensity={POOL_INTENSITY} distance={9} decay={2} />
 
       <mesh geometry={floorGeometry} material={stone.material} position={[0, -6, THRESHOLD_FLOOR_Z]} receiveShadow userData={NO_REFLECT} />
       <PlanarReflectionPass reflection={reflection} normal={FLOOR_NORMAL} height={THRESHOLD_FLOOR_Z} fade={0} />

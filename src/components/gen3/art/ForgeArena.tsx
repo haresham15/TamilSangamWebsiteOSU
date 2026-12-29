@@ -22,7 +22,7 @@ import { Backlight } from "./Backlight";
 import { StruckCoin } from "./StruckCoin";
 import { ArenaCrowd } from "./ArenaCrowd";
 import { SparkFountains } from "./SparkFountains";
-import { Flurry, HeadlightBeams, LampStrings, LionBanner, SnowDoors, StackedGoods, useFlicker } from "./ForgeNight";
+import { Flurry, HeadlightBeams, LampStrings, LionBanner, SnowDoors, StageGear, useFlicker } from "./ForgeNight";
 import { FORGE, doorsOpen } from "./forgeMood";
 import { getScrollProgress } from "../useScrollCinematic";
 import {
@@ -227,7 +227,7 @@ export function ForgeArena({ quality }: { quality: ForgeQuality }) {
       {/* Out of the floor's mirror pass: the crowd hides that floor, and it would draw all this twice. */}
       <group userData={NO_REFLECT}>
         <LionBanner />
-        <StackedGoods />
+        <StageGear />
         <LampStrings />
         {quality < 2 && <HeadlightBeams />}
       </group>

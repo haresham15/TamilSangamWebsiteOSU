@@ -90,15 +90,15 @@ html.sangam-fallback #guide-station-hero section { min-height: 100dvh !important
   --color-sandhanam-silk: #F4F0FA;
 
   /* Systemic Typography Scale - Restored to Clean Sangam Aesthetics (Marcellus, Prata, Cormorant & Outfit) */
-  --font-display: var(--font-marcellus), var(--font-prata), var(--font-cormorant), serif;
-  --font-editorial: var(--font-prata), serif;
-  --font-romantic: var(--font-cormorant), serif;
-  --font-serif: var(--font-marcellus), var(--font-cormorant), var(--font-prata), serif;
-  --font-sans: var(--font-outfit), sans-serif;
-  --font-body: var(--font-outfit), sans-serif;
+  --font-display: var(--font-marcellus), var(--font-prata), var(--font-cormorant), var(--font-mukta-malar), serif;
+  --font-editorial: var(--font-prata), var(--font-mukta-malar), serif;
+  --font-romantic: var(--font-cormorant), var(--font-mukta-malar), serif;
+  --font-serif: var(--font-marcellus), var(--font-cormorant), var(--font-prata), var(--font-mukta-malar), serif;
+  --font-sans: var(--font-outfit), var(--font-mukta-malar), sans-serif;
+  --font-body: var(--font-outfit), var(--font-mukta-malar), sans-serif;
   --font-tamil: var(--font-mukta-malar), var(--font-tiro-tamil), var(--font-kavivanar), serif;
-  --font-mono: var(--font-mono), var(--font-fragment-mono), var(--font-azeret-mono), monospace;
-  --font-ui: var(--font-syne), var(--font-outfit), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), var(--font-fragment-mono), var(--font-azeret-mono), var(--font-mukta-malar), monospace;
+  --font-ui: var(--font-syne), var(--font-outfit), var(--font-mukta-malar), sans-serif;
 
   /* Fluid Typography Tokens (§7.1) */
   --text-display: clamp(2.5rem, 1rem + 5vw, 6rem);        /* hero H1; max/min = 2.4 */
@@ -990,26 +990,18 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
-/* Custom Editorial Scrollbar */
-html {
-  scrollbar-color: #352254 #140C20;
+/* Thin bronze scrollbar that sits on any surface */
+* {
+  scrollbar-color: color-mix(in oklab, var(--color-accent-bronze) 70%, transparent) transparent;
   scrollbar-width: thin;
 }
-
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-accent-bronze); border-radius: 4px; }
 }
-::-webkit-scrollbar-track {
-  background: #140C20;
-}
-::-webkit-scrollbar-thumb {
-  background: #352254;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #C79347;
-}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ========================================================================= */
 /* TICKET & BLUEPRINT GEOMETRY (Alaipayuthey / Kaththi Mechanical Aesthetic) */
@@ -1323,13 +1315,40 @@ input, textarea {
 
 /* Scroll reveals (components/ui/Reveal). Only elements marked "wait" after mount are ever hidden. */
 [data-reveal] { transition: opacity var(--transition-duration-reveal) var(--ease-sangam) var(--reveal-delay, 0ms), translate var(--transition-duration-reveal) var(--ease-sangam) var(--reveal-delay, 0ms), clip-path var(--transition-duration-reveal) var(--ease-sangam) var(--reveal-delay, 0ms); }
-[data-reveal="wait"][data-reveal-kind="rise"] { opacity: 0; translate: 0 24px; }
+[data-reveal][data-reveal-kind="rise"] { transition-duration: 350ms; transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+[data-reveal="wait"][data-reveal-kind="rise"] { opacity: 0; translate: 0 12px; }
 [data-reveal="wait"][data-reveal-kind="clip"] { clip-path: inset(100% 0 0 0); }
-[data-reveal="in"][data-reveal-kind="clip"] { clip-path: inset(0); }
+/* Open past the edges, so shadows and focus rings are not cut off afterwards. */
+[data-reveal="in"][data-reveal-kind="clip"] { clip-path: inset(-1.5rem); }
 
 /* Content that replaces other content in place (tab panels). */
 .panel-swap { animation: panelSwap 400ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-@keyframes panelSwap { from { opacity: 0; translate: 0 10px; } }
+@keyframes panelSwap { from { opacity: 0; translate: var(--swap-x, 0) var(--swap-y, 10px); } }
+
+/* Hero headline rising out of a mask on load. The padding keeps descenders inside the mask. */
+.headline-rise { display: block; overflow: hidden; padding-bottom: 0.18em; margin-bottom: -0.18em; }
+.headline-rise > span { display: block; animation: headlineRise 700ms cubic-bezier(0.23, 1, 0.32, 1) 80ms backwards; }
+.headline-rise + .headline-rise > span { animation-delay: 190ms; }
+@keyframes headlineRise { from { translate: 0 110%; } }
+
+/* One continuous line drawing itself (pathLength="1" on the shape). */
+.line-draw { stroke-dasharray: 1; animation: lineDraw 1600ms cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+@keyframes lineDraw { from { stroke-dashoffset: 1; } }
+
+/* A band of zari light crossing the membership pass: once on arrival, again on confirmation. */
+.pass-sheen { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pass-sheen::after {
+  content: ""; position: absolute; inset: -20% -60%; translate: 110% 0;
+  background: linear-gradient(105deg, transparent 42%, color-mix(in oklab, var(--color-accent-zari) 26%, transparent) 50%, transparent 58%);
+  animation: passSheen 1400ms cubic-bezier(0.65, 0, 0.35, 1) 200ms backwards;
+}
+@keyframes passSheen { from { translate: -110% 0; } }
+
+/* Photo filmstrip leaning slightly with the speed of the scroll. */
+.filmstrip { transform: skewX(var(--film-skew, 0deg)); transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* Shared titles and the page behind them during a route change that skips the shutter. */
+::view-transition-group(.title-morph) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
 
 /* About timeline: the rail fills and each milestone lights as it passes the reading line. */
 @supports (animation-timeline: view()) {
@@ -1375,7 +1394,10 @@ input, textarea {
 }
 .ledger-row:is(:hover, :focus-within)::before { scale: 1 1; }
 @media (prefers-reduced-motion: reduce) {
-  .panel-swap { animation: none; }
+  .panel-swap, .headline-rise > span, .line-draw { animation: none; }
+  .pass-sheen { display: none; }
+  .filmstrip { transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .ledger-row::before { transition: none; }
 }
 
@@ -1396,13 +1418,12 @@ input, textarea {
 @keyframes homeTitleRise {
   from { opacity: 0; translate: 0 24px; }
 }
-.home-title-rise > * {
+.home-title-rise > :not(h1) {
   animation: homeTitleRise 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-.home-title-rise > :nth-child(2) { animation-delay: 90ms; }
 .home-title-rise > :nth-child(3) { animation-delay: 180ms; }
 @media (prefers-reduced-motion: reduce) {
-  .home-title-rise > * { animation: none; }
+  .home-title-rise > :not(h1) { animation: none; }
 }
 
 @keyframes hairlineDraw {
@@ -1452,6 +1473,12 @@ input, textarea {
       animation-fill-mode: both;
       animation-timing-function: linear;
     }
+    /* The crest is gone before it would slide under the fixed header. */
+    html:not(.sangam-fallback) .threshold-seam__crest {
+      animation: vaasalCrest linear both;
+      animation-timeline: --vaasal;
+      animation-range: cover 70% cover 80%;
+    }
     html:not(.sangam-fallback) .threshold-seam__dot {
       animation-name: vaasalDot;
       animation-range: cover 14% cover 26%;
@@ -1465,6 +1492,11 @@ input, textarea {
       animation-range: cover 34% cover 50%;
     }
   }
+}
+
+@keyframes vaasalCrest {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @keyframes vaasalDot {
@@ -1655,6 +1687,23 @@ input, textarea {
     inset 0 -1px 0 0 rgba(199, 147, 71, 0.18),
     inset 0 0 0 1px rgba(74, 37, 116, 0.22),
     0 12px 30px rgba(38, 26, 20, 0.14);
+}
+
+/* Opaque chrome (header, dock): page content never shows through. */
+.sangam-liquid-surface[data-variant="solid-dark"],
+.sangam-liquid-surface[data-variant="solid-light"] {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.sangam-liquid-surface[data-variant="solid-dark"] {
+  background: var(--color-bg-sangam-deep);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent-zari) 55%, transparent), 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.sangam-liquid-surface[data-variant="solid-light"] {
+  background: var(--color-bg-ivory);
+  --maavu-blend: multiply;
+  --pulli-color: rgba(74, 37, 116, 0.14);
+  box-shadow: inset 0 -1px 0 0 var(--color-border-warm), 0 6px 20px rgba(38, 26, 20, 0.12);
 }
 
 /* Polarity: Emerald CTA (Primary Action) */

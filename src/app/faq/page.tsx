@@ -65,7 +65,7 @@ export default function FaqPage() {
 
           <div className="grid gap-8 md:grid-cols-12 md:items-end md:gap-10">
             <div className="md:col-span-7">
-              <Eyebrow as="p" tamil="வினா-விடை">Questions &amp; Answers</Eyebrow>
+              <Eyebrow as="p" tamil="கேள்வி-பதில்">Questions &amp; Answers</Eyebrow>
               <h1
                 id="faq-title"
                 className="mt-4 font-serif text-[length:var(--text-title)] font-normal leading-[1.08] tracking-tight text-ink-earth"

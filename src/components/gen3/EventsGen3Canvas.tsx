@@ -26,7 +26,7 @@ function EventsHeroPoster() {
     <img
       ref={posterRef}
       src="/events/events-hero-poster.webp"
-      alt="A night celebration in a factory hall: the gold Tamil Sangam coin, its foil wrapper peeled back from the chocolate inside, hangs on a chain before a blazing amber lamp, with spark fountains, crates marked coffee and cocoa, and a crowd with raised arms"
+      alt="A night celebration in a factory hall: the gold Tamil Sangam coin, its foil wrapper peeled back from the chocolate inside, hangs on a chain before a blazing amber lamp, with spark fountains, speaker stacks, drums and brass oil lamps, and a crowd with raised arms"
       className="absolute inset-0 h-full w-full object-cover"
       width={1600}
       height={900}

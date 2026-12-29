@@ -54,7 +54,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       {!isLinksPage && <FloatingNav />}
 
       {/* 2. ⌘K Command Palette Modal */}
-      <CommandPalette isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <CommandPalette isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} onOpenChat={() => setIsChatOpen(true)} />
 
       {/* 3. Main Route Content with Hardware-Accelerated Fluid Transition */}
       {/* More than a screen of height even while a route loads, so the footer (and its shadow) never flashes into view and jumps. */}

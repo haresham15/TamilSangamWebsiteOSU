@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Shutter, ShutterHandle } from "@/components/ui/Shutter";
 import { useTierContext } from "@/components/providers/TierProvider";
 import { waitForSceneReady } from "@/engine/bootStore";
+import { settleOnHash, smoothScrollToHash } from "@/lib/scrollTo";
 
 interface TransitionContextValue {
   isTransitioning: boolean;
@@ -55,8 +56,17 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
 
   const navigate = useCallback(
     async (href: string, targetSceneId?: string) => {
-      // Do nothing if navigating to the same URL
-      if (href === window.location.pathname) {
+      const url = new URL(href, window.location.href);
+      const { hash } = url;
+
+      // Same page: no shutter. Update the query if it changed, then move to the section.
+      if (url.pathname === window.location.pathname) {
+        const queryChanged = url.search !== window.location.search;
+        // With a hash, skip the router: its refetch resets the scroll after we have moved to the section.
+        if (hash) {
+          if (queryChanged || hash !== window.location.hash) window.history.pushState(null, "", href);
+        } else if (queryChanged) router.push(href);
+        if (hash && !smoothScrollToHash(hash)) void settleOnHash(hash);
         return;
       }
 
@@ -66,6 +76,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
       if (tier === "C" || prefersReducedMotion) {
         setAnnouncement(`Navigating to ${href}`);
         router.push(href);
+        if (hash) void settleOnHash(hash);
         return;
       }
 
@@ -91,7 +102,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
         await Promise.race([Promise.all([minDwell, sceneReady, fontsReady]), new Promise((r) => setTimeout(r, 4500))]);
 
         if (typeof window !== "undefined") {
-          window.scrollTo(0, 0);
+          if (!hash) window.scrollTo(0, 0);
           window.__lenis?.resize();
           try {
             ScrollTrigger.refresh(true);
@@ -99,6 +110,7 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
             // Ignore if ScrollTrigger is not yet initialized
           }
         }
+        if (hash) await settleOnHash(hash, 2500);
         await new Promise((r) => requestAnimationFrame(() => r(undefined)));
 
         // 4) Kolam screen EXPANDS OPEN via circular iris to show the ready hero animation!
@@ -155,6 +167,13 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
 
       // Internal same-origin route navigation
       e.preventDefault();
+      // A shared title carries this change (see title-morph), and the target has no 3D scene to hide while it loads.
+      if (target.hasAttribute("data-morph") && "startViewTransition" in document) {
+        document.documentElement.setAttribute("data-morphing", "");
+        router.push(href);
+        return;
+      }
+      document.documentElement.removeAttribute("data-morphing");
       navigate(href);
     };
 

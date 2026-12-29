@@ -61,7 +61,7 @@ export function ThresholdSeam({ surface, variant, className = "" }: ThresholdSea
       <span className="threshold-seam__rule threshold-seam__rule--l absolute top-0 left-0 h-px w-[calc(50%-34px)] md:w-[calc(50%-40px)]" />
       <span className="threshold-seam__rule threshold-seam__rule--r absolute top-0 right-0 h-px w-[calc(50%-34px)] md:w-[calc(50%-40px)]" />
 
-      <div className="absolute top-0 left-1/2 size-11 -translate-x-1/2 -translate-y-1/2 md:size-14">
+      <div className="threshold-seam__crest absolute top-0 left-1/2 size-11 -translate-x-1/2 -translate-y-1/2 md:size-14">
         <span
           className="absolute inset-[6%] rounded-full shadow-[0_2px_12px_rgba(0,0,0,0.24)] border border-accent-zari/40"
           style={{ backgroundColor: "var(--seam-surface)" }}

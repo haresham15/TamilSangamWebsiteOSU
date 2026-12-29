@@ -3,7 +3,8 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useDragControls } from "framer-motion";
+import { shouldDismiss } from "@/lib/swipeDismiss";
 import { useLocale } from "@/context/LocaleContext";
 import { useAudio } from "@/context/AudioContext";
 import { useModalScrollLock } from "@/hooks/useModalScrollLock";
@@ -76,6 +77,7 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
   };
 
   useModalScrollLock(isOpen, handleClose);
+  const swipe = useDragControls();
 
   const handleToggle = () => {
     if (isControlled) {
@@ -288,8 +290,17 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
               aria-label="Ask Nanba - OSU Tamil Sangam AI Assistant"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
+              exit={{ opacity: 0, y: 24, transition: { duration: 0.18, ease: [0.23, 1, 0.32, 1] as const } }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] as const }}
+              // Touch only: pull the header down to close. Upward pulls barely move.
+              drag="y"
+              dragListener={false}
+              dragControls={swipe}
+              dragConstraints={{ top: 0, bottom: 0 }}
+              dragElastic={{ top: 0.04, bottom: 0.7 }}
+              onDragEnd={(_, info) => {
+                if (shouldDismiss(info.offset.y, info.velocity.y)) handleClose();
+              }}
               className="fixed inset-0 bg-[#09050F]/94 z-[100] flex flex-col items-center justify-center px-3 sm:px-8 py-4 sm:py-8 text-left"
             >
               <LiquidGlass
@@ -302,7 +313,13 @@ export const SangamChatbot: React.FC<SangamChatbotProps> = ({
                 className="w-full max-w-2xl h-full max-h-[840px] flex flex-col overflow-hidden px-4 sm:px-7 py-5"
               >
                 {/* Header */}
-                <div className="pb-4 flex items-center justify-between text-ink-alabaster shrink-0">
+                <div
+                  data-swipe-handle
+                  onPointerDown={(e) => {
+                    if (e.pointerType === "touch" && !(e.target as Element).closest("button, a")) swipe.start(e);
+                  }}
+                  className="pb-4 flex touch-none items-center justify-between text-ink-alabaster shrink-0"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-surface-card-dark/60 border border-accent-zari/35 flex items-center justify-center shrink-0">
                       <NanbaAvatar size={22} className="w-5.5 h-5.5" />

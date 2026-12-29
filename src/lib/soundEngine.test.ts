@@ -50,4 +50,28 @@ describe("Warm Hearth & Carnatic Acoustic Sound Engine", () => {
     expect(typeof soundEngine.isAudioMuted).toBe("function");
     expect(soundEngine.isAudioMuted()).toBe(true);
   });
+
+  it("meters what is playing for the lights, and reads zero before any audio exists", () => {
+    expect(soundEngine.getLevel()).toBe(0);
+
+    const engine = Object.create(Object.getPrototypeOf(soundEngine)) as typeof soundEngine;
+    const ctx = { currentTime: 0 };
+    let sample = 0.1;
+    const meter = { getFloatTimeDomainData: (data: Float32Array) => data.fill(sample) };
+    Object.assign(engine, { ctx, meter, meterData: new Float32Array(8), meterLevel: 0, meterTime: 0 });
+
+    ctx.currentTime = 0.2;
+    const loud = engine.getLevel();
+    expect(loud).toBeGreaterThan(0.5);
+    expect(loud).toBeLessThanOrEqual(1);
+    expect(engine.getLevel()).toBe(loud); // a second light in the same frame reads the same value
+
+    sample = 0;
+    ctx.currentTime = 0.3;
+    const fading = engine.getLevel();
+    expect(fading).toBeLessThan(loud);
+    expect(fading).toBeGreaterThan(0.3); // falls slowly
+    ctx.currentTime = 4;
+    expect(engine.getLevel()).toBeLessThan(0.001);
+  });
 });

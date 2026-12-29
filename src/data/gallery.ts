@@ -60,7 +60,7 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
         titleEn: "Namma Deepavali 2026 · Highlights",
         titleTa: "நம்ம தீபாவளி 2026 · சிறப்பம்சங்கள்",
         captionEn: "Highlights from the TS × MS × KS Namma Deepavali 2026 celebration at the Ohio Union.",
-        captionTa: "ஓஹையோ யூனியனில் நடந்த நம்ம தீபாவளி 2026 கொண்டாட்டத் தருணங்கள்.",
+        captionTa: "ஓஹியோ யூனியனில் நடந்த நம்ம தீபாவளி 2026 கொண்டாட்டத் தருணங்கள்.",
         imageUrl: "/events/namma-deepavali-2026/photo-01.jpg",
         photographer: "OSU Tamil Sangam Archives",
         eventDate: "Nov 15, 2026",

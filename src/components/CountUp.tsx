@@ -1,119 +1,53 @@
-'use client';
+"use client";
 
-import { useInView, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
-import { useCallback, useEffect, useRef } from 'react';
+import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 interface CountUpProps {
   to: number;
   from?: number;
-  direction?: 'up' | 'down';
-  delay?: number;
+  /** Seconds, capped at 0.8 so a reader never catches a half-counted number for long. */
   duration?: number;
   className?: string;
-  startWhen?: boolean;
-  separator?: string;
-  onStart?: () => void;
-  onEnd?: () => void;
 }
 
-export default function CountUp({
-  to,
-  from = 0,
-  direction = 'up',
-  delay = 0,
-  duration = 2,
-  className = '',
-  startWhen = true,
-  separator = '',
-  onStart,
-  onEnd
-}: CountUpProps) {
+/**
+ * Counts up once when it scrolls into view. The markup always holds the real number: it is only
+ * swapped for the starting value when the element is still below the fold after mount.
+ */
+export default function CountUp({ to, from = 0, duration = 0.8, className }: CountUpProps) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(direction === 'down' ? to : from);
 
-  const damping = 20 + 40 * (1 / duration);
-  const stiffness = 100 * (1 / duration);
-
-  const springValue = useSpring(motionValue, {
-    damping,
-    stiffness
-  });
-
-  const isInView = useInView(ref, { once: true, margin: '0px' });
-
-  const getDecimalPlaces = (num: number): number => {
-    const str = num.toString();
-    if (str.includes('.')) {
-      const decimals = str.split('.')[1];
-      if (parseInt(decimals) !== 0) {
-        return decimals.length;
-      }
-    }
-    return 0;
-  };
-
-  const maxDecimals = Math.max(getDecimalPlaces(from), getDecimalPlaces(to));
-
-  const formatValue = useCallback(
-    (latest: number) => {
-      const hasDecimals = maxDecimals > 0;
-
-      const options: Intl.NumberFormatOptions = {
-        useGrouping: !!separator,
-        minimumFractionDigits: hasDecimals ? maxDecimals : 0,
-        maximumFractionDigits: hasDecimals ? maxDecimals : 0
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced || el.getBoundingClientRect().top < window.innerHeight) return;
+    let frame = 0;
+    const length = Math.min(duration, 0.8) * 1000;
+    el.textContent = String(from);
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      // Real elapsed time, so a device dropping frames still finishes on schedule.
+      const start = performance.now();
+      const tick = () => {
+        const t = Math.min((performance.now() - start) / length, 1);
+        el.textContent = String(Math.round(from + (to - from) * (1 - (1 - t) ** 3)));
+        if (t < 1) frame = requestAnimationFrame(tick);
       };
-
-      const formattedNumber = Intl.NumberFormat('en-US', options).format(latest);
-
-      return separator ? formattedNumber.replace(/,/g, separator) : formattedNumber;
-    },
-    [maxDecimals, separator]
-  );
-
-  useEffect(() => {
-    if (ref.current) {
-      ref.current.textContent = formatValue(reduced ? (direction === 'down' ? from : to) : (direction === 'down' ? to : from));
-    }
-  }, [from, to, direction, formatValue, reduced]);
-
-  useEffect(() => {
-    if (!reduced && isInView && startWhen) {
-      if (typeof onStart === 'function') {
-        onStart();
-      }
-
-      const timeoutId = setTimeout(() => {
-        motionValue.set(direction === 'down' ? from : to);
-      }, delay * 1000);
-
-      const durationTimeoutId = setTimeout(
-        () => {
-          if (typeof onEnd === 'function') {
-            onEnd();
-          }
-        },
-        delay * 1000 + duration * 1000
-      );
-
-      return () => {
-        clearTimeout(timeoutId);
-        clearTimeout(durationTimeoutId);
-      };
-    }
-  }, [isInView, startWhen, motionValue, direction, from, to, delay, onStart, onEnd, duration, reduced]);
-
-  useEffect(() => {
-    if (reduced) return;
-    const unsubscribe = springValue.on('change', (latest: number) => {
-      if (ref.current) {
-        ref.current.textContent = formatValue(latest);
-      }
+      frame = requestAnimationFrame(tick);
     });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+      el.textContent = String(to);
+    };
+  }, [to, from, duration, reduced]);
 
-    return () => unsubscribe();
-  }, [springValue, formatValue, reduced]);
-
-  return <span className={className} ref={ref}>{formatValue(direction === 'down' ? from : to)}</span>;
+  return (
+    <span ref={ref} className={className}>
+      {to}
+    </span>
+  );
 }

@@ -10,7 +10,7 @@
 
 ## 1. Overview & Identity
 
-**OSU Tamil Sangam** (Tamil: ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்) is the official student-led cultural organization serving undergraduate students, graduate researchers, and alumni at The Ohio State University. Founded informally in 2021 and officially registered with Ohio State Student Activities, Tamil Sangam is dedicated to cultivating an open, inclusive home away from home on the banks of the Olentangy River in Columbus, Ohio.
+**OSU Tamil Sangam** (Tamil: ஓஹியோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்) is the official student-led cultural organization serving undergraduate students, graduate researchers, and alumni at The Ohio State University. Founded informally in 2021 and officially registered with Ohio State Student Activities, Tamil Sangam is dedicated to cultivating an open, inclusive home away from home on the banks of the Olentangy River in Columbus, Ohio.
 
 - **Campus Address**: Ohio Union, 1739 N High St, Columbus, OH 43210
 - **Geographic Coordinates**: 40.0067° N, 83.0305° W
@@ -69,5 +69,5 @@
 - **Next Gathering Dossier**: https://tamil-sangam-website-osu.vercel.app/events/namma-deepavali-2026
 - **Join Sangam (Free Guestbook)**: https://tamil-sangam-website-osu.vercel.app/join
 - **Frequently Asked Questions**: https://tamil-sangam-website-osu.vercel.app/faq
-- **Dance Troupe Auditions**: https://tamil-sangam-website-osu.vercel.app/dance
+- **Dance Team & Performances**: https://tamil-sangam-website-osu.vercel.app/dance
 - **Privacy Policy**: https://tamil-sangam-website-osu.vercel.app/privacy

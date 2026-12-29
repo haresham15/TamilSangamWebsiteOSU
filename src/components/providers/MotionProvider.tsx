@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTier } from "./TierProvider";
 import { masterTick } from "@/engine/masterTick";
 import { useLiteMode } from "@/context/LiteModeContext";
+import { settleOnHash } from "@/lib/scrollTo";
 
 interface MotionContextValue {
   lenis: Lenis | null;
@@ -117,6 +118,9 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
         window.scrollTo(0, 0);
       }
     }
+
+    // Direct visits to a section: heroes above it change height after the browser's own jump.
+    if (!isRouteChange && window.location.hash) void settleOnHash(window.location.hash);
 
     let isMounted = true;
     let refreshFrame = 0;

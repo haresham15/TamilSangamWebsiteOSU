@@ -8,7 +8,7 @@ import { useGuideStore } from "./store/guideStore";
 import { GuideHeroPoster } from "./GuideHeroPoster";
 import type { RankedFaq } from "@/lib/faq-engagement/contracts";
 import { getGuideStationProgress } from "./station/useGuideStationTimeline";
-import { smoothScrollToY } from "@/lib/scrollTo";
+import { smoothScrollToHash } from "@/lib/scrollTo";
 
 const noopSubscribe = () => () => {};
 
@@ -69,6 +69,7 @@ export function GuideHero({
   }, [initialPopularRanking]);
 
   const ctaRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
 
   const heroInViewRef = useRef(false);
 
@@ -76,6 +77,7 @@ export function GuideHero({
   // 3D sequence is mounted and the runway is on screen; in static mode the CTA stays put.
   useEffect(() => {
     const ctaEl = ctaRef.current;
+    const titleEl = titleRef.current;
     if (!show3d || !ctaEl) return;
     let lastExit = -1;
     const stop = registerSystem({
@@ -84,6 +86,8 @@ export function GuideHero({
         const cta = ctaEl;
         if (!heroInViewRef.current) return;
         const p = getGuideStationProgress();
+        // The page title leaves early, before the departure board takes the frame.
+        if (titleEl) titleEl.style.opacity = String(1 - Math.max(0, Math.min(1, (p - 0.06) / 0.1)));
         const exit = Math.round(Math.max(0, Math.min(1, (p - 0.70) / 0.08)) * 1000) / 1000;
         if (exit === lastExit) return;
         lastExit = exit;
@@ -94,6 +98,7 @@ export function GuideHero({
     });
     return () => {
       stop();
+      if (titleEl) titleEl.style.opacity = "";
       ctaEl.style.opacity = "";
       ctaEl.style.transform = "";
       ctaEl.style.pointerEvents = "";
@@ -115,12 +120,9 @@ export function GuideHero({
     return () => observer.disconnect();
   }, []);
 
-  const handleSkipToBoard = useCallback(() => {
-    const runway = runwayRef.current;
-    if (!runway) return;
-    // Scroll directly to board arrival (p = 0.90)
-    const top = runway.offsetTop + (runway.offsetHeight - window.innerHeight) * 0.90;
-    smoothScrollToY(top);
+  const handleSkipToGuide = useCallback(() => {
+    if (!smoothScrollToHash("#guide-directory")) return;
+    document.getElementById("guide-directory")?.focus({ preventScroll: true });
   }, []);
 
   const breakpoint = useSyncExternalStore(
@@ -169,16 +171,33 @@ export function GuideHero({
 
         {/* Tracked 3D View scene */}
         {show3d && <BoardView sequenceElement={runwayRef} onSceneError={() => setSceneFailed(true)} {...board} />}
+      </div>
+
+      {/* A second pinned layer: the sticky viewport above is its own stacking context, which the
+          shared canvas (z 1) paints over, so the title and skip control sit in front of it here. */}
+      <div className="pointer-events-none sticky left-0 top-0 z-10 -mt-[100svh] h-[100svh] w-full">
+        <div
+          ref={titleRef}
+          className="pointer-events-none absolute left-6 top-24 z-20 max-w-xl before:absolute before:-inset-x-16 before:-inset-y-12 before:-z-10 before:bg-[radial-gradient(closest-side,var(--color-bg-sangam-deep)_30%,transparent)] before:opacity-80 sm:left-12 sm:top-28"
+        >
+          <h1 className="text-balance font-serif text-4xl font-normal leading-[1.1] tracking-tight text-ink-alabaster sm:text-6xl">
+            Student Guide
+            <span className="mt-2 block font-sans text-base font-normal leading-relaxed tracking-normal text-ink-sand sm:text-lg">
+              Frequently asked questions
+              <span className="sr-only"> · OSU Tamil Sangam at The Ohio State University</span>
+            </span>
+          </h1>
+        </div>
 
         {/* Accessible Skip Intro Control (48x48px min target, visible on focus & dwell, clears mobile dock) */}
         <div className="pointer-events-none absolute inset-x-0 bottom-20 sm:bottom-8 z-20 flex justify-between items-end px-6 sm:px-8">
           <button
             ref={ctaRef}
             type="button"
-            onClick={handleSkipToBoard}
-            className="sangam-chamfer pointer-events-auto min-h-12 px-5 py-2.5 bg-[#0A0F14]/85 text-[#f1e9d2] border border-[#f1e9d2]/20 backdrop-blur-md text-xs uppercase tracking-widest hover:border-[#A6F0CF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FD6E0] transition-transform will-change-[transform,opacity]"
+            onClick={handleSkipToGuide}
+            className="pointer-events-auto min-h-12 px-5 py-2.5 bg-bg-sangam-deep text-ink-alabaster border border-accent-zari/40 text-xs uppercase tracking-widest hover:border-accent-zari focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FD6E0] transition-transform will-change-[transform,opacity]"
           >
-            Skip to Board ↓
+            Skip to Guide ↓
           </button>
         </div>
       </div>

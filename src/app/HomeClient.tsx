@@ -24,6 +24,7 @@ import { HeritageTextureOverlay } from "@/components/ui/HeritageTextureOverlay";
 import { setHeroScrollProgress } from "@/engine/heroScrollStore";
 import { motion } from "framer-motion";
 import CountUp from "@/components/CountUp";
+import { SITE_FACTS } from "@/data/siteConfig";
 import { useLiteMode } from "@/context/LiteModeContext";
 import { useTier } from "@/components/providers/TierProvider";
 import { audioLayer } from "@/utils/audioLayer";
@@ -33,7 +34,8 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { OrganicRouteGateway } from "@/components/muttram/OrganicRouteGateway";
 import { NextFlagshipGathering } from "@/components/home/NextFlagshipGathering";
 import { EditorialSheetHandoff } from "@/components/ui/EditorialSheetHandoff";
-import { KorvaiDivider } from "@/components/ui/CulturalDividers";
+import { LotusDivider } from "@/components/ui/CulturalDividers";
+import { Reveal } from "@/components/ui/Reveal";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 import { EventJsonLd } from "@/components/seo/JsonLd";
@@ -192,11 +194,6 @@ export function HomeClient() {
 
     if (!wrapper || !viewport) return;
 
-    const isCoarsePointer =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(pointer: coarse)").matches &&
-      !window.matchMedia?.("(pointer: fine)").matches;
-
     // SplitText word-by-word cascade for Tier 2: English Translation
     let split: SplitText | null = null;
     if (english) {
@@ -279,15 +276,14 @@ export function HomeClient() {
         );
       }
 
-      // Tier 1: Tamil Script (0.47 -> 0.55, slide up; skip scrubbed blur on coarse touch for 60fps Safari)
+      // Tier 1: Tamil Script (0.47 -> 0.55, slide up)
       if (tamil) {
         tl.fromTo(
           tamil,
-          isCoarsePointer ? { opacity: 0, y: 28 } : { opacity: 0, y: 35, filter: "blur(10px)" },
+          { opacity: 0, y: 28 },
           {
             opacity: 1,
             y: 0,
-            ...(isCoarsePointer ? {} : { filter: "blur(0px)" }),
             duration: 0.08,
             ease: "power2.out",
             onStart: () => {
@@ -323,9 +319,7 @@ export function HomeClient() {
       if (kural) {
         tl.to(
           kural,
-          isCoarsePointer
-            ? { opacity: 0, y: -20, duration: 0.10, ease: "power1.in" }
-            : { opacity: 0, y: -20, filter: "blur(6px)", duration: 0.10, ease: "power1.in" },
+          { opacity: 0, y: -20, duration: 0.10, ease: "power1.in" },
           0.88
         );
       }
@@ -381,8 +375,8 @@ export function HomeClient() {
       <div className="sr-only">
         <p className="font-bold">OSU Tamil Sangam · Student-Led Tamil Organization at The Ohio State University</p>
         <p>
-          OSU Tamil Sangam (ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்) is a registered student organization at The Ohio State University in Columbus, Ohio.
-          Founded in 2021, it brings together students and friends for Tamil food, music, festivals, and campus hangouts.
+          OSU Tamil Sangam (ஓஹியோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்) is a registered student organization at The Ohio State University in Columbus, Ohio.
+          Founded in {SITE_FACTS.foundedYear}, it brings together students and friends for Tamil food, music, festivals, and campus hangouts.
           Membership is free with no dues, no language requirement, and open to all majors.
         </p>
       </div>
@@ -518,7 +512,7 @@ export function HomeClient() {
                 {/* Bilingual Eyebrow */}
                 <div className="relative z-10 flex items-center justify-center gap-2.5">
                   <span className="font-space-mono text-xs sm:text-[13px] text-accent-zari tracking-[0.24em] uppercase font-semibold">
-                    OHIO STATE · EST. 2021
+                    OHIO STATE · EST. {SITE_FACTS.foundedYear}
                   </span>
                 </div>
 
@@ -534,7 +528,7 @@ export function HomeClient() {
                   style={{ letterSpacing: 0 }}
                   className="relative z-10 mt-3.5 font-tamil text-xl sm:text-2xl md:text-3xl text-accent-zari font-normal leading-[1.6] max-w-3xl mx-auto"
                 >
-                  ஒஹையோ மாநிலப் பல்கலைக்கழக மாணவர்களின் தமிழ் சங்கமம்.
+                  ஓஹியோ மாநிலப் பல்கலைக்கழக மாணவர்களின் தமிழ் சங்கமம்.
                 </p>
 
                 {/* Scannable Identity Strip: Crisp 2-line welcome summary */}
@@ -646,19 +640,28 @@ export function HomeClient() {
                 tamilText="யாதும் ஊரே யாவரும் கேளிர்"
                 label="Puranaanuru 192: Yaathum Oore Yaavarum Kaelir"
                 tone="gold"
-                badgePosition="corner"
+                showWaveBadge={false}
               >
                 <blockquote className="relative">
+                  <Reveal kind="clip">
                   <p lang="ta" style={{ letterSpacing: 0 }} className="font-tamil text-3xl sm:text-5xl lg:text-7xl font-medium leading-[1.6] text-brand-lavender">
                     யாதும் ஊரே யாவரும் கேளிர்
                   </p>
                   <p className="mt-2 font-serif italic text-xl sm:text-3xl lg:text-4xl leading-snug text-ink-alabaster">
                     &ldquo;Every town is home, and everyone is family.&rdquo;
                   </p>
+                  </Reveal>
                 </blockquote>
               </PronounceableQuote>
               <figcaption className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <Eyebrow tone="dark">Kaniyan Poongundranar · Puranaanuru 192</Eyebrow>
+                <span className="inline-flex items-center gap-3">
+                  <Eyebrow tone="dark">Kaniyan Poongundranar · Puranaanuru 192</Eyebrow>
+                  <ThirukkuralAudioButton
+                    tamilText="யாதும் ஊரே யாவரும் கேளிர்"
+                    label="Hear Puranaanuru 192 in Tamil"
+                    tone="gold"
+                  />
+                </span>
                 <Link
                   href="/about"
                   onClick={playClick}
@@ -669,7 +672,7 @@ export function HomeClient() {
               </figcaption>
             </figure>
           </div>
-          <KorvaiDivider tone="gold" />
+          <LotusDivider tone="dark" />
         </CulturalSection>
 
         {/* 2. Intro + next flagship gathering (sandstone, recipe E) */}
@@ -682,11 +685,11 @@ export function HomeClient() {
         <CulturalSection variant="sandstone" divider="korvai" aria-labelledby="community-numbers-title">
           <div className="mx-auto max-w-7xl px-6 sm:px-10 py-20 sm:py-28">
             <h2 id="community-numbers-title" className="sr-only">Our community in numbers</h2>
-            <dl className="grid grid-cols-1 md:grid-cols-12 md:items-end divide-y md:divide-y-0 divide-border-warm border-y border-border-warm">
-              <div className="relative flex flex-col gap-3 py-8 md:col-span-6 md:py-14 md:px-8 lg:px-10">
+            <dl className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 divide-border-warm border-y border-border-warm">
+              <div className="relative flex flex-col gap-3 py-8 md:col-span-6 md:justify-end md:py-14 md:px-8 lg:px-10">
                 <motion.span aria-hidden="true" className="absolute left-0 top-10 bottom-10 hidden w-px origin-top bg-accent-bronze/40 md:block" initial={reducedMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
                 <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Members &amp; Friends</dt>
-                <dd aria-label="120+" className="order-first font-serif tabular-nums text-8xl sm:text-9xl lg:text-[11rem] leading-[0.9] font-light text-brand-purple"><span aria-hidden="true"><CountUp to={120} />+</span></dd>
+                <dd className="order-first font-serif lining-nums tabular-nums text-8xl sm:text-9xl lg:text-[11rem] leading-[0.9] font-light text-brand-purple"><span className="sr-only">{SITE_FACTS.memberCount}+</span><span aria-hidden="true"><CountUp to={SITE_FACTS.memberCount} />+</span></dd>
                 <dd className="text-base text-ink-umber font-sans leading-relaxed max-w-md">
                   Undergraduate and graduate students from every college, alumni, and friends across Columbus.
                 </dd>
@@ -694,12 +697,15 @@ export function HomeClient() {
               <div className="relative flex flex-col gap-3 py-8 md:col-span-3 md:self-stretch md:justify-end md:py-14 md:px-6 lg:px-8">
                 <motion.span aria-hidden="true" className="absolute left-0 top-10 bottom-10 hidden w-px origin-top bg-accent-bronze/40 md:block" initial={reducedMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
                 <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Years at OSU</dt>
-                <dd aria-label="05+" className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-purple"><span aria-hidden="true">0<CountUp to={Math.max(5, new Date().getFullYear() - 2021)} />+</span></dd>
+                <dd suppressHydrationWarning className="order-first font-serif lining-nums tabular-nums text-5xl sm:text-6xl font-light text-brand-purple">{new Date().getFullYear() - SITE_FACTS.foundedYear}+</dd>
+                <dd className="text-sm text-ink-umber font-sans leading-relaxed max-w-xs">
+                  Started by students in {SITE_FACTS.foundedYear}, registered with Ohio State in {SITE_FACTS.registeredYear}.
+                </dd>
               </div>
               <div className="relative flex flex-col gap-3 py-8 md:col-span-3 md:self-stretch md:justify-end md:py-14 md:px-6 lg:px-8">
                 <motion.span aria-hidden="true" className="absolute left-0 top-10 bottom-10 hidden w-px origin-top bg-accent-bronze/40 md:block" initial={reducedMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} />
                 <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-earth">Free Membership</dt>
-                <dd aria-label="$0" className="order-first font-serif tabular-nums text-5xl sm:text-6xl font-light text-brand-teal"><span aria-hidden="true">$<CountUp to={0} /></span></dd>
+                <dd className="order-first font-serif lining-nums tabular-nums text-5xl sm:text-6xl font-light text-brand-teal">$0</dd>
                 <dd className="text-sm text-ink-umber font-sans leading-relaxed max-w-xs">
                   No dues, no language test, and no attendance requirements. Show up whenever you can.
                 </dd>

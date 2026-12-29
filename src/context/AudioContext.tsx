@@ -5,6 +5,7 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import { soundEngine } from "@/lib/soundEngine";
 import { audio } from "@/audio/AudioController";
 import { audioLayer } from "@/utils/audioLayer";
+import { arcadeAudio } from "@/lib/games/audio";
 import { armAudioUnlock } from "@/audio/armUnlock";
 
 interface AudioContextType {
@@ -45,6 +46,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       audio.setEnabled(enabled);
       soundEngine.setMuted(!enabled);
       audioLayer.setMuted(!enabled);
+      arcadeAudio.setMuted(!enabled);
     });
   }, []);
 
@@ -59,6 +61,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     audio.setEnabled(nextState);
     soundEngine.setMuted(!nextState);
     audioLayer.setMuted(!nextState);
+    arcadeAudio.setMuted(!nextState);
 
     try {
       localStorage.setItem("sound", nextState ? "1" : "0");

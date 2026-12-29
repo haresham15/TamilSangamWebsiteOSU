@@ -11,7 +11,7 @@ import { bakeVertexAO } from "@/gl/art/vertexAO";
 import { createSurfaceMaterial } from "@/gl/art/surface";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { noise1D } from "./noise";
-import { AISLE_WIDTH, POOL_SIZE, UNIT_LENGTH, segmentZ } from "./corridorLayout";
+import { AISLE_WIDTH, PILLAR_HEIGHT, POOL_SIZE, UNIT_LENGTH, segmentZ } from "./corridorLayout";
 import { withLampLight, type LampLightUniforms } from "./boardArt";
 
 /**
@@ -32,8 +32,10 @@ const SLOT_H = 784; // 1.2 m × 2.1 m cloth
 const CLOTH_W = 1.2;
 const CLOTH_H = 2.1;
 const BANNER_Y = 2.45;
-/** Joist underside (PILLAR_HEIGHT − 0.1 − 0.175) relative to the banner centre. */
-const HOOK_Y = 4.2 - 0.1 - 0.175 - BANNER_Y;
+/** Ceiling underside (PILLAR_HEIGHT + 0.3 − 0.15) relative to the banner centre. */
+const HOOK_Y = PILLAR_HEIGHT + 0.15 - BANNER_Y;
+/** How far the cloth centre hangs inside the pillar line, so the pillar in front never covers it. */
+const AISLE_INSET = 0.38;
 
 interface BannerPlacement {
   member: BoardMember;
@@ -42,13 +44,13 @@ interface BannerPlacement {
   phase: number;
 }
 
-/** Same members, sides and positions as the legacy per-banner TapestryPortrait layout. */
+/** One banner per corridor unit, alternating sides. */
 function bannerPlacements(): BannerPlacement[] {
   return Array.from({ length: POOL_SIZE }, (_, unit) => {
     const isLeft = unit % 2 === 0;
     const member = CURRENT_BOARD[(unit * 2 + (isLeft ? 0 : 1)) % CURRENT_BOARD.length];
-    // Hung from the joist above the pillar line, high enough that the lamps sit below the hem.
-    const x = isLeft ? -AISLE_WIDTH / 2 + 0.15 : AISLE_WIDTH / 2 - 0.15;
+    // Hung from the ceiling just inside the pillar line, high enough that the lamps sit below the hem.
+    const x = isLeft ? -AISLE_WIDTH / 2 + AISLE_INSET : AISLE_WIDTH / 2 - AISLE_INSET;
     const z = segmentZ(unit) - 1.8;
     return {
       member,
@@ -248,10 +250,10 @@ function paintBanner(ctx: CanvasRenderingContext2D, ox: number, oy: number, m: B
 
   // Names and role (member data as given; Tamil never letter-spaced or case-transformed).
   ctx.fillStyle = "#fff3dc";
-  fitFont(ctx, m.nameEn, "400", 42, f.display, W - 84, 24);
+  fitFont(ctx, m.nameEn, "400", 42, f.display, W - 132, 20);
   ctx.fillText(m.nameEn, W / 2, 396);
   ctx.fillStyle = ZARI_LIGHT;
-  fitFont(ctx, m.nameTa, "700", 34, f.tamil, W - 84, 20);
+  fitFont(ctx, m.nameTa, "700", 34, f.tamil, W - 132, 20);
   ctx.fillText(m.nameTa, W / 2, 446);
 
   ctx.strokeStyle = "rgba(240, 207, 134, 0.6)";

@@ -36,7 +36,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-02",
     category: "Membership",
     catCode: "JOIN",
-    boardText: "DO I HAVE TO SPEAK TAMIL? NO ALL STUDENTS ARE WELCOME",
+    boardText: "DO I HAVE TO SPEAK TAMIL? NO, ALL STUDENTS ARE WELCOME",
     questionEn: "Do I have to speak Tamil or be Tamil to join?",
     questionTa: "நான் தமிழனாக இருக்க வேண்டுமா அல்லது தமிழ் பேச வேண்டுமா?",
     answerEn:

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { useSearchParams, usePathname } from "next/navigation";
 import { EVENTS } from "@/data/events";
 import { CalendarResponse } from "@/lib/calendar/types";
 import { CalendarView } from "@/components/calendar/CalendarView";
@@ -24,6 +24,7 @@ import type { FlexCarouselHandle, FlexCarouselItem } from "./FlexCarousel";
 const FlexCarousel = dynamic(() => import("./FlexCarousel"), { ssr: false });
 import { LiveBoxOfficeTicketModule } from "./LiveBoxOfficeTicketModule";
 import { Reveal } from "@/components/ui/Reveal";
+import { useSwapDirection } from "@/hooks/useSwapDirection";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 
@@ -86,7 +87,6 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
   const reducedMotion = useReducedMotion();
   const heroOverlayRef = useRef<HTMLDivElement>(null);
 
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -113,6 +113,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
 
   // View mode: 'list' or 'calendar' (default to 'list' unless ?view=calendar in URL)
   const currentView = searchParams.get("view") === "calendar" ? "calendar" : "list";
+  const viewDirection = useSwapDirection(currentView === "calendar" ? 1 : 0);
 
   const setViewMode = (mode: "list" | "calendar") => {
     playWoodClick();
@@ -123,7 +124,9 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
       params.delete("view");
       params.delete("event");
     }
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    // Not router.replace: in production that refetches the page and resets the scroll, even with scroll: false.
+    const query = params.toString();
+    window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
   };
 
   const years = ["all", "2026-2027", "2025-2026"];
@@ -176,7 +179,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
           className="absolute inset-0 z-10 flex flex-col justify-end px-6 pb-20 text-[#F4F0FA] pointer-events-none transition-transform will-change-[transform,opacity]"
           // Shade behind the copy only: it leaves with the headline, so the finale stays clear.
           data-hero-shade="0.88"
-          style={{ background: "linear-gradient(to top, rgba(12,10,8,0.88), transparent 62%)" }}
+          style={{ background: "radial-gradient(ellipse 75% 60% at 22% 88%, rgba(12,10,8,0.72), transparent 72%), linear-gradient(to top, rgba(12,10,8,0.88), transparent 62%)" }}
         >
           <div role="heading" aria-level={2} className="font-display text-5xl sm:text-8xl">
             {locale === "ta" ? "நிகழ்வுகள்" : "Together, in celebration."}
@@ -318,6 +321,11 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
             )}
           </div>
 
+          <div
+            key={currentView}
+            className={viewDirection ? "panel-swap" : undefined}
+            style={{ "--swap-x": `${viewDirection * 24}px`, "--swap-y": "0px" } as React.CSSProperties}
+          >
           {currentView === "calendar" ? (
             <CalendarView
               initialEvents={initialCalendarData.events}
@@ -390,6 +398,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
                     </p>
                     <Link
                       href={`/events/${centeredEvent.slug}`}
+                      data-morph
                       onClick={playClick}
                       className="group inline-flex min-h-12 items-center gap-2 font-sans text-sm font-semibold text-brand-teal underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal"
                     >
@@ -401,6 +410,7 @@ export function EventsClientView({ initialCalendarData }: EventsClientViewProps)
               </div>
             </div>
           )}
+          </div>
         </div>
       </CulturalSection>
 

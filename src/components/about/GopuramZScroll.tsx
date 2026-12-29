@@ -178,7 +178,7 @@ function RingModalCard({
         {/* Primary Title */}
         <Heading
           lang={locale === "ta" ? "ta" : "en"}
-          className={`text-3xl sm:text-4xl lg:text-5xl text-sangam-cream font-normal drop-shadow-[0_2px_18px_rgba(0,0,0,0.95)] ${
+          className={`text-balance text-3xl sm:text-4xl lg:text-5xl text-sangam-cream font-normal drop-shadow-[0_2px_18px_rgba(0,0,0,0.95)] ${
             locale === "ta" ? "font-tamil leading-relaxed tracking-normal" : "font-serif leading-[1.12] tracking-tight"
           }`}
         >
@@ -359,14 +359,14 @@ function StaticSpread({ locale, active }: { locale: string; active: boolean }) {
     <div className="relative z-10 mx-auto grid min-h-dvh max-w-6xl content-center gap-10 px-6 pb-10 pt-28 sm:px-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pb-8 lg:pt-24">
       <div className="space-y-4 self-center">
         {label(0, first)}
-        <h2 lang={lang} className={`text-3xl text-sangam-cream sm:text-5xl ${ta ? "font-tamil leading-relaxed" : "font-display leading-tight"}`}>
+        <h2 lang={lang} className={`text-balance text-3xl text-sangam-cream sm:text-5xl ${ta ? "font-tamil leading-relaxed" : "font-display leading-tight"}`}>
           {ta ? first.titleTa : first.titleEn}
         </h2>
         {!ta && <p lang="ta" className="font-tamil text-xl leading-relaxed text-sangam-mint sm:text-2xl">{first.titleTa}</p>}
         <p lang={lang} className={`max-w-md text-base leading-relaxed text-sangam-lilac ${ta ? "font-tamil" : ""}`}>{ta ? first.descTa : first.descEn}</p>
         {first.kuralQuote && <p lang="ta" className="font-tamil text-sm leading-relaxed text-sangam-lilac/80">{first.kuralQuote}</p>}
       </div>
-      <ol className="grid gap-x-8 gap-y-6 self-center sm:grid-cols-2">
+      <ol className="relative grid gap-x-8 gap-y-6 self-center before:absolute before:-inset-10 before:-z-10 before:bg-[radial-gradient(closest-side,var(--color-hero-dusk-scrim)_55%,transparent)] sm:grid-cols-2">
         {rest.map((item, i) => (
           <li key={item.id} className="space-y-1.5 border-t border-sangam-lilac/20 pt-4">
             {label(i + 1, item)}

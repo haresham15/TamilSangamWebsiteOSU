@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useCallback, useMemo } from "react";
+import { SITE_FACTS } from "@/data/siteConfig";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   HelpCircle,
@@ -143,7 +144,7 @@ export function GamesHub() {
     const url = "https://tamil-sangam-website-osu.vercel.app/games";
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard
-        .writeText(`Play The Sangam Arcade — Biweekly Tamil Puzzles at Ohio State ✦\n${url}`)
+        .writeText(`Play The Sangam Arcade — Tamil Puzzles at Ohio State ✦\n${url}`)
         .then(() => {
           setCopiedHub(true);
           setTimeout(() => setCopiedHub(false), 2400);
@@ -165,7 +166,7 @@ export function GamesHub() {
                 <Eyebrow tamil="இருவாரப் புதிர்">
                   <span className="inline-flex items-center gap-1.5">
                     <Sparkles className="size-3" aria-hidden="true" />
-                    Biweekly cadence
+                    Flagship edition
                   </span>
                 </Eyebrow>
 
@@ -184,7 +185,7 @@ export function GamesHub() {
                 <button
                   type="button"
                   onClick={() => setIsHelpOpen(true)}
-                  className="sangam-bracket inline-flex min-h-11 items-center gap-1.5 px-3 font-semibold text-brand-teal underline-offset-4 transition-colors hover:text-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal cursor-pointer"
+                  className="inline-flex min-h-12 items-center gap-1.5 border border-brand-teal/40 px-4 font-semibold text-brand-teal hover:border-brand-teal underline-offset-4 transition-colors hover:text-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal cursor-pointer"
                 >
                   <HelpCircle className="size-4" aria-hidden="true" />
                   <span>
@@ -195,7 +196,7 @@ export function GamesHub() {
                 <button
                   type="button"
                   onClick={handleShareHub}
-                  className="sangam-bracket inline-flex min-h-11 items-center gap-1.5 px-3 font-semibold text-brand-teal underline-offset-4 transition-colors hover:text-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal cursor-pointer"
+                  className="inline-flex min-h-12 items-center gap-1.5 border border-brand-teal/40 px-4 font-semibold text-brand-teal hover:border-brand-teal underline-offset-4 transition-colors hover:text-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal cursor-pointer"
                 >
                   {copiedHub ? <Check className="size-4" aria-hidden="true" /> : <Share2 className="size-4" aria-hidden="true" />}
                   <span aria-live="polite">
@@ -214,10 +215,10 @@ export function GamesHub() {
                 The Sangam Arcade
               </h2>
               <p lang="ta" className="mt-2 font-tamil text-xl leading-[1.6] text-brand-purple sm:text-2xl">
-                களஞ்சியம் · இருவாரத் தமிழ்ப் புதிர்கள்
+                களஞ்சியம் · தமிழ்ப் புதிர்கள்
               </p>
               <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-ink-umber sm:text-base">
-                Biweekly cultural puzzles rooted in Tamil heritage, cinema, and campus life. New editions release on the 1st and 15th of every month.
+                {SITE_FACTS.dailyGameCount} daily puzzles, plus 3 flagship editions on the 1st and 15th of every month, rooted in Tamil heritage, cinema, and campus life.
               </p>
             </div>
           </header>
@@ -277,7 +278,7 @@ export function GamesHub() {
                       >
                         {/* Live micro-label floating cleanly above numeral */}
                         {isLive && (
-                          <span className="mb-1 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent-zari">
+                          <span className="mb-1 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-teal-hover">
                             LIVE
                           </span>
                         )}
@@ -413,7 +414,7 @@ export function GamesHub() {
                   </h3>
                 </div>
                 <span className="text-xs font-mono text-ink-sand/70 hidden sm:inline">
-                  Deterministic Daily Grids
+                  New every day
                 </span>
               </div>
 

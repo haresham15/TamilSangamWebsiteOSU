@@ -1,7 +1,7 @@
 "use client";
 
 // Set dressing for the Events hero's night: bulb strings, headlights, embers, snow, the lion
-// banner, the stacked goods and the back doors. Each piece is one draw (the doors are three).
+// banner, the stage gear and the back doors. Each piece is one draw (the doors are three).
 import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
@@ -10,8 +10,8 @@ import { seeded, type Vec3 } from "@/gl/art/geometry";
 import { LightShaft } from "@/gl/art/Atmosphere";
 import { useDisposeOnUnmount } from "@/gl/dispose";
 import { getScrollProgress } from "../useScrollCinematic";
-import { buildGoods } from "./forgeGeometry";
-import { createBannerTexture, createGoodsTexture } from "./forgeMaterials";
+import { buildStageGear } from "./forgeGeometry";
+import { createBannerTexture, createStageGearTexture } from "./forgeMaterials";
 import { FORGE, doorsOpen, lampFlicker } from "./forgeMood";
 
 // ---------------------------------------------------------------- bulbs
@@ -216,7 +216,7 @@ export function Flurry({ position, box, flow, sway, count, size, colors, intensi
   return <points ref={ref} geometry={geometry} material={material} position={position} frustumCulled={false} renderOrder={6} />;
 }
 
-// ---------------------------------------------------------------- lion banner, goods
+// ---------------------------------------------------------------- lion banner, stage gear
 
 /** The coin's lion, painted large on faded crimson cloth high on the back wall. */
 export function LionBanner() {
@@ -232,11 +232,11 @@ export function LionBanner() {
   return <mesh geometry={geometry} material={material} position={[0, 8.0, -10.1]} />;
 }
 
-/** Crates and jute sacks stencilled COFFEE and COCOA. */
-export function StackedGoods() {
+/** Speaker stacks, lighting towers, drums and standing oil lamps. One draw. */
+export function StageGear() {
   const { map, geometry, material } = useMemo(() => {
-    const map = createGoodsTexture();
-    return { map, geometry: buildGoods(), material: new THREE.MeshLambertMaterial({ map, color: "#b8ab98", emissive: "#ff9a50", emissiveMap: map, emissiveIntensity: 0.42 }) };
+    const map = createStageGearTexture();
+    return { map, geometry: buildStageGear(), material: new THREE.MeshLambertMaterial({ map, color: "#b8ab98", emissive: "#ff9a50", emissiveMap: map, emissiveIntensity: 0.42 }) };
   }, []);
   useDisposeOnUnmount(map, geometry, material);
   return <mesh geometry={geometry} material={material} receiveShadow />;

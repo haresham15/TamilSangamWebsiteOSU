@@ -5,7 +5,7 @@ import { EVENTS, SangamEvent } from "@/data/events";
 import { CURRENT_BOARD, BoardMember } from "@/data/board";
 import { GALLERY_ALBUMS, GalleryAlbum } from "@/data/gallery";
 import { COLUMBUS_GUIDE } from "@/data/columbus-guide";
-import { SITE_CONFIG } from "@/data/siteConfig";
+import { SITE_CONFIG, SITE_FACTS } from "@/data/siteConfig";
 
 /**
  * XSS-Safe JSON-LD Serializer.
@@ -49,7 +49,7 @@ export function RootGraphJsonLd() {
         description:
           "Student-led Tamil organization at The Ohio State University in Columbus, Ohio. 100% free membership, cultural events, Diwali & Pongal celebrations, dance, games, and campus hangouts.",
         email: SEO_ENTITY.email,
-        foundingDate: "2021",
+        foundingDate: String(SITE_FACTS.foundedYear),
         contactPoint: {
           "@type": "ContactPoint",
           email: SEO_ENTITY.email,
@@ -619,13 +619,13 @@ export function DanceJsonLd() {
         "@type": "WebPage",
         "@id": `${SITE_URL}/dance#webpage`,
         url: `${SITE_URL}/dance`,
-        name: "Dance Performance Sign-Ups & Auditions | OSU Tamil Sangam",
+        name: "Dance Team & Performances | OSU Tamil Sangam",
         description:
-          "Register for OSU Tamil Sangam collegiate dance troupes. Kuthu, Gaana, classical Bharatanatyam, and Kollywood choreography for Ohio State cultural galas. 100% free.",
+          "Dance with OSU Tamil Sangam. Kuthu, Gaana, classical Bharatanatyam, and Kollywood choreography for Ohio State cultural galas. 100% free.",
         potentialAction: {
           "@type": "JoinAction",
-          target: `${SITE_URL}/dance`,
-          name: "Sign Up for Dance Troupes",
+          target: `${SITE_URL}/join?track=performer`,
+          name: "Register Interest in Dancing",
           result: {
             "@type": "Role",
             roleName: "Performer",
@@ -640,10 +640,10 @@ export function DanceJsonLd() {
         mainEntity: [
           {
             "@type": "Question",
-            name: "Are dance troupe auditions free at OSU Tamil Sangam?",
+            name: "Does it cost anything to dance with OSU Tamil Sangam?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes, 100% free with zero audition fees, membership dues, or costume rental fees.",
+              text: "No. There are no audition fees, membership dues, or costume rental fees.",
             },
           },
           {

@@ -11,9 +11,10 @@ import { OrganicRouteGateway } from "@/components/muttram/OrganicRouteGateway";
 import { EditorialSheetHandoff } from "@/components/ui/EditorialSheetHandoff";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { Reveal } from "@/components/ui/Reveal";
+import { SplitText } from "@/components/ui/react-bits";
 import { CulturalCard } from "@/components/ui/CulturalCard";
 import { ThirukkuralExplorer } from "@/components/gateways/ThirukkuralExplorer";
-import { SITE_CONFIG } from "@/data/siteConfig";
+import { SITE_CONFIG, SITE_FACTS } from "@/data/siteConfig";
 
 const CONTAINER = "mx-auto w-full max-w-7xl px-6 sm:px-10";
 const BAND = "py-20 sm:py-28";
@@ -38,7 +39,7 @@ export function AboutClient() {
       descriptionEn:
         "Expanded into recurring campus celebrations, partnering with local Columbus kitchens to bring South Indian food, live student music jams, and Diwali & Pongal nights to the Ohio Union.",
       descriptionTa:
-        "மாணவர் கலை நிகழ்ச்சிகள் மற்றும் தென் இந்திய உணவுடன் கூடிய பெருவிழாக்கள் ஒஹையோ யூனியனில் முறைப்படுத்தப்பட்டன.",
+        "மாணவர் கலை நிகழ்ச்சிகள் மற்றும் தென் இந்திய உணவுடன் கூடிய பெருவிழாக்கள் ஓஹியோ யூனியனில் முறைப்படுத்தப்பட்டன.",
     },
     {
       year: SITE_CONFIG.officialRegistrationYear,
@@ -47,7 +48,7 @@ export function AboutClient() {
       // RSO status wording comes from the site's single source of truth.
       descriptionEn: `${SITE_CONFIG.chapterStatusEn} Our first democratic constitution was ratified the same year.`,
       descriptionTa:
-        "ஒஹையோ மாநில பல்கலைக்கழக மாணவர் அமைப்பாக அதிகாரப்பூர்வமாகப் பதிவு செய்யப்பட்டு, ஜனநாயக விதிகள் உறுதிசெய்யப்பட்டன.",
+        "ஓஹியோ மாநில பல்கலைக்கழக மாணவர் அமைப்பாக அதிகாரப்பூர்வமாகப் பதிவு செய்யப்பட்டு, ஜனநாயக விதிகள் உறுதிசெய்யப்பட்டன.",
     },
     {
       year: "2026",
@@ -97,7 +98,7 @@ export function AboutClient() {
       <EditorialSheetHandoff
         id="about-epic"
         badge="OUR STORY"
-        sublabel="OHIO STATE · EST. 2021"
+        sublabel={`OHIO STATE · EST. ${SITE_FACTS.foundedYear}`}
         surface="ivory"
         overlapHero={true}
         overflowClass="overflow-x-clip"
@@ -108,6 +109,7 @@ export function AboutClient() {
             <div className="md:col-span-5 md:sticky md:top-28 self-start">
               <CourtyardHeader
                 className="!mb-0"
+                masked
                 titleId="about-intro-heading"
                 eyebrow="How It Started"
                 title={locale === "ta" ? "எங்கள் வரலாறு" : "How Tamil Sangam Started"}
@@ -117,7 +119,7 @@ export function AboutClient() {
 
             <div className="md:col-span-7 space-y-12">
               <p className="font-serif text-3xl font-light leading-[1.2] text-ink-earth sm:text-4xl lg:text-[3.25rem]">
-                OSU Tamil Sangam started in 2021 because Tamil students at Ohio State wanted a place to{" "}
+                OSU Tamil Sangam started in {SITE_FACTS.foundedYear} because Tamil students at Ohio State wanted a place to{" "}
                 <span className="text-brand-purple">find each other</span>, share home-cooked food, and feel a little closer to home.
               </p>
 
@@ -149,7 +151,7 @@ export function AboutClient() {
                 id="about-journey-heading"
                 className="font-serif text-[length:var(--text-title)] font-normal leading-[1.12] tracking-tight text-ink-earth"
               >
-                Our Story at Ohio State
+                <SplitText text="Our Story at Ohio State" mask />
               </h2>
               <p className="font-sans text-base sm:text-lg leading-relaxed text-ink-umber">
                 From informal campus chai circles to a chartered, democratic student organization hosting flagship festivals.
@@ -173,7 +175,8 @@ export function AboutClient() {
                   <p className="font-serif text-4xl md:text-5xl font-light leading-none text-brand-purple md:pr-8 md:pt-1 md:text-right">
                     {item.year}
                   </p>
-                  <CulturalCard as="article" variant="light" className="mt-4 md:mt-0 md:ml-12 max-w-3xl p-6 sm:p-8 space-y-2">
+                  <Reveal kind="clip" className="mt-4 md:mt-0 md:ml-12 max-w-3xl">
+                  <CulturalCard as="article" variant="light" className="p-6 sm:p-8 space-y-2">
                     <p lang="ta" className="font-tamil text-base leading-[1.6] tracking-normal text-brand-purple">
                       {item.titleTa}
                     </p>
@@ -189,6 +192,7 @@ export function AboutClient() {
                       {locale === "ta" ? item.descriptionTa : item.descriptionEn}
                     </p>
                   </CulturalCard>
+                  </Reveal>
                 </li>
               ))}
             </ol>
@@ -205,7 +209,7 @@ export function AboutClient() {
         </CulturalSection>
 
         {/* 3 · Sangam-deep · Recipe D jewel band: Thirukkural, couplet as recipe C */}
-        <CulturalSection variant="sangam-deep">
+        <CulturalSection variant="sangam-deep" divider="lotus">
           <div className={`${CONTAINER} ${BAND}`}>
             <ThirukkuralExplorer variant="dark" />
           </div>
@@ -220,7 +224,7 @@ export function AboutClient() {
                 id="about-alliances-heading"
                 className="font-serif text-3xl sm:text-5xl font-normal leading-[1.12] tracking-tight text-ink-earth"
               >
-                Rooted in Columbus &amp; Buckeye Life
+                <SplitText text="Rooted in Columbus & Buckeye Life" mask />
               </h2>
               <p className="font-sans text-base sm:text-lg leading-relaxed text-ink-umber">
                 Collaborating with campus cultural organizations, local catering kitchens, and regional families.

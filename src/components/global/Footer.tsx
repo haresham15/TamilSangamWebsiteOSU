@@ -8,7 +8,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { useAudio } from "@/context/AudioContext";
 import { CheckCircle2, ArrowRight, Loader2, AlertCircle, ExternalLink } from "lucide-react";
 import { getNextFlagshipEvent } from "@/data/events";
-import { SITE_CONFIG } from "@/data/siteConfig";
+import { SITE_CONFIG, SITE_FACTS } from "@/data/siteConfig";
 import { CURRENT_BOARD, BoardMember } from "@/data/board";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 
@@ -159,7 +159,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 </React.Fragment>
               ))}
               <span className="mx-4 text-ink-alabaster/30">·</span>
-              <span className="mx-4 text-ink-alabaster/70">THE OHIO STATE UNIVERSITY · COLUMBUS, OH · EST. 2021 · REGISTERED 2024</span>
+              <span className="mx-4 text-ink-alabaster/70">THE OHIO STATE UNIVERSITY · COLUMBUS, OH · EST. {SITE_FACTS.foundedYear} · REGISTERED {SITE_FACTS.registeredYear}</span>
             </div>
 
             <div
@@ -176,7 +176,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 </React.Fragment>
               ))}
               <span className="mx-4 text-ink-alabaster/30">·</span>
-              <span className="mx-4 text-ink-alabaster/70">THE OHIO STATE UNIVERSITY · COLUMBUS, OH · EST. 2021 · REGISTERED 2024</span>
+              <span className="mx-4 text-ink-alabaster/70">THE OHIO STATE UNIVERSITY · COLUMBUS, OH · EST. {SITE_FACTS.foundedYear} · REGISTERED {SITE_FACTS.registeredYear}</span>
             </div>
           </div>
         </div>
@@ -186,7 +186,7 @@ export const Footer: React.FC<FooterProps> = () => {
       {/* ========================================================================= */}
       {/* 2. MAIN CINEMATIC CONTENT & CLAPPERBOARD DISPATCH                         */}
       {/* ========================================================================= */}
-      <div className="max-w-[1440px] mx-auto px-6 py-16 relative z-10">
+      <div className="max-w-[1440px] mx-auto px-6 pt-16 pb-28 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-12 border-b border-white/10">
           
           {/* Brand & Editorial Column */}
@@ -210,7 +210,7 @@ export const Footer: React.FC<FooterProps> = () => {
               </div>
               <p className="text-sm text-ink-alabaster/80 max-w-lg leading-relaxed mb-6 font-sans">
                 {locale === "ta"
-                  ? "ஒஹையோ பல்கலைக்கழகத்தில் தமிழ் மாணவர்கள் மற்றும் அனைத்து நண்பர்களையும் ஒன்றிணைக்கும் மாணவர் அமைப்பு. நல்ல உணவு, இசை, மற்றும் நட்பின் சங்கமம்."
+                  ? "ஓஹியோ பல்கலைக்கழகத்தில் தமிழ் மாணவர்கள் மற்றும் அனைத்து நண்பர்களையும் ஒன்றிணைக்கும் மாணவர் அமைப்பு. நல்ல உணவு, இசை, மற்றும் நட்பின் சங்கமம்."
                   : "A student organization connecting Tamil students and friends of all backgrounds at Ohio State through social events, casual hangouts, food, and music."}
               </p>
             </div>
@@ -398,14 +398,14 @@ export const Footer: React.FC<FooterProps> = () => {
         </div>
 
         {/* Links & Bottom Navigation Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-ink-alabaster/70">
-          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-x-5 gap-y-0 font-sans font-medium">
+        <div className="space-y-6 pt-8 text-xs text-ink-alabaster/70">
+          <nav aria-label="Footer Navigation" className="grid grid-cols-2 gap-x-6 font-sans font-medium sm:grid-cols-3 md:grid-cols-6">
             <Link href="/" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{t("nav.home")}</Link>
             <Link href="/events" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{t("nav.events")}</Link>
             <Link href="/guide" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "வழிகாட்டி" : "Guide"}</Link>
             <Link href="/games" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "விளையாட்டு" : "Games"}</Link>
             <Link href="/dance" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "நடனம்" : "Dance"}</Link>
-            <Link href="/gallery" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "புகைப்படங்கள்" : "Gallery"}</Link>
+            <Link href="/events#photo-archives" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "புகைப்படங்கள்" : "Gallery"}</Link>
             <Link href="/board" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark font-semibold transition-colors">{t("nav.board")}</Link>
             <Link href="/about" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{t("nav.about")}</Link>
             <Link href="/suggestions" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">{locale === "ta" ? "கருத்துகள்" : "Ideas"}</Link>
@@ -447,16 +447,18 @@ export const Footer: React.FC<FooterProps> = () => {
           </nav>
 
           {/* 1-Hop Crawler Links for Event Dossiers */}
-          <div className="w-full pt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-sans text-ink-alabaster/70 border-t border-white/5">
-            <span className="font-sans font-semibold text-accent-zari/80 uppercase tracking-[0.14em] text-xs">Past Events:</span>
+          <div className="grid gap-x-6 border-t border-white/5 pt-4 font-sans md:grid-cols-6">
+            <span className="inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.14em] text-accent-zari">Past Events</span>
+            <div className="grid grid-cols-2 gap-x-6 md:col-span-5 md:grid-cols-4">
             <Link href="/events/yaar-andha-killer" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Yaar Andha Killer?</Link>
             <Link href="/events/berry-cute-picnic" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Berry Cute Picnic</Link>
             <Link href="/events/streetside-sapad" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Streetside Sapad</Link>
             <Link href="/events/namma-jathara" className="inline-flex min-h-11 items-center hover:text-brand-teal-dark transition-colors">Namma Jathara Carnival</Link>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="text-center md:text-right font-sans text-xs space-y-1">
+          <div className="border-t border-white/5 pt-6">
+            <div className="font-sans text-xs space-y-1">
               <p className="text-ink-alabaster/90">© {new Date().getFullYear()} OSU Tamil Sangam. The Ohio State University.</p>
               <p className="text-ink-alabaster/70 text-xs">
                 Registered student organization at Ohio State. Not an official university entity.

@@ -5,14 +5,13 @@ import dynamic from "next/dynamic";
 import { FadeImage } from "@/components/ui/FadeImage";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CURRENT_BOARD, BoardMember } from "@/data/board";
-import { SITE_CONFIG } from "@/data/siteConfig";
+import { SITE_CONFIG, SITE_FACTS } from "@/data/siteConfig";
 import { useLocale } from "@/context/LocaleContext";
 import { useAudio } from "@/context/AudioContext";
 import {
   Mail,
   ChevronLeft,
   ChevronRight,
-  ChevronDown,
   ChevronUp,
   FileText,
 } from "lucide-react";
@@ -24,6 +23,7 @@ import CountUp from "@/components/CountUp";
 import { EditorialSheetHandoff } from "@/components/ui/EditorialSheetHandoff";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { CulturalCard } from "@/components/ui/CulturalCard";
+import { DialogShell } from "@/components/ui/DialogShell";
 import { PronounceableQuote } from "@/components/ui/PronounceableQuote";
 import { HeroKolamLoader } from "@/components/ui/HeroKolamLoader";
 
@@ -135,12 +135,107 @@ function OfficerPortraitMedia({
   );
 }
 
+/** Officer profile on phones and tablets: the row's portrait travels up into a bottom sheet. */
+function OfficerSheet({ member, index, onClose }: { member: BoardMember | null; index: number; onClose: () => void }) {
+  const { locale } = useLocale();
+  const reduceMotion = useReducedMotion();
+  return (
+    <DialogShell
+      open={Boolean(member)}
+      onClose={onClose}
+      sheet
+      size="lg"
+      eyebrow={member?.roleEn}
+      title={member?.nameEn}
+      tamilTitle={member ? `${member.nameTa} · ${member.roleTa}` : undefined}
+      closeLabel="Close officer profile"
+      className="!bg-bg-ivory"
+    >
+      {member && (
+        <div className="space-y-5 px-5 pb-8 pt-5 sm:px-7">
+          <motion.div
+            layoutId={`officer-portrait-${member.id}`}
+            transition={{ duration: reduceMotion ? 0 : 0.36, ease: [0.23, 1, 0.32, 1] }}
+            className="aspect-square w-full max-w-72"
+          >
+            <OfficerPortraitMedia member={member} index={index} className="h-full" />
+          </motion.div>
+
+          <div className="space-y-2">
+            <Eyebrow as="p">Executive biography</Eyebrow>
+            <p
+              className={`text-sm text-ink-earth ${
+                locale === "ta" ? "font-tamil leading-[1.7] tracking-normal" : "font-sans leading-relaxed"
+              }`}
+              lang={locale === "ta" ? "ta" : undefined}
+            >
+              {locale === "ta" ? member.bioTa : member.bioEn}
+            </p>
+          </div>
+
+          <div className="space-y-2 border-t border-border-warm pt-3">
+            <Eyebrow as="p">{locale === "ta" ? "முக்கியப் பொறுப்புகள்" : "Key responsibilities"}</Eyebrow>
+            <ul className="space-y-1.5 text-sm text-ink-umber">
+              {(locale === "ta" ? member.responsibilitiesTa : member.responsibilitiesEn).map((resp, i) => (
+                <li
+                  key={i}
+                  lang={locale === "ta" ? "ta" : undefined}
+                  className={`flex items-start gap-2 ${locale === "ta" ? "font-tamil leading-[1.7]" : "leading-relaxed"}`}
+                >
+                  <span aria-hidden="true" className="mt-0.5 select-none text-accent-bronze">❖</span>
+                  <span>{resp}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {member.quote && (
+            <PronounceableQuote
+              tamilText={member.quote}
+              label={`Cultural Quote: ${member.quote}. Click to hear pronunciation.`}
+              tone="sandstone"
+              badgePosition="inline"
+              className="block p-0.5"
+            >
+              <blockquote className="border-l-2 border-accent-bronze py-1 pl-4 pr-10 font-serif text-sm italic leading-relaxed text-ink-earth">
+                &ldquo;{member.quote}&rdquo;
+              </blockquote>
+            </PronounceableQuote>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2 pt-2">
+            <a
+              href={"mailto:" + member.email}
+              className={`sangam-bracket inline-flex min-h-12 items-center gap-2 bg-surface-card-light px-4 font-sans text-sm text-ink-earth transition-colors hover:text-brand-teal ${FOCUS_LIGHT}`}
+            >
+              <Mail className="size-4 shrink-0 text-brand-teal" aria-hidden="true" />
+              <span>{member.email}</span>
+            </a>
+            {member.instagram && (
+              <a
+                href={"https://instagram.com/" + member.instagram.replace("@", "")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`sangam-bracket inline-flex min-h-12 items-center gap-2 bg-surface-card-light px-4 font-sans text-sm text-ink-earth transition-colors hover:text-brand-teal ${FOCUS_LIGHT}`}
+              >
+                <InstagramIcon className="size-4 shrink-0 text-brand-teal" />
+                <span>{member.instagram}</span>
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </DialogShell>
+  );
+}
+
 export function BoardClient() {
   const { locale } = useLocale();
   const { playClick, playMarimba } = useAudio();
   const reduceMotion = useReducedMotion();
   const [hoveredMember, setHoveredMember] = useState<BoardMember>(CURRENT_BOARD[0]);
-  const [expandedMobileId, setExpandedMobileId] = useState<string>(CURRENT_BOARD[0].id);
+  const [sheetMember, setSheetMember] = useState<BoardMember | null>(null);
+  const closeSheet = useCallback(() => setSheetMember(null), []);
   const officersRef = useRef<HTMLUListElement>(null);
   const userPinnedRef = useRef<number>(0);
 
@@ -148,7 +243,6 @@ export function BoardClient() {
 
   const selectMember = useCallback((member: BoardMember, isClick = false) => {
     setHoveredMember(member);
-    setExpandedMobileId(member.id);
     if (isClick) {
       userPinnedRef.current = typeof window !== "undefined" ? window.performance.now() : 0;
       playClick();
@@ -164,7 +258,6 @@ export function BoardClient() {
         : (currentIndex - 1 + CURRENT_BOARD.length) % CURRENT_BOARD.length;
     const nextMember = CURRENT_BOARD[nextIdx];
     setHoveredMember(nextMember);
-    setExpandedMobileId(nextMember.id);
 
     // Smoothly scroll the corresponding officer row into view in the list
     const targetRow = officersRef.current?.querySelector(`[data-officer-id="${nextMember.id}"]`);
@@ -210,13 +303,10 @@ export function BoardClient() {
   }, []);
 
   const stats = [
-    { label: "Buckeye Members", value: <><CountUp to={120} duration={2} />+</> },
-    { label: "Executive Officers", value: <CountUp to={CURRENT_BOARD.length} duration={1.5} /> },
-    { label: "Campus Galas & Events", value: <CountUp to={14} duration={1.8} /> },
-    {
-      label: "Est. at Ohio State",
-      value: <CountUp to={Number(SITE_CONFIG.informalFoundingYear)} from={2000} duration={2.2} separator="" />,
-    },
+    { label: "Buckeye Members", value: <><CountUp to={SITE_FACTS.memberCount} />+</> },
+    { label: "Executive Officers", value: SITE_FACTS.officerCount },
+    { label: "Campus Galas & Events", value: 14 },
+    { label: "Est. at Ohio State", value: SITE_FACTS.foundedYear },
   ];
 
   return (
@@ -244,19 +334,19 @@ export function BoardClient() {
           {/* Unboxed stats ledger */}
           <dl
             aria-label="Tamil Sangam at a glance"
-            className="grid grid-cols-3 border-y border-border-warm md:grid-cols-[1.9fr_1fr_1fr_1fr] md:divide-x md:divide-border-warm"
+            className="grid grid-cols-2 border-y border-border-warm md:grid-cols-4 md:divide-x md:divide-border-warm"
           >
             {stats.map((stat, i) => (
               <div
                 key={stat.label}
-                className={`flex flex-col-reverse justify-start gap-2 py-6 md:px-6 md:py-10 md:first:pl-0 ${
-                  i === 0 ? "col-span-3 border-b border-border-warm md:col-span-1 md:border-b-0" : ""
-                } ${i > 1 ? "border-l border-border-warm pl-4 md:border-l-0" : ""}`}
+                className={`flex flex-col-reverse justify-start gap-2 py-6 md:px-6 md:py-10 md:first:pl-0 ${i < 2 ? "border-b border-border-warm md:border-b-0" : ""} ${
+                  i % 2 ? "border-l border-border-warm pl-4 md:border-l-0" : ""
+                }`}
               >
                 <dt className="font-sans text-xs font-semibold uppercase tracking-[0.14em] leading-[1.6] text-ink-umber">
                   {stat.label}
                 </dt>
-                <dd className={`font-serif font-light tabular-nums leading-none text-brand-purple ${i === 0 ? "text-8xl sm:text-9xl" : "text-4xl sm:text-5xl"}`}>{stat.value}</dd>
+                <dd className="font-serif text-5xl font-light lining-nums tabular-nums leading-none text-brand-purple sm:text-6xl">{stat.value}</dd>
               </div>
             ))}
           </dl>
@@ -398,7 +488,6 @@ export function BoardClient() {
             <ul ref={officersRef} className="lg:col-span-7 space-y-3" aria-label="Executive officers">
               {CURRENT_BOARD.map((member, index) => {
                 const isSelected = hoveredMember.id === member.id;
-                const isMobileExpanded = expandedMobileId === member.id;
                 const hasPhoto = member.photoUrl && member.photoUrl !== "/emblem.svg";
 
                 return (
@@ -423,15 +512,16 @@ export function BoardClient() {
                       onFocus={() => selectMember(member, false)}
                       onClick={() => {
                         selectMember(member, true);
-                        if (isMobileExpanded) {
-                          setExpandedMobileId("");
-                        } else {
-                          setExpandedMobileId(member.id);
-                        }
+                        // From lg up the profile card beside the list already shows this officer.
+                        if (!window.matchMedia("(min-width: 1024px)").matches) setSheetMember(member);
                       }}
                       className="flex w-full scroll-mt-32 items-start gap-4 sm:gap-6 p-5 sm:p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-teal"
                     >
-                      <div
+                      <motion.div
+                        layoutId={`officer-portrait-${member.id}`}
+                        // Measured only when the sheet opens or closes, not on every scroll update.
+                        layoutDependency={sheetMember?.id}
+                        transition={{ duration: reduceMotion ? 0 : 0.36, ease: [0.23, 1, 0.32, 1] }}
                         className={`relative size-14 sm:size-16 shrink-0 overflow-hidden rounded-xl border transition-colors duration-state ${
                           isSelected ? "border-brand-purple" : "border-border-warm"
                         }`}
@@ -446,7 +536,7 @@ export function BoardClient() {
                             {initialsOf(member.nameEn)}
                           </div>
                         )}
-                      </div>
+                      </motion.div>
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -483,98 +573,22 @@ export function BoardClient() {
                         </span>
 
                         <span className="mt-3 flex items-center justify-between border-t border-border-warm pt-2 font-sans text-xs font-medium text-brand-teal lg:hidden">
-                          <span>{isMobileExpanded ? "Tap to hide details" : "Tap to view full details & picture"}</span>
-                          {isMobileExpanded ? (
-                            <ChevronUp className="size-4" aria-hidden="true" />
-                          ) : (
-                            <ChevronDown className="size-4" aria-hidden="true" />
-                          )}
+                          <span>Open full profile</span>
+                          <ChevronUp className="size-4" aria-hidden="true" />
                         </span>
                       </div>
                     </button>
 
-                    {/* Mobile & tablet inline profile (<1024px) */}
-                    <AnimatePresence>
-                      {isMobileExpanded && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: reduceMotion ? 0 : 0.25 }}
-                          className="space-y-4 border-t border-border-warm px-4 pb-6 pt-4 lg:hidden"
-                        >
-                          <OfficerPortraitMedia member={member} index={index} className="h-60 sm:h-72" />
-
-                          <div className="space-y-2">
-                            <Eyebrow as="p">Executive biography</Eyebrow>
-                            <p
-                              className={`text-sm text-ink-earth ${
-                                locale === "ta" ? "font-tamil leading-[1.7] tracking-normal" : "font-sans leading-relaxed"
-                              }`}
-                              lang={locale === "ta" ? "ta" : undefined}
-                            >
-                              {locale === "ta" ? member.bioTa : member.bioEn}
-                            </p>
-                          </div>
-
-                          <div className="space-y-2 border-t border-border-warm pt-3">
-                            <Eyebrow as="p">{locale === "ta" ? "முக்கியப் பொறுப்புகள்" : "Key responsibilities"}</Eyebrow>
-                            <ul className="space-y-1.5 text-sm text-ink-umber">
-                              {(locale === "ta" ? member.responsibilitiesTa : member.responsibilitiesEn).map((resp, i) => (
-                                <li
-                                  key={i}
-                                  lang={locale === "ta" ? "ta" : undefined}
-                                  className={`flex items-start gap-2 ${locale === "ta" ? "font-tamil leading-[1.7]" : "leading-relaxed"}`}
-                                >
-                                  <span aria-hidden="true" className="mt-0.5 select-none text-accent-bronze">❖</span>
-                                  <span>{resp}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          {member.quote && (
-                            <PronounceableQuote
-                              tamilText={member.quote}
-                              label={`Cultural Quote: ${member.quote}. Click to hear pronunciation.`}
-                              tone="sandstone"
-                              badgePosition="inline"
-                              className="block p-0.5"
-                            >
-                              <blockquote className="border-l-2 border-accent-bronze py-1 pl-4 pr-10 font-serif text-sm italic leading-relaxed text-ink-earth">
-                                &ldquo;{member.quote}&rdquo;
-                              </blockquote>
-                            </PronounceableQuote>
-                          )}
-
-                          <div className="flex flex-wrap items-center gap-2 pt-2">
-                            <a
-                              href={"mailto:" + member.email}
-                              className={`sangam-bracket inline-flex min-h-12 items-center gap-2 bg-surface-card-light px-4 font-sans text-sm text-ink-earth transition-colors hover:text-brand-teal ${FOCUS_LIGHT}`}
-                            >
-                              <Mail className="size-4 shrink-0 text-brand-teal" aria-hidden="true" />
-                              <span>{member.email}</span>
-                            </a>
-                            {member.instagram && (
-                              <a
-                                href={"https://instagram.com/" + member.instagram.replace("@", "")}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`sangam-bracket inline-flex min-h-12 items-center gap-2 bg-surface-card-light px-4 font-sans text-sm text-ink-earth transition-colors hover:text-brand-teal ${FOCUS_LIGHT}`}
-                              >
-                                <InstagramIcon className="size-4 shrink-0 text-brand-teal" />
-                                <span>{member.instagram}</span>
-                              </a>
-                            )}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
                   </li>
                 );
               })}
             </ul>
           </div>
+          <OfficerSheet
+            member={sheetMember}
+            index={sheetMember ? CURRENT_BOARD.indexOf(sheetMember) : 0}
+            onClose={closeSheet}
+          />
         </section>
 
         {/* 2 · Sandstone · Recipe B ledger: constitution row */}

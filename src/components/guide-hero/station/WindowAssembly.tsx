@@ -251,7 +251,8 @@ export function WindowAssembly({ progress = 0, getProgress }: WindowAssemblyProp
 
       {/* Compartment point light spilling warmth through the window */}
       <pointLight
-        position={[0.3, 2.2, -1.2]}
+        // Nearly in line with the right jamb (x 0.71), so it grazes that face instead of burning it white.
+        position={[warm ? 0.68 : 0.3, 2.2, -1.2]}
         intensity={warm ? 48 : 85}
         distance={8}
         decay={2}

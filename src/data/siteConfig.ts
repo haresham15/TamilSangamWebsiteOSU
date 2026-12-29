@@ -4,6 +4,8 @@
  * external communication links, and governance references.
  */
 
+import { CURRENT_BOARD } from "./board";
+
 export interface NavItem {
   href: string;
   labelKey: string;
@@ -11,22 +13,31 @@ export interface NavItem {
   fallbackTa: string;
 }
 
+/** Numbers shown on more than one page. Change them here only. */
+export const SITE_FACTS = {
+  foundedYear: 2021,
+  registeredYear: 2024,
+  memberCount: 120,
+  officerCount: CURRENT_BOARD.length,
+  dailyGameCount: 12,
+} as const;
+
 export const SITE_CONFIG = {
   // Brand Identity
   brandNameEn: "OSU Tamil Sangam",
   officialNameEn: "Tamil Sangam",
-  officialNameTa: "ஒஹையோ பல்கலைக்கழக தமிழ் சங்கம்",
+  officialNameTa: "ஓஹியோ பல்கலைக்கழக தமிழ் சங்கம்",
   universityAffiliationEn: "The Ohio State University · Columbus, OH",
-  universityAffiliationTa: "தி ஓஹியோ ஸ்டேட் பல்கலைக்கழகம் · கொலம்பஸ், ஒஹையோ",
+  universityAffiliationTa: "தி ஓஹியோ ஸ்டேட் பல்கலைக்கழகம் · கொலம்பஸ், ஓஹியோ",
   
   // Historical & Metric Facts
-  informalFoundingYear: "2021",
-  officialRegistrationYear: "2024",
+  informalFoundingYear: String(SITE_FACTS.foundedYear),
+  officialRegistrationYear: String(SITE_FACTS.registeredYear),
   academicYear: "2026–2027",
-  membershipMetricEn: "120+ Buckeyes & Growing Community",
-  membershipMetricTa: "120+ உறுப்பினர்கள் & வளரும் நட்பு",
+  membershipMetricEn: `${SITE_FACTS.memberCount}+ Buckeyes & Growing Community`,
+  membershipMetricTa: `${SITE_FACTS.memberCount}+ உறுப்பினர்கள் & வளரும் நட்பு`,
   chapterStatusEn: "Registered Student Organization at Ohio State. Not an official university entity.",
-  chapterStatusTa: "ஒஹையோ பல்கலைக்கழகத்தின் பதிவுசெய்யப்பட்ட மாணவர் அமைப்பு.",
+  chapterStatusTa: "ஓஹியோ பல்கலைக்கழகத்தின் பதிவுசெய்யப்பட்ட மாணவர் அமைப்பு.",
 
   // External Portals & Communications
   contactEmail: "osutamilsangam@gmail.com",

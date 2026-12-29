@@ -2,7 +2,7 @@
 # The Ohio State University · Columbus, Ohio
 
 > Official Canonical Domain: https://tamil-sangam-website-osu.vercel.app
-> Primary Entity: OSU Tamil Sangam (ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்)
+> Primary Entity: OSU Tamil Sangam (ஓஹியோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்)
 > Entity Type: EducationalOrganization / Collegiate Registered Student Organization
 > Parent University: The Ohio State University (https://www.osu.edu, Wikidata: Q309331)
 > Primary Contact: osutamilsangam@gmail.com

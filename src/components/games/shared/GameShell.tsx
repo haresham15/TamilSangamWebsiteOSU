@@ -1,14 +1,12 @@
 // src/components/games/shared/GameShell.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { ViewTransition, useState, useEffect } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   HelpCircle,
-  Volume2,
-  VolumeX,
-  RotateCcw,
+  Shuffle,
   Sparkles,
   Trophy,
 } from "lucide-react";
@@ -65,13 +63,7 @@ export function GameShell({
 }: GameShellProps) {
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
   const [nextUnplayed, setNextUnplayed] = useState<ArcadeGameSlug | null>(null);
-
-  // Sync mute state on mount
-  useEffect(() => {
-    setIsMuted(arcadeAudio.getMuted());
-  }, []);
 
   // When game completes, trigger drawer and victory sound
   useEffect(() => {
@@ -88,11 +80,6 @@ export function GameShell({
       return () => clearTimeout(timer);
     }
   }, [isComplete, gameStatus, dateStr]);
-
-  const toggleSound = () => {
-    const next = arcadeAudio.toggleMute();
-    setIsMuted(next);
-  };
 
   const formatTimer = (sec: number) => {
     const mins = Math.floor(sec / 60);
@@ -118,7 +105,9 @@ export function GameShell({
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
                 <h1 className="text-base sm:text-lg font-serif font-medium text-[#F4F0FA] leading-tight flex flex-col sm:flex-row sm:items-center gap-x-1.5">
-                  {titleEn}
+                  <ViewTransition name={`game-title-${gameSlug}`} share="title-morph" default="none">
+                    <span>{titleEn}</span>
+                  </ViewTransition>
                   <span
                     lang="ta"
                     className="text-xs sm:text-sm font-sans text-[#E5B869] font-normal"
@@ -170,27 +159,17 @@ export function GameShell({
               <button
                 onClick={onTogglePractice}
                 title={isPracticeMode ? "Switch to Daily Puzzle" : "Switch to Practice Mode"}
-                aria-label={isPracticeMode ? "Switch to Daily Puzzle" : "Switch to Practice Mode"}
                 aria-pressed={isPracticeMode}
-                className={`tap-target p-2 rounded-lg border transition active:scale-95 ${
+                className={`tap-target inline-flex items-center gap-1.5 p-2 rounded-lg border text-xs font-medium transition active:scale-95 ${
                   isPracticeMode
                     ? "bg-[#E5B869]/20 border-[#E5B869]/40 text-[#E5B869]"
                     : "bg-[#25173B] border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#F4F0FA]"
                 }`}
               >
-                <RotateCcw className="w-4 h-4" />
+                <Shuffle className="w-4 h-4" aria-hidden="true" />
+                Practice
               </button>
             )}
-
-            {/* Sound Toggle */}
-            <button
-              onClick={toggleSound}
-              title={isMuted ? "Unmute Sound" : "Mute Sound"}
-              aria-label={isMuted ? "Unmute Sound" : "Mute Sound"}
-              className="tap-target active:scale-95 p-2 rounded-lg bg-[#25173B] border border-[rgba(125,96,166,0.35)] text-[#C4B7D7] hover:text-[#A6F0CF] transition"
-            >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#A6F0CF]" />}
-            </button>
 
             {/* Help / Rules */}
             <button

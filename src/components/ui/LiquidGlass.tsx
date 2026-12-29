@@ -6,7 +6,7 @@ export type LiquidGlassElement = "div" | "button" | "nav" | "aside" | "section" 
 
 export interface LiquidGlassProps extends React.HTMLAttributes<HTMLElement> {
   as?: LiquidGlassElement;
-  variant?: "obsidian" | "parchment" | "emerald-cta";
+  variant?: "obsidian" | "parchment" | "emerald-cta" | "solid-dark" | "solid-light";
   intensity?: "subtle" | "deep";
   frost?: "light" | "dusted" | "etched";
   pulliReveal?: boolean;

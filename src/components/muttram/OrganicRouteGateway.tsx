@@ -105,7 +105,7 @@ export const OrganicRouteGateway: React.FC<OrganicRouteGatewayProps> = ({
             <span className="hidden sm:inline-block font-sans text-sm font-medium text-ink-sand group-hover:text-ink-alabaster transition-colors duration-state">
               {primaryLabel}
             </span>
-            <Magnet magnetStrength={2.5} maxOffset={10}>
+            <Magnet magnetStrength={2.5} maxOffset={6}>
               <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-full border border-border-zari-muted group-hover:border-accent-zari flex items-center justify-center bg-surface-card-peacock group-hover:bg-bg-peacock-deep text-ink-alabaster group-hover:text-brand-teal-dark shadow-sm group-hover:shadow-lg group-hover:scale-105 transition-[background-color,border-color,color,box-shadow,transform] duration-state">
                 <ArrowUpRight className="w-5 h-5 transition-transform duration-panel group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>

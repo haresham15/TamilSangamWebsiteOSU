@@ -204,6 +204,11 @@ export function normalizeGoogleEvent(item: GoogleCalendarApiItem): CalendarEvent
   };
 }
 
+/** First day of the current month in America/New_York, as a local-time Date for the month views. */
+export function getNewYorkMonth(now: Date = new Date()): Date {
+  return new Date(`${getNewYorkDateKey(now.toISOString()).slice(0, 7)}-01T00:00:00`);
+}
+
 /**
  * Returns YYYY-MM-DD date key in America/New_York timezone regardless of client machine time.
  */

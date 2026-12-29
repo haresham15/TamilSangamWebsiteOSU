@@ -29,7 +29,7 @@ import { CulturalCard } from "@/components/ui/CulturalCard";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 import { MuttramButton } from "@/components/muttram/MuttramButton";
 import { LiquidGlass } from "@/components/ui/LiquidGlass";
-import { SITE_CONFIG } from "@/data/siteConfig";
+import { SITE_CONFIG, SITE_FACTS } from "@/data/siteConfig";
 import { EVENTS } from "@/data/events";
 
 const InstagramIcon = ({ className }: { className?: string }) => (
@@ -222,7 +222,7 @@ export function LinksClient() {
       <WatermarkGlyph text="இணை" position="center" theme="bronze" opacity={0.06} />
 
       {/* Top Persistent Return Bar */}
-      <header className="relative z-10 mx-auto mb-6 flex w-full max-w-md items-center justify-between">
+      <header className="relative z-10 mx-auto mb-6 flex w-full max-w-xl items-center justify-between">
         <Link
           href="/"
           className={`inline-flex min-h-12 items-center gap-1.5 rounded text-sm text-ink-umber transition-colors hover:text-brand-purple ${FOCUS_RING}`}
@@ -234,7 +234,7 @@ export function LinksClient() {
       </header>
 
       {/* Centered bio-link column (the /links R1 exception) */}
-      <main className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col items-center text-center">
+      <main className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center text-center">
         {/* Prominent 'Explore Full Website' Top Banner */}
         <CulturalCard variant="light" className="mb-8 w-full">
           <Link
@@ -341,16 +341,9 @@ export function LinksClient() {
         {/* Interactive Link Stack */}
         <div className="w-full space-y-6 text-left">
           {/* FEATURED: Spring 2027 / Upcoming Event Card */}
-          <LiquidGlass
-            as="article"
-            variant="obsidian"
-            intensity="subtle"
-            frost="dusted"
-            pulliReveal
-            interactive
-            chamfered
-            className="p-5 sm:p-6 text-ink-alabaster overflow-hidden"
+          <article
             aria-labelledby="links-upcoming-heading"
+            className="border border-accent-zari/40 bg-bg-sangam-deep p-5 text-ink-alabaster sm:p-6"
           >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
               <Eyebrow tone="dark">Spring 2027</Eyebrow>
@@ -389,7 +382,7 @@ export function LinksClient() {
                 Diwali 2026 Recap →
               </MuttramButton>
             </div>
-          </LiquidGlass>
+          </article>
 
           {/* Section: Core Gatherings & Community */}
           <ul className="space-y-3">
@@ -397,7 +390,7 @@ export function LinksClient() {
               href="/dance"
               icon={Music2}
               category="purple"
-              label="Stage Sign-Ups"
+              label="Dance"
               labelTa="ஆடல் அரங்கம்"
               title="Dance Team & Performances"
               description="Kuthu, Gaana, classical, and Kollywood dance sets at OSU"
@@ -502,7 +495,7 @@ export function LinksClient() {
 
                       {/* Link to Website Living Photo Gallery */}
                       <Link
-                        href="/gallery"
+                        href="/events#photo-archives"
                         className={`mt-1 flex min-h-12 w-full items-center justify-between gap-2 border-t border-border-warm px-1 pt-3 font-sans text-sm font-medium text-brand-teal underline-offset-4 hover:underline ${FOCUS_RING}`}
                       >
                         <span className="flex items-center gap-2">
@@ -529,7 +522,7 @@ export function LinksClient() {
                 category="teal"
                 label="Student Chat · GroupMe"
                 title="Official Student GroupMe"
-                description="120+ Buckeyes · rideshares, meetups, food spots & active chat"
+                description={`${SITE_FACTS.memberCount}+ Buckeyes · rideshares, meetups, food spots & active chat`}
               />
               <LinkCard
                 href={SITE_CONFIG.instagramUrl}
@@ -586,7 +579,7 @@ export function LinksClient() {
                 category="teal"
                 label="Interactive Cultural Lab"
                 title="Wordle, Connections & Kolam"
-                description="Play biweekly Tamil-English word puzzles (Sollu) and pattern games"
+                description="12 daily Tamil puzzles, plus Sollu, Thodarpu and Aazham twice a month"
               />
               <LinkCard
                 href={SITE_CONFIG.constitutionPdfPath}

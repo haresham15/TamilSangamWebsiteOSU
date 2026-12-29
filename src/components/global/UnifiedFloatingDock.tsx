@@ -97,23 +97,44 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
     };
   }, [pathname, isHeroRoute]);
 
+  // Step back while the reader scrolls down; return on scroll up or once scrolling stops.
+  const dockRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let idle = 0;
+    const recede = (on: boolean) => dockRef.current?.toggleAttribute("data-receding", on);
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 4) return;
+      recede(y > lastY);
+      lastY = y;
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => recede(false), 700);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(idle);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   const shouldHideDock = isHeroRoute && isInHeroZone && !isChatOpen;
 
   return (
     <aside
+      ref={dockRef}
       aria-label="Quick tools dock"
       className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-40 select-none transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        shouldHideDock ? "translate-y-24 opacity-0 pointer-events-none" : "translate-y-0 opacity-100 pointer-events-auto"
+        shouldHideDock ? "translate-y-24 opacity-0 pointer-events-none" : "translate-y-0 opacity-100 pointer-events-auto data-receding:opacity-55 hover:opacity-100! focus-within:opacity-100!"
       }`}
     >
       <LiquidGlass
         enabled={!shouldHideDock}
-        variant="obsidian"
+        variant="solid-dark"
         intensity="subtle"
         frost="dusted"
         pulliReveal
         interactive
-        chamfered
         className="sangam-bracket text-ink-alabaster h-12 px-2 sm:px-2.5 flex items-center gap-1 overflow-hidden"
       >
         {/* 1. Ask Nanba Trigger */}
@@ -167,9 +188,9 @@ export const UnifiedFloatingDock: React.FC<UnifiedFloatingDockProps> = ({
           title={shortcutLabel ? `Search (${shortcutLabel})` : "Search"}
           className="flex h-12 min-w-11 items-center justify-center gap-1.5 px-2 font-mono text-xs text-ink-sand hover:text-accent-zari transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
         >
-          <Search className="w-3.5 h-3.5 text-brand-lavender" aria-hidden="true" />
+          <Search className="w-3.5 h-3.5 text-ink-sand" aria-hidden="true" />
           {shortcutLabel && (
-            <span className="hidden md:inline-block text-xs tracking-widest font-semibold text-brand-lavender/90">
+            <span className="hidden md:inline-block text-xs tracking-widest font-semibold text-ink-sand">
               {shortcutLabel}
             </span>
           )}

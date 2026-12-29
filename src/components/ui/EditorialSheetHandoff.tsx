@@ -61,6 +61,7 @@ export function EditorialSheetHandoff({
     <section
       id={id}
       data-editorial-sheet="true"
+      data-surface-variant={surface}
       className={`relative z-20 w-full ${surfaceClasses} ${overlapStyles} ${overflowClass} ${className}`.trim()}
     >
       {hasSeam && <ThresholdSeam surface={surface} variant={seamMode === "knot" ? "knot" : "full"} />}

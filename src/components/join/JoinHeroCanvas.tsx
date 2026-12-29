@@ -18,6 +18,7 @@ import { ShadowLatticeDecal } from "./ShadowLatticeDecal";
 import { MorningVolumetrics } from "./MorningVolumetrics";
 import { LeafDrift } from "./LeafDrift";
 import { CraneCameraRig } from "./CraneCameraRig";
+import { CursorGlow } from "./CursorGlow";
 import { WhiteoutFinale } from "./WhiteoutFinale";
 import { MorningEnvironment } from "./env/MorningEnvironment";
 import { MorningKeyLight } from "./env/MorningKeyLight";
@@ -310,12 +311,9 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
             id="hero-skip-link"
             href="#membership-form"
             onClick={handleSkipToForm}
-            className="sangam-bracket inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#140C20]/75 text-[#F4F0FA] backdrop-blur-md text-xs font-mono tracking-wider hover:text-[#A6F0CF] hover:bg-[#140C20]/90 transition-[transform,opacity,background-color,color] will-change-[transform,opacity] cursor-pointer shrink-0 min-h-[44px]"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-accent-zari/45 bg-bg-sangam-deep px-5 font-sans text-sm font-medium text-ink-alabaster hover:border-accent-zari transition-[transform,opacity,background-color,color] will-change-[transform,opacity] cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-zari"
           >
             <span>{locale === "ta" ? "இப்போதே இணையுங்கள் ↓" : "Skip to Sign-Up Form ↓"}</span>
-            <span className="text-xs text-[#A6F0CF] font-body hidden md:inline">
-              {locale === "ta" ? "(படிவம்)" : "(Form)"}
-            </span>
           </a>
         </div>
       </div>
@@ -370,7 +368,10 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
               rimIntensity={2.2}
               rimPosition={[12, 3, -1]}
               // Nanban: the sun breaks through as the leaves part, and their shadow sweeps the path.
-              keyLevel={() => 0.62 + 0.6 * THREE.MathUtils.smoothstep(gateProgressRef.current ?? 0, 0.05, 0.75)}
+              // With sound on, the gate chime carries into the sunlight.
+              keyLevel={() =>
+                (0.62 + 0.6 * THREE.MathUtils.smoothstep(gateProgressRef.current ?? 0, 0.05, 0.75)) * (1 + 0.35 * soundEngine.getLevel())
+              }
             />
           ) : (
             <>
@@ -380,6 +381,8 @@ export function JoinHeroCanvas({ tier: propTier }: { tier?: "A" | "B" | "C" } = 
               <MorningLightShafts enabled={tier === "A" && !reducedMotion} reducedMotion={reducedMotion} />
             </>
           )}
+
+          {artPass && <CursorGlow />}
 
           {/* Scroll-driven Crane Camera Kinematics */}
           <CraneCameraRig scrollProgressRef={scrollProgressRef} lookLift={artPass ? ART_LOOK_LIFT : 0} fitWidth={artPass} />

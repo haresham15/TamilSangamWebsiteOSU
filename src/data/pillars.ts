@@ -145,7 +145,7 @@ const COMMUNITY_BROTHERHOOD_PILLAR: PillarData = {
   manifestoLead:
     "An open community on campus for every student. Whether you grew up in Tamil Nadu, across the diaspora, or are discovering Tamil culture for the first time, we connect over shared meals, Pongal and Diwali nights, game and trivia nights, and good company.",
   manifestoLeadTa:
-    "ஒஹையோ பல்கலைக்கழகத்தில் அனைத்து மாணவர்களையும் அன்போடு ஒன்றிணைக்கும் குடும்பம். தென்னிந்திய சுவையான சாப்பாடு, ஓவல் புல்வெளி பிக்னிக், விளையாட்டு இரவுகள், மற்றும் புதிய மாணவர்களை வரவேற்கும் வழிகாட்டல் ஆகியவற்றின் மூலம் தோழமை மலர்கிறது.",
+    "ஓஹியோ பல்கலைக்கழகத்தில் அனைத்து மாணவர்களையும் அன்போடு ஒன்றிணைக்கும் குடும்பம். தென்னிந்திய சுவையான சாப்பாடு, ஓவல் புல்வெளி பிக்னிக், விளையாட்டு இரவுகள், மற்றும் புதிய மாணவர்களை வரவேற்கும் வழிகாட்டல் ஆகியவற்றின் மூலம் தோழமை மலர்கிறது.",
   futureEventVision:
     "Building an inclusive home away from home. We host annual welcome picnics, festive dinners with catered South Indian dishes, murder mystery game nights, and joint campus celebrations uniting students from all colleges.",
   futureEventVisionTa:

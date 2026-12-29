@@ -18,6 +18,8 @@ export interface CourtyardHeaderProps {
   tone?: "light" | "dark" | "peacock";
   /** id for the h2, so the parent section can use aria-labelledby. */
   titleId?: string;
+  /** Title words rise out of a mask. For one lead heading on a page. */
+  masked?: boolean;
 }
 
 export const CourtyardHeader: React.FC<CourtyardHeaderProps> = ({
@@ -31,6 +33,7 @@ export const CourtyardHeader: React.FC<CourtyardHeaderProps> = ({
   dark = false,
   tone,
   titleId,
+  masked = false,
 }) => {
   const resolvedTone = tone ?? (dark ? "dark" : "light");
   const onDark = resolvedTone !== "light";
@@ -57,7 +60,7 @@ export const CourtyardHeader: React.FC<CourtyardHeaderProps> = ({
 
           <div className="space-y-1">
             <h2 id={titleId} className={`text-3xl sm:text-5xl lg:text-6xl font-serif font-normal tracking-tight leading-[1.12] ${onDark ? "text-ink-alabaster" : "text-ink-earth"}`}>
-              <SplitText text={title} splitType="words" effect="rise" mask />
+              <SplitText text={title} splitType="words" effect="rise" mask={masked} />
             </h2>
 
             {tamilTitle && (

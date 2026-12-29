@@ -7,6 +7,7 @@
 .frame[data-ready="true"] > .poster { opacity: 0; transition: opacity .25s; }
 .intro { position: absolute; top: max(100px, 13%); left: 5%; font-size: 12px; letter-spacing: .1em; pointer-events: none; }
 .intro p + p { margin-top: 12px; }
+.intro .title { font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.08; letter-spacing: -.01em; text-shadow: 0 2px 24px var(--color-bg); }
 .caption { position: absolute; bottom: 5%; left: 5%; right: 5%; pointer-events: none; }
 .caption p { margin-top: 8px; }
 .captionStack { display: grid; }
@@ -14,8 +15,8 @@
 .exitWash { position: absolute; inset: 0; z-index: 2; background: var(--color-bg); pointer-events: none; }
 .skip { position: absolute; z-index: 5; right: 5%; bottom: max(5%, 96px); display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 20px; border: 1px solid var(--color-accent); border-radius: 8px; color: var(--color-ink); background: var(--color-surface); font-size: 13px; font-weight: 500; backdrop-filter: blur(8px); transition: background-color 0.2s, transform 0.2s; }
 .skip:focus-visible, .stills button:focus-visible { outline: 3px solid var(--color-accent-3); outline-offset: 5px; }
-.stills { display: flex; gap: 4px; margin-top: 12px; pointer-events: auto; }
-.stills button { width: 48px; height: 48px; border-radius: 8px; border-bottom: 2px solid transparent; color: var(--color-ink); background: var(--color-surface); font-size: 14px; font-variant-numeric: tabular-nums; }
+.stills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; pointer-events: auto; }
+.stills button { min-width: 48px; min-height: 48px; padding: 0 14px; border-radius: 8px; border-bottom: 2px solid transparent; color: var(--color-ink); background: var(--color-surface); font-size: 14px; font-variant-numeric: tabular-nums; }
 .stills button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-accent); }
 .sheet { position: relative; z-index: 20; }
 @media (min-aspect-ratio: 13/10) {

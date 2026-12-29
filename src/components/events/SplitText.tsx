@@ -20,7 +20,7 @@ export function SplitText({
   text,
   className = "",
   delay = 0.05,
-  duration = 0.55,
+  duration = 0.35,
   stagger = 0.025,
 }: SplitTextProps) {
   // Words stay whole when the title wraps; letters are grapheme clusters, so Tamil vowel signs never detach.
@@ -43,29 +43,24 @@ export function SplitText({
   const letterVariants: Variants = {
     hidden: {
       opacity: 0,
-      y: 40,
-      rotateX: -45,
-      filter: "blur(2px)",
+      y: 12,
     },
     visible: {
       opacity: 1,
       y: 0,
-      rotateX: 0,
-      filter: "blur(0px)",
       transition: {
         duration,
-        ease: [0.16, 1, 0.3, 1], // Custom magazine mechanical settling ease
+        ease: [0.33, 1, 0.68, 1],
       },
     },
   };
 
   return (
     <motion.span
-      className={`inline-block overflow-hidden ${className}`}
+      className={`inline-block ${className}`}
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      style={{ perspective: 1000 }}
     >
       {words.map((letters, w) => (
         <React.Fragment key={w}>
@@ -75,8 +70,7 @@ export function SplitText({
               <motion.span
                 key={i}
                 variants={letterVariants}
-                className="inline-block transform-gpu will-change-transform"
-                style={{ transformOrigin: "bottom center" }}
+                className="inline-block will-change-transform"
               >
                 {char}
               </motion.span>

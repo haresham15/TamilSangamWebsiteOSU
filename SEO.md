@@ -7,7 +7,7 @@
 > - `Ohio State Tamil Sangam`
 > - `Tamil student organization Ohio State`
 > - `Columbus Tamil student community`
-> - `ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்`
+> - `ஓஹியோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்`
 
 ---
 
@@ -165,9 +165,9 @@ Implemented in [`src/components/seo/JsonLd.tsx`](file:///c:/Users/hares/OneDrive
 ### 4.2 Native Tamil Script Keyword Targets (Unicode SEO)
 
 - `தமிழ் சங்கம்` (Tamil Sangam)
-- `ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்` (Ohio State University Tamil Sangam)
-- `ஓஹையோ தமிழ் சங்கம்` (Ohio Tamil Sangam)
-- `ஓஹையோ ஸ்டேட் பல்கலைக்கழகம்` (Ohio State University)
+- `ஓஹியோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்` (Ohio State University Tamil Sangam)
+- `ஓஹியோ தமிழ் சங்கம்` (Ohio Tamil Sangam)
+- `ஓஹியோ ஸ்டேட் பல்கலைக்கழகம்` (Ohio State University)
 - `கொலம்பஸ் தமிழ்` (Columbus Tamil)
 - `யாதும் ஊரே யாவரும் கேளிர்` (Ancient Sangam Motto)
 

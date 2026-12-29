@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { createPortal } from "react-dom";
-import { useRouter } from "next/navigation";
+import { usePageTransition } from "@/components/providers/TransitionProvider";
 import { useLocale } from "@/context/LocaleContext";
 import { useAudio } from "@/context/AudioContext";
 import { useModalScrollLock } from "@/hooks/useModalScrollLock";
@@ -18,6 +18,7 @@ import { SITE_CONFIG } from "@/data/siteConfig";
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenChat: () => void;
 }
 
 interface SearchItem {
@@ -29,8 +30,8 @@ interface SearchItem {
   icon: React.ReactNode;
 }
 
-export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose }) => {
-  const router = useRouter();
+export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onOpenChat }) => {
+  const { navigate } = usePageTransition();
   const { locale } = useLocale();
   const { playClick } = useAudio();
   const [query, setQuery] = useState("");
@@ -52,10 +53,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       { id: "p-events", category: "Page", title: "Events / நிகழ்வுகள்", subtitle: "Upcoming festivals & Ticket drops", href: "/events", icon: <Calendar className="w-4 h-4 text-accent-zari" /> },
       { id: "p-about", category: "Page", title: "About / எங்களைப் பற்றி", subtitle: "Mission, Constitution, History & FAQ", href: "/about", icon: <Sparkles className="w-4 h-4 text-brand-teal-dark" /> },
       { id: "p-board", category: "Page", title: "Board / குழு", subtitle: "Executive leadership & committee chairs", href: "/board", icon: <Users className="w-4 h-4 text-brand-lavender" /> },
-      { id: "p-games", category: "Page", title: "The Sangam Arcade / விளையாட்டு", subtitle: "Monthly Tamil Wordle (Sollu) & Connections (Thodarpu)", href: "/games", icon: <Gamepad2 className="w-4 h-4 text-brand-teal-dark" /> },
-      { id: "p-sollu", category: "Page", title: "Sollu / சொல்லு", subtitle: "Monthly Tamil Wordle · Tanglish & தமிழ் Akshara puzzle", href: "/games?game=sollu", icon: <Gamepad2 className="w-4 h-4 text-brand-teal-dark" /> },
-      { id: "p-thodarpu", category: "Page", title: "Thodarpu / தொடர்பு", subtitle: "Monthly Tamil Connections · 16 Cultural Tiles puzzle", href: "/games?game=thodarpu", icon: <Gamepad2 className="w-4 h-4 text-accent-kumkum-dark" /> },
-      { id: "p-nanba", category: "Page", title: "Ask Nanba / நண்பா (AI Guide)", subtitle: "Chat with Nanba or search verified club knowledge", href: "/guide", icon: <NanbaAvatar size={16} className="w-4 h-4 shrink-0" /> },
+      { id: "p-games", category: "Page", title: "The Sangam Arcade / விளையாட்டு", subtitle: "12 daily puzzles, plus 3 flagship editions on the 1st and 15th", href: "/games", icon: <Gamepad2 className="w-4 h-4 text-brand-teal-dark" /> },
+      { id: "p-sollu", category: "Page", title: "Sollu / சொல்லு", subtitle: "Tamil Wordle · new on the 1st and 15th · Tanglish & தமிழ் Akshara puzzle", href: "/games?game=sollu", icon: <Gamepad2 className="w-4 h-4 text-brand-teal-dark" /> },
+      { id: "p-thodarpu", category: "Page", title: "Thodarpu / தொடர்பு", subtitle: "Tamil Connections · new on the 1st and 15th", href: "/games?game=thodarpu", icon: <Gamepad2 className="w-4 h-4 text-accent-kumkum-dark" /> },
+      { id: "p-nanba", category: "Page", title: "Ask Nanba / நண்பா (AI Guide)", subtitle: "Chat with Nanba or search verified club knowledge", href: "#nanba", icon: <NanbaAvatar size={16} className="w-4 h-4 shrink-0" /> },
       { id: "p-join", category: "Page", title: "Join / இணைந்திடுங்கள்", subtitle: "Guestbook & free student membership", href: "/join", icon: <Users className="w-4 h-4 text-brand-teal-dark" /> },
       { id: "p-groupme", category: "Page", title: "GroupMe Campus Chat / பிரதான அரட்டை", subtitle: "Join our active student campus chat", href: SITE_CONFIG.groupMeUrl, icon: <Users className="w-4 h-4 text-brand-teal-dark" /> },
       { id: "p-instagram", category: "Page", title: "Instagram (@tamilsangam.osu)", subtitle: "Official announcements, photo drops & reels", href: SITE_CONFIG.instagramUrl, icon: <Sparkles className="w-4 h-4 text-accent-kumkum-dark" /> },
@@ -98,7 +99,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         category: "FAQ" as const,
         title: `${f.questionEn}`,
         subtitle: f.answerEn.slice(0, 75) + "...",
-        href: "/about#faq",
+        href: "/faq",
         icon: <HelpCircle className="w-4 h-4 text-brand-lavender" />,
       })),
     ],
@@ -130,9 +131,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
     (item: SearchItem) => {
       playClick();
       onClose();
-      router.push(item.href);
+      if (item.id === "p-nanba") onOpenChat();
+      else if (item.href.startsWith("http")) window.open(item.href, "_blank", "noopener,noreferrer");
+      else navigate(item.href);
     },
-    [onClose, playClick, router]
+    [onClose, onOpenChat, playClick, navigate]
   );
 
   useEffect(() => {
@@ -179,7 +182,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   return createPortal(
     <div
       onClick={onClose}
-      className="sangam-curtain z-[100] flex items-start justify-center pt-16 sm:pt-24 p-4 sm:p-8 animate-fadeIn"
+      className="sangam-curtain z-[100] flex items-start justify-center pt-16 sm:pt-24 p-4 sm:p-8"
     >
       <div 
         role="dialog"

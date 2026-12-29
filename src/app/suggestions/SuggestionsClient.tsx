@@ -95,7 +95,7 @@ function SubmitSuggestionButton() {
   const { pending } = useFormStatus();
 
   return (
-    <Magnet magnetStrength={2} maxOffset={8}>
+    <Magnet magnetStrength={2} maxOffset={6}>
       <MuttramButton type="submit" variant="primary" disabled={pending}>
         {pending ? (
           <span className="inline-flex items-center gap-2">
@@ -224,7 +224,7 @@ export function SuggestionsClient() {
         </div>
 
         {/* Hero Editorial Header Overlay */}
-        <div className="absolute top-28 sm:top-32 left-6 sm:left-12 lg:left-16 z-20 pointer-events-none max-w-xl">
+        <div className="absolute top-28 sm:top-32 left-6 sm:left-12 lg:left-16 z-20 pointer-events-none max-w-xl before:absolute before:-inset-x-24 before:-inset-y-16 before:-z-10 before:bg-[radial-gradient(closest-side,var(--color-bg-sangam-deep)_35%,transparent)] before:opacity-90">
           <h1 className="font-serif text-4xl sm:text-6xl text-[#F4F0FA] font-normal tracking-tight leading-none mb-2">
             Ideas &amp; Suggestions <span className="sr-only">· Propose a Campus Event | OSU Tamil Sangam at The Ohio State University</span>
           </h1>

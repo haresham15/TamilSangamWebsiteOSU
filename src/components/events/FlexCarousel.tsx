@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
+import React, { ViewTransition, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from "ogl";
 import "./FlexCarousel.css";
 
@@ -1438,7 +1438,13 @@ const FlexCarousel = React.forwardRef<FlexCarouselHandle, FlexCarouselProps>(fun
       {captions && current && revealed && (
         <div className="flex-carousel__caption text-ink-earth" aria-hidden="true">
           <span key={active} className="flex-carousel__title font-serif">
-            {current.title || current.alt}
+            {current.slug ? (
+              <ViewTransition name={`event-title-${current.slug}`} share="title-morph" default="none">
+                <span>{current.title || current.alt}</span>
+              </ViewTransition>
+            ) : (
+              current.title || current.alt
+            )}
             {current.subtitle && <span className="flex-carousel__subtitle font-sans text-ink-umber">{current.subtitle}</span>}
           </span>
           <span className="flex-carousel__count font-mono text-ink-umber" data-hidden={focusOpen ? "" : undefined}>

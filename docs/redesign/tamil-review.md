@@ -40,3 +40,12 @@ All Tamil strings rendered in 3D canvas textures follow the `tamil-text` skill g
 - **Transliteration**: *Ohio Tamil Sangam*
 - **Literal Meaning**: Ohio Tamil Sangam
 - **Native Review Status**: **VERIFIED** (standard official club title).
+
+---
+
+### Site audit, December 2026
+
+- **Ohio**: every spelling (ஒஹையோ, ஒஹியோ, ஓஹையோ) is now `ஓஹியோ`, chosen by the club. This includes the official Tamil name in `src/data/siteConfig.ts` and `src/lib/seo.ts`.
+- **FAQ eyebrow**: `வினா-விடை` is now `கேள்வி-பதில்`, matching the menu, loader and footer.
+- **Arcade subtitle**: `களஞ்சியம் · இருவாரத் தமிழ்ப் புதிர்கள்` is now `களஞ்சியம் · தமிழ்ப் புதிர்கள்`. "Biweekly" was dropped because 12 of the games are daily.
+- **Native Review Status**: wording changes 2 and 3 need a quick read by a Tamil speaker.

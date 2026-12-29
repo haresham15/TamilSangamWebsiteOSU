@@ -4,6 +4,7 @@
 // merged draw), spaced by their real advance widths along the curve, and the existing
 // Tamil inscription on the gate's name board.
 import React, { useEffect, useMemo } from "react";
+import { SITE_FACTS } from "@/data/siteConfig";
 import * as THREE from "three";
 import { Font } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
@@ -15,7 +16,7 @@ import fontData from "./optimerBoldCaps.json";
 import { ARCH, PLAQUE } from "./ironwork";
 
 const WORD = "TAMIL SANGAM";
-const INSCRIPTION = "ஓஹியோ தமிழ் சங்கம் · EST. 2021";
+const INSCRIPTION = `ஓஹியோ தமிழ் சங்கம் · EST. ${SITE_FACTS.foundedYear}`;
 const SIZE = 0.3;
 const DEPTH = 0.065;
 const TRACKING = 0.05;

@@ -239,7 +239,7 @@ function createArenaBackWallTexture(anisotropy: number): THREE.CanvasTexture | n
   ctx.fillText("★ TAMIL SANGAM AT OHIO STATE • FESTIVAL ARENA STAGE ★", cx, reticleY - 290);
   ctx.font = "bold 20px 'Mukta Malar', 'Noto Sans Tamil', sans-serif";
   ctx.fillStyle = "rgba(255, 235, 175, 0.65)";
-  ctx.fillText("சுழற்சி மையப்புள்ளி · தூய தமிழ் மரபு · ஓஹையோ தமிழ்ச் சங்கம்", cx, reticleY + 290);
+  ctx.fillText("சுழற்சி மையப்புள்ளி · தூய தமிழ் மரபு · ஓஹியோ தமிழ்ச் சங்கம்", cx, reticleY + 290);
   ctx.restore();
 
   // 3B. Left Middle Register: Cultural Stage (Behind Left Crowd)

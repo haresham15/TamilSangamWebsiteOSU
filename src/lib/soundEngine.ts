@@ -68,6 +68,12 @@ class SoundEngine {
   private masterGain: GainNode | null = null;
   private woodenImpulseBuffer: AudioBuffer | null = null;
 
+  // Level meter for sound-reactive light
+  private meter: AnalyserNode | null = null;
+  private meterData: Float32Array<ArrayBuffer> | null = null;
+  private meterLevel = 0;
+  private meterTime = 0;
+
   // Ambient Tambura Drone Nodes
   private tamburaNodes: {
     oscRoot: OscillatorNode;
@@ -234,6 +240,12 @@ class SoundEngine {
     this.compressor.connect(this.masterGain);
     this.masterGain.connect(ctx.destination);
 
+    // Metered after the mute gain, so silence reads as zero.
+    this.meter = ctx.createAnalyser();
+    this.meter.fftSize = 1024;
+    this.meterData = new Float32Array(this.meter.fftSize);
+    this.masterGain.connect(this.meter);
+
     // Lifecycle handlers
     if (typeof document !== "undefined") {
       document.addEventListener("visibilitychange", () => {
@@ -277,6 +289,24 @@ class SoundEngine {
     } else {
       this.startAmbientDrone();
     }
+  }
+
+  /**
+   * Loudness of what is playing now, 0 to 1, for lights that follow the sound.
+   * Rises in about 40 ms and falls over 350 ms. Never creates the audio context.
+   */
+  public getLevel(): number {
+    if (!this.ctx || !this.meter || !this.meterData) return 0;
+    const dt = this.ctx.currentTime - this.meterTime;
+    if (dt <= 0) return this.meterLevel;
+    this.meterTime = this.ctx.currentTime;
+    this.meter.getFloatTimeDomainData(this.meterData);
+    let sum = 0;
+    for (const sample of this.meterData) sum += sample * sample;
+    // The tambura alone sits near 0.02 RMS; a temple bell reaches several times that.
+    const target = Math.min(1, Math.sqrt(sum / this.meterData.length) * 6);
+    this.meterLevel += (target - this.meterLevel) * (1 - Math.exp(-dt / (target > this.meterLevel ? 0.04 : 0.35)));
+    return this.meterLevel;
   }
 
   public getMuted(): boolean {

@@ -5,6 +5,7 @@ import {
   decodeHtmlEntities,
   normalizeAllDayDates,
   getNewYorkDateKey,
+  getNewYorkMonth,
   formatEventTimeET,
 } from "./parse";
 
@@ -131,5 +132,12 @@ describe("Google Calendar Parser (parse.ts)", () => {
       expect(formatted.includes("EST")).toBe(false);
       expect(formatted.includes("EDT")).toBe(false);
     });
+  });
+});
+
+describe("getNewYorkMonth", () => {
+  it("uses the New York month, not the UTC one", () => {
+    const month = getNewYorkMonth(new Date("2027-01-01T02:00:00Z"));
+    expect([month.getFullYear(), month.getMonth(), month.getDate()]).toEqual([2026, 11, 1]);
   });
 });

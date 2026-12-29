@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
+import { useSwapDirection } from "@/hooks/useSwapDirection";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -149,7 +150,7 @@ export function JoinClient() {
   const [major, setMajor] = useState("");
   const [membershipType, setMembershipType] = useState<"general" | "performer" | "committee" | "fireside">("general");
   const [buckeyeRole, setBuckeyeRole] = useState("Undergraduate");
-  const [monthlyDispatchOptIn, setMonthlyDispatchOptIn] = useState(true);
+  const [monthlyDispatchOptIn, setMonthlyDispatchOptIn] = useState(false);
   const [notes, setNotes] = useState("");
   const [incomingPillar, setIncomingPillar] = useState<string | null>(null);
 
@@ -261,6 +262,7 @@ export function JoinClient() {
     },
   ];
 
+  const trackDirection = useSwapDirection(fitOptions.findIndex((o) => o.id === membershipType));
   const selectedTrackLabel = fitOptions.find((o) => o.id === membershipType)?.label;
   const chapterStatus = locale === "ta" ? SITE_CONFIG.chapterStatusTa : SITE_CONFIG.chapterStatusEn;
 
@@ -409,7 +411,7 @@ export function JoinClient() {
                           <Music2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-purple" aria-hidden="true" />
                           <div>
                             <span className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple">
-                              Dance Troupe &amp; Stage Performance Sign-Ups
+                              Dance Team &amp; Performances
                             </span>
                             <p className="mt-1 font-serif text-base text-ink-earth">
                               Looking to join Kuthu, Gaana, or fusion choreography?
@@ -422,14 +424,14 @@ export function JoinClient() {
                             variant="secondary"
                             icon={<Sparkles className="h-4 w-4" aria-hidden="true" />}
                           >
-                            Dance Form Space
+                            See the dance page
                           </MuttramButton>
                         </div>
                       </div>
                     )}
 
                     {/* Selected Track Ribbon */}
-                    <div key={selectedTrackLabel} className="panel-swap flex flex-wrap items-center justify-between gap-3 border-l-[3px] border-l-brand-purple bg-brand-purple-soft px-4 py-2">
+                    <div key={selectedTrackLabel} style={{ "--swap-x": `${trackDirection * 24}px`, "--swap-y": "0px" } as React.CSSProperties} className="panel-swap flex flex-wrap items-center justify-between gap-3 border-l-[3px] border-l-brand-purple bg-brand-purple-soft px-4 py-2">
                       <p className="flex items-center gap-2 font-sans text-sm text-ink-earth">
                         <Sparkles className="size-4 shrink-0 text-brand-purple" aria-hidden="true" />
                         <span>
@@ -532,44 +534,6 @@ export function JoinClient() {
                                 {role.label}
                               </span>
                               <span className="mt-0.5 block font-sans text-sm text-ink-umber">{role.desc}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </fieldset>
-
-                    {/* Prompt 04: Involvement Track Selector Inside Form */}
-                    <fieldset className="space-y-4">
-                      <legend className="block">
-                        <span className="block font-serif text-xl font-normal text-ink-earth sm:text-2xl">
-                          Involvement Track
-                        </span>
-                        <span className="mt-1 block font-sans text-sm leading-relaxed text-ink-umber">
-                          Choose your primary focus (you can always participate in multiple tracks).
-                        </span>
-                      </legend>
-
-                      <div className="grid grid-cols-1 gap-3 pt-1 lg:grid-cols-2">
-                        {fitOptions.map((opt) => {
-                          const isSelected = membershipType === opt.id;
-                          return (
-                            <button
-                              key={opt.id}
-                              type="button"
-                              aria-pressed={isSelected}
-                              onClick={() => {
-                                audioLayer.playTapeClack();
-                                setMembershipType(opt.id);
-                              }}
-                              className={`${CHOICE_BASE} ${isSelected ? CHOICE_ON : CHOICE_OFF}`}
-                            >
-                              <span className="mb-1 flex items-center gap-2">
-                                <opt.icon className={`h-4 w-4 ${isSelected ? "text-brand-purple" : "text-ink-umber"}`} aria-hidden="true" />
-                                <span className={`font-serif text-base ${isSelected ? "font-semibold text-brand-purple" : "font-medium text-ink-earth"}`}>
-                                  {opt.label}
-                                </span>
-                              </span>
-                              <span className="block font-sans text-sm text-ink-umber">{opt.tagline}</span>
                             </button>
                           );
                         })}
@@ -681,6 +645,7 @@ export function JoinClient() {
                 data-testid="membership-pass"
                 className="p-6 sm:p-8"
               >
+                <span key={String(submitted)} aria-hidden="true" className="pass-sheen" />
                 <div className="border-b border-border-zari-muted pb-6">
                   <Eyebrow tone="dark">Tamil Sangam · Ohio State</Eyebrow>
                   <h2 className="mt-4 font-serif text-2xl text-ink-alabaster">Your membership pass</h2>

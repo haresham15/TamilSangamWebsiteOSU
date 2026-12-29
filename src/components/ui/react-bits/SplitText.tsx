@@ -14,12 +14,13 @@ export interface SplitTextProps {
   as?: React.ElementType;
   splitType?: string;
   effect?: string;
+  /** Words rise out of a hidden edge instead of fading up. */
   mask?: boolean;
 }
 
 /**
  * SplitText Primitive (Inspired by reactbits.dev/text-animations/split-text)
- * Masked baseline rise entrance for English display headlines.
+ * Short word-by-word rise for English display headlines.
  */
 export function SplitText({
   text,
@@ -27,6 +28,7 @@ export function SplitText({
   stagger = 0.04,
   delay = 0,
   as: Component = "span",
+  mask = false,
 }: SplitTextProps) {
   const shouldReduceMotion = useReducedMotion();
   // useReducedMotion is null on the server; switching markup during hydration caused a
@@ -52,15 +54,15 @@ export function SplitText({
 
   const wordVariants = {
     hidden: {
-      y: "115%",
-      opacity: 0,
+      y: mask ? "115%" : 12,
+      opacity: mask ? 1 : 0,
     },
     visible: {
-      y: "0%",
+      y: 0,
       opacity: 1,
       transition: {
-        duration: 0.55,
-        ease: [0.16, 1, 0.3, 1] as const,
+        duration: mask ? 0.7 : 0.35,
+        ease: mask ? ([0.23, 1, 0.32, 1] as const) : ([0.33, 1, 0.68, 1] as const),
       },
     },
   };
@@ -73,11 +75,14 @@ export function SplitText({
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-10% 0px" }}
+        viewport={{ once: true, margin: "0px 0px -4% 0px" }}
       >
         {words.map((word, i) => (
           <React.Fragment key={i}>
-            <span className="inline-block overflow-hidden align-top leading-tight">
+            <span
+              // The padding keeps descenders inside the mask; only the vertical edges are clipped.
+              className={`inline-block align-top leading-tight ${mask ? "-mb-[0.18em] pb-[0.18em] [overflow-y:clip]" : ""}`}
+            >
               <motion.span variants={wordVariants} className="inline-block">
                 {word}
               </motion.span>

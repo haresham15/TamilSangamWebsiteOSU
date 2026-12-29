@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useCallback, useEffect } from "react";
+import { useSwapDirection } from "@/hooks/useSwapDirection";
 import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
 import { useAudio } from "@/context/AudioContext";
@@ -17,6 +18,7 @@ import { MuttramButton } from "@/components/muttram/MuttramButton";
 import { Eyebrow } from "@/components/muttram/Eyebrow";
 import { CulturalSection } from "@/components/ui/CulturalSection";
 import { CulturalCard } from "@/components/ui/CulturalCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
 import { useFaqSearch } from "@/components/faq/useFaqSearch";
 import {
@@ -63,6 +65,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
     { id: "Campus Shortcuts", label: "Campus Shortcuts", icon: GraduationCap },
     { id: "Club FAQs", label: "Sangam FAQs", icon: HelpCircle },
   ];
+  const categoryDirection = useSwapDirection(filterCategories.findIndex((c) => c.id === selectedCategory));
 
   // Support early interaction prior to client hydration completion
   useEffect(() => {
@@ -157,7 +160,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
         badge="COLUMBUS & OSU FIELD GUIDE"
         sublabel="STUDENT DIRECTORY & FAQ"
         surface="sandstone"
-        overlapHero={true}
+        overlapHero={false}
         overflowClass="overflow-x-clip"
       >
         {/* 1. S — Quick Orientation + Header + category filters + search */}
@@ -333,13 +336,18 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
 
               <div className="md:col-span-8">
                 {filteredSpots.length > 0 ? (
-                  <ul role="list" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                  <ul
+                    key={selectedCategory}
+                    role="list"
+                    className={`grid grid-cols-1 gap-6 lg:grid-cols-2 ${categoryDirection ? "panel-swap" : ""}`}
+                    style={{ "--swap-x": `${categoryDirection * 24}px`, "--swap-y": "0px" } as React.CSSProperties}
+                  >
                     {filteredSpots.map((spot, index) => (
+                      // Only the full-width lead of each category opens like a curtain; the rest just rise.
+                      <Reveal key={spot.id} as="li" kind={wide[index] ? "clip" : "rise"} className={wide[index] ? "lg:col-span-2" : ""}>
                       <CulturalCard
-                        key={spot.id}
-                        as="li"
                         variant="light"
-                        className={`flex flex-col p-6 sm:p-7 ${wide[index] ? "guide-lead lg:col-span-2 lg:p-10" : ""}`}
+                        className={`flex h-full flex-col p-6 sm:p-7 ${wide[index] ? "guide-lead lg:p-10" : ""}`}
                       >
                         <article className="flex h-full flex-col">
                           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -410,6 +418,7 @@ export function GuideClient({ initialPopularRanking }: GuideClientProps) {
                           </div>
                         </article>
                       </CulturalCard>
+                      </Reveal>
                     ))}
                   </ul>
                 ) : (

@@ -76,7 +76,7 @@ const THREE_PILLARS: PillarItem[] = [
     descTa:
       "தீபாவளி, ஓவல் பிக்னிக் மற்றும் கடந்த சங்கம நிகழ்வுகளின் புகைப்படத் தொகுப்புகளைப் பாருங்கள்.",
     ctaLabel: "Browse photos",
-    href: "/gallery",
+    href: "/events#photo-archives",
     accent: "text-accent-bronze",
     icon: Camera,
   },
@@ -98,7 +98,7 @@ export function SilkHoverPillars() {
       <span id="five-pillars" className="sr-only" aria-hidden="true" />
 
       <div className="mx-auto max-w-7xl px-6 sm:px-10 py-20 sm:py-28 grid grid-cols-1 md:grid-cols-12 gap-10">
-        <div className="md:col-span-5 md:sticky md:top-28 self-start">
+        <div className="md:col-span-4 md:sticky md:top-28 self-start">
           <CourtyardHeader
             eyebrow="Around the Site"
             title={locale === "ta" ? "மேலும் பார்க்க" : "More to Explore"}
@@ -108,7 +108,7 @@ export function SilkHoverPillars() {
           />
         </div>
 
-        <ol className="md:col-span-7 border-t border-border-warm">
+        <ol className="md:col-span-8 border-t border-border-warm">
           {THREE_PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
 
@@ -130,7 +130,8 @@ export function SilkHoverPillars() {
                     {locale === "ta" ? pillar.numTa : pillar.num}
                   </span>
 
-                  <div className="min-w-0">
+                  <div className="min-w-0 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-10">
+                    <div>
                     <div className="flex items-start justify-between gap-4">
                       <div className="space-y-1">
                         <h3 className="text-2xl sm:text-3xl font-serif font-normal text-ink-earth group-hover:text-brand-teal transition-colors">
@@ -152,9 +153,11 @@ export function SilkHoverPillars() {
                         {pillar.subtitleEn}
                       </span>
                     )}
+                    </div>
 
+                    <div>
                     <p
-                      className={`mt-3 max-w-xl text-sm sm:text-base font-sans text-ink-umber ${locale === "ta" ? "font-tamil leading-[1.7]" : "leading-relaxed"}`}
+                      className={`mt-3 max-w-xl lg:mt-0 text-sm sm:text-base font-sans text-ink-umber ${locale === "ta" ? "font-tamil leading-[1.7]" : "leading-relaxed"}`}
                       {...(locale === "ta" ? { lang: "ta", style: { letterSpacing: 0 } } : {})}
                     >
                       {locale === "ta" ? pillar.descTa : pillar.descEn}
@@ -164,6 +167,7 @@ export function SilkHoverPillars() {
                       {pillar.ctaLabel}
                       <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
+                    </div>
                   </div>
                 </Link>
               </Reveal>

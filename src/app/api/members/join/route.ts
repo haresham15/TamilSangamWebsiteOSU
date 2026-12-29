@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { validateEmail, dispatchEmail, generateGuestbookConfirmationHtml } from "@/lib/email";
 import { getLedgerStore } from "@/lib/ledgerStore";
-import { dispatchBoardNotification } from "@/lib/webhooks";
+import { dispatchBoardNotification, MEMBERSHIP_TRACKS, type MembershipTrack } from "@/lib/webhooks";
 import { checkRateLimit } from "../../stay-in-sangam/rateLimit";
 
 export const runtime = "nodejs";
@@ -12,12 +12,14 @@ interface MembershipRequest {
   name: string;
   email: string;
   major: string;
-  membershipType: "general" | "performer" | "committee";
+  membershipType: MembershipTrack;
   buckeyeRole?: string;
   monthlyDispatchOptIn?: boolean;
   notes: string;
   submittedAt: string;
 }
+
+const isTrack = (value: unknown): value is MembershipTrack => MEMBERSHIP_TRACKS.some((track) => track === value);
 
 export async function POST(request: NextRequest) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "local";
@@ -40,7 +42,7 @@ export async function POST(request: NextRequest) {
   if (typeof name !== "string" || !name.trim() || name.length > 120 ||
       typeof email !== "string" || typeof major !== "string" || major.length > 160 ||
       typeof notes !== "string" || notes.length > 2500 ||
-      (membershipType !== "general" && membershipType !== "performer" && membershipType !== "committee")) {
+      !isTrack(membershipType)) {
     return NextResponse.json({ success: false, error: "Please provide valid membership details." }, { status: 400 });
   }
   const validation = validateEmail(email);

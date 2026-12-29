@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { DancePerformanceSpace, DEFAULT_DIWALI_FORM_EMBED_URL } from "@/components/dance/DancePerformanceSpace";
+import { DancePerformanceSpace } from "@/components/dance/DancePerformanceSpace";
 import { BreadcrumbJsonLd, DanceJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata, ROUTE_METADATA } from "@/lib/seo";
 
@@ -9,9 +9,9 @@ export const metadata: Metadata = buildMetadata({
   description: ROUTE_METADATA.dance.description,
   path: "/dance",
   keywords: [
-    "OSU Indian dance auditions",
+    "OSU Indian dance team",
     "Kuthu and Gaana dance troupe Ohio State",
-    "Diwali dance sign-ups OSU",
+    "Diwali dance OSU",
     "South Asian choreography Columbus",
     "Bharatanatyam collegiate dance Ohio State",
     "Free dance workshops OSU",
@@ -29,9 +29,7 @@ export default function DancePage() {
       <BreadcrumbJsonLd items={breadcrumbs} />
       <DanceJsonLd />
 
-      {/* Header (sangam-deep) → categories (ivory) → form (sandstone) → dancer FAQ (peacock-deep).
-          The ambient EditorialBackgroundCanvas now lives on the header band only. */}
-      <DancePerformanceSpace googleFormEmbedUrl={DEFAULT_DIWALI_FORM_EMBED_URL} />
+      <DancePerformanceSpace />
     </div>
   );
 }

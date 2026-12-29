@@ -304,14 +304,15 @@ export function GamesHeroCanvas() {
         <div className={styles.overlays}>
           <div ref={intro} className={styles.intro}>
             <p>OSU Tamil Sangam presents</p>
+            <p className={styles.title}>The Sangam Arcade</p>
             <p>Scroll <span aria-hidden="true">·</span> <span lang="ta" className="font-tamil tracking-normal normal-case leading-relaxed">கீழே செல்</span></p>
           </div>
           {staticMode && (
             <div className={styles.caption}>
-              <div className={styles.stills} aria-label="Beach Blast stills">
+              <div className={styles.stills} role="group" aria-label="Beach Blast stills">
                 {GAMES_POSTERS.map((item, index) => (
-                  <button key={item.title} type="button" aria-label={`Show ${item.title}`} aria-pressed={still === index} onClick={() => setStill(index)}>
-                    {index + 1}
+                  <button key={item.title} type="button" title={item.title} aria-pressed={still === index} onClick={() => setStill(index)}>
+                    {index + 1}. {item.title}
                   </button>
                 ))}
               </div>

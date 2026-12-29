@@ -23,7 +23,7 @@ const orgSchema = {
     "Ohio State Tamil Sangam",
     "Tamil Sangam Ohio State University",
     "Tamil Student Association OSU",
-    "ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்",
+    "ஓஹியோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்",
     "OSU TS",
   ],
   url: "https://tamil-sangam-website-osu.vercel.app",

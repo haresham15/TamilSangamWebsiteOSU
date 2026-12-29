@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_FACTS } from "@/data/siteConfig";
 import { SITE_URL } from "@/lib/seo";
 
 export const alt = "OSU Tamil Sangam · Student-Led Tamil Organization at Ohio State";
@@ -104,7 +105,7 @@ export default async function Image() {
               fontWeight: 700,
             }}
           >
-            <span>Recognized Student Organization · Est. 2021</span>
+            <span>Recognized Student Organization · Est. {SITE_FACTS.foundedYear}</span>
           </div>
         </div>
 
@@ -253,7 +254,7 @@ export default async function Image() {
                 letterSpacing: 0,
               }}
             >
-              ஒஹையோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்
+              ஓஹியோ மாநிலப் பல்கலைக்கழகத் தமிழ்ச் சங்கம்
             </p>
 
             <p

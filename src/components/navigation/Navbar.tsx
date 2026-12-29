@@ -1,7 +1,7 @@
 // src/components/navigation/Navbar.tsx
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -10,7 +10,8 @@ import { useLocale } from "@/context/LocaleContext";
 import { useAudio } from "@/context/AudioContext";
 import { isEditionComplete } from "@/lib/gamesStorage";
 import { Magnet } from "@/components/ui/react-bits";
-import { NAV_ROUTES, PRIMARY_NAV_ROUTES, NavRoute } from "./navRoutes";
+import { DRAWER_EXTRA_ROUTES, PRIMARY_NAV_ROUTES, getActiveRoute, getRouteLabel } from "./navRoutes";
+import { useSurfaceTone } from "@/hooks/useSurfaceTone";
 import { SikkuKolamToggle } from "./SikkuKolamToggle";
 import { NavBilingualItem } from "./NavBilingualItem";
 import { LiquidGlass } from "@/components/ui/LiquidGlass";
@@ -49,21 +50,18 @@ export const Navbar: React.FC = () => {
 
   // Adaptive Backdrop & Hero Detection
   const [isPastHero, setIsPastHero] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const isDarkHero = isHeroRoute && !isPastHero;
 
-  // Track active route
-  const getActiveRoute = useCallback((): NavRoute => {
-    if (pathname === "/") return NAV_ROUTES[0];
-    const exact = NAV_ROUTES.find((r) => r.href !== "/" && pathname === r.href);
-    if (exact) return exact;
-    const prefixMatched = [...NAV_ROUTES]
-      .filter((r) => r.href !== "/" && pathname.startsWith(`${r.href}/`))
-      .sort((a, b) => b.href.length - a.href.length)[0];
-    return prefixMatched || NAV_ROUTES[0];
-  }, [pathname]);
+  const activeRoute = getActiveRoute(pathname);
+  const label = getRouteLabel(pathname);
+  const primaryLabel = locale === "ta" ? label.ta ?? label.en : label.en;
+  const secondaryLabel = label.ta ? (locale === "ta" ? label.en : label.ta) : null;
 
-  const activeRoute = getActiveRoute();
+  // The open drawer is always dark; the closed bar follows the band behind it.
+  const surfaceTone = useSurfaceTone(pathname);
+  const isLight = !isOpen && surfaceTone === "light";
+  const inkClass = isLight ? "text-ink-earth" : "text-ink-alabaster";
+  const mutedClass = isLight ? "text-ink-umber" : "text-ink-sand";
 
   // Scroll detection for dark hero vs. courtyard backdrop
   useEffect(() => {
@@ -113,7 +111,6 @@ export const Navbar: React.FC = () => {
           }
         }
         setIsPastHero(pastHero);
-        setIsScrolled(scrollY > 24);
 
         // Auto-collapse only on desktop if user scrolls far past open position (> 350px)
         if (isOpen && typeof window !== "undefined" && window.innerWidth >= 1024 && Math.abs(scrollY - openScrollYRef.current) > 350) {
@@ -212,7 +209,7 @@ export const Navbar: React.FC = () => {
               setIsOpen(false);
             }}
             aria-hidden="true"
-            className="fixed inset-0 z-[45] bg-[#0d0812]/80 pointer-events-auto cursor-pointer touch-none overscroll-none"
+            className="fixed inset-0 z-[45] bg-surface-base/85 pointer-events-auto cursor-pointer touch-none overscroll-none"
           />
         )}
       </AnimatePresence>
@@ -225,17 +222,13 @@ export const Navbar: React.FC = () => {
       >
         <div ref={navRef} className="pointer-events-auto relative w-full">
           <LiquidGlass
-            enabled={!shouldHideNav && (isOpen || isScrolled || isPastHero)}
-            variant="obsidian"
+            enabled={!shouldHideNav}
+            variant={isLight ? "solid-light" : "solid-dark"}
             intensity={isOpen ? "deep" : "subtle"}
             frost={isOpen ? "etched" : "light"}
             pulliReveal
             interactive
-            className={`relative w-full overflow-hidden transition-colors duration-300 ${
-              isOpen || isScrolled || isPastHero
-                ? "text-[#FAF5ED]"
-                : "bg-transparent text-[#FAF5ED]"
-            }`}
+            className={`relative w-full overflow-hidden transition-colors duration-300 ${inkClass}`}
           >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 sm:py-2">
           {/* ======================================================================= */}
@@ -247,9 +240,9 @@ export const Navbar: React.FC = () => {
               href="/"
               onClick={handleBrandClick}
               aria-label="OSU Tamil Sangam Home"
-              className="group flex min-h-11 items-center gap-2.5 text-left shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347] select-none pr-2"
+              className="group flex min-h-11 items-center gap-2.5 text-left shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari select-none pr-2"
             >
-              <div className="relative w-7 h-7 shrink-0 rounded-full bg-[#1C122B]/80 border border-[#C79347]/40 flex items-center justify-center p-1">
+              <div className="relative w-7 h-7 shrink-0 rounded-full bg-bg-sangam-deep border border-accent-zari/40 flex items-center justify-center p-1">
                 <Image
                   src="/emblem.svg"
                   alt="OSU Tamil Sangam Emblem"
@@ -259,68 +252,65 @@ export const Navbar: React.FC = () => {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif font-bold text-sm tracking-tight text-[#FAF5ED] group-hover:text-[#C79347] transition-colors leading-tight">
-                  {locale === "ta" ? "ஒஹையோ தமிழ் சங்கம்" : "OSU Tamil Sangam"}
+                <span className="font-serif font-bold text-sm tracking-tight group-hover:underline decoration-accent-zari underline-offset-4 leading-tight">
+                  {locale === "ta" ? "ஓஹியோ தமிழ் சங்கம்" : "OSU Tamil Sangam"}
                 </span>
                 <span
                   lang="ta"
                   style={{ letterSpacing: 0 }}
-                  className={`font-tamil text-xs text-[#CBBBA8] opacity-80 group-hover:opacity-100 transition-opacity mt-0.5 leading-none font-medium ${isOpen ? "hidden xl:block" : ""}`}
+                  className={`font-tamil text-xs ${mutedClass} mt-0.5 leading-none font-medium ${isOpen ? "hidden xl:block" : ""}`}
                 >
-                  {locale === "ta" ? "The Ohio State University" : "ஒஹியோ மாநிலப் பல்கலைக்கழகம்"}
+                  {locale === "ta" ? "The Ohio State University" : "ஓஹியோ மாநிலப் பல்கலைக்கழகம்"}
                 </span>
               </div>
             </Link>
 
             {/* Center Context Trigger: Visible ONLY when Collapsed (State A) */}
             <AnimatePresence mode="wait">
-              {!isOpen && (
-                <div className="flex items-center gap-2">
+              {!isOpen ? (
                   <motion.button
                     type="button"
                     key="collapsed-active-pill"
                     onClick={handleToggle}
-                    aria-label={`Current page: ${locale === "ta" ? activeRoute.ta : activeRoute.en}. Click to open navigation menu.`}
+                    aria-label={`Current page: ${primaryLabel}. Click to open navigation menu.`}
                     title="Click to explore all pages"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.2 }}
-                    className="sangam-bracket group inline-flex min-h-11 items-center gap-2 px-3.5 text-xs font-sans text-[#FAF5ED] select-none cursor-pointer transition-colors hover:text-[#C79347] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347]"
+                    transition={{ duration: 0.12 }}
+                    className="sangam-bracket group inline-flex min-h-11 items-center gap-2 px-3.5 text-xs font-sans select-none cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari"
                   >
-                    <span className="font-medium tracking-wide uppercase text-xs font-mono">
-                      {locale === "ta" ? activeRoute.ta : activeRoute.en}
-                    </span>
                     <span
-                      className="w-1 h-1 rotate-45 bg-[#2BB5A8]"
-                      aria-hidden="true"
-                    />
-                    <span
-                      lang="ta"
-                      style={{ letterSpacing: 0 }}
-                      className="font-tamil text-xs text-[#C79347] opacity-90 group-hover:opacity-100 transition-opacity"
+                      lang={locale === "ta" && label.ta ? "ta" : undefined}
+                      className={locale === "ta" && label.ta ? "font-tamil font-medium text-xs" : "font-medium tracking-wide uppercase text-xs font-mono"}
                     >
-                      {locale === "ta" ? activeRoute.en : activeRoute.ta}
+                      {primaryLabel}
                     </span>
+                    {secondaryLabel && (
+                      <>
+                        <span className="w-1 h-1 rotate-45 bg-accent-zari" aria-hidden="true" />
+                        <span
+                          lang={locale === "ta" ? undefined : "ta"}
+                          style={{ letterSpacing: 0 }}
+                          className={`font-tamil text-xs ${isLight ? "text-ink-umber" : "text-accent-zari"}`}
+                        >
+                          {secondaryLabel}
+                        </span>
+                      </>
+                    )}
                   </motion.button>
-                </div>
-              )}
-            </AnimatePresence>
-
-            {/* Middle Track: Staggered Bilingual Reveal (State B - Expanded) */}
-            <AnimatePresence>
-              {isOpen && (
+              ) : (
                 <motion.nav
                   key="desktop-expanded-links"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.12 }}
                   aria-label="Expanded Navigation"
-                  className="flex items-center gap-x-0.5 xl:gap-x-2 flex-1 justify-center py-0.5 px-1"
+                  className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-0.5 xl:gap-x-2 py-0.5 px-1"
                 >
-                  {PRIMARY_NAV_ROUTES.map((route, index) => {
-                    const isActive = activeRoute.href === route.href;
+                  {[...PRIMARY_NAV_ROUTES, ...DRAWER_EXTRA_ROUTES].map((route, index) => {
+                    const isActive = activeRoute?.href === route.href;
                     return (
                       <NavBilingualItem
                         key={route.href}
@@ -355,10 +345,10 @@ export const Navbar: React.FC = () => {
                         href="/join"
                         onClick={handleLinkClick}
                         tabIndex={isOpen ? 0 : -1}
-                        className="sangam-chamfer-sm group inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.12em] text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C79347] py-1.5 px-3.5 text-[#FAF5ED] hover:text-[#C79347] bg-[#271A3C]/90 hover:bg-[#352254] border border-[#C79347]/40"
+                        className="sangam-chamfer-sm group inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.12em] text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-zari py-1.5 px-3.5 text-ink-alabaster hover:text-accent-zari bg-surface-card-dark hover:bg-surface-card-dark/80 border border-accent-zari/40"
                       >
                         <span>{locale === "ta" ? "இணைந்திருங்கள்" : "Join Us"}</span>
-                        <span className="text-xs transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#2BB5A8]">
+                        <span className="text-xs transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-brand-teal-dark">
                           ↗
                         </span>
                       </Link>
@@ -388,7 +378,7 @@ export const Navbar: React.FC = () => {
                 aria-label="OSU Tamil Sangam Home"
                 className="group flex min-h-11 items-center gap-2 text-left shrink-0 cursor-pointer select-none"
               >
-                <div className="relative w-6 h-6 shrink-0 rounded-full bg-[#1C122B]/80 border border-[#C79347]/40 flex items-center justify-center p-0.5">
+                <div className="relative w-6 h-6 shrink-0 rounded-full bg-bg-sangam-deep border border-accent-zari/40 flex items-center justify-center p-0.5">
                   <Image
                     src="/emblem.svg"
                     alt="OSU Tamil Sangam Emblem"
@@ -398,15 +388,15 @@ export const Navbar: React.FC = () => {
                   />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-serif font-bold text-sm tracking-tight text-[#FAF5ED] leading-tight">
-                    {locale === "ta" ? "ஒஹையோ தமிழ் சங்கம்" : "OSU Tamil Sangam"}
+                  <span className="font-serif font-bold text-sm tracking-tight leading-tight">
+                    {locale === "ta" ? "ஓஹியோ தமிழ் சங்கம்" : "OSU Tamil Sangam"}
                   </span>
                   <span
                     lang="ta"
                     style={{ letterSpacing: 0 }}
-                    className="font-tamil text-xs leading-none mt-0.5 font-medium text-[#CBBBA8] opacity-80"
+                    className={`font-tamil text-xs leading-none mt-0.5 font-medium ${mutedClass}`}
                   >
-                    {locale === "ta" ? "The Ohio State University" : "ஒஹியோ மாநிலப் பல்கலைக்கழகம்"}
+                    {locale === "ta" ? "The Ohio State University" : "ஓஹியோ மாநிலப் பல்கலைக்கழகம்"}
                   </span>
                 </div>
               </Link>
@@ -416,15 +406,15 @@ export const Navbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleToggle}
-                  aria-label={`Current page: ${locale === "ta" ? activeRoute.ta : activeRoute.en}. Click to open navigation menu.`}
+                  aria-label={`Current page: ${primaryLabel}. Click to open navigation menu.`}
                   title="Click to explore all pages"
-                  className="sangam-bracket flex min-h-11 items-center gap-1.5 px-2.5 cursor-pointer text-xs font-mono uppercase tracking-wider text-[#FAF5ED]"
+                  className="sangam-bracket flex min-h-11 items-center gap-1.5 px-2.5 cursor-pointer text-xs font-mono uppercase tracking-wider"
                 >
                   <span className="font-medium truncate max-w-[84px]">
-                    {locale === "ta" ? activeRoute.ta : activeRoute.en}
+                    {primaryLabel}
                   </span>
                   <span
-                    className="w-1 h-1 rotate-45 bg-[#2BB5A8]"
+                    className="w-1 h-1 rotate-45 bg-brand-teal-dark"
                     aria-hidden="true"
                   />
                 </button>
@@ -452,8 +442,8 @@ export const Navbar: React.FC = () => {
                 >
                   <div className="sangam-hairline mb-4" aria-hidden="true" />
                   <div className="grid grid-cols-2 gap-2.5">
-                    {PRIMARY_NAV_ROUTES.map((route, index) => {
-                      const isActive = activeRoute.href === route.href;
+                    {[...PRIMARY_NAV_ROUTES, ...DRAWER_EXTRA_ROUTES].map((route, index) => {
+                      const isActive = activeRoute?.href === route.href;
                       return (
                         <motion.div
                           key={route.href}
@@ -466,18 +456,18 @@ export const Navbar: React.FC = () => {
                             onClick={handleLinkClick}
                             className={`sangam-bracket flex flex-col p-3 transition-colors ${
                               isActive
-                                ? "bg-[#271A3C]/50 text-[#FAF5ED]"
-                                : "bg-transparent text-[#CBBBA8] hover:bg-[#271A3C]/30 hover:text-[#FAF5ED]"
+                                ? "bg-surface-card-dark/50 text-ink-alabaster"
+                                : "bg-transparent text-ink-sand hover:bg-surface-card-dark/30 hover:text-ink-alabaster"
                             }`}
                           >
                             <span className="font-sans text-xs font-semibold inline-flex items-center gap-1.5">
                               {locale === "ta" ? route.ta : route.en}
                               {route.isNextEvent ? (
-                                <span className="font-mono text-[7.5px] font-bold uppercase tracking-wider text-[#2BB5A8]">
+                                <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-teal-dark">
                                   NEXT
                                 </span>
                               ) : route.isNew ? (
-                                <span className="font-mono text-[7.5px] font-bold uppercase tracking-wider text-[#C79347]">
+                                <span className="font-mono text-xs font-bold uppercase tracking-wider text-accent-zari">
                                   NEW
                                 </span>
                               ) : null}
@@ -485,7 +475,7 @@ export const Navbar: React.FC = () => {
                             <span
                               lang="ta"
                               style={{ letterSpacing: 0 }}
-                              className="font-tamil text-xs mt-0.5 text-[#2BB5A8]"
+                              className="font-tamil text-xs mt-0.5 text-brand-teal-dark"
                             >
                               {locale === "ta" ? route.en : route.ta}
                             </span>
@@ -501,7 +491,7 @@ export const Navbar: React.FC = () => {
                     <Link
                       href="/join"
                       onClick={handleLinkClick}
-                      className="sangam-chamfer w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#0F766E] text-[#FAF5ED] font-mono uppercase tracking-[0.14em] font-semibold text-xs hover:bg-[#0B5C56] transition-colors"
+                      className="sangam-chamfer w-full flex items-center justify-center gap-2 py-3 px-4 bg-brand-teal text-ink-alabaster font-mono uppercase tracking-[0.14em] font-semibold text-xs hover:bg-brand-teal-hover transition-colors"
                     >
                       <span>{locale === "ta" ? "இணைந்திருங்கள்" : "Join Us"}</span>
                       <span>↗</span>
@@ -513,7 +503,7 @@ export const Navbar: React.FC = () => {
           </div>
           </div>
           <AnimatePresence>
-            {(isScrolled || isPastHero || isOpen) && (
+            {!shouldHideNav && (
               <motion.div
                 key="nav-bottom-hairline"
                 initial={{ scaleX: 0, opacity: 0 }}

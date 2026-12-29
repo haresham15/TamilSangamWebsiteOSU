@@ -411,47 +411,107 @@ export function buildWalls() {
   ]);
 }
 
-export type CrateLabel = "coffee" | "cocoa";
-export interface Crate {
+export interface Speaker {
   x: number;
   y: number;
   z: number;
   size: number;
   turn: number;
-  label: CrateLabel;
 }
-const crate = (x: number, y: number, z: number, turn: number, label: CrateLabel, size = 1.1): Crate => ({ x, y, z, turn, label, size });
-/** Goods stacked at the edges of the floor, clear of the crowd's front rows. */
-export const CRATES: Crate[] = [
-  crate(-8.0, 0, 3.4, 0.22, "coffee"), crate(-6.8, 0, 3.0, -0.12, "cocoa"), crate(-7.5, 1.1, 3.2, 0.42, "cocoa", 0.95),
-  crate(8.1, 0, 3.6, -0.3, "cocoa"), crate(6.9, 0, 3.1, 0.1, "coffee"), crate(7.7, 1.1, 3.3, -0.12, "coffee", 0.95),
-  crate(-8.9, 0, 7.6, 0.35, "cocoa"), crate(8.9, 0, 7.9, -0.4, "coffee"),
+const speaker = (x: number, y: number, z: number, turn: number, size = 1.1): Speaker => ({ x, y, z, turn, size });
+/** Speaker stacks at the edges of the floor, clear of the crowd's front rows. Grilles face the crowd (+Z). */
+export const SPEAKERS: Speaker[] = [
+  speaker(-8.0, 0, 3.4, 0.22), speaker(-6.8, 0, 3.0, 0.12), speaker(-7.5, 1.1, 3.2, 0.2, 0.95),
+  speaker(8.1, 0, 3.6, -0.22), speaker(6.9, 0, 3.1, -0.12), speaker(7.7, 1.1, 3.3, -0.18, 0.95),
 ];
-/** Jute sacks slumped against the crates. */
-export const SACKS: { x: number; y: number; z: number; turn: number }[] = [
-  { x: -7.3, y: 0, z: 4.1, turn: 0.3 }, { x: -6.5, y: 0, z: 3.9, turn: -0.4 },
-  { x: 7.4, y: 0, z: 4.2, turn: -0.2 }, { x: 6.6, y: 0, z: 4.0, turn: 0.5 }, { x: 8.2, y: 0, z: 8.7, turn: 0.1 },
+/** Ground-supported lighting towers at the back of the floor. */
+export const TOWERS = [{ x: -8.9, z: 7.6, turn: 0.35 }, { x: 8.9, z: 7.9, turn: -0.4 }];
+export const TOWER_H = 3.6;
+/** Instruments and standing oil lamps set beside the stacks. */
+export const STAGE_PROPS: { kind: "lamp" | "dhol" | "parai"; x: number; z: number; turn: number }[] = [
+  { kind: "lamp", x: -7.3, z: 4.3, turn: 0 }, { kind: "dhol", x: -6.5, z: 3.95, turn: -0.4 },
+  { kind: "parai", x: 7.4, z: 4.05, turn: -0.2 }, { kind: "lamp", x: 6.6, z: 4.2, turn: 0 }, { kind: "dhol", x: 8.2, z: 8.7, turn: 0.3 },
 ];
 
 /**
- * Crates and sacks as one geometry. The texture (createGoodsTexture) is four cells across:
- * coffee side, cocoa side, bare slats, jute.
+ * Speakers, towers, drums and lamps as one geometry. The texture (createStageGearTexture) is four
+ * cells across: speaker front, black cabinet, metal (lower half steel, upper half brass), and drum
+ * (lower half wood and rope, upper half skin).
  */
-export function buildGoods() {
-  const cell = (g: THREE.BufferGeometry, pick: (face: number) => number) => {
+export function buildStageGear() {
+  const cell = (g: THREE.BufferGeometry, pick: (face: number) => number, v0 = 0, v1 = 1) => {
     const uv = g.attributes.uv as THREE.BufferAttribute;
-    for (let i = 0; i < uv.count; i++) uv.setX(i, (pick(Math.floor(i / 4)) + 0.02 + THREE.MathUtils.clamp(uv.getX(i), 0, 1) * 0.96) / 4);
+    for (let i = 0; i < uv.count; i++) {
+      uv.setXY(
+        i,
+        (pick(Math.floor(i / 4)) + 0.02 + THREE.MathUtils.clamp(uv.getX(i), 0, 1) * 0.96) / 4,
+        v0 + (0.02 + THREE.MathUtils.clamp(uv.getY(i), 0, 1) * 0.96) * (v1 - v0),
+      );
+    }
     return g;
   };
-  const parts: Part[] = CRATES.map((c) => ({
-    // BoxGeometry faces: +x -x +y -y +z -z, four vertices each. Lettering on the four sides.
-    geometry: cell(new THREE.BoxGeometry(c.size, c.size, c.size), (f) => (f === 2 || f === 3 ? 2 : c.label === "coffee" ? 0 : 1)),
+  const steel = (g: THREE.BufferGeometry) => cell(g, () => 2, 0, 0.5);
+  const brass = (g: THREE.BufferGeometry) => cell(g, () => 2, 0.5, 1);
+  const wood = (g: THREE.BufferGeometry) => cell(g, () => 3, 0, 0.5);
+  const skin = (g: THREE.BufferGeometry) => cell(g, () => 3, 0.5, 1);
+
+  // BoxGeometry faces: +x -x +y -y +z -z, four vertices each. Only +z carries the grille.
+  const parts: Part[] = SPEAKERS.map((c) => ({
+    geometry: cell(new THREE.BoxGeometry(c.size * 0.94, c.size, c.size * 0.82), (f) => (f === 4 ? 0 : 1)),
     position: [c.x, c.y + c.size / 2, c.z],
     rotation: [0, c.turn, 0],
   }));
-  for (const s of SACKS) {
-    const g = latheProfile([[0.02, 0], [0.3, 0.02], [0.37, 0.16], [0.36, 0.42], [0.26, 0.62], [0.1, 0.7], [0.15, 0.8], [0.02, 0.8]], { radialSegments: 18, capped: false });
-    parts.push({ geometry: cell(g, () => 3), position: [s.x, s.y, s.z], rotation: [0.05, s.turn, 0.07], scale: [1, 1, 0.8] });
+
+  /** Places a part given in local coordinates around (x, z), turned about Y. */
+  const place = (at: { x: number; z: number; turn: number }, geometry: THREE.BufferGeometry, [lx, ly, lz]: Vec3, tilt: Vec3 = [0, 0, 0]) => {
+    geometry.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...tilt)).setPosition(lx, ly, lz));
+    parts.push({ geometry, position: [at.x, 0, at.z], rotation: [0, at.turn, 0] });
+  };
+
+  for (const t of TOWERS) {
+    const half = 0.19;
+    place(t, steel(new THREE.BoxGeometry(0.9, 0.05, 0.9)), [0, 0.025, 0]);
+    for (const [x, z] of [[-half, -half], [half, -half], [half, half], [-half, half]]) {
+      place(t, steel(new THREE.CylinderGeometry(0.028, 0.028, TOWER_H, 8)), [x, TOWER_H / 2, z]);
+    }
+    const bays = 6;
+    const bay = TOWER_H / bays;
+    const slope = Math.atan2(half * 2, bay);
+    for (let k = 0; k < bays; k++) {
+      const y = (k + 0.5) * bay;
+      const lean = k % 2 ? slope : -slope;
+      const length = Math.hypot(half * 2, bay);
+      for (const side of [-half, half]) {
+        place(t, steel(new THREE.CylinderGeometry(0.013, 0.013, length, 5)), [0, y, side], [0, 0, lean]);
+        place(t, steel(new THREE.CylinderGeometry(0.013, 0.013, length, 5)), [side, y, 0], [lean, 0, 0]);
+      }
+    }
+    // Two lamp cans on a crossbar, aimed at the stage.
+    place(t, steel(new THREE.CylinderGeometry(0.026, 0.026, 1.0, 8)), [0, TOWER_H, 0], [0, 0, Math.PI / 2]);
+    for (const x of [-0.36, 0.36]) {
+      place(t, cell(new THREE.CylinderGeometry(0.1, 0.14, 0.32, 14), () => 1), [x, TOWER_H - 0.2, -0.08], [1.1, 0, 0]);
+    }
+  }
+
+  for (const prop of STAGE_PROPS) {
+    if (prop.kind === "lamp") {
+      // Kuthuvilakku: stepped base, turned stem, oil dish, finial.
+      place(prop, brass(latheProfile([[0.01, 0], [0.3, 0], [0.3, 0.04], [0.2, 0.09], [0.12, 0.13], [0.05, 0.2], [0.045, 0.42], [0.085, 0.47], [0.045, 0.52], [0.04, 0.8], [0.075, 0.85], [0.05, 0.9], [0.21, 0.98], [0.23, 1.02], [0.06, 1.03], [0.035, 1.12], [0.055, 1.18], [0.01, 1.3]], { radialSegments: 20, capped: false })), [0, 0, 0]);
+    } else if (prop.kind === "dhol") {
+      const r = 0.25;
+      const half = 0.34;
+      place(prop, wood(latheProfile([[r * 0.86, -half], [r, -half * 0.5], [r * 1.08, 0], [r, half * 0.5], [r * 0.86, half]], { radialSegments: 22, capped: false })), [0, r * 1.08, 0], [0, 0, Math.PI / 2]);
+      for (const side of [-1, 1]) {
+        place(prop, skin(new THREE.CircleGeometry(r * 0.86, 22)), [side * half, r * 1.08, 0], [0, (side * Math.PI) / 2, 0]);
+      }
+    } else {
+      // Parai: a shallow frame drum leaning back on the speaker behind it.
+      const r = 0.42;
+      const lean = -0.28;
+      const y = r * Math.cos(lean) + 0.03;
+      place(prop, wood(new THREE.CylinderGeometry(r, r, 0.11, 28, 1, true)), [0, y, 0], [Math.PI / 2 + lean, 0, 0]);
+      place(prop, skin(new THREE.CircleGeometry(r * 0.985, 28)), [0, y - Math.sin(lean) * 0.05, Math.cos(lean) * 0.05], [lean, 0, 0]);
+    }
   }
   return mergeParts(parts);
 }
@@ -510,7 +570,7 @@ export function layoutCrowd(density = 1, seed = 108): CrowdSlot[] {
       }
     }
   }
-  // A thinner row along each catwalk rail, and a few people up on the crates.
+  // A thinner row along each catwalk rail. Nobody stands on the gear.
   const above = (x: number, y: number, z: number) =>
     slots.push({ x, y, z, scale: 0.94 + rand() * 0.14, phase: rand() * Math.PI * 2, speed: 0.92 + rand() * 0.16, kind: Math.floor(rand() * 8) });
   for (const side of [-1, 1]) {
@@ -519,12 +579,14 @@ export function layoutCrowd(density = 1, seed = 108): CrowdSlot[] {
       above(side * (CATWALK_X - 0.35 + rand() * 0.25), CATWALK_Y, z + (rand() - 0.5) * 0.3);
     }
   }
-  for (const c of CRATES) if (c.y > 0 || c.z > 7) above(c.x + (rand() - 0.5) * 0.2, c.y + c.size, c.z);
   // Drawn back to front for the camera, which always looks toward -Z.
   return slots.sort((a, b) => a.z - b.z);
 }
 
-/** Floor taken up by crates and sacks. */
+/** Floor taken up by speakers, towers, drums and lamps. */
 function blocked(x: number, z: number) {
-  return CRATES.some((c) => c.y === 0 && Math.abs(x - c.x) < 0.9 && Math.abs(z - c.z) < 0.9) || SACKS.some((s) => Math.hypot(x - s.x, z - s.z) < 0.65);
+  return (
+    [...SPEAKERS.filter((c) => c.y === 0), ...TOWERS].some((c) => Math.abs(x - c.x) < 0.9 && Math.abs(z - c.z) < 0.9) ||
+    STAGE_PROPS.some((s) => Math.hypot(x - s.x, z - s.z) < 0.65)
+  );
 }

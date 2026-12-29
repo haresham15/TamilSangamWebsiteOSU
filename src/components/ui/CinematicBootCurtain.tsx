@@ -1,6 +1,7 @@
 // src/components/ui/CinematicBootCurtain.tsx
 "use client";
 
+import { isModalScrollLocked } from "@/hooks/useModalScrollLock";
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -105,6 +106,8 @@ export function CinematicBootCurtain() {
     const unlockScroll = () => {
       overlayEl?.removeEventListener("wheel", blockEvent);
       overlayEl?.removeEventListener("touchmove", blockEvent);
+      // A link straight into a dialog: the dialog keeps the page still until it closes.
+      if (isModalScrollLocked()) return;
       if (typeof document !== "undefined") {
         document.documentElement.style.overflow = "";
         document.body.style.overflow = "";
@@ -189,6 +192,8 @@ export function CinematicBootCurtain() {
     <div
       ref={overlayRef}
       id="app-boot-curtain"
+      // The failsafe script in layout.tsx may hide this before a slow hydration.
+      suppressHydrationWarning
       aria-label="Loading cultural stage"
       role="status"
       aria-live="polite"

@@ -1,7 +1,7 @@
 // src/components/games/ArcadeGameCard.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { ViewTransition, useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, Play, Clock, Sparkles, X, Info, Landmark } from "lucide-react";
@@ -89,7 +89,7 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <Link href={`/games/${meta.slug}`} className="block h-full outline-hidden">
+      <Link href={`/games/${meta.slug}`} data-morph className="block h-full outline-hidden">
         <motion.article
           whileHover={{ y: -5 }}
           transition={{ type: "spring", stiffness: 350, damping: 25 }}
@@ -154,7 +154,9 @@ export function ArcadeGameCard({ meta }: ArcadeGameCardProps) {
 
             {/* Titles */}
             <h4 className="text-2xl font-serif font-medium text-ink-alabaster group-hover:text-accent-zari transition-colors flex items-baseline gap-2">
-              <span>{meta.titleEn}</span>
+              <ViewTransition name={`game-title-${meta.slug}`} share="title-morph" default="none">
+                <span>{meta.titleEn}</span>
+              </ViewTransition>
               <span
                 lang="ta"
                 className="text-base font-tamil text-accent-bronze-dark font-normal"

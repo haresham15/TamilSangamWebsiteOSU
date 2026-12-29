@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import React, { useState, useCallback, useMemo, useSyncExternalStore } from "react";
+import { useSearchParams, usePathname } from "next/navigation";
 import { CalendarEvent } from "@/lib/calendar/types";
+import { getNewYorkDateKey, getNewYorkMonth } from "@/lib/calendar/parse";
 import { MonthGrid } from "./MonthGrid";
 import { AgendaList } from "./AgendaList";
 import { EventModal } from "./EventModal";
@@ -10,6 +11,9 @@ import { SubscribePopover } from "./SubscribePopover";
 import { useLocale } from "@/context/LocaleContext";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import { AlertCircle, MessageSquare } from "lucide-react";
+
+const noSubscribe = () => () => {};
+const currentMonthKey = () => getNewYorkDateKey(new Date().toISOString()).slice(0, 7);
 
 interface CalendarViewProps {
   initialEvents: CalendarEvent[];
@@ -27,12 +31,15 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   webcalUrl,
 }) => {
   const { locale } = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const [events] = useState<CalendarEvent[]>(initialEvents);
-  const [selectedMonth, setSelectedMonth] = useState<Date>(() => new Date("2026-10-01T00:00:00"));
+  const [chosenMonth, setSelectedMonth] = useState<Date | null>(null);
+  // The page can be prerendered in an earlier month, so "this month" is only read in the browser.
+  const monthKey = useSyncExternalStore(noSubscribe, currentMonthKey, () => null);
+  const thisMonth = useMemo(() => (monthKey ? getNewYorkMonth() : null), [monthKey]);
+  const selectedMonth = chosenMonth ?? thisMonth;
 
   // Pure declarative URL-synced active event
   const eventParam = searchParams.get("event");
@@ -45,14 +52,14 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     const params = new URLSearchParams(searchParams.toString());
     params.set("event", event.slug || event.id);
     params.set("view", "calendar");
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
-  }, [pathname, router, searchParams]);
+    window.history.pushState(null, "", `${pathname}?${params.toString()}`);
+  }, [pathname, searchParams]);
 
   const handleCloseModal = useCallback(() => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("event");
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
-  }, [pathname, router, searchParams]);
+    window.history.pushState(null, "", `${pathname}?${params.toString()}`);
+  }, [pathname, searchParams]);
 
   return (
     <div className="w-full space-y-6">
@@ -102,23 +109,29 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       )}
 
       {/* Responsive Viewport Split: MonthGrid (>= 640px) and AgendaList (< 640px) */}
-      <div className="hidden sm:block">
-        <MonthGrid
-          events={events}
-          selectedMonth={selectedMonth}
-          onMonthChange={setSelectedMonth}
-          onSelectEvent={handleSelectEvent}
-        />
-      </div>
+      {selectedMonth ? (
+        <>
+          <div className="hidden sm:block">
+            <MonthGrid
+              events={events}
+              selectedMonth={selectedMonth}
+              onMonthChange={setSelectedMonth}
+              onSelectEvent={handleSelectEvent}
+            />
+          </div>
 
-      <div className="block sm:hidden">
-        <AgendaList
-          events={events}
-          selectedMonth={selectedMonth}
-          onMonthChange={setSelectedMonth}
-          onSelectEvent={handleSelectEvent}
-        />
-      </div>
+          <div className="block sm:hidden">
+            <AgendaList
+              events={events}
+              selectedMonth={selectedMonth}
+              onMonthChange={setSelectedMonth}
+              onSelectEvent={handleSelectEvent}
+            />
+          </div>
+        </>
+      ) : (
+        <div className="min-h-[40rem]" aria-hidden="true" />
+      )}
 
       {/* Reusable Event Modal */}
       <EventModal event={activeEvent} onClose={handleCloseModal} />

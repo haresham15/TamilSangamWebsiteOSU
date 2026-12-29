@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
+import { SITE_FACTS } from "@/data/siteConfig";
 import * as THREE from "three";
 import { Text } from "@react-three/drei";
 
@@ -68,7 +69,7 @@ export function GateLettering() {
           anchorX="center"
           anchorY="middle"
         >
-          ஓஹியோ தமிழ் சங்கம் · EST. 2021
+          ஓஹியோ தமிழ் சங்கம் · EST. {SITE_FACTS.foundedYear}
         </Text>
       </group>
     </group>

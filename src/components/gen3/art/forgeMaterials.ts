@@ -258,53 +258,65 @@ export function createBannerTexture(lion: HTMLImageElement, size = 768) {
   return texture;
 }
 
-/** Four cells for buildGoods(): COFFEE crate, COCOA crate, bare slats, jute sacking. */
-export function createGoodsTexture(cell = 256) {
+/** Atlas for buildStageGear: speaker front | black cabinet | steel under brass | wood under skin. */
+export function createStageGearTexture(cell = 256) {
   const { canvas, ctx } = canvas2d(cell * 4, cell);
   const rand = seeded(63);
-  const slats = (x0: number) => {
-    for (let i = 0; i < 6; i++) {
-      const y = (i * cell) / 6;
-      const l = 34 + rand() * 10;
-      ctx.fillStyle = `hsl(${24 + rand() * 6} 42% ${l}%)`;
-      ctx.fillRect(x0, y, cell, cell / 6);
-      for (let k = 0; k < 26; k++) {
-        ctx.fillStyle = `rgba(20,8,2,${rand() * 0.22})`;
-        ctx.fillRect(x0 + rand() * cell * 0.8, y + rand() * (cell / 6), cell * (0.1 + rand() * 0.4), 1);
-      }
-      ctx.fillStyle = "rgba(8,3,1,0.9)";
-      ctx.fillRect(x0, y, cell, 3);
-    }
-    // Corner battens with nail heads.
-    for (const x of [0, cell - 26]) {
-      ctx.fillStyle = "#4b2c15";
-      ctx.fillRect(x0 + x, 0, 26, cell);
-      ctx.fillStyle = "rgba(6,2,1,0.75)";
-      ctx.fillRect(x0 + (x ? x - 3 : 26), 0, 3, cell);
-      for (let i = 0; i < 6; i++) ctx.fillRect(x0 + x + 11, (i + 0.5) * (cell / 6) - 2, 4, 4);
+  const scuffs = (x0: number, y0: number, h: number, count: number, tone: string) => {
+    for (let i = 0; i < count; i++) {
+      ctx.fillStyle = `rgba(${tone},${rand() * 0.2})`;
+      ctx.fillRect(x0 + rand() * cell * 0.85, y0 + rand() * h, cell * (0.02 + rand() * 0.14), 1);
     }
   };
-  ["COFFEE", "COCOA"].forEach((word, i) => {
-    slats(i * cell);
-    ctx.save();
-    ctx.translate((i + 0.5) * cell, cell * 0.5);
-    ctx.fillStyle = "rgba(24,8,3,0.88)";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = `700 ${cell * 0.27}px Impact, "Arial Narrow", sans-serif`;
-    ctx.fillText(word, 0, 0, cell * 0.76);
-    ctx.fillRect(-cell * 0.34, -cell * 0.16, cell * 0.68, 4);
-    ctx.fillRect(-cell * 0.34, cell * 0.15, cell * 0.68, 4);
-    ctx.restore();
-  });
-  slats(cell * 2);
-  ctx.fillStyle = "#7d5a34";
-  ctx.fillRect(cell * 3, 0, cell, cell);
-  for (let i = 0; i < cell; i += 4) {
-    ctx.fillStyle = `rgba(35,18,6,${0.2 + rand() * 0.25})`;
-    ctx.fillRect(cell * 3, i, cell, 1.5);
-    ctx.fillRect(cell * 3 + i, 0, 1.5, cell);
-  }
+  // Cabinet cells.
+  ctx.fillStyle = "#1d1a1c";
+  ctx.fillRect(0, 0, cell * 2, cell);
+  scuffs(0, 0, cell, 60, "190,170,150");
+  scuffs(cell, 0, cell, 90, "190,170,150");
+  // Speaker front: two cones behind a perforated grille.
+  const cone = (cx: number, cy: number, r: number) => {
+    const g = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
+    g.addColorStop(0, "#6a625e");
+    g.addColorStop(0.28, "#2a2627");
+    g.addColorStop(0.82, "#4a4443");
+    g.addColorStop(0.9, "#0c0a0b");
+    g.addColorStop(1, "#8d857f");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  cone(cell * 0.5, cell * 0.64, cell * 0.29);
+  cone(cell * 0.5, cell * 0.2, cell * 0.12);
+  ctx.fillStyle = "rgba(6,5,6,0.42)";
+  for (let y = 10; y < cell - 8; y += 6) for (let x = 10 + ((y / 6) % 2) * 3; x < cell - 8; x += 6) ctx.fillRect(x, y, 3, 3);
+  ctx.strokeStyle = "#5c5450";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(5, 5, cell - 10, cell - 10);
+  // Canvas rows run top to bottom and v runs up, so the upper half of the canvas is v 0.5 to 1.
+  const metal = (y0: number, stops: string[]) => {
+    const g = ctx.createLinearGradient(cell * 2, 0, cell * 3, 0);
+    stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c));
+    ctx.fillStyle = g;
+    ctx.fillRect(cell * 2, y0, cell, cell / 2);
+  };
+  metal(0, ["#7a5220", "#e2b45f", "#8c6026", "#f0cb7c", "#7a5220"]);
+  metal(cell / 2, ["#3d3f44", "#8f9298", "#4a4c52", "#a2a5aa", "#3d3f44"]);
+  scuffs(cell * 2, 0, cell, 70, "20,12,6");
+  // Drum: skin above, lacquered wood with rope lacing below.
+  const hide = ctx.createRadialGradient(cell * 3.5, cell * 0.25, cell * 0.03, cell * 3.5, cell * 0.25, cell * 0.5);
+  hide.addColorStop(0, "#a88a63");
+  hide.addColorStop(0.22, "#dcc6a0");
+  hide.addColorStop(1, "#c0a279");
+  ctx.fillStyle = hide;
+  ctx.fillRect(cell * 3, 0, cell, cell / 2);
+  ctx.fillStyle = "#6e2a1c";
+  ctx.fillRect(cell * 3, cell / 2, cell, cell / 2);
+  ctx.strokeStyle = "#e0cfa8";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (let i = 0; i <= 12; i++) ctx.lineTo(cell * (3 + i / 12), cell * (i % 2 ? 0.96 : 0.54));
+  ctx.stroke();
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;

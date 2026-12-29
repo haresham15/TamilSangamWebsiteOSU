@@ -9,21 +9,12 @@
  * - Chime on valid word/match
  * - Low thud on error/invalid input
  * - Celebratory arpeggio on puzzle solve
- * With global mute toggle saved in localStorage.
+ * Muting follows the site-wide sound switch (AudioContext); there is no separate arcade setting.
  */
-
-const MUTE_KEY = "osu_ts_arcade_audio_muted";
 
 class ArcadeAudioSynth {
   private ctx: AudioContext | null = null;
-  private isMuted: boolean = false;
-
-  constructor() {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem(MUTE_KEY);
-      this.isMuted = saved === "true";
-    }
-  }
+  private isMuted = true;
 
   private initCtx() {
     if (typeof window === "undefined") return null;
@@ -45,14 +36,6 @@ class ArcadeAudioSynth {
 
   public setMuted(muted: boolean) {
     this.isMuted = muted;
-    if (typeof window !== "undefined") {
-      localStorage.setItem(MUTE_KEY, muted ? "true" : "false");
-    }
-  }
-
-  public toggleMute(): boolean {
-    this.setMuted(!this.isMuted);
-    return this.isMuted;
   }
 
   /** Soft tactile click for tile taps and key presses */

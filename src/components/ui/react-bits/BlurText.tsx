@@ -18,15 +18,15 @@ export interface BlurTextProps {
 
 /**
  * BlurText Primitive (Inspired by reactbits.dev/text-animations/blur-text)
- * Tamil-safe whole-word blur-to-focus pull animation.
+ * Tamil-safe whole-word rise and fade. Opacity and transform only: scroll-triggered blur lags.
  * Enforces zero character-level splitting to strictly preserve Unicode vowel ligatures.
  */
 export function BlurText({
   text,
   className = "",
   lang,
-  stagger = 0.05,
-  delay = 0.05,
+  stagger = 0.03,
+  delay = 0,
   as: Component = "span",
 }: BlurTextProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -58,17 +58,15 @@ export function BlurText({
 
   const wordVariants = {
     hidden: {
-      filter: "blur(8px)",
       opacity: 0,
-      y: 10,
+      y: 12,
     },
     visible: {
-      filter: "blur(0px)",
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1] as const,
+        duration: 0.35,
+        ease: [0.33, 1, 0.68, 1] as const,
       },
     },
   };
@@ -80,13 +78,13 @@ export function BlurText({
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-10% 0px" }}
+        viewport={{ once: true, margin: "0px 0px -4% 0px" }}
       >
         {words.map((word, i) => (
           <React.Fragment key={i}>
             <motion.span
               variants={wordVariants}
-              className="inline-block will-change-[filter,opacity,transform]"
+              className="inline-block will-change-[opacity,transform]"
             >
               {word}
             </motion.span>

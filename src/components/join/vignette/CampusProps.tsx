@@ -6,7 +6,7 @@ import * as THREE from "three";
 /**
  * CampusProps (§5 Items 3, 4, 5, 12)
  *
- * 1. Mortarboard + rolled diploma with purple & mint tassel perched naturally on left pillar finial
+ * 1. Mortarboard + rolled diploma with purple & mint tassel left on the bicycle saddle
  * 2. Fabric Bunting Pennant Garland suspended gracefully across gate transom
  * 3. Vintage Raleigh/Hercules style campus roadster bicycle parked on kickstand by the left curb
  * 4. Distant campus rooftop water tank silhouette with morning birds in distant fog
@@ -205,43 +205,6 @@ export function CampusProps() {
   return (
     <group>
       {/* =================================================================== */}
-      {/* 1. Mortarboard + Scroll on Left Pillar Finial (§5 Item 4)           */}
-      {/* Pillar ball finial top is at y = 5.91, x = -3.85, z = 0             */}
-      {/* =================================================================== */}
-      <group position={[-3.85, 5.91, 0.02]} rotation={[-0.08, 0.32, 0.06]}>
-        {/* Skull Cap Base */}
-        <mesh position={[0, 0.03, 0]} material={capBlackMaterial}>
-          <cylinderGeometry args={[0.15, 0.18, 0.07, 16]} />
-        </mesh>
-        {/* Square Mortarboard */}
-        <mesh position={[0, 0.07, 0]} rotation={[-Math.PI / 2, 0, 0]} material={capBlackMaterial} castShadow>
-          <boxGeometry args={[0.48, 0.48, 0.016]} />
-        </mesh>
-        {/* Center Button */}
-        <mesh position={[0, 0.085, 0]} material={capBlackMaterial}>
-          <sphereGeometry args={[0.018, 12, 12]} />
-        </mesh>
-        {/* Draped Silk Tassels (Mint & Purple) */}
-        <mesh position={[0.16, 0.01, 0.18]} rotation={[0.3, 0, -0.4]} material={tasselMintMaterial}>
-          <cylinderGeometry args={[0.008, 0.02, 0.18, 12]} />
-        </mesh>
-        <mesh position={[0.17, 0.01, 0.19]} rotation={[0.3, 0, -0.4]} material={tasselPurpleMaterial}>
-          <cylinderGeometry args={[0.008, 0.02, 0.18, 12]} />
-        </mesh>
-
-        {/* Rolled Diploma Parchment tied with Crimson Ribbon */}
-        <group position={[-0.10, 0.10, -0.06]} rotation={[0.1, 0.75, -0.15]}>
-          <mesh material={parchmentMaterial} castShadow>
-            <cylinderGeometry args={[0.028, 0.028, 0.38, 16]} />
-          </mesh>
-          {/* Ribbon Tie */}
-          <mesh material={ribbonRedMaterial}>
-            <cylinderGeometry args={[0.032, 0.032, 0.04, 16]} />
-          </mesh>
-        </group>
-      </group>
-
-      {/* =================================================================== */}
       {/* 2. Fabric Bunting Pennant Garlands flanking Upper Gateway (§5 Item 5) */}
       {/* Suspended in twin swags flanking the central bronze plaque          */}
       {/* =================================================================== */}
@@ -296,6 +259,40 @@ export function CampusProps() {
       {/* handlebars, leather saddle, pedals & kickstand                      */}
       {/* =================================================================== */}
       <group position={[-5.40, 0, 0.3]} rotation={[0, 0.22, 0.08]}>
+        {/* Mortarboard and rolled diploma left on the saddle */}
+        <group position={[-0.21, 0.895, 0]} rotation={[0.1, 0.5, -0.06]} scale={0.8}>
+          {/* Skull Cap Base */}
+          <mesh position={[0, 0.03, 0]} material={capBlackMaterial}>
+            <cylinderGeometry args={[0.15, 0.18, 0.07, 16]} />
+          </mesh>
+          {/* Square Mortarboard */}
+          <mesh position={[0, 0.07, 0]} rotation={[-Math.PI / 2, 0, 0]} material={capBlackMaterial} castShadow>
+            <boxGeometry args={[0.48, 0.48, 0.016]} />
+          </mesh>
+          {/* Center Button */}
+          <mesh position={[0, 0.085, 0]} material={capBlackMaterial}>
+            <sphereGeometry args={[0.018, 12, 12]} />
+          </mesh>
+          {/* Draped Silk Tassels (Mint & Purple) */}
+          <mesh position={[0.16, 0.01, 0.18]} rotation={[0.3, 0, -0.4]} material={tasselMintMaterial}>
+            <cylinderGeometry args={[0.008, 0.02, 0.18, 12]} />
+          </mesh>
+          <mesh position={[0.17, 0.01, 0.19]} rotation={[0.3, 0, -0.4]} material={tasselPurpleMaterial}>
+            <cylinderGeometry args={[0.008, 0.02, 0.18, 12]} />
+          </mesh>
+
+          {/* Rolled Diploma Parchment tied with Crimson Ribbon */}
+          <group position={[-0.10, 0.10, -0.06]} rotation={[0.1, 0.75, -0.15]}>
+            <mesh material={parchmentMaterial} castShadow>
+              <cylinderGeometry args={[0.028, 0.028, 0.38, 16]} />
+            </mesh>
+            {/* Ribbon Tie */}
+            <mesh material={ribbonRedMaterial}>
+              <cylinderGeometry args={[0.032, 0.032, 0.04, 16]} />
+            </mesh>
+          </group>
+        </group>
+
         {/* --- REAR WHEEL (Axle at x = -0.51, y = 0.35) --- */}
         <group position={[-0.51, 0.35, 0]}>
           {/* Tire */}
